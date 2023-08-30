@@ -127,10 +127,11 @@ public class ApplyEffectPowerAction extends AbstractPowerAction {
             if (this.effectID.equals("TAUNT")) {
 
                 if (awo != null && awo.getObjectType() == GameObjectType.Mob) {
-                    ((Mob) awo).setCombatTarget(source);
+                    //((Mob) awo).setCombatTarget(source); LOL DUMB
+
                     ChatSystemMsg msg = ChatManager.CombatInfo(source, awo);
                     DispatchMessage.sendToAllInRange(source, msg);
-                    ((Mob)awo).refresh();
+                    //((Mob)awo).refresh(); why the fuck? causes a blink effect and players to lose target of the mob
                 }
             }
             if (awo != null && awo.getObjectType() == GameObjectType.Mob) {
