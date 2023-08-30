@@ -1636,7 +1636,7 @@ public class Mob extends AbstractIntelligenceAgent {
         // Don't override level for guard minions
 
         if (this.contract == null)
-            if (!this.behaviourType.equals(MobBehaviourType.GuardMinion))
+            if (!this.behaviourType.equals(MobBehaviourType.GuardMinion) && !this.agentType.equals(AIAgentType.PET))
                 this.level = (short) this.mobBase.getLevel();
 
         //set bonuses
