@@ -91,7 +91,7 @@ public class aiInfoCmd extends AbstractDevCmd {
 
         output += "Powers:" + newline;
 
-        for (MobPowerEntry mobPowerEntry : PowersManager._allMobPowers.get(mob.contractUUID))
+        for (MobPowerEntry mobPowerEntry : PowersManager.getPowersForMobile(mob))
             output += PowersManager.getPowerByToken(mobPowerEntry.token).getName() + newline;
 
         throwbackInfo(playerCharacter, output);
