@@ -30,17 +30,10 @@ public enum NPCManager {
         if (mob.runeSet == 0)
             return;
 
-        //Apply all rune effects.
-
-        if (NPCManager._runeSetMap.get(mob.runeSet).contains(252623)) {
-            mob.isPlayerGuard = true;
-        }
-
         // Only captains have contracts
 
-        if (mob.contract != null || mob.isPlayerGuard)
+        if (mob.contract != null || mob.isPlayerGuard())
             applyEffectsForRune(mob, 252621);
-
 
         // Apply effects from RuneSet
 
