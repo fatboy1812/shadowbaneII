@@ -510,7 +510,6 @@ public class Mob extends AbstractIntelligenceAgent {
         siegeMinion.guardCaptain = artyCaptain;
         siegeMinion.parentZoneUUID = artyCaptain.parentZoneUUID;
         siegeMinion.behaviourType = MobBehaviourType.SiegeEngine;
-        siegeMinion.agentType = AIAgentType.SIEGEENGINE;
         siegeMinion.bindLoc = Vector3fImmutable.ZERO;
         siegeMinion.spawnTime = (60 * 15);
 
@@ -1555,6 +1554,9 @@ public class Mob extends AbstractIntelligenceAgent {
                     this.guardedCity = ZoneManager.getCityAtLocation(this.building.getLoc());
                 case Pet1:
                     this.agentType = AIAgentType.PET;
+                    break;
+                case SiegeEngine:
+                    this.agentType = AIAgentType.SIEGEENGINE;
                     break;
             }
 
