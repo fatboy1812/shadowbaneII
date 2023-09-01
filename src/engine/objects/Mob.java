@@ -1520,10 +1520,10 @@ public class Mob extends AbstractIntelligenceAgent {
 
         this.setObjectTypeMask(MBServerStatics.MASK_MOB | this.getTypeMasks());
 
-        this.charItemManager = new CharacterItemManager(this);
-
         if (ConfigManager.serverType.equals(ServerType.LOGINSERVER))
             return;
+
+        this.charItemManager = new CharacterItemManager(this);
 
         this.mobBase = MobBase.getMobBase(loadID);
 
