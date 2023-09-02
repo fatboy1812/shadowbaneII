@@ -625,7 +625,6 @@ public class Mob extends AbstractIntelligenceAgent {
         mob.upgradeDateTime = upgradeDateTime;
     }
 
-
     /*
      * Getters
      */
@@ -649,10 +648,6 @@ public class Mob extends AbstractIntelligenceAgent {
 
     public float getSpawnRadius() {
         return this.spawnRadius;
-    }
-
-    public void setSpawnTime(int value) {
-        this.spawnTime = value;
     }
 
     public String getSpawnTimeAsString() {
