@@ -669,11 +669,7 @@ public class Mob extends AbstractIntelligenceAgent {
     }
 
     public int getMobBaseID() {
-
-        if (this.agentType.equals(AIAgentType.GUARDMINION))
-            return this.guardCaptain.contract.getMobbaseID();
-        else
-            return this.mobBase.getObjectUUID();
+        return this.mobBase.getObjectUUID();
     }
 
     public Vector3fImmutable getTrueBindLoc() {
