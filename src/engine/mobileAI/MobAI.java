@@ -318,7 +318,8 @@ public class MobAI {
                 else
                     contractID = mob.contract.getContractID();
 
-                if (Enum.MinionType.ContractToMinionMap.get(contractID).isMage() == false)
+                //exception for werewolf and werebear guard captains
+                if (Enum.MinionType.ContractToMinionMap.get(contractID).isMage() == false && contractID != 980111 && contractID != 980110)
                     return false;
             }
 
