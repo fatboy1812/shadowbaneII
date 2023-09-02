@@ -50,6 +50,12 @@ public class MobAI {
                 return;
             }
 
+            if (target.getObjectType().equals(Enum.GameObjectType.PlayerCharacter) &&
+                    !mob.canSee((AbstractCharacter) target)) {
+                mob.setCombatTarget(null);
+                return;
+            }
+
             if (target.getObjectType() == Enum.GameObjectType.PlayerCharacter && canCast(mob)) {
 
                 if (mob.isPlayerGuard() == false && MobCast(mob)) {
@@ -322,11 +328,6 @@ public class MobAI {
 
                 if (Enum.MinionType.ContractToMinionMap.get(contractID).isMage() == false && contractID != 980111 && contractID != 980110)
                     return false;
-            }
-
-            if (!mob.canSee((AbstractCharacter) mob.getCombatTarget())) {
-                mob.setCombatTarget(null);
-                return false;
             }
 
             // Mobile has no powers defined in mobbase or contract..
