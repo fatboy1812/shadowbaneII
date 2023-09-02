@@ -669,6 +669,9 @@ public class Mob extends AbstractIntelligenceAgent {
 
     public int getMobBaseID() {
 
+        if (this.agentType.equals(AIAgentType.GUARDMINION))
+            return this.guardCaptain.contract.getMobbaseID();
+
         if (this.mobBase != null)
             return this.mobBase.getObjectUUID();
 

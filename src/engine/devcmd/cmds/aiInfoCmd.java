@@ -15,7 +15,7 @@ import engine.gameManager.PowersManager;
 import engine.objects.AbstractGameObject;
 import engine.objects.Mob;
 import engine.objects.PlayerCharacter;
-import engine.powers.MobPowerEntry;
+import engine.powers.RunePowerEntry;
 
 import java.util.Map;
 
@@ -91,8 +91,8 @@ public class aiInfoCmd extends AbstractDevCmd {
 
         output += "Powers:" + newline;
 
-        for (MobPowerEntry mobPowerEntry : PowersManager.getPowersForMobile(mob))
-            output += PowersManager.getPowerByToken(mobPowerEntry.token).getName() + newline;
+        for (RunePowerEntry runePowerEntry : PowersManager.getPowersForRune(mob.getMobBaseID()))
+            output += PowersManager.getPowerByToken(runePowerEntry.token).getName() + newline;
 
         throwbackInfo(playerCharacter, output);
     }
