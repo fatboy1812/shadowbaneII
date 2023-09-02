@@ -135,7 +135,6 @@ public class PlayerCharacter extends AbstractCharacter {
     private Vector3fImmutable lastStaticLoc = new Vector3fImmutable(0.0f, 0.0f, 0.0f);
     private GameObjectType lastTargetType;
     private int lastTargetID;
-    private int hidden = 0; // current rank of hide/sneak/invis
     private int seeInvis = 0; // current rank of see invis
     private float speedMod;
     private boolean teleportMode = false; // Teleport on MoveToPoint
@@ -2772,10 +2771,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public void setLastStaticLoc(Vector3fImmutable value) {
         this.lastStaticLoc = value;
-    }
-
-    public int getHidden() {
-        return this.hidden;
     }
 
     public void setHidden(int value) {
