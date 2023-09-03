@@ -1124,7 +1124,10 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
                 }
             }
         }
+
         this.combatTarget = value;
+
+
     }
 
     public final ConcurrentHashMap<String, JobContainer> getTimers() {
