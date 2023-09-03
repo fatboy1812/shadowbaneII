@@ -341,7 +341,7 @@ public enum NPCManager {
             mob.patrolPoints.add(newPatrolPoint);
 
             if (i == 1) {
-                mob.loc = newPatrolPoint;
+                mob.setLoc(newPatrolPoint);
                 mob.endLoc = newPatrolPoint;
             }
         }

@@ -20,6 +20,7 @@ import engine.jobs.DeferredPowerJob;
 import engine.jobs.UpgradeNPCJob;
 import engine.math.Bounds;
 import engine.math.Vector3fImmutable;
+import engine.mobileAI.utilities.MovementUtilities;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -426,6 +427,7 @@ public class Mob extends AbstractIntelligenceAgent {
             mobile.contractUUID = 0;
         else
             mobile.contractUUID = contract.getContractID();
+
 
         return mobile;
     }
@@ -1677,6 +1679,16 @@ public class Mob extends AbstractIntelligenceAgent {
 
         if (this.agentType.equals(AIAgentType.MOBILE))
             NPCManager.AssignPatrolPoints(this);
+
+        if (this.agentType.equals(Enum.AIAgentType.GUARDCAPTAIN)) {
+
+            Building barracks = this.building;
+
+            if (barracks != null && barracks.patrolPoints != null && !barracks.getPatrolPoints().isEmpty()) {
+                this.patrolPoints = barracks.patrolPoints;
+                MovementUtilities.aiMove(this, this.patrolPoints.get(0), true);
+            }
+        }
 
         this.deathTime = 0;
 
