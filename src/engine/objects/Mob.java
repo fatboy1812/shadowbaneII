@@ -1686,7 +1686,7 @@ public class Mob extends AbstractIntelligenceAgent {
         }
         NPCManager.applyMobbaseEffects(this);
         NPCManager.applyEquipmentResists(this);
-        NPCManager.applyMobbaseSkills(this);
+        NPCManager.applyMobbaseSkill(this);
         this.recalculateStats();
         this.setHealth(this.healthMax);
 
