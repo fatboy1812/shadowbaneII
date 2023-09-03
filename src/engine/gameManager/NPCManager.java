@@ -14,6 +14,7 @@ import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static engine.math.FastMath.acos;
@@ -398,5 +399,9 @@ public enum NPCManager {
                }
            }
         }
+    }
+
+    public static void applyMobbaseSkills(Mob mob) {
+
     }
 }
