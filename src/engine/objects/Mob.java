@@ -1680,6 +1680,7 @@ public class Mob extends AbstractIntelligenceAgent {
         NPCManager.applyMobbaseEffects(this);
         NPCManager.applyEquipmentResists(this);
         NPCManager.applyMobbaseSkill(this);
+        NPCManager.applyRuneSkills(this,this.getMobBaseID());
         this.recalculateStats();
         this.setHealth(this.healthMax);
 
@@ -1705,21 +1706,6 @@ public class Mob extends AbstractIntelligenceAgent {
         }
 
         this.deathTime = 0;
-
-        //load mob skill adjustments form mobbase rune
-        if(PowersManager._allRuneSkillAdjusts.containsKey(this.getMobBaseID()))
-            for(RuneSkillAdjustEntry entry : PowersManager._allRuneSkillAdjusts.get(this.getMobBaseID())) {
-                if(SkillsBase.getFromCache(entry.skill_type) == null)
-                    SkillsBase.putInCache(DbManager.SkillsBaseQueries.GET_BASE_BY_NAME(entry.skill_type));
-                SkillsBase skillBase = SkillsBase.getFromCache(entry.skill_type);
-                if(skillBase == null)
-                    continue;
-                if (entry.level <= this.level)
-                    if (this.skills.containsKey(entry.name) == false)
-                        this.skills.put(entry.skill_type, new CharacterSkill(skillBase, this, entry.rank));
-                    else
-                        this.skills.put(entry.skill_type, new CharacterSkill(skillBase, this, entry.rank + this.skills.get(entry.skill_type).getNumTrains()));
-            }
     }
 
     @Override
