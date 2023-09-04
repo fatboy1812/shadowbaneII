@@ -1709,7 +1709,7 @@ public class Mob extends AbstractIntelligenceAgent {
         //load mob skill adjustments form mobbase rune
         if(PowersManager._allRuneSkillAdjusts.containsKey(this.getMobBaseID()))
             for(RuneSkillAdjustEntry entry : PowersManager._allRuneSkillAdjusts.get(this.getMobBaseID())) {
-                SkillsBase skillBase = SkillsBase.getFromCache(entry.token);
+                SkillsBase skillBase = SkillsBase.getFromCache(entry.skill_type);
                 if(skillBase == null)
                     continue;
                 if (entry.level <= this.level)
