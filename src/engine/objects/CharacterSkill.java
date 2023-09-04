@@ -265,9 +265,6 @@ public class CharacterSkill extends AbstractGameObject {
         this.ownerUID = mob.getObjectUUID();
         this.isMobOwner = true;
         boolean isGuard = mob.agentType.equals(Enum.AIAgentType.GUARDCAPTAIN) || mob.agentType.equals(Enum.AIAgentType.GUARDMINION);
-        if(isGuard) {
-            boolean poop = true;
-        }
         calculateMobBaseAmount(isGuard);
         calculateModifiedAmount(isGuard);
         this.skillType = CharacterSkills.GetCharacterSkillByToken(this.skillsBase.getToken());
