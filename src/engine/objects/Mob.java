@@ -1705,6 +1705,8 @@ public class Mob extends AbstractIntelligenceAgent {
         }
 
         this.deathTime = 0;
+
+        //load mob skill adjustments form mobbase rune
         if(PowersManager._allRuneSkillAdjusts.containsKey(this.getMobBaseID()))
             for(RuneSkillAdjustEntry entry : PowersManager._allRuneSkillAdjusts.get(this.getMobBaseID())) {
                 SkillsBase skillBase = SkillsBase.getFromCache(entry.token);
