@@ -1107,6 +1107,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
     }
 
     public final void setCombatTarget(final AbstractWorldObject value) {
+
         if(this.getObjectTypeMask() == 2050) {//MOB?
             if (value == null) {
                 if (this.isCombat()) {
@@ -1126,7 +1127,6 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
         }
 
         this.combatTarget = value;
-
 
     }
 
