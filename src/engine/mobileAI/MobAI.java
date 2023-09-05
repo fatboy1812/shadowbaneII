@@ -1301,13 +1301,8 @@ public class MobAI {
             if (mob.getGuild().getNation().equals(target.getGuild().getNation()))
                 return false;
 
-            if (mob.agentType.equals(Enum.AIAgentType.GUARDMINION)) {
-                if (((Mob) mob.guardCaptain).building.getCity().cityOutlaws.contains(target.getObjectUUID()) == true) {
-                    return true;
-                }
-            } else if (mob.building.getCity().cityOutlaws.contains(target.getObjectUUID()) == true) {
+            if (mob.guardedCity.cityOutlaws.contains(target.getObjectUUID()) == true)
                 return true;
-            }
 
             //first check condemn list for aggro allowed (allies button is checked)
 
