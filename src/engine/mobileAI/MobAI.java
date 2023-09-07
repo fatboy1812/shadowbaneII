@@ -592,8 +592,6 @@ public class MobAI {
 
             switch (mob.behaviourType) {
                 case GuardCaptain:
-                    GuardLogic(mob);
-                    break;
                 case GuardMinion:
                     GuardLogic(mob);
                     break;
