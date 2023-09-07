@@ -294,7 +294,7 @@ public class MobAI {
             if (mob.agentType.equals(Enum.AIAgentType.GUARDCAPTAIN))
                 for (Integer minionUUID : mob.minions) {
                     Mob minion = Mob.getMob(minionUUID);
-                    if (minion.isAlive() && minion.combatTarget == null && minion.isMoving() == false)
+                    if (minion.isAlive() && minion.combatTarget == null)
                         MobAI.Patrol(minion);
                 }
 
