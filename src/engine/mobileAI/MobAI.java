@@ -1136,11 +1136,11 @@ public class MobAI {
 
         try {
 
-            if (mob.getGuild().getNation().equals(target.getGuild().getNation()))
-                return false;
-
             if (mob.guardedCity.cityOutlaws.contains(target.getObjectUUID()) == true)
                 return true;
+
+            if (mob.getGuild().getNation().equals(target.getGuild().getNation()))
+                return false;
 
             //first check condemn list for aggro allowed (allies button is checked)
 
