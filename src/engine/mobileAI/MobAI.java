@@ -609,10 +609,10 @@ public class MobAI {
 
             switch (mob.behaviourType) {
                 case GuardCaptain:
-                    GuardCaptainLogic(mob);
+                    GuardLogic(mob);
                     break;
                 case GuardMinion:
-                    GuardMinionLogic(mob);
+                    GuardLogic(mob);
                     break;
                 case GuardWallArcher:
                     GuardWallArcherLogic(mob);
@@ -682,7 +682,6 @@ public class MobAI {
                     aiAgent.setCombatTarget(loadedPlayer);
                     return;
                 }
-
             }
 
             if (aiAgent.getCombatTarget() == null) {
@@ -721,15 +720,12 @@ public class MobAI {
 
                 case Pet1:
 
-
                     if (mob.guardCaptain == null)
                         return;
-
 
                     if (!mob.playerAgroMap.containsKey(mob.guardCaptain.getObjectUUID())) {
 
                         //mob no longer has its owner loaded, translocate pet to owner
-
 
                         MovementManager.translocate(mob, mob.guardCaptain.getLoc(), null);
                         return;
@@ -738,24 +734,13 @@ public class MobAI {
 
                         //move back to owner
 
-
                         if (CombatUtilities.inRange2D(mob, mob.guardCaptain, 6))
                             return;
-
 
                         mob.destination = mob.guardCaptain.getLoc();
                         MovementUtilities.moveToLocation(mob, mob.destination, 5);
                     } else
                         chaseTarget(mob);
-                    break;
-                case GuardMinion:
-                    if (!mob.guardCaptain.isAlive() || ((Mob) mob.guardCaptain).despawned)
-                        randomGuardPatrolPoint(mob);
-                    else {
-                        if (mob.getCombatTarget() != null) {
-                            chaseTarget(mob);
-                        }
-                    }
                     break;
                 default:
                     if (mob.getCombatTarget() == null) {
@@ -970,7 +955,7 @@ public class MobAI {
         }
     }
 
-    public static void GuardCaptainLogic(Mob mob) {
+    public static void GuardLogic(Mob mob) {
 
         try {
             if (mob.getCombatTarget() == null)
@@ -995,32 +980,6 @@ public class MobAI {
         }
     }
 
-    public static void GuardMinionLogic(Mob mob) {
-
-        try {
-
-            if (mob.getCombatTarget() == null)
-                CheckForPlayerGuardAggro(mob);
-
-            AbstractWorldObject newTarget = ChangeTargetFromHateValue(mob);
-
-            if (newTarget != null) {
-
-                if (newTarget.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
-                    if (GuardCanAggro(mob, (PlayerCharacter) newTarget))
-                        mob.setCombatTarget(newTarget);
-                } else
-                    mob.setCombatTarget(newTarget);
-
-            }
-
-            CheckMobMovement(mob);
-            CheckForAttack(mob);
-        } catch (Exception e) {
-            Logger.info(mob.getObjectUUID() + " " + mob.getName() + " Failed At: GuardMinionLogic" + " " + e.getMessage());
-        }
-    }
-
     public static void GuardWallArcherLogic(Mob mob) {
 
         try {
@@ -1036,7 +995,6 @@ public class MobAI {
     private static void PetLogic(Mob mob) {
 
         try {
-
 
             if (mob.guardCaptain == null && mob.isNecroPet() == false && mob.isSiege() == false)
                 if (ZoneManager.getSeaFloor().zoneMobSet.contains(mob))
