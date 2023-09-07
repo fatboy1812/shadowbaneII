@@ -283,7 +283,6 @@ public class MobAI {
             if (mob.agentType.equals(Enum.AIAgentType.GUARDMINION) && mob.guardCaptain.isAlive()) {
                 Mob captain = (Mob) mob.guardCaptain;
                 mob.destination = captain.destination.add(Formation.getOffset(2, mob.guardCaptain.minions.indexOf(mob.getObjectUUID()) + 3));
-                ;
                 mob.lastPatrolPointIndex = captain.lastPatrolPointIndex;
             } else {
                 mob.destination = mob.patrolPoints.get(mob.lastPatrolPointIndex);
