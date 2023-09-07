@@ -279,6 +279,10 @@ public class MobAI {
                 mob.lastPatrolPointIndex = 0;
 
             mob.destination = mob.patrolPoints.get(mob.lastPatrolPointIndex);
+
+            if (mob.agentType.equals(Enum.AIAgentType.GUARDMINION))
+                mob.destination = mob.destination.add(Formation.getOffset(2, mob.minions.indexOf(mob.getObjectUUID()) + 3));
+
             mob.lastPatrolPointIndex += 1;
 
             MovementUtilities.aiMove(mob, mob.destination, true);
