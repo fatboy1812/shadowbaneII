@@ -20,7 +20,6 @@ import engine.jobs.DeferredPowerJob;
 import engine.jobs.UpgradeNPCJob;
 import engine.math.Bounds;
 import engine.math.Vector3fImmutable;
-import engine.mobileAI.utilities.MovementUtilities;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -1698,7 +1697,6 @@ public class Mob extends AbstractIntelligenceAgent {
 
             if (barracks != null && barracks.patrolPoints != null && !barracks.getPatrolPoints().isEmpty()) {
                 this.patrolPoints = barracks.patrolPoints;
-                MovementUtilities.aiMove(this, this.patrolPoints.get(0), true);
             }
         }
 
