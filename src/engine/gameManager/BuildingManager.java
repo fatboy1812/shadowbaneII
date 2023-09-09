@@ -310,11 +310,9 @@ public enum BuildingManager {
 
     public static void removeHireling(Building building, AbstractCharacter hireling) {
 
-        Mob guardCaptain = null;
-
         if (hireling.getObjectType().equals(GameObjectType.Mob)) {
 
-            guardCaptain = (Mob) hireling;
+            Mob guardCaptain = (Mob) hireling;
 
             // Clear minions from database if a guard captain
 
@@ -338,18 +336,18 @@ public enum BuildingManager {
 
         building.getHirelings().remove(hireling);
 
+        // Unload hireling from world
+
+        DbManager.removeFromCache(hireling);
+        WorldGrid.RemoveWorldObject(hireling);
+        WorldGrid.removeObject(hireling);
+
         // Delete hireling from database
 
         if (hireling.getObjectType().equals(GameObjectType.Mob))
             DbManager.MobQueries.DELETE_MOB((Mob) hireling);
         else
             DbManager.NPCQueries.DELETE_NPC((NPC) hireling);
-
-        // Unload hireling from world
-
-        DbManager.removeFromCache(hireling);
-        WorldGrid.RemoveWorldObject(hireling);
-        WorldGrid.removeObject(hireling);
 
     }
 
