@@ -98,8 +98,8 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
     public int maxDamageHandOne;
     public int minDamageHandTwo;
     public int maxDamageHandTwo;
-    protected float rangeHandOne;
-    protected float rangeHandTwo;
+    public float rangeHandOne;
+    public float rangeHandTwo;
     public float speedHandOne;
     public float speedHandTwo;
     public int defenseRating;
