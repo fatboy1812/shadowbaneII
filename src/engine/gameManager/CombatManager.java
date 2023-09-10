@@ -605,13 +605,6 @@ public enum CombatManager {
 
                 defense = 0;
 
-                Building building = (Building) target;
-
-                City playerCity = ZoneManager.getCityAtLocation(building.getLoc());
-                if(playerCity != null){
-                    if(!playerCity.cityOutlaws.contains(attacker.getObjectUUID()))
-                        playerCity.cityOutlaws.add(attacker.getObjectUUID());
-                }
             } else {
                 AbstractCharacter tar = (AbstractCharacter) target;
                 defense = tar.getDefenseRating();
