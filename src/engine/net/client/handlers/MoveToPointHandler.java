@@ -61,8 +61,6 @@ public class MoveToPointHandler extends AbstractClientMsgHandler {
                 }
             }
         }
-
-        pc.teleport(pc.loc);
         msg.setEndCoord(pc.loc);
         origin.sendMsg(msg);
         return true;
