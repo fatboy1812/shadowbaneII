@@ -1035,6 +1035,7 @@ public class Mob extends AbstractIntelligenceAgent {
             NPCManager.setAttackRatingForGuard(this);
             NPCManager.setDefenseForGuard(this);
             NPCManager.setDamageAndSpeedForGuard(this);
+            NPCManager.applyGuardStanceModifiers(this);
         }else {
 
             try {

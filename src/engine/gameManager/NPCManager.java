@@ -276,14 +276,17 @@ public enum NPCManager {
             }
         }
     }
-
-    public static void setDamageAndSpeedForGuard(Mob guard){
-
-        //handle stance for guard mob
-        String stancePowerName = "";
+    public static void applyGuardStanceModifiers(Mob guard){
+        float damageModifier = 1;
+        float attackRatingModifier = 1;
+        float defenseModifier = 1;
+        float attackSpeedModifier = 1;
+        float powerDamageModifier = 1;
+        //handle stance modifiers for guard mob
         if(guard.agentType.equals(Enum.AIAgentType.GUARDWALLARCHER)){
-            //apply rogue offensive stance
-            stancePowerName = "STC-R-O";
+            //apply rogue bonuses
+            attackRatingModifier += 0.5f;
+            defenseModifier += 0.5f;
         }else {
             Integer contractID;
             if (guard.agentType.equals(Enum.AIAgentType.GUARDMINION)) {
@@ -293,16 +296,27 @@ public enum NPCManager {
             }
             if (Enum.MinionType.ContractToMinionMap.get(contractID) != null && Enum.MinionType.ContractToMinionMap.get(contractID).isMage()){
                 //apply mage offensive Stance
-                stancePowerName = "STC-M-O";
+                powerDamageModifier += 0.5f;
             } else{
                 //apply fighter offensive stance
-                stancePowerName = "STC-F-O";
+                damageModifier += 0.5f;
+                attackSpeedModifier -= 0.36f;
             }
         }
+        guard.minDamageHandOne *= damageModifier;
+        guard.minDamageHandTwo *= damageModifier;
+        guard.maxDamageHandOne *= damageModifier;
+        guard.maxDamageHandTwo *= damageModifier;
+        guard.atrHandOne *= attackRatingModifier;
+        guard.atrHandTwo *= attackRatingModifier;
+        guard.defenseRating *= defenseModifier;
+        guard.speedHandOne *= attackSpeedModifier;
+        guard.speedHandTwo *= attackSpeedModifier;
 
-        int stancePowerRank = MobAI.getGuardPowerRank(guard);
-        PowersBase stancePower = PowersManager.getPowerByIDString(stancePowerName);
-        PowersManager.useMobPower(guard,guard,stancePower,stancePowerRank);
+        //TODO figure out how to apply +50% powerdamage to mage guards
+    }
+    public static void setDamageAndSpeedForGuard(Mob guard){
+
 
         if(guard.equip == null) {
             guard.minDamageHandOne = (int)(guard.mobBase.getDamageMin());
