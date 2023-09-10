@@ -33,20 +33,38 @@ public class MoveToPointHandler extends AbstractClientMsgHandler {
         if (pc == null)
             return false;
 
-        AbstractWorldObject target = null;
-        Enum.GameObjectType targetType;
+        if(pc.combatTarget == null){
+            MovementManager.movement(msg, pc);
+            return true;
+        } else{
+            Enum.GameObjectType combatTargetType = pc.combatTarget.getObjectType();
+            if(combatTargetType.equals(Enum.GameObjectType.NPC)){
+                msg.clearTarget();
+                pc.setCombatTarget(null);
+                origin.sendMsg(msg);
+            }
 
-        targetType = Enum.GameObjectType.values()[msg.getTargetType()];
-        switch(targetType){
-            case Building:
-                int i = 1;
-                break;
-            case NPC:
-                int j = 1;
-                break;
+            if(combatTargetType.equals(Enum.GameObjectType.Mob) || combatTargetType.equals(Enum.GameObjectType.PlayerCharacter)){
+                MovementManager.movement(msg, pc);
+                return true;
+            } else if(combatTargetType.equals(Enum.GameObjectType.Building)) {
+                Building targetBuilding = BuildingManager.getBuilding(pc.combatTarget.getObjectUUID());
+                if (targetBuilding != null) {
+                    if (targetBuilding.isVulnerable() && targetBuilding.getRank() > -1) {
+                        MovementManager.movement(msg, pc);
+                        return true;
+                    } else{
+                        msg.clearTarget();
+                        pc.setCombatTarget(null);
+                        origin.sendMsg(msg);
+                    }
+                }
+            }
         }
 
-        MovementManager.movement(msg, pc);
+        pc.teleport(pc.loc);
+        msg.setEndCoord(pc.loc);
+        origin.sendMsg(msg);
         return true;
     }
 }
