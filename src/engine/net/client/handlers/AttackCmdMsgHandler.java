@@ -64,7 +64,7 @@ public class AttackCmdMsgHandler extends AbstractClientMsgHandler {
         }
 
         if(target == null) {
-            playerCharacter.setCombatTarget(target);
+            playerCharacter.setCombatTarget(null);
             return true; // cannot attack a null target
         }
         //set sources target
