@@ -1,8 +1,6 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.exception.MsgSendException;
-import engine.gameManager.BuildingManager;
 import engine.gameManager.CombatManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.AttackCmdMsg;
@@ -10,7 +8,6 @@ import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.TargetedActionMsg;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Building;
-import engine.objects.Mob;
 import engine.objects.PlayerCharacter;
 import org.pmw.tinylog.Logger;
 
@@ -38,8 +35,6 @@ public class AttackCmdMsgHandler extends AbstractClientMsgHandler {
         // Member variable assignment
 
         msg = (AttackCmdMsg) baseMsg;
-
-        int targetType;
 
         if (TargetedActionMsg.un2cnt == 60 || TargetedActionMsg.un2cnt == 70)
             return true;
