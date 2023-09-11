@@ -38,9 +38,9 @@ public class GetHeightCmd extends AbstractDevCmd {
         float parentHeight = HeightMap.getWorldHeight(parentZone, playerCharacter.getLoc());
 
         this.throwbackInfo(playerCharacter, "Current Altitude : " + currentHeight);
-        this.throwbackInfo(playerCharacter, "Current Y : " + currentZone.getWorldAltitude());
+        this.throwbackInfo(playerCharacter, "Current Y : " + currentZone.getAbsY());
         this.throwbackInfo(playerCharacter, "Parent Altitude : " + parentHeight);
-        this.throwbackInfo(playerCharacter, "Parent Y : " + parentZone.getWorldAltitude());
+        this.throwbackInfo(playerCharacter, "Parent Y : " + parentZone.getAbsY());
 
         this.throwbackInfo(playerCharacter, "Character Height: " + playerCharacter.getCharacterHeight());
         this.throwbackInfo(playerCharacter, "Character Height to start swimming: " + playerCharacter.centerHeight);
