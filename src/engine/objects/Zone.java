@@ -231,8 +231,6 @@ public class Zone extends AbstractGameObject {
 
         // Zone AABB is set here as it's coordinate space is world requiring a parent.
 
-        this.setBounds();
-
         // Seafloor
 
         if (this.parent == null) {
@@ -240,6 +238,7 @@ public class Zone extends AbstractGameObject {
             this.absY = MBServerStatics.SEA_FLOOR_ALTITUDE;
             this.absZ = this.zCoord;
             this.seaLevel = 0;
+            this.setBounds();
             return;
         }
 
@@ -251,6 +250,8 @@ public class Zone extends AbstractGameObject {
             this.minLvl = this.parent.minLvl;
             this.maxLvl = this.parent.maxLvl;
         }
+
+        this.setBounds();
 
         if (this.getHeightMap() != null && this.getHeightMap().getSeaLevel() != 0)
             this.seaLevel = this.worldAltitude + this.getHeightMap().getSeaLevel();
