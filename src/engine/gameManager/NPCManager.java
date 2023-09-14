@@ -471,6 +471,9 @@ public enum NPCManager {
                     CharacterRune toApply = new CharacterRune(rb, npc.getObjectUUID());
                     npc.runes.add(toApply);
                 }
+                else{
+                    int debugpause = 1;
+                }
             }
         }
     }
