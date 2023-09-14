@@ -973,9 +973,7 @@ public class NPC extends AbstractCharacter {
             npcBounds.setBounds(this.getLoc());
 
             //apply NPC rune effects
-            if(NPCManager._runeSetMap.containsKey(this.runeSetID)){
-                NPCManager.applyRunesForNPC(this);
-            }
+            NPCManager.applyRunesForNPC(this);
 
         } catch (Exception e) {
             Logger.error(e.getMessage());
