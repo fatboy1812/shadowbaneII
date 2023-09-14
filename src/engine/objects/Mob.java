@@ -1743,7 +1743,6 @@ public class Mob extends AbstractIntelligenceAgent {
         this.level = (short) newRank;
         this.recalculateStats();
         this.setHealth(this.healthMax);
-        this.setLoc(this.bindLoc);
     }
 
     public boolean isRanking() {
