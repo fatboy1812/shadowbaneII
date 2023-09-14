@@ -48,7 +48,7 @@ public class GetHeightCmd extends AbstractDevCmd {
         Vector2f gridSquare = heightmapZone.getHeightMap().getGridSquare(zoneLoc);
 
         this.throwbackInfo(playerCharacter, "Grid : " + (int) gridSquare.x + "x" + (int) gridSquare.y);
-        this.throwbackInfo(playerCharacter, "------------" + currentHeight);
+        this.throwbackInfo(playerCharacter, "------------");
         this.throwbackInfo(playerCharacter, "Parent : " + parentZone.getName());
         this.throwbackInfo(playerCharacter, "Height returned : " + parentHeight);
         this.throwbackInfo(playerCharacter, "Character Height: " + playerCharacter.getCharacterHeight());
