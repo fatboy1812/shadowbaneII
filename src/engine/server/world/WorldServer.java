@@ -566,7 +566,6 @@ public class WorldServer {
 		for (Zone zone : rootParent) {
 
 			ZoneManager.addZone(zone.getLoadNum(), zone);
-			zone.worldAltitude = ZoneManager.caclulateWorldAltitude(zone);
 
 			//Handle Buildings
 
