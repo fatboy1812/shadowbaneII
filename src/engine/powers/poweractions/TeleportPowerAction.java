@@ -101,7 +101,7 @@ public class TeleportPowerAction extends AbstractPowerAction {
         if (region != null && !region.isOutside())
             return;
 
-        MovementManager.translocate(awoac, targetLoc, region);
+        MovementManager.translocate(awoac, targetLoc);
     }
 
     @Override

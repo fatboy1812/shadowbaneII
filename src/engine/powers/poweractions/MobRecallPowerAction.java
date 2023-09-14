@@ -38,7 +38,7 @@ public class MobRecallPowerAction extends AbstractPowerAction {
             return;
 
 
-        MovementManager.translocate(awoac, awoac.getBindLoc(), null);
+        MovementManager.translocate(awoac, awoac.getBindLoc());
         if (awoac.getObjectType() == GameObjectType.Mob) {
             //MobAI.setAwake((Mob)awoac,true);
             ((Mob) awoac).setCombatTarget(null);

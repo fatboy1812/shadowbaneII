@@ -736,7 +736,7 @@ public class MobAI {
                     //mob no longer has its owner loaded, translate pet to owner
 
                     if (!mob.playerAgroMap.containsKey(mob.guardCaptain.getObjectUUID())) {
-                        MovementManager.translocate(mob, mob.guardCaptain.getLoc(), null);
+                        MovementManager.translocate(mob, mob.guardCaptain.getLoc());
                         return;
                     }
 
