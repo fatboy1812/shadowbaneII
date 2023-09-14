@@ -57,8 +57,7 @@ public class Zone extends AbstractGameObject {
     private boolean isPlayerCity = false;
     private String hash;
     public float worldAltitude = 0;
-    private float seaLevel = 0;
-    //public static ArrayList<Mob> respawnQue = new ArrayList<>();
+    private float seaLevel = MBServerStatics.SEA_FLOOR_ALTITUDE;
     public static final Set<Mob> respawnQue = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public static long lastRespawn = 0;
     /**
