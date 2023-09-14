@@ -52,7 +52,7 @@ public class GetHeightCmd extends AbstractDevCmd {
         this.throwbackInfo(playerCharacter, "Parent : " + parentZone.getName());
         this.throwbackInfo(playerCharacter, "Height returned : " + parentHeight);
         this.throwbackInfo(playerCharacter, "Character Height: " + playerCharacter.getCharacterHeight());
-        this.throwbackInfo(playerCharacter, "Drowning Height: " + heightmapZone.getSeaLevel() + playerCharacter.getCharacterHeight());
+        this.throwbackInfo(playerCharacter, "Drowning Height: " + (heightmapZone.getSeaLevel() + playerCharacter.getCharacterHeight()));
     }
 
     @Override
