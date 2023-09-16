@@ -55,6 +55,9 @@ public class HeightMap {
     private float seaLevel = 0;
     private int[][] pixelColorValues;
 
+    private float zone_minBlend;
+    private float zone_maxBlend;
+
     public HeightMap(ResultSet rs) throws SQLException {
 
         this.heightMapID = rs.getInt("heightMapID");
@@ -63,6 +66,9 @@ public class HeightMap {
         int halfExtentsY = rs.getInt("zRadius");
         this.zoneLoadID = rs.getInt("zoneLoadID");
         this.seaLevel = rs.getFloat("seaLevel");
+
+        this.zone_minBlend = rs.getFloat("outsetZ");
+        this.zone_maxBlend = rs.getFloat("outsetX");
 
         // Cache the full extents to avoid the calculation
 
