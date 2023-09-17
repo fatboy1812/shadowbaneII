@@ -60,6 +60,10 @@ public class Zone extends AbstractGameObject {
     private float seaLevel = 0f;
     public static final Set<Mob> respawnQue = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public static long lastRespawn = 0;
+
+    public Bounds minBlend;
+    public Bounds maxBlend;
+
     /**
      * ResultSet Constructor
      */
@@ -162,9 +166,6 @@ public class Zone extends AbstractGameObject {
      */
     public void setBounds() {
 
-        float halfExtentX;
-        float halfExtentY;
-
         // Set initial bounds object
 
         this.bounds = Bounds.borrow();
@@ -184,6 +185,16 @@ public class Zone extends AbstractGameObject {
             this.bounds.setBounds(new Vector2f(this.absX, this.absZ), zoneSize, 0.0f);
         else
             bounds.setBounds(new Vector2f(this.absX, this.absZ), new Vector2f(Enum.CityBoundsType.ZONE.extents, Enum.CityBoundsType.ZONE.extents), 0.0f);
+
+        HeightMap heightMap = this.getHeightMap();
+
+        // Set heightmap blending bounds
+
+        if (heightMap != null) {
+            this.minBlend = Bounds.borrow();
+            this.maxBlend.setBounds(new Vector2f(this.absX, this.absZ), new Vector2f(Enum.CityBoundsType.ZONE.extents, Enum.CityBoundsType.ZONE.extents).subtract(heightMap.zone_maxBlend, heightMap.zone_maxBlend), 0.0f);
+            this.maxBlend.setBounds(new Vector2f(this.absX, this.absZ), new Vector2f(Enum.CityBoundsType.ZONE.extents, Enum.CityBoundsType.ZONE.extents).subtract(heightMap.zone_minBlend, heightMap.zone_minBlend), 0.0f);
+        }
 
     }
 
