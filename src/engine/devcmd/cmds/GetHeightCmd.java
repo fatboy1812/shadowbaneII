@@ -64,12 +64,7 @@ public class GetHeightCmd extends AbstractDevCmd {
             return;
         }
 
-        if (Bounds.collide(playerCharacter.getLoc(), heightmapZone.minBlend)) {
-            this.throwbackInfo(playerCharacter, "Blend: Min (LERP)");
-            return;
-        }
-
-        this.throwbackInfo(playerCharacter, "Blend: None (Parent)");
+        this.throwbackInfo(playerCharacter, "Blend: Min (LERP)");
 
     }
 
