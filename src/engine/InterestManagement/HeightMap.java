@@ -208,7 +208,7 @@ public class HeightMap {
 
         Zone heightMapZone;
         Zone parentZone;
-        float worldHeight;
+
         float interpolatedParentTerrainHeight;
 
         //  Seafloor is rather flat.
