@@ -262,11 +262,9 @@ public class HeightMap {
             percentage = currentDelta / blendDelta;
         else
             percentage = 0.0f;
-
+        float interpolatedWorldAltitude = FastMath.LERP(percentage, heightMapZone.worldAltitude, parentZone.worldAltitude);
         interpolatedTerrainHeight = FastMath.LERP(percentage, interpolatedTerrainHeight, interpolatedParentTerrainHeight);
-
-        interpolatedTerrainHeight = FastMath.LERP(percentage, interpolatedTerrainHeight, interpolatedParentTerrainHeight);
-        return interpolatedTerrainHeight + heightMapZone.worldAltitude;
+        return interpolatedTerrainHeight + interpolatedWorldAltitude;
 
     }
 
