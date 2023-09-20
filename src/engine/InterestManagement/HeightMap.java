@@ -345,7 +345,7 @@ public class HeightMap {
                         _pixelData.put(heightMapID, colorData);
 
                     } catch (IOException e) {
-                      Logger.error(e);
+                        Logger.error(e);
                     }
 
 
