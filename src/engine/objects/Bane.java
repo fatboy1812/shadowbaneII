@@ -13,7 +13,6 @@ import engine.Enum;
 import engine.Enum.ProtectionState;
 import engine.Enum.SiegePhase;
 import engine.Enum.SiegeResult;
-import engine.InterestManagement.HeightMap;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.BaneRecord;
 import engine.db.archive.DataWarehouse;
@@ -135,7 +134,7 @@ public final class Bane {
 
         // Cannot place banestone underwater;
 
-        if (HeightMap.isLocUnderwater(player.getLoc())) {
+        if (ZoneManager.isLocUnderwater(player.getLoc())) {
             PlaceAssetMsg.sendPlaceAssetError(origin, 6, ""); // Cannot place underwater
             return false;
         }
