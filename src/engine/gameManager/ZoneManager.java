@@ -182,7 +182,7 @@ public enum ZoneManager {
 
     public static final void populateWorldZones(final Zone zone) {
 
-        int loadNum = zone.zoneTemplate;
+        int loadNum = zone.template;
 
         // Zones are added to separate
         // collections for quick access

@@ -191,7 +191,7 @@ public class HeightMap {
 
         HeightMap heightMap = new HeightMap(zone);
 
-        HeightMap.heightmapByLoadNum.put(zone.zoneTemplate, heightMap);
+        HeightMap.heightmapByLoadNum.put(zone.template, heightMap);
 
     }
 
