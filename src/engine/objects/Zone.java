@@ -74,7 +74,7 @@ public class Zone extends AbstractGameObject {
         this.xOffset = rs.getFloat("xOffset");
         this.zOffset = rs.getFloat("zOffset");
         this.yOffset = rs.getFloat("yOffset");
-        this.zoneTemplate = rs.getInt("zoneTemplate");
+        this.zoneTemplate = rs.getInt("template");
         this.peaceZone = rs.getByte("paceZone");
         this.Icon1 = rs.getString("icon1");
         this.Icon2 = rs.getString("icon2");
