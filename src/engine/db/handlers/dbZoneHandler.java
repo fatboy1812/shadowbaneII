@@ -33,18 +33,18 @@ public class dbZoneHandler extends dbHandlerBase {
         ArrayList<Zone> wsmList = new ArrayList<>();
         wsmList.addAll(zone.getNodes());
         if (zone.absX == 0.0f) {
-            zone.absX = zone.getXCoord();
+            zone.absX = zone.xCoord;
         }
         if (zone.absY == 0.0f) {
-            zone.absY = zone.getYCoord();
+            zone.absY = zone.yCoord;
         }
         if (zone.absZ == 0.0f) {
-            zone.absZ = zone.getZCoord();
+            zone.absZ = zone.zCoord;
         }
         for (Zone child : zone.getNodes()) {
-            child.absX = child.getXCoord() + zone.absX;
-            child.absY = child.getYCoord() + zone.absY;
-            child.absZ = child.getZCoord() + zone.absZ;
+            child.absX = child.xCoord + zone.absX;
+            child.absY = child.yCoord + zone.absY;
+            child.absZ = child.zCoord + zone.absZ;
             wsmList.addAll(this.GET_ALL_NODES(child));
         }
         return wsmList;

@@ -92,7 +92,7 @@ public class CityAssetMsg extends ClientNetMsg {
             return;
         }
 
-        city = City.getCity(zone.getPlayerCityUUID());
+        city = City.getCity(zone.playerCityID);
 
         if (city == null) {
             Logger.debug("Failed to load city data for Tree of life.");

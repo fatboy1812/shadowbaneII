@@ -55,7 +55,7 @@ public class SummonPowerAction extends AbstractPowerAction {
         String location = "Somewhere";
 
         if (zone != null)
-            location = zone.getName();
+            location = zone.zoneName;
 
         RecvSummonsRequestMsg rsrm = new RecvSummonsRequestMsg(source.getObjectType().ordinal(), source.getObjectUUID(), source.getFirstName(),
                 location, false);

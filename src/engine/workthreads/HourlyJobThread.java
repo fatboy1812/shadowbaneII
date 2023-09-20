@@ -166,7 +166,7 @@ public class HourlyJobThread implements Runnable {
         mineBuilding.rebuildMine();
         WorldGrid.updateObject(mineBuilding);
 
-        ChatSystemMsg chatMsg = new ChatSystemMsg(null, mine.lastClaimer.getName() + " has claimed the mine in " + mine.getParentZone().getParent().getName() + " for " + mine.getOwningGuild().getName() + ". The mine is no longer active.");
+        ChatSystemMsg chatMsg = new ChatSystemMsg(null, mine.lastClaimer.getName() + " has claimed the mine in " + mine.getParentZone().parent.zoneName + " for " + mine.getOwningGuild().getName() + ". The mine is no longer active.");
         chatMsg.setMessageType(10);
         chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
         DispatchMessage.dispatchMsgToAll(chatMsg);
@@ -205,7 +205,7 @@ public class HourlyJobThread implements Runnable {
             if (ZoneManager.hotZone == null) {
                 Logger.error("Null HotZone returned from ZoneManager");
             } else {
-                Logger.info("HotZone switched to: " + ZoneManager.hotZone.getName());
+                Logger.info("HotZone switched to: " + ZoneManager.hotZone.zoneName);
             }
 
         } catch (Exception e) {
