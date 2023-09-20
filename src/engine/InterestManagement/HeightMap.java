@@ -347,9 +347,9 @@ public class HeightMap {
                         Logger.error(e);
                     }
 
-
                 }
-            });
+            });  // Try with resources block
+
         } catch (IOException e) {
             Logger.error(e);
         }
