@@ -104,7 +104,7 @@ public class ItemFactory {
         if (zone == null)
             return null;
 
-        City city = City.getCity(zone.playerCityID);
+        City city = City.getCity(zone.playerCityUUID);
 
         if (city == null)
             return null;
@@ -796,7 +796,7 @@ public class ItemFactory {
         if (zone == null)
             return null;
 
-        City city = City.getCity(zone.playerCityID);
+        City city = City.getCity(zone.playerCityUUID);
 
         if (city == null)
             return null;

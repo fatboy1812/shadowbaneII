@@ -75,7 +75,7 @@ public class ZoneInfoCmd extends AbstractDevCmd {
         output += newline;
         output += "name: " + zone.zoneName;
         output += newline;
-        output += "loadNum: " + zone.loadNum;
+        output += "loadNum: " + zone.zoneTemplate;
         if (zone.parent != null) {
             output += StringUtils.addWS(", parent: " + zone.parent.getObjectUUID(), 30);
             output += "Parentabs: x: " + zone.parent.absX + ", y: " + zone.parent.absY + ", z: " + zone.parent.absZ;
@@ -85,7 +85,7 @@ public class ZoneInfoCmd extends AbstractDevCmd {
         output += newline;
         output += "absLoc: x: " + zone.absX + ", y: " + zone.absY + ", z: " + zone.absZ;
         output += newline;
-        output += "offset: x: " + zone.xCoord + ", y: " + zone.yCoord + ", z: " + zone.zCoord;
+        output += "offset: x: " + zone.xOffset + ", y: " + zone.yOffset + ", z: " + zone.zOffset;
         output += newline;
         output += "radius: x: " + zone.bounds.getHalfExtents().x + ", z: " + zone.bounds.getHalfExtents().y;
         output += newline;
@@ -130,7 +130,7 @@ public class ZoneInfoCmd extends AbstractDevCmd {
 
             for (Zone child : nodes) {
                 output += newline;
-                output += child.zoneName + " (" + child.loadNum + ')';
+                output += child.zoneName + " (" + child.zoneTemplate + ')';
             }
         }
         throwbackInfo(player, output);

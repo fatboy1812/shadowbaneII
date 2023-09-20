@@ -334,7 +334,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                             Zone zone = ZoneManager.findSmallestZone(player.getLoc());
 
                             if (zone != null) {
-                                if (zone.isPlayerCity) {
+                                if (zone.isGuildZone) {
                                     loc = zone.getLoc();
                                 }
                             }

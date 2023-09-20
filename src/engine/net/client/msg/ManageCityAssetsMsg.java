@@ -299,8 +299,8 @@ public class ManageCityAssetsMsg extends ClientNetMsg {
             Set<Building> buildings = ZoneManager.findSmallestZone(assetManager.getLoc()).zoneBuildingSet;
 
             Building tol = null;
-            if (playerZone.playerCityID != 0)
-                city = City.GetCityFromCache(playerZone.playerCityID);
+            if (playerZone.playerCityUUID != 0)
+                city = City.GetCityFromCache(playerZone.playerCityUUID);
 
             if (city != null)
                 tol = city.getTOL();
@@ -368,7 +368,7 @@ public class ManageCityAssetsMsg extends ClientNetMsg {
             if (zone == null)
                 return;
 
-            City banedCity = City.getCity(zone.playerCityID);
+            City banedCity = City.getCity(zone.playerCityUUID);
 
             if (banedCity == null)
                 return;
@@ -621,9 +621,9 @@ public class ManageCityAssetsMsg extends ClientNetMsg {
             } else {
                 writer.putInt(1); //kos on/off?
                 writer.putInt(3); // was 3
-                if (zone.playerCityID != 0 && asset.assetIsProtected()) {
+                if (zone.playerCityUUID != 0 && asset.assetIsProtected()) {
                     writer.putInt(GameObjectType.Building.ordinal());
-                    writer.putInt(City.getCity(zone.playerCityID).getTOL().getObjectUUID());
+                    writer.putInt(City.getCity(zone.playerCityUUID).getTOL().getObjectUUID());
                 } else {
                     writer.putInt(0);
                     writer.putInt(0);

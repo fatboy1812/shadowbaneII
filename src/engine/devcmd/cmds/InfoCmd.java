@@ -387,7 +387,7 @@ public class InfoCmd extends AbstractDevCmd {
                     output += newline;
                     output += "EquipSet: " + targetNPC.getEquipmentSetID();
                     output += newline;
-                    output += "Parent Zone LoadNum : " + targetNPC.getParentZone().loadNum;
+                    output += "Parent Zone LoadNum : " + targetNPC.getParentZone().zoneTemplate;
 
                 }
 
@@ -473,7 +473,7 @@ public class InfoCmd extends AbstractDevCmd {
                 output += "EquipSet: " + targetMob.equipmentSetID;
                 output += newline;
                 try {
-                    output += "Parent Zone LoadNum : " + targetMob.getParentZone().loadNum;
+                    output += "Parent Zone LoadNum : " + targetMob.getParentZone().zoneTemplate;
                 } catch (Exception ex) {
                     //who cares
                 }

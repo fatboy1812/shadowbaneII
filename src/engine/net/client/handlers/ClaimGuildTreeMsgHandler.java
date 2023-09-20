@@ -69,7 +69,7 @@ public class ClaimGuildTreeMsgHandler extends AbstractClientMsgHandler {
                 playerZone = building.getParentZone();
 
             if (playerZone != null)
-                playerCity = City.getCity(playerZone.playerCityID);
+                playerCity = City.getCity(playerZone.playerCityUUID);
 
             // Oops!  *** Refactor: Log error
             switch (msg.getMessageType()) {
