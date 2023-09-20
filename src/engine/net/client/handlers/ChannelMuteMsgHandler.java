@@ -65,7 +65,7 @@ public class ChannelMuteMsgHandler extends AbstractClientMsgHandler {
         cityZone = ZoneManager.findSmallestZone(targetBuilding.getLoc());
 
         // Can't abandon a tree not within a player city zone
-        if (cityZone.isGuildZone == false)
+        if (cityZone.guild_zone == false)
             return;
 
         if (targetBuilding.getCity().hasBeenTransfered == true) {

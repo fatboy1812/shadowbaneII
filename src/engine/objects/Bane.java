@@ -162,7 +162,7 @@ public final class Bane {
 
         // Cannot place assets on a dead tree
 
-        if ((cityZone.isGuildZone) &&
+        if ((cityZone.guild_zone) &&
                 (City.getCity(cityZone.playerCityUUID).getTOL().getRank() == -1)) {
             PlaceAssetMsg.sendPlaceAssetError(origin, 1, "Cannot bane a dead tree!");
             return false;

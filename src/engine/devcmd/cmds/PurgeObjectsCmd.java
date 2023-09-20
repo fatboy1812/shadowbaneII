@@ -42,7 +42,7 @@ public class PurgeObjectsCmd extends AbstractDevCmd {
 
     private static void PurgeWalls(Zone zone, PlayerCharacter pc) {
 
-        if (!zone.isGuildZone)
+        if (!zone.guild_zone)
             return;
 
         for (Building building : zone.zoneBuildingSet) {
