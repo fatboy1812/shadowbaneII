@@ -9,7 +9,7 @@
 package engine.gameManager;
 
 import engine.Enum;
-import engine.InterestManagement.HeightMap;
+import engine.InterestManagement.Terrain;
 import engine.db.archive.CityRecord;
 import engine.db.archive.DataWarehouse;
 import engine.math.Bounds;
@@ -468,7 +468,7 @@ public enum ZoneManager {
 
         // return height from heightmap engine at zone location
 
-        worldAlttitude = HeightMap.getWorldHeight(zone.parent, zone.getLoc());
+        worldAlttitude = Terrain.getWorldHeight(zone.parent, zone.getLoc());
 
         // Add zone offset to value
 
@@ -479,7 +479,7 @@ public enum ZoneManager {
 
     public static boolean isLocUnderwater(Vector3fImmutable currentLoc) {
 
-        float localAltitude = HeightMap.getWorldHeight(currentLoc);
+        float localAltitude = Terrain.getWorldHeight(currentLoc);
         Zone zone = findSmallestZone(currentLoc);
 
         return localAltitude < zone.seaLevel;
