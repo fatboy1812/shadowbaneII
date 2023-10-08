@@ -40,7 +40,7 @@ public class GetHeightCmd extends AbstractDevCmd {
         float parentHeight = HeightMap.getWorldHeight(parentZone, playerCharacter.getLoc());
 
         Vector2f zoneLoc = ZoneManager.worldToZoneSpace(playerCharacter.getLoc(), heightmapZone);
-        Vector2f gridSquare = heightmapZone.getHeightMap().getGridSquare(zoneLoc);
+        Vector2f gridSquare = heightmapZone.getHeightMap().getTerrainCell(zoneLoc);
 
         this.throwbackInfo(playerCharacter, "Current Zone : " + currentZone.zoneName);
         this.throwbackInfo(playerCharacter, "Heightmap Zone : " + heightmapZone.zoneName);
