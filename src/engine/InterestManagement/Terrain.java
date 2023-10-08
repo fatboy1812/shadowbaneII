@@ -55,8 +55,6 @@ public class Terrain {
     public short[][] pixelColorValues;
     public int cell_count_x;
     public int cell_count_y;
-    public float zone_minBlend;
-    public float zone_maxBlend;
 
     public float terrain_scale;
 
@@ -68,9 +66,6 @@ public class Terrain {
         int halfExtentsY = rs.getInt("zRadius");
         this.zoneLoadID = rs.getInt("zoneLoadID");
         this.seaLevel = rs.getFloat("seaLevel");
-
-        this.zone_minBlend = rs.getFloat("outsetZ");
-        this.zone_maxBlend = rs.getFloat("outsetX");
 
         // Cache the full extents to avoid the calculation
 
@@ -121,8 +116,6 @@ public class Terrain {
         int halfExtentsY = (int) Enum.CityBoundsType.ZONE.halfExtents;
         this.zoneLoadID = 0;
         this.seaLevel = 0;
-        this.zone_minBlend = 0;
-        this.zone_maxBlend = 0;
 
         // Cache the full extents to avoid the calculation
 
