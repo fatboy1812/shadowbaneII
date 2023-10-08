@@ -305,9 +305,6 @@ public enum ZoneManager {
         localCoords = new Vector2f(worldVector.x, worldVector.z);
         localCoords = localCoords.subtract(zoneOrigin);
 
-        localCoords.setY((serverZone.bounds.getHalfExtents().y * 2) - localCoords.y);
-
-
         // TODO : Make sure this value does not go outside the zone's bounds.
 
         return localCoords;
