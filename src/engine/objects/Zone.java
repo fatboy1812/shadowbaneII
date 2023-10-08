@@ -70,6 +70,8 @@ public class Zone extends AbstractGameObject {
     public float terrain_max_y;
     public int terrain_image;
 
+    public Terrain terrain = null;
+
     /**
      * ResultSet Constructor
      */
