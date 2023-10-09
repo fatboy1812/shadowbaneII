@@ -56,7 +56,7 @@ public class CreateMobPowerAction extends AbstractPowerAction {
 
         PlayerCharacter owner = (PlayerCharacter) source;
         Mob currentPet = owner.getPet();
-        Zone seaFloor = ZoneManager.getSeaFloor();
+        Zone seaFloor = ZoneManager.seaFloor;
         Guild guild = Guild.getErrantGuild();
         ClientConnection origin = owner.getClientConnection();
 

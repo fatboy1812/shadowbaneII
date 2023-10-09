@@ -51,7 +51,7 @@ public enum ZoneManager {
     public static int hotZoneCycle = 0;  // Used with HOTZONE_DURATION from config.
 
     /* Instance variables */
-    private static Zone seaFloor = null;
+    public static Zone seaFloor = null;
 
     // Find all zones coordinates fit into, starting with Sea Floor
 
@@ -173,10 +173,6 @@ public enum ZoneManager {
             return false;
 
         return (Bounds.collide(loc, ZoneManager.hotZone.bounds));
-    }
-
-    public static Zone getSeaFloor() {
-        return ZoneManager.seaFloor;
     }
 
     public static void setSeaFloor(final Zone value) {

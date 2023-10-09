@@ -991,7 +991,7 @@ public class MobAI {
         try {
 
             if (mob.guardCaptain == null && mob.isNecroPet() == false && mob.isSiege() == false)
-                if (ZoneManager.getSeaFloor().zoneMobSet.contains(mob))
+                if (ZoneManager.seaFloor.zoneMobSet.contains(mob))
                     mob.killCharacter("no owner");
 
             if (MovementUtilities.canMove(mob) && mob.behaviourType.canRoam)
