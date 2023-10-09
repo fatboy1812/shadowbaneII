@@ -458,7 +458,7 @@ public enum ZoneManager {
 
         // Seafloor
 
-        if (zone.parent == null)
+        if (ZoneManager.seaFloor.equals(zone))
             return worldAlttitude;
 
         // Children of seafloor
