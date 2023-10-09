@@ -189,15 +189,15 @@ public class Terrain {
         float minp = this.zone.min_blend / this.zone.major_radius;
         float maxp = this.zone.max_blend / this.zone.major_radius;
 
+        float minpy = this.zone.min_blend / this.zone.minor_radius;
+        float maxpy = this.zone.max_blend / this.zone.minor_radius;
+
         float xval;
 
         if (minp > 0.4f)
             xval = minp;
         else
             xval = Math.min(maxp, 0.4f);
-
-        float maxpy = this.zone.max_blend / this.zone.major_radius;
-        float minpy = this.zone.min_blend / this.zone.minor_radius;
 
         float yval;
 
