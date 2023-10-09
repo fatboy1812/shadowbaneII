@@ -62,6 +62,9 @@ public class Terrain {
 
         Zone terrain_zone = zone;
 
+        if (zone == null)
+            return ZoneManager.getSeaFloor();
+
         if (zone.terrain != null)
             return zone;
 
