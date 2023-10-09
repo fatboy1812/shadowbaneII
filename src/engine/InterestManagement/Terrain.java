@@ -20,9 +20,7 @@ public class Terrain {
     // Class variables
 
     public static final HashMap<Integer, short[][]> _heightmap_pixel_cache = new HashMap<>();
-
-
-    public int template;
+    Zone zone;
     public short[][] terrain_pixel_data;
 
     public Vector2f terrain_size = new Vector2f();
@@ -32,7 +30,12 @@ public class Terrain {
 
     public static int heightMapsCreated;
 
-    public Terrain() {
+    public Terrain(Zone zone) {
+
+        this.terrain_size.x = zone.major_radius;
+        this.terrain_size.y = zone.minor_radius;
+
+        this.terrain_pixel_data =
 
 
     }
