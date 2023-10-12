@@ -48,8 +48,8 @@ public class GetHeightCmd extends AbstractDevCmd {
         this.throwbackInfo(playerCharacter, "Heightmap Zone : " + heightmapZone.zoneName);
         this.throwbackInfo(playerCharacter, "Global Height: " + heightmapZone.global_height);
         this.throwbackInfo(playerCharacter, "Sea Level: " + heightmapZone.seaLevel);
-        this.throwbackInfo(playerCharacter, "Grid : " + gridSquare);
-        this.throwbackInfo(playerCharacter, "Offset: " + zoneOffset);
+        this.throwbackInfo(playerCharacter, "Grid : " + "[" + gridSquare.x + "]" + "[" + gridSquare.y + "]");
+        this.throwbackInfo(playerCharacter, "Offset: " + "[" + zoneOffset.x + "]" + "[" + zoneOffset.y + "]");
         this.throwbackInfo(playerCharacter, "Blend: " + heightmapZone.terrain.terrainBlend(zoneOffset));
         this.throwbackInfo(playerCharacter, "Height returned: " + Math.ceil(currentHeight));
 
