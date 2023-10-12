@@ -26,7 +26,7 @@ public class SeaAuditCmd extends AbstractDevCmd {
                           AbstractGameObject target) {
 
         for (Zone zone : ZoneManager.getAllZones())
-            if (zone.seaLevel > zone.worldAltitude)
+            if (zone.seaLevel > zone.global_height)
                 this.throwbackInfo(playerCharacter, zone.getObjectUUID() + zone.zoneName);
     }
 
