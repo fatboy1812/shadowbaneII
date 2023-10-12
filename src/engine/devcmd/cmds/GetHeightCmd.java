@@ -40,6 +40,9 @@ public class GetHeightCmd extends AbstractDevCmd {
 
         Vector2f zoneLoc = ZoneManager.worldToTerrainSpace(playerCharacter.getLoc(), heightmapZone);
         Vector2f zoneOffset = ZoneManager.worldToZoneOffset(playerCharacter.getLoc(), heightmapZone);
+        Vector2f normalizedOffset = new Vector2f(Math.abs(zoneOffset.x) / heightmapZone.terrain.terrain_size.x,
+                Math.abs(zoneOffset.y) / heightmapZone.terrain.terrain_size.y);
+
         Vector2f gridSquare = heightmapZone.terrain.getTerrainCell(zoneLoc);
         gridSquare.x = (float) Math.floor(gridSquare.x);
         gridSquare.y = (float) Math.floor(gridSquare.y);
@@ -49,7 +52,7 @@ public class GetHeightCmd extends AbstractDevCmd {
         this.throwbackInfo(playerCharacter, "Global Height: " + heightmapZone.global_height);
         this.throwbackInfo(playerCharacter, "Sea Level: " + heightmapZone.seaLevel);
         this.throwbackInfo(playerCharacter, "Grid : " + "[" + gridSquare.x + "]" + "[" + gridSquare.y + "]");
-        this.throwbackInfo(playerCharacter, "Offset: " + "[" + zoneOffset.x + "]" + "[" + zoneOffset.y + "]");
+        this.throwbackInfo(playerCharacter, "Offset: " + "[" + normalizedOffset.x + "]" + "[" + normalizedOffset.y + "]");
         this.throwbackInfo(playerCharacter, "Blend: " + heightmapZone.terrain.terrainBlend(zoneOffset));
         this.throwbackInfo(playerCharacter, "Height returned: " + Math.ceil(currentHeight));
 
