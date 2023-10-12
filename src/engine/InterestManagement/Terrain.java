@@ -43,7 +43,10 @@ public class Terrain {
         // terrains share.
 
         if (this.zone.terrain_type.equals("PLANAR"))
-            this.heightmap = 1006300;
+            if (this.zone.guild_zone)
+                this.heightmap = 1006301;
+            else
+                this.heightmap = 1006300;
 
         // Load pixel data for this terrain from cache
 
