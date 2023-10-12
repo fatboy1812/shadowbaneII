@@ -184,8 +184,8 @@ public class Terrain {
 
         // Normalize terrain offset
 
-        Vector2f normalizedOffset = new Vector2f(Math.abs(zone_offset.x) / this.terrain_size.x,
-                Math.abs(zone_offset.y) / terrain_size.y);
+        Vector2f normalizedOffset = new Vector2f(Math.abs(zone_offset.x) / this.zone.major_radius,
+                Math.abs(zone_offset.y) / this.zone.minor_radius);
 
         float xval;
 
