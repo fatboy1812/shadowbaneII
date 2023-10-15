@@ -120,7 +120,7 @@ public class Terrain {
 
         // Blend between terrains
 
-        return interpolatedChildHeight + parentZone.global_height * (1 - terrainZone.terrain.terrainBlend(terrainOffset));
+        return interpolatedChildHeight + interpolatedParentTerrainHeight * (1 - terrainZone.terrain.terrainBlend(terrainOffset));
 
     }
 
