@@ -470,9 +470,13 @@ public enum MovementManager {
         if (targetLoc == null)
             return;
         teleporter.stopMovement(targetLoc);
+        Vector3fImmutable oldLoc = new Vector3fImmutable(teleporter.getLoc());
         teleporter.setLoc(targetLoc);
         if (teleporter.getObjectType().equals(GameObjectType.PlayerCharacter))
             InterestManager.INTERESTMANAGER.HandleLoadForTeleport((PlayerCharacter) teleporter);
+
+        TeleportToPointMsg msg = new TeleportToPointMsg(teleporter, targetLoc.getX(), targetLoc.getY(), targetLoc.getZ(), 0, -1, -1);
+        DispatchMessage.dispatchMsgToInterestArea(oldLoc, teleporter, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
 
     }
 
