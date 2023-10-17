@@ -555,67 +555,6 @@ public class WorldServer {
 		for (Zone zone : rootParent) {
 
 			ZoneManager.addZone(zone.template, zone);
-
-			//Handle Buildings
-
-			try {
-				ArrayList<Building> bList;
-				bList = DbManager.BuildingQueries.GET_ALL_BUILDINGS_FOR_ZONE(zone);
-
-				for (Building b : bList) {
-
-					b.setObjectTypeMask(MBServerStatics.MASK_BUILDING);
-					b.setLoc(b.getLoc());
-				}
-			} catch (Exception e) {
-				Logger.error(e);
-				e.printStackTrace();
-			}
-
-			//Handle Mobs
-
-			try {
-				ArrayList<Mob> mobs;
-				mobs = DbManager.MobQueries.GET_ALL_MOBS_FOR_ZONE(zone);
-
-				for (Mob m : mobs) {
-					m.setObjectTypeMask(MBServerStatics.MASK_MOB | m.getTypeMasks());
-					m.setLoc(m.getLoc());
-
-					// Load Minions for Guard Captains here.
-
-					if (m.building != null && m.building.getBlueprint() != null && m.building.getBlueprint().getBuildingGroup() == Enum.BuildingGroup.BARRACK)
-						DbManager.MobQueries.LOAD_GUARD_MINIONS(m);
-				}
-			} catch (Exception e) {
-				Logger.error(e);
-				e.printStackTrace();
-			}
-
-			//Handle NPCs
-
-			try {
-				ArrayList<NPC> npcs;
-
-				// Ignore NPCs on the seafloor (npc guild leaders, etc)
-
-				if (zone.equals(seaFloor))
-					continue;
-
-				npcs = DbManager.NPCQueries.GET_ALL_NPCS_FOR_ZONE(zone);
-
-				for (NPC n : npcs) {
-					n.setObjectTypeMask(MBServerStatics.MASK_NPC);
-					n.setLoc(n.getLoc());
-				}
-
-			} catch (Exception e) {
-				Logger.error(e);
-				e.printStackTrace();
-			}
-			//Handle cities
-
-			ZoneManager.loadCities(zone);
 			ZoneManager.populateWorldZones(zone);
 
 		}
