@@ -703,7 +703,7 @@ public class City extends AbstractWorldObject {
                 0.0f);
         this.setBounds(cityBounds);
 
-        // Set city motto to current guild motto
+        // Sanity check; no tol
 
         if (BuildingManager.getBuilding(this.treeOfLifeID) == null)
             Logger.info("City UID " + this.getObjectUUID() + " Failed to Load Tree of Life with ID " + this.treeOfLifeID);
@@ -718,6 +718,8 @@ public class City extends AbstractWorldObject {
             else
                 Logger.error("Unable to find realm of ID " + realmID + " for city " + this.getObjectUUID());
         }
+
+        // Set city motto to current guild motto
 
         if (this.getGuild() != null) {
             this.motto = this.getGuild().getMotto();
