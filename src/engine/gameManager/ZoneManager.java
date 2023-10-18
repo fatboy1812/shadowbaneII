@@ -181,7 +181,7 @@ public enum ZoneManager {
         }
 
         if (zone.guild_zone) {
-            addPlayerCityZone(zone);
+            ZoneManager.playerCityZones.add(zone);
             return;
         }
 
@@ -197,11 +197,6 @@ public enum ZoneManager {
     private static void addNPCCityZone(final Zone zone) {
         zone.isNPCCity = true;
         ZoneManager.npcCityZones.add(zone);
-    }
-
-    public static final void addPlayerCityZone(final Zone zone) {
-        zone.guild_zone = true;
-        ZoneManager.playerCityZones.add(zone);
     }
 
     public static final void generateAndSetRandomHotzone() {

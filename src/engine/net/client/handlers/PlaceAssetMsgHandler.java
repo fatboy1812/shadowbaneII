@@ -780,33 +780,19 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
         playerNation = playerCharacter.getGuild();
         playerNation.setGuildState(GuildState.Sovereign);
 
-        // Link the zone with the city and then add
-        // to the appropriate hash tables and cache
-
-        zoneObject.guild_zone = true;
-
-        if (zoneObject.parent != null)
-            zoneObject.parent.addNode(zoneObject); //add as child to parent
-
-        ZoneManager.addPlayerCityZone(zoneObject);
-        serverZone.addNode(zoneObject);
-
-        zoneObject.global_height = ZoneManager.calculateGlobalZoneHeight(zoneObject);
-
-        //Link the tree of life with the new zone
-
-        treeObject.setObjectTypeMask(MBServerStatics.MASK_BUILDING);
-        treeObject.setParentZone(zoneObject);
-        MaintenanceManager.setMaintDateTime(treeObject, LocalDateTime.now().plusDays(7));
-
         // Update guild binds and tags
+
+        GuildManager.updateAllGuildBinds(playerNation, cityObject);
+        GuildManager.updateAllGuildTags(playerNation);
+
         //load the new city on the clients
 
         CityZoneMsg czm = new CityZoneMsg(1, treeObject.getLoc().x, treeObject.getLoc().y, treeObject.getLoc().z, cityObject.getCityName(), zoneObject, Enum.CityBoundsType.ZONE.halfExtents, Enum.CityBoundsType.ZONE.halfExtents);
         DispatchMessage.dispatchMsgToAll(czm);
 
-        GuildManager.updateAllGuildBinds(playerNation, cityObject);
-        GuildManager.updateAllGuildTags(playerNation);
+        // Set maintenance date
+
+        MaintenanceManager.setMaintDateTime(treeObject, LocalDateTime.now().plusDays(7));
 
         // Send all the cities to the clients?
         // *** Refactor : figure out how to send like, one?
