@@ -981,6 +981,11 @@ public class Building extends AbstractWorldObject {
 
         try {
 
+            // Set Parent Zone
+
+            this.parentZone = ZoneManager.getZoneByUUID(this.parentZoneUUID);
+            this.parentZone.zoneBuildingSet.add(this);
+
             // Lookup building blueprint
 
             Blueprint blueprint;
@@ -1042,9 +1047,6 @@ public class Building extends AbstractWorldObject {
                     this.setLoc(tempLoc);
                 }
             }
-
-            this.parentZone = ZoneManager.getZoneByUUID(this.parentZoneUUID);
-            this.parentZone.zoneBuildingSet.add(this);
 
 
             // Submit upgrade job if building is currently set to rank.
