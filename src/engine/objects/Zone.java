@@ -28,7 +28,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class Zone extends AbstractGameObject {
+public class Zone extends AbstractWorldObject {
 
     public final Set<Building> zoneBuildingSet = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public final Set<NPC> zoneNPCSet = Collections.newSetFromMap(new ConcurrentHashMap<>());
@@ -128,13 +128,18 @@ public class Zone extends AbstractGameObject {
                 this.max_level = parentZone.max_level;
             }
 
-            if (parentZone != null)
-                parentZone.addNode(this);
+        if (parentZone != null)
+            parentZone.addNode(this);
 
         // If zone doesn't yet hava a hash then write it back to the zone table
 
         if (hash == null)
             setHash();
+
+    }
+
+    @Override
+    public void runAfterLoad() {
 
     }
 
