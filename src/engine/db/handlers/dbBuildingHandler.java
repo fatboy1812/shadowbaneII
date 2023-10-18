@@ -105,25 +105,6 @@ public class dbBuildingHandler extends dbHandlerBase {
         return buildings;
     }
 
-    public ArrayList<Building> GET_ALL_BUILDINGS_FOR_ZONE(Zone zone) {
-
-        ArrayList<Building> buildings = new ArrayList<>();
-
-        try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT `obj_building`.*, `object`.`parent` FROM `object` INNER JOIN `obj_building` ON `obj_building`.`UID` = `object`.`UID` WHERE `object`.`parent` = ?;")) {
-
-            preparedStatement.setLong(1, zone.getObjectUUID());
-
-            ResultSet rs = preparedStatement.executeQuery();
-            buildings = getObjectsFromRs(rs, 1000);
-
-        } catch (SQLException e) {
-            Logger.error(e);
-        }
-
-        return buildings;
-    }
-
     public Building GET_BUILDINGBYUUID(int uuid) {
 
         if (uuid == 0)

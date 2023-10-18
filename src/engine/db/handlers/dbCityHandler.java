@@ -113,25 +113,6 @@ public class dbCityHandler extends dbHandlerBase {
         return cityList;
     }
 
-    public ArrayList<City> GET_CITIES_BY_ZONE(final int objectUUID) {
-
-        ArrayList<City> cityList = new ArrayList<>();
-
-        try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT `obj_city`.*, `object`.`parent` FROM `obj_city` INNER JOIN `object` ON `object`.`UID` = `obj_city`.`UID` WHERE `object`.`parent`=?;")) {
-
-            preparedStatement.setLong(1, objectUUID);
-
-            ResultSet rs = preparedStatement.executeQuery();
-            cityList = getObjectsFromRs(rs, 100);
-
-        } catch (SQLException e) {
-            Logger.error(e);
-        }
-
-        return cityList;
-    }
-
     public City GET_CITY(final int cityId) {
 
         City city = (City) DbManager.getFromCache(Enum.GameObjectType.City, cityId);
