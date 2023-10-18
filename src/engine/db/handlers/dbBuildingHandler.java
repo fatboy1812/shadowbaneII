@@ -28,6 +28,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class dbBuildingHandler extends dbHandlerBase {
 
@@ -434,6 +435,11 @@ public class dbBuildingHandler extends dbHandlerBase {
 
             while (rs.next()) {
                 BuildingFriends friend = new BuildingFriends(rs);
+
+                // Create map if it does not yet exist
+
+                if (!BuildingManager._buildingFriends.containsKey(friend.buildingUID))
+                    BuildingManager._buildingFriends.put(friend.buildingUID, new ConcurrentHashMap<>());
 
                 switch (friend.friendType) {
                     case 7:
