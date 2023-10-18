@@ -422,7 +422,7 @@ public class Bounds {
             this.origin.set(building.getLoc().x, building.getLoc().z);
 
 
-            // Magicbane uses half halfExtents
+            // Magicbane uses halfExtents
 
             if (meshBounds == null) {
                 halfExtentX = 1;
@@ -438,8 +438,10 @@ public class Bounds {
             // The rotation is reset after the new aabb is calculated.
 
             this.rotation = building.getRot().y;
+
             // Caclculate and set the new half halfExtents for the rotated bounding box
             // and reset the rotation to 0 for this bounds.
+
             this.halfExtents.set(halfExtentX, (halfExtentY));
             this.rotation = 0;
 
@@ -452,7 +454,6 @@ public class Bounds {
         this.rotation = building.getRot().y;
         this.halfExtents.set(blueprint.getExtents());
         this.flipExtents = Bounds.calculateFlipExtents(this);
-
 
         this.setRegions(building);
         this.setColliders(building);
