@@ -489,35 +489,6 @@ public class dbBuildingHandler extends dbHandlerBase {
         }
     }
 
-    public void LOAD_ALL_CONDEMNED_FOR_BUILDING(Building building) {
-
-        if (building == null)
-            return;
-
-        try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `dyn_building_condemned` WHERE `buildingUID` = ?")) {
-
-            preparedStatement.setInt(1, building.getObjectUUID());
-            ResultSet rs = preparedStatement.executeQuery();
-
-            while (rs.next()) {
-                Condemned condemned = new Condemned(rs);
-                switch (condemned.friendType) {
-                    case 2:
-                        building.getCondemned().put(condemned.playerUID, condemned);
-                        break;
-                    case 4:
-                    case 5:
-                        building.getCondemned().put(condemned.guildUID, condemned);
-                        break;
-                }
-            }
-
-        } catch (SQLException e) {
-            Logger.error(e);
-        }
-    }
-
     public ArrayList<Vector3fImmutable> LOAD_PATROL_POINTS(Building building) {
 
         if (building == null)
