@@ -533,32 +533,9 @@ public class WorldServer {
 
 	private void getWorldBuildingsMobsNPCs() {
 
-		ArrayList<Zone> rootParent;
-
-		rootParent = DbManager.ZoneQueries.GET_MAP_NODES(worldUUID);
-
-		if (rootParent.isEmpty()) {
-			Logger.error("populateWorldBuildings: No entries found in worldMap for parent " + worldUUID);
-			return;
-		}
-
-		//Set sea floor object for server
-
-		Zone seaFloor = rootParent.get(0);
-		seaFloor.setParent(null);
-		ZoneManager.setSeaFloor(seaFloor);
-
-		rootParent.addAll(DbManager.ZoneQueries.GET_ALL_NODES(seaFloor));
-
 		long start = System.currentTimeMillis();
 
-		for (Zone zone : rootParent) {
-
-			ZoneManager.addZone(zone.template, zone);
-			ZoneManager.populateWorldZones(zone);
-
-		}
-
+		DbManager.ZoneQueries.GET_ALL_ZONES();
 		DbManager.BuildingQueries.GET_ALL_BUILDINGS();
 		DbManager.NPCQueries.GET_ALL_NPCS();
 		DbManager.MobQueries.GET_ALL_MOBS();
