@@ -321,6 +321,9 @@ public class WorldServer {
 		Logger.info("Initializing Building Friends");
 		DbManager.BuildingQueries.LOAD_BUILDING_FRIENDS();
 
+		Logger.info("Initializing Building Condemned");
+		DbManager.BuildingQueries.LOAD_BUILDING_CONDEMNED();
+
 		Logger.info("Initializing NPC Profits");
 		DbManager.NPCQueries.LOAD_NPC_PROFITS();
 
