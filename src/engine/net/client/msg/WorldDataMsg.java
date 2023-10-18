@@ -87,7 +87,6 @@ public class WorldDataMsg extends ClientNetMsg {
         Zone.serializeForClientMsg(root, writer);
 
         Zone hotzone = ZoneManager.hotZone;
-        ;
 
         if (hotzone == null)
             writer.putLong(0L);
@@ -95,7 +94,6 @@ public class WorldDataMsg extends ClientNetMsg {
             writer.putInt(hotzone.getObjectType().ordinal());
             writer.putInt(hotzone.getObjectUUID());
         }
-
 
         writer.putFloat(0);
         writer.putFloat(1);
