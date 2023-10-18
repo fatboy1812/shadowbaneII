@@ -94,7 +94,7 @@ public class Building extends AbstractWorldObject {
     private boolean spireIsActive = false;
     private ConcurrentHashMap<String, JobContainer> timers = null;
     private ConcurrentHashMap<String, Long> timestamps = null;
-    private ConcurrentHashMap<Integer, BuildingFriends> friends = new ConcurrentHashMap<>();
+    private ConcurrentHashMap<Integer, BuildingFriends> friends;
     private ConcurrentHashMap<Integer, Condemned> condemned = new ConcurrentHashMap<>();
     public ProtectionState protectionState = ProtectionState.NONE;
     private ArrayList<Building> children = null;
@@ -956,26 +956,27 @@ public class Building extends AbstractWorldObject {
             }
 
 
-            // Submit upgrade job if building is currently set to rank.
+        // Submit upgrade job if building is currently set to rank.
 
-            try {
-                DbObjectType objectType = DbManager.BuildingQueries.GET_UID_ENUM(this.ownerUUID);
-                this.ownerIsNPC = (objectType == DbObjectType.NPC);
-            } catch (Exception e) {
-                this.ownerIsNPC = false;
-                Logger.error("Failed to find Object Type for owner " + this.ownerUUID + " Location " + this.getLoc().toString());
-            }
+        try {
+            DbObjectType objectType = DbManager.BuildingQueries.GET_UID_ENUM(this.ownerUUID);
+            this.ownerIsNPC = (objectType == DbObjectType.NPC);
+        } catch (Exception e) {
+            this.ownerIsNPC = false;
+            Logger.error("Failed to find Object Type for owner " + this.ownerUUID + " Location " + this.getLoc().toString());
+        }
 
-            try {
-                DbManager.BuildingQueries.LOAD_ALL_FRIENDS_FOR_BUILDING(this);
-                DbManager.BuildingQueries.LOAD_ALL_CONDEMNED_FOR_BUILDING(this);
-            } catch (Exception e) {
-                Logger.error(this.getObjectUUID() + " failed to load friends/condemned." + e.getMessage());
-            }
+        this.friends = BuildingManager._buildingFriends.get(this.getObjectUUID());
 
-            //LOad Owners in Cache so we do not have to continuely look in the db for owner.
+        try {
+            DbManager.BuildingQueries.LOAD_ALL_CONDEMNED_FOR_BUILDING(this);
+        } catch (Exception e) {
+            Logger.error(this.getObjectUUID() + " failed to load friends/condemned." + e.getMessage());
+        }
 
-            if (this.ownerIsNPC) {
+        //LOad Owners in Cache so we do not have to continuely look in the db for owner.
+
+        if (this.ownerIsNPC) {
                 if (NPC.getNPC(this.ownerUUID) == null)
                     Logger.info("Building UID " + this.getObjectUUID() + " Failed to Load NPC Owner with ID " + this.ownerUUID + " Location " + this.getLoc().toString());
 
