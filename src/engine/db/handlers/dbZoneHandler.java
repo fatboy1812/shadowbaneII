@@ -46,7 +46,7 @@ public class dbZoneHandler extends dbHandlerBase {
 
     public ArrayList<Zone> GET_ALL_NODES(Zone zone) {
         ArrayList<Zone> wsmList = new ArrayList<>();
-        wsmList.addAll(zone.getNodes());
+        wsmList.addAll(zone.nodes);
         if (zone.absX == 0.0f) {
             zone.absX = zone.xOffset;
         }
@@ -56,7 +56,7 @@ public class dbZoneHandler extends dbHandlerBase {
         if (zone.absZ == 0.0f) {
             zone.absZ = zone.zOffset;
         }
-        for (Zone child : zone.getNodes()) {
+        for (Zone child : zone.nodes) {
             child.absX = child.xOffset + zone.absX;
             child.absY = child.yOffset + zone.absY;
             child.absZ = child.zOffset + zone.absZ;
