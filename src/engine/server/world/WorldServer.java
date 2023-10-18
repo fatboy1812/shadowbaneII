@@ -318,6 +318,9 @@ public class WorldServer {
 		Logger.info("Initializing Player Friends");
 		DbManager.PlayerCharacterQueries.LOAD_PLAYER_FRIENDS();
 
+		Logger.info("Initializing Building Friends");
+		DbManager.BuildingQueries.LOAD_BUILDING_FRIENDS();
+
 		Logger.info("Initializing NPC Profits");
 		DbManager.NPCQueries.LOAD_NPC_PROFITS();
 

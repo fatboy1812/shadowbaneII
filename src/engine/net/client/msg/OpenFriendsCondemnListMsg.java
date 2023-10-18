@@ -619,22 +619,22 @@ public class OpenFriendsCondemnListMsg extends ClientNetMsg {
         writer.putInt(listSize);
 
         for (BuildingFriends friend : this.friends.values()) {
-            pc = PlayerCharacter.getFromCache(friend.getPlayerUID());
-            guild = Guild.getGuild(friend.getGuildUID());
-            if (friend.getFriendType() == 7) {
+            pc = PlayerCharacter.getFromCache(friend.playerUID);
+            guild = Guild.getGuild(friend.guildUID);
+            if (friend.friendType == 7) {
                 if (pc != null)
                     name = pc.getCombinedName();
             } else if (guild != null)
                 name = guild.getName();
             writer.put((byte) 1);
-            if (friend.getFriendType() == 7) {
+            if (friend.friendType == 7) {
                 writer.putInt(GameObjectType.PlayerCharacter.ordinal());
-                writer.putInt(friend.getPlayerUID());
+                writer.putInt(friend.playerUID);
             } else {
                 writer.putInt(GameObjectType.Guild.ordinal());
-                writer.putInt(friend.getGuildUID());
+                writer.putInt(friend.guildUID);
             }
-            writer.putInt(friend.getFriendType());
+            writer.putInt(friend.friendType);
             writer.putInt(0);
             writer.putInt(0);
 

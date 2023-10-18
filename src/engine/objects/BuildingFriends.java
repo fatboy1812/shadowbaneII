@@ -14,10 +14,10 @@ import java.sql.SQLException;
 
 public class BuildingFriends {
 
-    private int playerUID;
-    private int buildingUID;
-    private int guildUID;
-    private int friendType;
+    public int playerUID;
+    public int buildingUID;
+    public int guildUID;
+    public int friendType;
 
     /**
      * ResultSet Constructor
@@ -36,18 +36,6 @@ public class BuildingFriends {
         this.buildingUID = buildingUID;
         this.guildUID = guildUID;
         this.friendType = friendType;
-    }
-
-    public int getPlayerUID() {
-        return playerUID;
-    }
-
-    public int getGuildUID() {
-        return guildUID;
-    }
-
-    public int getFriendType() {
-        return friendType;
     }
 
 }
