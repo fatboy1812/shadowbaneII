@@ -239,10 +239,10 @@ public enum ZoneManager {
         if (zone.peace_zone == (byte) 1)
             return false; // no safe zone hotzones// if (this.hotzone == null)
 
-        if (zone.nodes.isEmpty())
+        if (zone.equals(ZoneManager.seaFloor))
             return false;
 
-        if (zone.equals(ZoneManager.seaFloor))
+        if (zone.nodes.isEmpty())
             return false;
 
         //no duplicate hotZones
