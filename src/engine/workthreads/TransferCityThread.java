@@ -74,7 +74,7 @@ public class TransferCityThread implements Runnable {
 
         //Reset TOL to rank 1
 
-        city.getTOL().setRank(1);
+        BuildingManager.setRank(city.getTOL(), 1);
 
         // Transfer all assets to new owner
 
