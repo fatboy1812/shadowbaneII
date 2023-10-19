@@ -312,17 +312,20 @@ public class WorldServer {
 		Logger.info("Initializing PowersManager.");
 		PowersManager.initPowersManager(true);
 
-		Logger.info("Initializing granted Skills for Runes");
+		Logger.info("Loading granted Skills for Runes");
 		DbManager.SkillsBaseQueries.LOAD_ALL_RUNE_SKILLS();
 
-		Logger.info("Initializing Player Friends");
+		Logger.info("Loading Player Friends");
 		DbManager.PlayerCharacterQueries.LOAD_PLAYER_FRIENDS();
 
-		Logger.info("Initializing Building Friends");
+		Logger.info("Loading Building Friends");
 		DbManager.BuildingQueries.LOAD_BUILDING_FRIENDS();
 
-		Logger.info("Initializing Building Condemned");
+		Logger.info("Loading Building Condemned");
 		DbManager.BuildingQueries.LOAD_BUILDING_CONDEMNED();
+
+		Logger.info("Loading Barracks Patrol Points");
+		DbManager.BuildingQueries.LOAD_BARRACKS_PATROL_POINTS();
 
 		Logger.info("Initializing NPC Profits");
 		DbManager.NPCQueries.LOAD_NPC_PROFITS();
