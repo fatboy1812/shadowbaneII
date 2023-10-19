@@ -989,11 +989,13 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
 
         Building building = BuildingManager.getBuildingAtLocation(this.loc);
         Regions region = null;
-        if(building != null){
+        if(building != null) {
             //look for region in the building we are in
-            for(Regions regionCycle : building.getBounds().getRegions())
-                if(regionCycle.isPointInPolygon(value) && Math.abs(regionCycle.highLerp.y - value.y) < 10)
+            for (Regions regionCycle : building.getBounds().getRegions()) {
+                float regionHeight = regionCycle.highLerp.y - regionCycle.lowLerp.y;
+                if (regionCycle.isPointInPolygon(value) && Math.abs(regionCycle.highLerp.y - value.y) < regionHeight)
                     region = regionCycle;
+            }
         }
         float regionHeightOffset = 0;
         if(region != null){
