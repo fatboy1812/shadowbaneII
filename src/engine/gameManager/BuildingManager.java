@@ -951,7 +951,6 @@ public enum BuildingManager {
 
             if (building == null)
                 continue;
-            ;
 
             if (Bounds.collide(loc, building.getBounds()))
                 return building;
