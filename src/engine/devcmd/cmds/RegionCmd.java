@@ -44,7 +44,8 @@ public class RegionCmd extends AbstractDevCmd {
             output += "Player Info: " + ((AbstractCharacter) target).getName() + newline;
             output +=  "Region Building: " + building.getName() + newline;
             output +=  "Region Height: " + region.lerpY((AbstractCharacter)target) + newline;
-            output +=  "is Stairs: " + region.stairs + newline;
+            output +=  "is Stairs: " + region.isStairs() + newline;
+            output += "is Outside: " + region.isOutside();
             this.throwbackInfo(pc, output);
         }
 
