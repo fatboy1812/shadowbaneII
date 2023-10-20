@@ -868,7 +868,6 @@ public class City extends AbstractWorldObject {
                 player.addCityEffect(Integer.toString(effectBase.getUUID()), effectBase, rank, MBServerStatics.FOURTYFIVE_SECONDS, false, this);
 
         }
-
     }
 
     public Warehouse getWarehouse() {
@@ -891,12 +890,6 @@ public class City extends AbstractWorldObject {
         newBounds.setBounds(insideLoc);
         boolean collided = Bounds.collide(this.getBounds(), newBounds, 0);
         newBounds.release();
-        return collided;
-    }
-
-    public boolean isLocationOnCityGrid(Bounds newBounds) {
-
-        boolean collided = Bounds.collide(this.getBounds(), newBounds, 0);
         return collided;
     }
 
