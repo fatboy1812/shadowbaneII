@@ -91,7 +91,7 @@ public class ZoneInfoCmd extends AbstractDevCmd {
         output += newline;
 
         if (zone.terrain != null) {
-            output += "Terrain image: " + zone.terrain_image;
+            output += "Terrain image: " + zone.template.terrain_image;
             output += newline;
         }
 
@@ -99,7 +99,7 @@ public class ZoneInfoCmd extends AbstractDevCmd {
         output += newline;
         //		output += "minLvl = " + zone.getMinLvl() + " | maxLvl = " + zone.getMaxLvl();
         output += newline;
-        output += "Sea Level = " + zone.seaLevel;
+        output += "Sea Level = " + zone.sea_level;
         output += newline;
         output += "World Altitude = " + zone.global_height;
         throwbackInfo(player, output);

@@ -80,6 +80,8 @@ public class dbZoneHandler extends dbHandlerBase {
                 ZoneManager._zone_templates.put(zoneTemplate.templateID, zoneTemplate);
             }
 
+            // Add player city
+
         } catch (SQLException e) {
             Logger.error(e);
         }
