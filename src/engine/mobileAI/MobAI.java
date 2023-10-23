@@ -814,7 +814,7 @@ public class MobAI {
                         }
                     }
                 }
-            } else if (System.currentTimeMillis() > (aiAgent.deathTime + (aiAgent.spawnDelay * 1000L))) {
+            } else if (System.currentTimeMillis() > aiAgent.deathTime + (aiAgent.spawnDelay * 1000L)) {
                 aiAgent.respawnTime = aiAgent.deathTime + (aiAgent.spawnDelay * 1000L);
                 Respawner.respawnQueue.put(aiAgent);
             }
