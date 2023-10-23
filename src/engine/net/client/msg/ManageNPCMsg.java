@@ -364,14 +364,14 @@ public class ManageNPCMsg extends ClientNetMsg {
                                 writer.putInt(1);
 
                                 long curTime = System.currentTimeMillis() / 1000;
-                                long upgradeTime = (mob.deathTime + (mob.spawnTime * 1000)) / 1000;
+                                long upgradeTime = (mob.deathTime + (mob.spawnDelay * 1000)) / 1000;
                                 long timeLife = upgradeTime - curTime;
 
                                 if (upgradeTime * 1000 > System.currentTimeMillis()) {
                                     if (mob.guardCaptain.isAlive()) {
                                         writer.put((byte) 0);//shows respawning timer
-                                        writer.putInt(mob.spawnTime);
-                                        writer.putInt(mob.spawnTime);
+                                        writer.putInt(mob.spawnDelay);
+                                        writer.putInt(mob.spawnDelay);
                                         writer.putInt((int) timeLife); //time remaining for mob that is dead
                                         writer.putInt(0);
                                         writer.put((byte) 0);
@@ -688,14 +688,14 @@ public class ManageNPCMsg extends ClientNetMsg {
                                 writer.putInt(1);
 
                                 long curTime = System.currentTimeMillis() / 1000;
-                                long upgradeTime = (mob.deathTime + (mob.spawnTime * 1000)) / 1000;
+                                long upgradeTime = (mob.deathTime + (mob.spawnDelay * 1000)) / 1000;
                                 long timeLife = upgradeTime - curTime;
 
                                 if (upgradeTime * 1000 > System.currentTimeMillis()) {
                                     if (mob.guardCaptain.isAlive()) {
                                         writer.put((byte) 0);//shows respawning timer
-                                        writer.putInt(mob.spawnTime);
-                                        writer.putInt(mob.spawnTime);
+                                        writer.putInt(mob.spawnDelay);
+                                        writer.putInt(mob.spawnDelay);
                                         writer.putInt((int) timeLife); //time remaining for mob that is dead
                                         writer.putInt(0);
                                         writer.put((byte) 0);

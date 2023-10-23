@@ -727,9 +727,9 @@ public class ManageCityAssetsMsg extends ClientNetMsg {
 
                     if (!npcHire.isAlive()) {
                         writer.put((byte) 1); // 1 SHOWs respawning
-                        int respawnRemaining = (int) (((Mob) npcHire).deathTime + ((Mob) npcHire).spawnTime * 1000 - System.currentTimeMillis()) / 1000;
+                        int respawnRemaining = (int) (((Mob) npcHire).deathTime + ((Mob) npcHire).spawnDelay * 1000 - System.currentTimeMillis()) / 1000;
                         writer.putInt(respawnRemaining); // Seconds in respawn remaining.
-                        writer.putInt(((Mob) npcHire).spawnTime); // max seconds for respawn
+                        writer.putInt(((Mob) npcHire).spawnDelay); // max seconds for respawn
                     } else
                         writer.put((byte) 0);
 
