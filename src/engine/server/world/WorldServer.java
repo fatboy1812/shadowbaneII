@@ -486,7 +486,7 @@ public class WorldServer {
 
 		//intiate mob respawn thread
 		Logger.info("Starting Mob Respawn Thread");
-		Respawner.startRespawnThread();
+		Respawner.start();
 
 		// Run maintenance
 
