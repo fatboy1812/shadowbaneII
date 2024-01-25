@@ -224,7 +224,7 @@ public enum BuildingManager {
                 break;
             case WAREHOUSE:
 
-                Warehouse warehouse = WarehouseManager.warehouseByBuildingUUID.get(building.getObjectUUID());
+                Warehouse warehouse = Warehouse.warehouseByBuildingUUID.get(building.getObjectUUID());
 
                 if (warehouse == null)
                     return false;
@@ -242,7 +242,7 @@ public enum BuildingManager {
                     if (resourceAmount <= 0)
                         continue;
 
-                    if (WarehouseManager.loot(warehouse, player, resourceBase, resourceAmount, true))
+                    if (Warehouse.loot(warehouse, player, resourceBase, resourceAmount, true))
                         ChatManager.chatInfoInfo(player, "You have looted " + resourceAmount + ' ' + resourceBase.getName());
                 }
                 break;

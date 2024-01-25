@@ -13,7 +13,6 @@ import engine.Enum.GameObjectType;
 import engine.Enum.ProtectionState;
 import engine.Enum.TransactionType;
 import engine.gameManager.DbManager;
-import engine.gameManager.WarehouseManager;
 import engine.math.Vector3fImmutable;
 import engine.objects.*;
 import engine.server.MBServerStatics;
@@ -546,7 +545,7 @@ public class dbWarehouseHandler extends dbHandlerBase {
             while (rs.next()) {
                 warehouse = new Warehouse(rs);
                 warehouse.runAfterLoad();
-                WarehouseManager.loadAllTransactions(warehouse);
+                Warehouse.loadAllTransactions(warehouse);
             }
 
         } catch (SQLException e) {

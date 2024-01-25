@@ -11,7 +11,6 @@ package engine.net.client.msg;
 
 import engine.Enum;
 import engine.gameManager.DbManager;
-import engine.gameManager.WarehouseManager;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -98,7 +97,7 @@ public class ViewResourcesMessage extends ClientNetMsg {
             writer.putInt((warehouseObject.resources.get(ib)));
 
 
-            if (WarehouseManager.isResourceLocked(warehouseObject, ib) == true)
+            if (Warehouse.isResourceLocked(warehouseObject, ib) == true)
                 writer.put((byte) 1);
             else
                 writer.put((byte) 0);
@@ -109,7 +108,7 @@ public class ViewResourcesMessage extends ClientNetMsg {
         for (ItemBase ib : warehouseObject.resources.keySet()) {
             writer.putInt(ib.getHashID());
             writer.putInt(0); //available?
-            writer.putInt(WarehouseManager.getMaxResources().get(ib.getUUID())); //max?
+            writer.putInt(Warehouse.getMaxResources().get(ib.getUUID())); //max?
         }
         GuildTag._serializeForDisplay(guild.getGuildTag(), writer);
 

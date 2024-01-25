@@ -437,13 +437,13 @@ public class MerchantMsgHandler extends AbstractClientMsgHandler {
                 DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
                 break;
             case 17:
-                WarehouseManager.warehouseWithdraw(msg, player, npc);
+                Warehouse.warehouseWithdraw(msg, player, npc);
                 break;
             case 18:
-                WarehouseManager.warehouseDeposit(msg, player, npc);
+                Warehouse.warehouseDeposit(msg, player, npc);
                 break;
             case 19:
-                WarehouseManager.warehouseLock(msg, player, npc);
+                Warehouse.warehouseLock(msg, player, npc);
                 break;
         }
 

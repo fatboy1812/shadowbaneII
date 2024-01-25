@@ -1359,7 +1359,7 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
                     return true;
 
                 city.setWarehouseBuildingID(newMesh.getObjectUUID());
-                WarehouseManager.warehouseByBuildingUUID.put(newMesh.getObjectUUID(), warehouse);
+                Warehouse.warehouseByBuildingUUID.put(newMesh.getObjectUUID(), warehouse);
             }
         }
 

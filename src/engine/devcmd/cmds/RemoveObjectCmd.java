@@ -131,7 +131,7 @@ public class RemoveObjectCmd extends AbstractDevCmd {
             if (city != null) {
                 city.setWarehouseBuildingID(0);
             }
-            WarehouseManager.warehouseByBuildingUUID.remove(building.getObjectUUID());
+            Warehouse.warehouseByBuildingUUID.remove(building.getObjectUUID());
         }
 
         //remove cached shrines.
