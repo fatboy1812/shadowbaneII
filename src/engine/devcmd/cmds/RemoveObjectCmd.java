@@ -13,10 +13,7 @@ import engine.Enum.BuildingGroup;
 import engine.Enum.DbObjectType;
 import engine.InterestManagement.WorldGrid;
 import engine.devcmd.AbstractDevCmd;
-import engine.gameManager.BuildingManager;
-import engine.gameManager.ChatManager;
-import engine.gameManager.DbManager;
-import engine.gameManager.ZoneManager;
+import engine.gameManager.*;
 import engine.math.Vector3fImmutable;
 import engine.objects.*;
 
@@ -134,7 +131,7 @@ public class RemoveObjectCmd extends AbstractDevCmd {
             if (city != null) {
                 city.setWarehouseBuildingID(0);
             }
-            Warehouse.warehouseByBuildingUUID.remove(building.getObjectUUID());
+            WarehouseManager.warehouseByBuildingUUID.remove(building.getObjectUUID());
         }
 
         //remove cached shrines.

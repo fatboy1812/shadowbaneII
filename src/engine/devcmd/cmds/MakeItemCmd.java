@@ -14,6 +14,7 @@ import engine.Enum.ItemType;
 import engine.Enum.OwnerType;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.DbManager;
+import engine.gameManager.WarehouseManager;
 import engine.objects.*;
 import engine.powers.EffectsBase;
 
@@ -33,7 +34,7 @@ public class MakeItemCmd extends AbstractDevCmd {
                           AbstractGameObject target) {
 
         if (words[0].equals("resources")) {
-            for (int ibID : Warehouse.getMaxResources().keySet()) {
+            for (int ibID : WarehouseManager.getMaxResources().keySet()) {
                 if (ibID == 7)
                     continue;
 
@@ -53,7 +54,7 @@ public class MakeItemCmd extends AbstractDevCmd {
                         true, false, ItemContainerType.INVENTORY, (byte) 0,
                         new ArrayList<>(), "");
 
-                item.setNumOfItems(Warehouse.getMaxResources().get(ibID));
+                item.setNumOfItems(WarehouseManager.getMaxResources().get(ibID));
 
                 try {
                     item = DbManager.ItemQueries.ADD_ITEM(item);
