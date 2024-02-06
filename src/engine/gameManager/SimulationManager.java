@@ -10,6 +10,7 @@ package engine.gameManager;
 
 import engine.Enum;
 import engine.Enum.GameObjectType;
+import engine.math.Vector3fImmutable;
 import engine.objects.*;
 import org.pmw.tinylog.Logger;
 
@@ -187,6 +188,7 @@ public enum SimulationManager {
                     player.isBoxed = true;
                     break;
                 }
+                player.isBoxed = false;
             }
 
             player.update();
