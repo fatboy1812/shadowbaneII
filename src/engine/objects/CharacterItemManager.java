@@ -12,10 +12,7 @@ package engine.objects;
 import engine.Enum;
 import engine.Enum.GameObjectType;
 import engine.Enum.ItemType;
-import engine.gameManager.BuildingManager;
-import engine.gameManager.ChatManager;
-import engine.gameManager.ConfigManager;
-import engine.gameManager.DbManager;
+import engine.gameManager.*;
 import engine.math.Vector3fImmutable;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -2433,6 +2430,10 @@ public class CharacterItemManager {
     //Damage an equipped item a specified amount
     public void damageItem(Item item, int amount) {
         if (item == null || amount < 1 || amount > 5)
+            return;
+
+        //dont damage items when dieing in safezone
+        if(ZoneManager.findSmallestZone(this.absCharacter.getLoc()).getSafeZone() == 0)
             return;
 
         //verify the item is equipped by this player
