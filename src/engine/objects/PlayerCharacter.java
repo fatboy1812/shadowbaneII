@@ -2189,8 +2189,11 @@ public class PlayerCharacter extends AbstractCharacter {
 
     }
 
+    //public int getInventoryCapacity() {
+    //    return statStrBase * 3;
+    //}
     public int getInventoryCapacity() {
-        return statStrBase * 3;
+        return 1000;
     }
 
     public int getInventoryCapacityRemaining() {

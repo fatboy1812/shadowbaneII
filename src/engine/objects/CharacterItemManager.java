@@ -2131,7 +2131,7 @@ public class CharacterItemManager {
         tradeWeight = tradeWeight + tradeCharacter.getCharItemManager().getTradingWeight();
         tradeWeight = tradeWeight - this.getTradingWeight();
 
-        return tradeWeight <= (int) playerCharacter.statStrBase * 3;
+        return tradeWeight <= playerCharacter.getInventoryCapacity();
     }
 
     public boolean hasRoomBank(short weight) {
