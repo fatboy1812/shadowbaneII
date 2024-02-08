@@ -546,12 +546,21 @@ public enum InterestManager implements Runnable {
             }
         }
         if(player.getLevel() <= 20){
-            ItemBase conc = ItemBase.getItemBase(980066);
-            MobLoot ml = new MobLoot(player,conc,false);
-            ml.promoteToItem(player);
+            //ItemBase conc = ItemBase.getItemBase(980066);
+            //MobLoot ml = new MobLoot(player,conc,false);
+            //ml.promoteToItem(player);
+            PowersManager.applyPower(player,player,player.loc,"POT-010A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-011A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-012A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-013A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-014A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-015A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-015B",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-017A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"POT-018A",40,false);
         }
         if(player.getPromotionClass() == null){
-            player.grantXP(110000 - player.getExp());
+            player.grantXP(175000 - player.getExp());
         }
     }
 
