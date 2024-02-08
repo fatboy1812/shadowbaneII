@@ -546,8 +546,17 @@ public enum InterestManager implements Runnable {
                 return;
             }
         }
-        if(player.getPromotionClass() == null){
+        if(player.getLevel() < 25){
+            ItemBase itemBase = ItemBase.getItemBase(980066);
+            boolean hasConc = false;
+            for(Item item : player.getCharItemManager().getInventory())
+                if(item.getItemBase().equals(itemBase))
+                    hasConc = true;
 
+            if(!hasConc){
+                MobLoot ml = new MobLoot(player,itemBase,false);
+                ml.promoteToItem(player);
+            }
         }
         if(player.getPromotionClass() == null){
             player.grantXP(200000 - player.getExp());
