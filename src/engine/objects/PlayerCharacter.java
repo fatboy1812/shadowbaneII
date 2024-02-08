@@ -177,6 +177,8 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public boolean isBoxed = false;
 
+    public boolean receivedConc = false;
+
     /**
      * No Id Constructor
      */
