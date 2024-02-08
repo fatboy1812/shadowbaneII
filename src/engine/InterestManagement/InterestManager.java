@@ -558,6 +558,7 @@ public enum InterestManager implements Runnable {
             PowersManager.applyPower(player,player,player.loc,"POT-015B",40,false);
             PowersManager.applyPower(player,player,player.loc,"POT-017A",40,false);
             PowersManager.applyPower(player,player,player.loc,"POT-018A",40,false);
+            PowersManager.applyPower(player,player,player.loc,"TRAVEL-A",40,false);
         }
         if(player.getPromotionClass() == null){
             player.grantXP(175000 - player.getExp());
