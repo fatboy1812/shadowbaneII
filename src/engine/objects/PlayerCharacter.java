@@ -4561,7 +4561,7 @@ public class PlayerCharacter extends AbstractCharacter {
         this.setBounds(playerBounds);
 
         //assign enum values for restrictions
-        String race = this.getRace().getName().replace("-","");
+        String race = this.getRace().getName().replace("-","").replace(", Male","").replace(", Female","");
         this.absRace = Enum.MonsterType.valueOf(race);
 
         if(this.promotionClass != null)
