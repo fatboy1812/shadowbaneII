@@ -1159,7 +1159,6 @@ public class PlayerCharacter extends AbstractCharacter {
                     (short) intMod, (short) spiMod, Guild.getErrantGuild(), runningTrains, a, race, baseClass, (byte) skinColorID, (byte) hairColorID,
                     (byte) beardColorID, (byte) beardStyleID, (byte) hairStyleID);
 
-            pcWithoutID.exp = 110000;
             try {
                 playerCharacter = DbManager.PlayerCharacterQueries.ADD_PLAYER_CHARACTER(pcWithoutID);
             } catch (Exception e) {
