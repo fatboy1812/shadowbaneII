@@ -125,6 +125,11 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
 
     public ArrayList<CharacterRune> runes;
 
+    public Enum.MonsterType absRace = null;
+    public Enum.PromoteType absClass = null;
+
+    public Enum.SexType absGender = null;
+
     public AbstractCharacter() {
         super();
         this.firstName = "";
