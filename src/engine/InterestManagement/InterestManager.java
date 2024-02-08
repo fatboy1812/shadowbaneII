@@ -550,7 +550,9 @@ public enum InterestManager implements Runnable {
             MobLoot ml = new MobLoot(player,conc,false);
             ml.promoteToItem(player);
         }
-
+        if(player.getPromotionClass() == null){
+            player.grantXP(110000 - player.getExp());
+        }
     }
 
     public synchronized void HandleLoadForTeleport(PlayerCharacter playerCharacter) {
