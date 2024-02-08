@@ -97,17 +97,19 @@ public class dbItemBaseHandler extends dbHandlerBase {
         Logger.info("read: " + recordsRead + " cached: " + ItemBase.getUUIDCache().size());
     }
 public void LOAD_ALL_ITEM_REQUIREMENTS(){
-        for(ItemBase itemBase : ItemBase._itemBaseByUUID.values())
-    try (Connection connection = DbManager.getConnection();
-         PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM static_item_requirements WHERE 'itemID' = ?")) {
-        preparedStatement.setInt(1, itemBase.getUUID());
-        ResultSet rs = preparedStatement.executeQuery();
-        while(rs.next()) {
-            itemBase.LoadRequirements(rs.getString("racesRequired"),rs.getString("racesRestricted"),rs.getString("classesRequired"),rs.getString("classesRestricted"),rs.getString("discsRequired"),rs.getString("discsRestricted"));
+        for(ItemBase itemBase : ItemBase._itemBaseByUUID.values()){
+            try (Connection connection = DbManager.getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM static_item_requirements WHERE 'itemID' = ?")) {
+                preparedStatement.setInt(1, itemBase.getUUID());
+                ResultSet rs = preparedStatement.executeQuery();
+                while(rs.next()) {
+                itemBase.LoadRequirements(rs.getString("racesRequired"), rs.getString("racesRestricted"), rs.getString("classesRequired"), rs.getString("classesRestricted"), rs.getString("discsRequired"), rs.getString("discsRestricted"));
+                }
+            } catch (SQLException e) {
+                Logger.error("No Entry In static_item_requirements for item UUID: " + itemBase.getUUID());
+            }
         }
-    } catch (SQLException e) {
-        Logger.error("No Entry In static_item_requirements for item UUID: " + itemBase.getUUID());
-    }
+
 }
     public HashMap<Integer, ArrayList<Integer>> LOAD_RUNES_FOR_NPC_AND_MOBS() {
 
