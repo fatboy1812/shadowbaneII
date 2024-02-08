@@ -546,7 +546,7 @@ public enum InterestManager implements Runnable {
                 return;
             }
         }
-        if(player.getLevel() < 25){
+        if(player.getExp() < 350000){
             ItemBase itemBase = ItemBase.getItemBase(980066);
 
             if(!player.receivedConc){
