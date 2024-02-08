@@ -545,6 +545,11 @@ public enum InterestManager implements Runnable {
                 return;
             }
         }
+        if(player.getLevel() <= 20){
+            ItemBase conc = ItemBase.getItemBase(980066);
+            MobLoot ml = new MobLoot(player,conc,false);
+            ml.promoteToItem(player);
+        }
 
     }
 
