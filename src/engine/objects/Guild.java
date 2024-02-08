@@ -965,12 +965,12 @@ public class Guild extends AbstractWorldObject {
         DataWarehouse.writeHash(Enum.DataRecordType.GUILD, this.getObjectUUID());
     }
 
-    public Enum.GuildType getGuildType() {
+    public GuildCharterType getGuildType() {
         try {
-            return Enum.GuildType.values()[this.charter];
+            return GuildCharterType.values()[this.charter];
         } catch (Exception e) {
             Logger.error(e);
-            return Enum.GuildType.NONE;
+            return GuildCharterType.NONE;
         }
 
     }
