@@ -547,17 +547,7 @@ public enum InterestManager implements Runnable {
             }
         }
         if(player.getPromotionClass() == null){
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496064712,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496097480,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,495999176,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496031944,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496195784,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496228552,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,294901960,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496617320,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,498982927,40,false);
-            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,441156479,40,false);
-            ChatManager.chatSystemInfo(player, "You Have Been Granted Blessings!");
+
         }
         if(player.getPromotionClass() == null){
             player.grantXP(200000 - player.getExp());

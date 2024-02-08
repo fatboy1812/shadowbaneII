@@ -2228,6 +2228,18 @@ public class PlayerCharacter extends AbstractCharacter {
 
         // Warehouse this event
         CharacterRecord.updatePromotionClass(this);
+
+        // give buffs
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,496064712,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,496097480,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,495999176,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,496031944,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,496195784,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,496228552,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,294901960,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,496617320,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,498982927,40,false);
+        PowersManager.applyPower(this,this,Vector3fImmutable.ZERO,441156479,40,false);
         return true;
     }
 
