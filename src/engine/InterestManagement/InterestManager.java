@@ -549,16 +549,16 @@ public enum InterestManager implements Runnable {
             //ItemBase conc = ItemBase.getItemBase(980066);
             //MobLoot ml = new MobLoot(player,conc,false);
             //ml.promoteToItem(player);
-            PowersManager.applyPower(player,player,player.loc,"POT-010A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-011A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-012A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-013A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-014A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-015A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-015B",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-017A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"POT-018A",40,false);
-            PowersManager.applyPower(player,player,player.loc,"TRAVEL-A",40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496064712,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496097480,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,495999176,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496031944,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496195784,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496228552,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,294901960,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,496617320,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,498982927,40,false);
+            PowersManager.applyPower(player,player,Vector3fImmutable.ZERO,441156479,40,false);
         }
         if(player.getPromotionClass() == null){
             player.grantXP(175000 - player.getExp());
