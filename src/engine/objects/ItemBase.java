@@ -81,10 +81,10 @@ public class ItemBase {
     //requirements/restrictions
     public ArrayList<Enum.MonsterType> restrictedRaces;
     public ArrayList<Enum.MonsterType> requiredRaces;
-    public ArrayList<Enum.PromoteType> restrictedClasses;
-    public ArrayList<Enum.PromoteType> requiredClasses;
-    public  ArrayList<Integer> requiredDiscs;
-    public  ArrayList<Integer> restrictedDiscs;
+    public ArrayList<Enum.ClassType> restrictedClasses;
+    public ArrayList<Enum.ClassType> requiredClasses;
+    public ArrayList<Integer> requiredDiscs;
+    public ArrayList<Integer> restrictedDiscs;
     public Enum.SexType requiredSex;
 
     /**
@@ -998,12 +998,12 @@ public class ItemBase {
         }
         if(classesRequired != null){
             for(String entry : classesRequired.split(";")){
-                requiredClasses.add(Enum.PromoteType.valueOf(entry));
+                requiredClasses.add(Enum.ClassType.valueOf(entry));
             }
         }
         if(classesRestricted != null){
             for(String entry : classesRestricted.split(";")){
-                restrictedClasses.add(Enum.PromoteType.valueOf(entry));
+                restrictedClasses.add(Enum.ClassType.valueOf(entry));
             }
         }
         if(discsRequired != null){
