@@ -1496,7 +1496,7 @@ public class Enum {
     }
 
     public enum ClassType {
-        FighterR(SexType.NONE),
+        Fighter(SexType.NONE),
         Healer(SexType.NONE),
         Rogue(SexType.NONE),
         Mage(SexType.NONE),
