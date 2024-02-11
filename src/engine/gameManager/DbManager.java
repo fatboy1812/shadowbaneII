@@ -292,7 +292,7 @@ public enum DbManager {
                 E enumConstant = java.lang.Enum.valueOf(enumClass, element);
                 enumSet.add(enumConstant);
             } catch (Exception e) {
-                Logger.error(mysqlSet);
+                Logger.error(enumClass.getName() + " : " + mysqlSet);
             }
         }
 
