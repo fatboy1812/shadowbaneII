@@ -96,46 +96,7 @@ public class dbItemBaseHandler extends dbHandlerBase {
 
         Logger.info("read: " + recordsRead + " cached: " + ItemBase.getUUIDCache().size());
     }
-public void LOAD_ALL_ITEM_REQUIREMENTS(){
-        for(ItemBase itemBase : ItemBase._itemBaseByUUID.values()){
-            try (Connection connection = DbManager.getConnection();
-                PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM static_item_requirements WHERE 'itemName' = ?")) {
-                preparedStatement.setString(1, itemBase.getName());
-                ResultSet rs = preparedStatement.executeQuery();
-                //while(rs.next()) {
 
-                String racesRequired = "";
-                if(rs.getString("racesRequired") != null)
-                    racesRequired = rs.getString("racesRequired");
-
-                String racesRestricted = "";
-                if(rs.getString("racesRestricted") != null)
-                    racesRestricted = rs.getString("racesRestricted");
-
-                String classesRequired = "";
-                if(rs.getString("classesRequired") != null)
-                    classesRequired = rs.getString("classesRequired");
-
-                String classesRestricted = "";
-                if(rs.getString("classesRestricted") != null)
-                    classesRestricted = rs.getString("classesRestricted");
-
-                String discsRequired = "";
-                if(rs.getString("discsRequired") != null)
-                    discsRequired = rs.getString("discsRequired");
-
-                String discsRestricted = "";
-                if(rs.getString("discsRestricted") != null)
-                    discsRestricted = rs.getString("discsRestricted");
-
-                itemBase.LoadRequirements(racesRequired,racesRestricted,classesRequired, classesRestricted, discsRequired, discsRestricted);
-                //}
-            } catch (SQLException e) {
-                Logger.error("No Entry In static_item_requirements for item UUID: " + itemBase.getUUID());
-            }
-        }
-
-}
     public HashMap<Integer, ArrayList<Integer>> LOAD_RUNES_FOR_NPC_AND_MOBS() {
 
         HashMap<Integer, ArrayList<Integer>> runeSets = new HashMap<>();
