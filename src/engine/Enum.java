@@ -1496,10 +1496,10 @@ public class Enum {
     }
 
     public enum ClassType {
-        FIGHTER(SexType.NONE),
-        HEALER(SexType.NONE),
-        ROGUE(SexType.NONE),
-        MAGE(SexType.NONE),
+        FighterR(SexType.NONE),
+        Healer(SexType.NONE),
+        Rogue(SexType.NONE),
+        Mage(SexType.NONE),
         Assassin(SexType.NONE),
         Barbarian(SexType.NONE),
         Bard(SexType.NONE),
