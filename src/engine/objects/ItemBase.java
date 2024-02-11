@@ -126,6 +126,8 @@ public class ItemBase {
         this.minDamage = rs.getShort("minDamage");
         this.maxDamage = rs.getShort("maxDamage");
 
+        this.requiredRaces = DbManager.parseEnumSet(rs.getString("races_required"), Enum.MonsterType.class);
+
         this.mastery = rs.getString("mastery");
         damageType = DamageType.valueOf(rs.getString("damageType"));
 
