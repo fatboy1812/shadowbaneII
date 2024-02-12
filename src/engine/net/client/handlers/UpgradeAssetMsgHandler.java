@@ -119,7 +119,8 @@ public class UpgradeAssetMsgHandler extends AbstractClientMsgHandler {
                 return true;
             }
 
-            dateToUpgrade = LocalDateTime.now().plusHours(buildingToRank.getBlueprint().getRankTime(nextRank));
+            //dateToUpgrade = LocalDateTime.now().plusHours(buildingToRank.getBlueprint().getRankTime(nextRank));
+            dateToUpgrade = LocalDateTime.now().plusMinutes(5);
 
             BuildingManager.setUpgradeDateTime(buildingToRank, dateToUpgrade, 0);
 
