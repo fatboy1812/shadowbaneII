@@ -1325,8 +1325,7 @@ public class NPC extends AbstractCharacter {
                 if (!building.transferGold(-rankCost, false))
                     return;
 
-                //dateToUpgrade = DateTime.now().plusHours(this.getUpgradeTime());
-                dateToUpgrade = DateTime.now().plusMinutes(5);
+                dateToUpgrade = DateTime.now().plusHours(this.getUpgradeTime());
 
                 this.setUpgradeDateTime(dateToUpgrade);
 
