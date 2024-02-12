@@ -10,10 +10,7 @@ package engine.gameManager;
 
 import engine.Enum;
 import engine.Enum.GameObjectType;
-import engine.objects.AbstractGameObject;
-import engine.objects.City;
-import engine.objects.PlayerCharacter;
-import engine.objects.Runegate;
+import engine.objects.*;
 import org.pmw.tinylog.Logger;
 
 import java.sql.Connection;
@@ -40,6 +37,7 @@ public enum SimulationManager {
     public static Duration executionMax = Duration.ofNanos(1);
     private static SimulationManager instance = null;
     private long _cityPulseTime = System.currentTimeMillis() + CITY_PULSE;
+    private long _minePulseTime = System.currentTimeMillis() + CITY_PULSE;
     private long _runegatePulseTime = System.currentTimeMillis()
             + RUNEGATE_PULSE;
     private long _updatePulseTime = System.currentTimeMillis() + UPDATE_PULSE;
@@ -126,7 +124,17 @@ public enum SimulationManager {
             e.printStackTrace();
 
         }
+        try {
+            if ((_minePulseTime != 0)
+                    && (System.currentTimeMillis() > _minePulseTime))
+                pulseMines();
+        } catch (Exception e) {
+            Logger.error(
+                    "Fatal error in Mine Pulse: DISABLED. Error Message : "
+                            + e.getMessage());
+            e.printStackTrace();
 
+        }
         SimulationManager.executionTime = Duration.between(startTime, Instant.now());
 
         if (executionTime.compareTo(executionMax) > 0)
@@ -203,7 +211,6 @@ public enum SimulationManager {
             city = (City) cityObject;
             city.onEnter();
         }
-
         _cityPulseTime = System.currentTimeMillis() + CITY_PULSE;
     }
 
@@ -219,5 +226,21 @@ public enum SimulationManager {
 
         _runegatePulseTime = System.currentTimeMillis() + RUNEGATE_PULSE;
 
+    }
+    private void pulseMines(){
+        Mine mine;
+        Collection<AbstractGameObject> mineList = DbManager.getList(Enum.GameObjectType.Mine);
+
+        if (mineList == null) {
+            Logger.info("Mine List null");
+            return;
+        }
+
+        for (AbstractGameObject mineObject : mineList) {
+            mine = (Mine) mineObject;
+            mine.onEnter();
+        }
+
+        _minePulseTime = System.currentTimeMillis() + CITY_PULSE;
     }
 }
