@@ -238,7 +238,7 @@ public enum SimulationManager {
 
         for (AbstractGameObject mineObject : mineList) {
             mine = (Mine) mineObject;
-            //if(mine.isActive)
+            if(mine.isActive)
                 mine.onEnter();
         }
 

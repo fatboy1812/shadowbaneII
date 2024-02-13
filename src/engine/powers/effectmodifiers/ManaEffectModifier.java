@@ -157,6 +157,9 @@ public class ManaEffectModifier extends AbstractEffectModifier {
                             skipImmune = true;
                     }
                 }
+                if(awo.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)){
+                    modAmount *= ((PlayerCharacter)ac).ZergMultiplier;
+                }
                 PlayerBonuses bonus = ac.getBonuses();
                 if (!skipImmune && bonus.getFloat(ModType.BlackMantle, SourceType.Heal) >= trains) {
                     ModifyHealthMsg mhm = new ModifyHealthMsg(source, ac, 0f, 0f, 0f, powerID, powerName, trains, effectID);

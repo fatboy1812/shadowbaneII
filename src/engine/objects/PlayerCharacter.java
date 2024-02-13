@@ -176,6 +176,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public boolean isBoxed = false;
 
+    public float ZergMultiplier = 1.0f;
     /**
      * No Id Constructor
      */
