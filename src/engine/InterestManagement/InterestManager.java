@@ -538,15 +538,6 @@ public enum InterestManager implements Runnable {
             player.getCharItemManager().addGoldToInventory(50000, true);
         }
         player.isBoxed = false;
-        for (String name : player.effects.keySet()) {
-            Effect eff = player.effects.get(name);
-            if (eff == null) {
-                return;
-            }
-            //remove deathshroud here!
-            if (eff.getEffectToken() == 1672601862)
-                player.effects.remove(name);
-        }
         for(PlayerCharacter pc : SessionManager.getAllActivePlayers()){
             if(pc.isActive() == false)
                 continue;
