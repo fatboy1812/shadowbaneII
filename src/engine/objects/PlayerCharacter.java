@@ -4815,21 +4815,7 @@ public class PlayerCharacter extends AbstractCharacter {
                 this.safeZone = this.isInSafeZone();
 
                 if(this.isBoxed && this.containsEffect(1672601862) == false) {
-                    this.isBoxed = false;
-                    for (PlayerCharacter pc : SessionManager.getAllActivePlayers()) {
-
-                        if (pc.isActive() == false)
-                            continue;
-
-                        if (pc.isEnteredWorld() == false)
-                            continue;
-
-                        if (this.getClientConnection().machineID.equals(pc.getClientConnection().machineID)) {
-                            this.isBoxed = true;
-                            PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
-                            return;
-                        }
-                    }
+                    PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
                 }
                 
             } catch (Exception e) {
