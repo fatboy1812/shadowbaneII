@@ -4576,9 +4576,13 @@ public class PlayerCharacter extends AbstractCharacter {
             this.absGender = SexType.FEMALE;
 
         for(CharacterRune rune : this.runes){
-            DisciplineType disc = DisciplineType.valueOf(RuneBase.getRuneBase(rune.getRuneBaseID()).getName().replace("-", "").replace(" ", ""));
-            if(disc != null){
-                this.absDisciplines.add(disc);
+            try {
+                DisciplineType disc = DisciplineType.valueOf(RuneBase.getRuneBase(rune.getRuneBaseID()).getName().replace("-", "").replace(" ", ""));
+                if (disc != null) {
+                    this.absDisciplines.add(disc);
+                }
+            } catch(Exception e){
+
             }
         }
     }
