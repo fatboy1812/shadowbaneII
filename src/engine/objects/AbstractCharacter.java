@@ -35,6 +35,7 @@ import org.pmw.tinylog.Logger;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -124,10 +125,12 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
 
     public ArrayList<CharacterRune> runes;
 
-    public Enum.MonsterType absRace = null;
-    public ClassType absClass = null;
 
+    public Enum.MonsterType absRace;
+    public ClassType absBaseClass = null;
+    public ClassType absPromotionClass = null;
     public Enum.SexType absGender = null;
+    public EnumSet<DisciplineType> absDisciplines;
 
     public AbstractCharacter() {
         super();
