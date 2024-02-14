@@ -4829,6 +4829,7 @@ public class PlayerCharacter extends AbstractCharacter {
                             if (pc.isBoxed == true)
                                 continue;
                             this.isBoxed = true;
+                            break;
                         }
                     }
                 }
