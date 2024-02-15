@@ -126,7 +126,7 @@ public class ActivateNPCMsgHandler extends AbstractClientMsgHandler {
                 return false;
 
             // Check if contract can be slotted in this building
-
+            Logger.error("inserting contract: " + contract.getContractID());
             if (contract.canSlotinBuilding(building) == false) {
                 boolean override = false;
                 if (building.getBlueprint().getBuildingGroup().equals(Enum.BuildingGroup.TOL)) {
