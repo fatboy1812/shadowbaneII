@@ -112,13 +112,11 @@ public enum LootManager {
                 case "LOOT":
                     if (ThreadLocalRandom.current().nextInt(1, 100 + 1) < (bse.dropChance * dropRate))
                         GenerateLootDrop(mob, bse.genTable);  //generate normal loot drop
-                    if (mob.level >= 30) {
                         if(ThreadLocalRandom.current().nextInt(1, 20000) < mob.level) {
                             if (_genTables.containsKey(bse.genTable + 1) && ThreadLocalRandom.current().nextInt(1, 100 + 1) < (bse.dropChance * dropRate)) {
                                 GenerateLootDrop(mob, bse.genTable + 1);  //generate loot drop from hotzone table
                             }
                         }
-                    }
                     break;
                 case "ITEM":
                     GenerateInventoryDrop(mob, bse);
