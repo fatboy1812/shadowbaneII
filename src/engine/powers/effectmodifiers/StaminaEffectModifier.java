@@ -153,8 +153,8 @@ public class StaminaEffectModifier extends AbstractEffectModifier {
                             skipImmune = true;
                     }
                 }
-                if(awo.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)){
-                    modAmount *= ((PlayerCharacter)ac).ZergMultiplier;
+                if(source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)){
+                    modAmount *= ((PlayerCharacter)source).ZergMultiplier;
                 }
                 PlayerBonuses bonus = ac.getBonuses();
                 if (!skipImmune && bonus.getFloat(ModType.BlackMantle, SourceType.Heal) >= trains) {
