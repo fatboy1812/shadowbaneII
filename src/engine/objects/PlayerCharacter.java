@@ -4814,8 +4814,11 @@ public class PlayerCharacter extends AbstractCharacter {
 
                 this.safeZone = this.isInSafeZone();
 
-                if(this.isBoxed && this.containsEffect(1672601862) == false) {
+                if(this.isBoxed && this.containsEffect(1672601862) == false) {//Deathshroud
                     PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
+                }
+                if(this.isBoxed && this.containsEffect(429611355) == false) {//pathfinding
+                    PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 429611355, 40, false);
                 }
                 
             } catch (Exception e) {
