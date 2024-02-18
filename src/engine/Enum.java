@@ -2327,7 +2327,7 @@ public class Enum {
         WAREHOUSE
     }
 
-    public enum ItemSlotType implements EnumBitSetHelper<ItemSlotType> {
+    public enum ItemEquipSlotType {
         RHELD,
         LHELD,
         HELM,
