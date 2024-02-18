@@ -658,6 +658,8 @@ public class WorldServer {
 			resourceMerchant.setLoc(resourceMerchant.bindLoc);
 			resourceMerchant.contract.getSellInventory().clear();
 			for(int resourceID : Warehouse.getMaxResources().keySet()){
+				if(resourceID == 7 || resourceID == 1580021)
+					continue;
 				MobEquipment me = new MobEquipment(ItemBase.getItemBase(resourceID), 0, 0);
 				resourceMerchant.contract.getSellInventory().add(me);
 			}
