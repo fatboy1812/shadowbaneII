@@ -30,7 +30,7 @@ public class ItemTemplate {
         obj_name = (String) jsonObject.get("obj_name");
         JSONArray scaleData = (JSONArray) jsonObject.get("obj_scale");
 
-        Float tempValue = (Float) scaleData.get(0);
+        float tempValue = (Float) scaleData.get(0);
 
         //       obj_scale = new Vector3fImmutable((Float) scaleData.get(0), (Float) scaleData.get(0),
         //              (Float) scaleData.get(2));
