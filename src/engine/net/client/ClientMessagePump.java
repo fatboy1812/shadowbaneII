@@ -1404,6 +1404,8 @@ public class ClientMessagePump implements NetMsgHandler {
                                 return;
 
                             int cost = me.getMagicValue();
+                            if(me.getItemBase().isStatRune())
+                                cost = 10000000;
 
                             float bargain = sourcePlayer.getBargain();
 
@@ -1414,7 +1416,6 @@ public class ClientMessagePump implements NetMsgHandler {
 
 
                             cost *= profit;
-
 
                             if (gold.getNumOfItems() - cost < 0) {
                                 //dont' have enough goldItem exit!
