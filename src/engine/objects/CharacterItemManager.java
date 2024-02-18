@@ -1218,10 +1218,9 @@ public class CharacterItemManager {
             if (this.doesCharOwnThisItem(i.getObjectUUID()) == false)
                 return false;
             if (this.inventory.contains(i)) {
-                if(this.getOwner().getName().equals("Resource Merchant") == false){
                     this.inventory.remove(i);
                     this.itemIDtoType.remove(i.getObjectUUID());
-                }
+                updateInventory(i, false);
                 return true;
             }
         }
