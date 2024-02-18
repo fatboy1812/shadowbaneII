@@ -663,7 +663,7 @@ public class WorldServer {
 					if(resourceID == 7 || resourceID == 1580021)
 						continue;
 					MobLoot resource = new MobLoot(resourceMerchant,ItemBase.getItemBase(resourceID), 1, true);
-					resource.magicValue = Warehouse.getCostForResource(resourceID);
+					resource.setValue(Warehouse.getCostForResource(resourceID));
 					resourceMerchant.getCharItemManager().addItemToInventory(resource);
 				}
 			}
