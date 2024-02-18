@@ -14,6 +14,7 @@ import engine.Enum;
 import engine.Enum.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.gameManager.ConfigManager;
 import engine.gameManager.GuildManager;
 import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
@@ -84,9 +85,9 @@ public class InviteToGuildHandler extends AbstractClientMsgHandler {
             return true;
         }
 
-        Enum.GuildType guildType = Enum.GuildType.values()[sourcePlayer.getGuild().getCharter()];
+        Enum.GuildCharterType guildCharterType = Enum.GuildCharterType.values()[sourcePlayer.getGuild().getCharter()];
 
-        if (guildType == null) {
+        if (guildCharterType == null) {
             ErrorPopupMsg.sendErrorPopup(sourcePlayer, GuildManager.NO_CHARTER_FOUND);
             return true;
         }
@@ -124,7 +125,12 @@ public class InviteToGuildHandler extends AbstractClientMsgHandler {
             ErrorPopupMsg.sendErrorPopup(sourcePlayer, 135);// you do not meet the level required for this SWORN guild
             return true;
         }
-
+        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
+            if (GuildManager.meetsLoreRequirements(sourcePlayer.guild, targetPlayer) == false) {
+                ChatManager.chatGuildError(sourcePlayer,targetPlayer.getFirstName() + " does not meet charter requirements!");
+                return true;
+            }
+        }
         targetPlayer.setLastGuildToInvite(sourcePlayer.getGuild().getObjectUUID());
 
         // setup guild invite message to send to targetPlayer

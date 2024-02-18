@@ -86,6 +86,7 @@ public class dbItemBaseHandler extends dbHandlerBase {
             while (rs.next()) {
                 recordsRead++;
                 itemBase = new ItemBase(rs);
+
                 ItemBase.addToCache(itemBase);
             }
 

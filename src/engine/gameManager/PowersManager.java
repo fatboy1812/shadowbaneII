@@ -170,6 +170,19 @@ public enum PowersManager {
     public static void usePower(final PerformActionMsg msg, ClientConnection origin,
                                 boolean sendCastToSelf) {
 
+        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
+            PowersBase pb = PowersManager.powersBaseByToken.get(msg.getPowerUsedID());
+            PlayerCharacter caster = origin.getPlayerCharacter();
+            PlayerCharacter target = PlayerCharacter.getFromCache(msg.getTargetID());
+            if(pb != null && pb.isHarmful == false) {
+                if (caster.guild.equals(Guild.getErrantGuild()))
+                    return;
+
+                if (target != null && caster.guild.getGuildType().equals(target.guild.getGuildType()) == false)
+                    return;
+            }
+        }
+
         if (usePowerA(msg, origin, sendCastToSelf)) {
             // Cast failed for some reason, reset timer
 
@@ -1258,7 +1271,13 @@ public enum PowersManager {
 
             return;
         }
-
+        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
+            if (pc.guild.getGuildType().equals(target.guild.getGuildType()) == false) {
+                ChatManager.chatInfoError(pc,
+                        "Cannot summon player outside your charter.");
+                return;
+            }
+        }
         PerformActionMsg pam = new PerformActionMsg(msg.getPowerToken(), msg
                 .getTrains(), msg.getSourceType(), msg.getSourceID(), target
                 .getObjectType().ordinal(), target.getObjectUUID(), 0f, 0f, 0f, 1, 0);
