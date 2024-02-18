@@ -2328,6 +2328,7 @@ public class Enum {
     }
 
     public enum ItemEquipSlotType {
+        NONE,
         RHELD,
         LHELD,
         HELM,
