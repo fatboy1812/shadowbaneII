@@ -107,7 +107,8 @@ public class ItemTemplate {
 
         Object skills_used = jsonObject.get("item_skill_used");
 
-        if (skills_used != null)
-            item_skill_used.add(Enum.CharacterSkills.Axe);
+        if (skills_used instanceof JSONArray)
+            for (Object o : (JSONArray) skills_used)
+                item_skill_used.add(Enum.CharacterSkills.valueOf((String) o));
     }
 }
