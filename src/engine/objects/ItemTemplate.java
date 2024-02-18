@@ -39,7 +39,7 @@ public class ItemTemplate {
         JSONObject resist_json = (JSONObject) jsonObject.get("combat_attack_resist");
 
         for (Object key : resist_json.keySet()) {
-            Float resist = (Float) resist_json.get((String) key);
+            Float resist = (Float) resist_json.get(key);
             combat_attack_resist.put((String) key, resist);
         }
 
