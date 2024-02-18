@@ -342,6 +342,9 @@ public class WorldServer {
 		Logger.info("Loading ItemBases");
 		ItemBase.loadAllItemBases();
 
+		Logger.info("Loading Item Templates");
+		DbManager.ItemQueries.LOAD_ITEM_TEMPLATES();
+
 		Logger.info("Loading PromotionClasses");
 		DbManager.PromotionQueries.GET_ALL_PROMOTIONS();
 
