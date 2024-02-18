@@ -632,7 +632,7 @@ public class WorldServer {
 		}
 		//add extra vendors for lakebane
 		try {
-			NPC runeMerchant = NPC.createNPC("Runey", 1200, new Vector3fImmutable(88862f, 33f, 44997f), Guild.getGuild(6), ZoneManager.getZoneByUUID(656), (short) 70, null);
+			NPC runeMerchant = NPC.createNPC("Runey", 1200, Vector3fImmutable.ZERO, Guild.getGuild(6), ZoneManager.getZoneByUUID(656), (short) 70, null);
 			runeMerchant.sellPercent = 0;
 			Building sdrHut = BuildingManager.getBuilding(27979);
 			runeMerchant.buildingUUID = sdrHut.getObjectUUID();
@@ -642,6 +642,22 @@ public class WorldServer {
 			for(MobEquipment item : runeMerchant.contract.getSellInventory()){
 				item.magicValue = 10000000;
 			}
+		}
+		catch(Exception e){
+			Logger.error("FAILED TO ADD RUNE MERCHANT");
+		}
+		try {
+			NPC resourceMerchant = NPC.createNPC("Resources", 960124, Vector3fImmutable.ZERO, Guild.getGuild(6), ZoneManager.getZoneByUUID(656), (short) 70, null);
+			resourceMerchant.sellPercent = 0;
+			Building sdrHut = BuildingManager.getBuilding(27984);
+			resourceMerchant.buildingUUID = sdrHut.getObjectUUID();
+			resourceMerchant.building = sdrHut;
+			NPCManager.slotCharacterInBuilding(resourceMerchant);
+			resourceMerchant.setLoc(resourceMerchant.bindLoc);
+			//for(MobEquipment item : resourceMerchant.contract.getSellInventory()){
+			//	item.magicValue = 10000000;
+			//}
+			//resourceMerchant.contract.getSellInventory()
 		}
 		catch(Exception e){
 			Logger.error("FAILED TO ADD RUNE MERCHANT");
