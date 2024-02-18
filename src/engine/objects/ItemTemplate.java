@@ -24,6 +24,8 @@ public class ItemTemplate {
     public String obj_name = "";
     public Vector3fImmutable obj_scale = new Vector3fImmutable();
     public int obj_render_object;
+    public float combat_health_current;
+    public float combat_health_full;
     public HashMap<String, Float> combat_attack_resist = new HashMap<>();
 
     public ItemTemplate(JSONObject jsonObject) {
@@ -41,6 +43,11 @@ public class ItemTemplate {
         // Reading an integer value
 
         obj_render_object = ((Long) jsonObject.get("obj_render_object")).intValue();
+
+        // Reading float values
+
+        combat_health_current = ((Double) jsonObject.get("combat_health_current")).floatValue();
+        combat_health_full = ((Double) jsonObject.get("combat_health_full")).floatValue();
 
         // Reading a hashmap of floats
 
