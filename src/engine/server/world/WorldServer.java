@@ -651,7 +651,7 @@ public class WorldServer {
 		try {
 			Building sdrHut = BuildingManager.getBuilding(27979);
 			if (sdrHut.getHirelings().size() < 1) {
-				NPC resourceMerchant = NPC.createNPC("Resource Merchant", 12287, Vector3fImmutable.ZERO, Guild.getGuild(6), ZoneManager.getZoneByUUID(656), (short) 70, null);
+				NPC resourceMerchant = NPC.createNPC("Resource Merchant", 900, Vector3fImmutable.ZERO, Guild.getGuild(6), ZoneManager.getZoneByUUID(656), (short) 70, null);
 				resourceMerchant.sellPercent = 0;
 				resourceMerchant.buildingUUID = sdrHut.getObjectUUID();
 				resourceMerchant.building = sdrHut;
