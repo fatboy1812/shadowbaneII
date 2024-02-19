@@ -177,10 +177,6 @@ public class dbItemHandler extends dbHandlerBase {
 
             while (rs.next()) {
                 int templateID = rs.getInt("id");
-
-                if (templateID == 175180)
-                    templateID = 175181;
-
                 JSONObject jsonObject = (JSONObject) jsonParser.parse(rs.getString("template"));
                 ItemTemplate itemTemplate = new ItemTemplate(jsonObject);
                 ItemTemplate.itemTemplates.put(templateID, itemTemplate);
