@@ -657,19 +657,19 @@ public class WorldServer {
 				resourceMerchant.building = sdrHut;
 				NPCManager.slotCharacterInBuilding(resourceMerchant);
 				resourceMerchant.setLoc(resourceMerchant.bindLoc);
-				resourceMerchant.contract.getSellInventory().clear();
-				for(int resourceID : Warehouse.getMaxResources().keySet()) {
-					if (resourceID == 7 || resourceID == 1580021)
-						continue;
+				//resourceMerchant.contract.getSellInventory().clear();
+				//for(int resourceID : Warehouse.getMaxResources().keySet()) {
+				//	if (resourceID == 7 || resourceID == 1580021)
+				//		continue;
 					//MobLoot resource = new MobLoot(resourceMerchant, ItemBase.getItemBase(resourceID), 1, true);
 					//resource.setValue(Warehouse.getCostForResource(resourceID));
 					//resourceMerchant.getCharItemManager().addItemToInventory(resource);
-					MobEquipment resource = new MobEquipment(ItemBase.getItemBase(resourceID),0,0);
-					resourceMerchant.contract.getSellInventory().add(resource);
-				}
-				for (MobEquipment item : resourceMerchant.contract.getSellInventory()) {
-					item.magicValue = Warehouse.getCostForResource(item.getItemBase().getUUID());
-				}
+				//	MobEquipment resource = new MobEquipment(ItemBase.getItemBase(resourceID),0,0);
+				//	resourceMerchant.contract.getSellInventory().add(resource);
+				//}
+				//for (MobEquipment item : resourceMerchant.contract.getSellInventory()) {
+				//	item.magicValue = Warehouse.getCostForResource(item.getItemBase().getUUID());
+				//}
 			}
 		}
 		catch(Exception e){
