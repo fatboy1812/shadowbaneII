@@ -533,6 +533,10 @@ public enum InterestManager implements Runnable {
 
         if(player.level < 10) {
             player.setLevel((short) 10);
+            MobLoot conc = new MobLoot(player,ItemBase.getItemBase(980066),false);
+            //player.getCharItemManager().addItemToInventory(conc);
+            player.getCharItemManager().addItemToInventory(conc.promoteToItem(player),1);
+            player.getCharItemManager().updateInventory();
         }
         player.isBoxed = false;
         for(PlayerCharacter pc : SessionManager.getAllActivePlayers()){
