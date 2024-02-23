@@ -679,6 +679,7 @@ public class WorldServer {
 				if(resourceMerchant != null){
 					for(int resourceID : Warehouse.getMaxResources().keySet()){
 						MobLoot resource = new MobLoot(resourceMerchant,ItemBase.getItemBase(resourceID),1,false);
+						resource.magicValue = Warehouse.getCostForResource(resourceID);
 						resourceMerchant.getInventory().add(resource);
 					}
 					resourceMerchant.sellPercent = 0.0f;
