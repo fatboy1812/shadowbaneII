@@ -682,6 +682,7 @@ public class WorldServer {
 						resourceMerchant.getInventory().add(resource);
 					}
 					resourceMerchant.sellPercent = 0.0f;
+					resourceMerchant.setName("Stocky the Resource Merchant");
 					resourceMerchant.updateDatabase();
 				}
 			}
