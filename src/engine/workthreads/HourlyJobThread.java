@@ -221,7 +221,9 @@ public class HourlyJobThread implements Runnable {
         for (Mine mine : Mine.getMines()) {
 
             try {
-                mine.depositMineResources();
+                if (mine.hasProduced == false) {
+                    mine.depositMineResources();
+                }
             } catch (Exception e) {
                 Logger.info(e.getMessage() + " for Mine " + mine.getObjectUUID());
             }
