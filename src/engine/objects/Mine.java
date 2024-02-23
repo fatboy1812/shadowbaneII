@@ -21,9 +21,7 @@ import java.net.UnknownHostException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static engine.gameManager.DbManager.MineQueries;
@@ -32,7 +30,6 @@ import static engine.math.FastMath.sqr;
 
 public class Mine extends AbstractGameObject {
 
-    public final HashSet<Integer> _playerMemory = new HashSet<>();
     public static ConcurrentHashMap<Mine, Integer> mineMap = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
     public static ConcurrentHashMap<Integer, Mine> towerMap = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
     private final String zoneName;
@@ -50,6 +47,13 @@ public class Mine extends AbstractGameObject {
     private int flags;
     private int buildingID;
     private MineProduction mineType;
+
+    public int capSize;
+
+    public final HashSet<Integer> _playerMemory = new HashSet<>();
+    public final HashMap<Integer,Long> _recentMemory = new HashMap<>();
+    HashMap<Guild,ArrayList<Integer>> dividedPlayers;
+    public Integer totalPlayers;
 
     /**
      * ResultSet Constructor
@@ -91,6 +95,19 @@ public class Mine extends AbstractGameObject {
         this.production = Resource.valueOf(rs.getString("mine_resource"));
         this.lastClaimer = null;
 
+        //int capRoll = ThreadLocalRandom.current().nextInt(0,100);
+        //if(capRoll >= 0 && capRoll <= 33){
+            this.capSize = 5;
+        //}
+        //if(capRoll >= 34 && capRoll <= 66){
+        //    this.capSize = 10;
+        //}
+        //if(capRoll >= 67 && capRoll <= 100){
+        //    this.capSize = 20;
+        //}
+        Building mineTower = BuildingManager.getBuilding(this.buildingID);
+        mineTower.setMaxHitPoints(5000 * this.capSize);
+        mineTower.setCurrentHitPoints((float)5000 * this.capSize);
     }
 
     public static void releaseMineClaims(PlayerCharacter playerCharacter) {
@@ -165,7 +182,7 @@ public class Mine extends AbstractGameObject {
         writer.putInt(mine.getObjectUUID());
         writer.putInt(mine.getObjectUUID()); //actually a hash of mine
         writer.putString(mine.mineType.name);
-        writer.putString(mine.zoneName);
+        writer.putString(mine.zoneName + " {" + mine.capSize + " Man}");
         writer.putInt(mine.production.hash);
         writer.putInt(mine.production.baseProduction);
         writer.putInt(mine.getModifiedProductionAmount()); //TODO calculate range penalty here
@@ -577,13 +594,12 @@ public class Mine extends AbstractGameObject {
     public void onEnter() {
 
         HashSet<AbstractWorldObject> currentPlayers;
-        HashSet<Integer> currentMemory;
         PlayerCharacter player;
 
         // Gather current list of players within the zone bounds
-
-        currentPlayers = WorldGrid.getObjectsInRangePartial(BuildingManager.getBuildingFromCache(this.buildingID).loc, Enum.CityBoundsType.ZONE.extents, MBServerStatics.MASK_PLAYER);
-        currentMemory = new HashSet<>();
+        Building tower = BuildingManager.getBuildingFromCache(this.buildingID);
+        currentPlayers = WorldGrid.getObjectsInRangePartial(tower.loc, Enum.CityBoundsType.GRID.extents, MBServerStatics.MASK_PLAYER);
+        boolean updated = false;
 
         for (AbstractWorldObject playerObject : currentPlayers) {
 
@@ -591,9 +607,10 @@ public class Mine extends AbstractGameObject {
                 continue;
 
             player = (PlayerCharacter) playerObject;
-            currentMemory.add(player.getObjectUUID());
 
             // Player is already in our memory
+            if (_recentMemory.containsKey(player.getObjectUUID()))
+                _recentMemory.remove(player.getObjectUUID());
 
             if (_playerMemory.contains(player.getObjectUUID()))
                 continue;
@@ -601,24 +618,60 @@ public class Mine extends AbstractGameObject {
             // Add player to our city's memory
 
             _playerMemory.add(player.getObjectUUID());
+            updated = true;
 
             // ***For debugging
             // Logger.info("PlayerMemory for ", this.getCityName() + ": " + _playerMemory.size());
         }
+        this.totalPlayers = this._playerMemory.size();
         try {
-            onExit(currentMemory);
+            if(onExit(currentPlayers)){
+                updated = true;
+            }
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
-        PowersManager.applyZergBuff(this);
+        this.dividedPlayers = new HashMap<>();
+        for(Integer playerID : this._playerMemory){
+            player = PlayerCharacter.getFromCache(playerID);
+            Guild nation = player.getGuild().getNation(); Guild entry;
+            if(this.dividedPlayers.containsKey(nation)){
+                this.dividedPlayers.get(nation).add(playerID);
+            }else{
+                ArrayList<Integer> newEntry = new ArrayList<>();
+                newEntry.add(playerID);
+                this.dividedPlayers.put(nation,newEntry);
+            }
+        }
+        if(updated == true){
+            for(Integer playerID : this._playerMemory){
+                player = PlayerCharacter.getFromCache(playerID);
+                if(this.dividedPlayers.containsKey(player.getGuild().getNation())){
+                    int count = this.dividedPlayers.get(player.getGuild().getNation()).size();
+                    switch(this.capSize){
+                        case 5:
+                            player.ZergMultiplier = ZergManager.getMultiplier5Man(count);
+                            break;
+                        case 10:
+                            player.ZergMultiplier = ZergManager.getMultiplier10Man(count);
+                            break;
+                        case 20:
+                            player.ZergMultiplier = ZergManager.getMultiplier20Man(count);
+                            break;
+                    }
+                } else{
+                    player.ZergMultiplier = 1.0f; //something went wrong reset to default until next cycle
+                }
+            }
+        }
     }
-    private void onExit(HashSet<Integer> currentMemory) {
+
+    private Boolean onExit(HashSet<AbstractWorldObject> currentPlayers) {
 
         PlayerCharacter player;
         int playerUUID = 0;
         HashSet<Integer> toRemove = new HashSet<>();
         Iterator<Integer> iter = _playerMemory.iterator();
-        HashSet<AbstractWorldObject> inRange = WorldGrid.getObjectsInRangePartial(BuildingManager.getBuildingFromCache(this.buildingID).loc,Enum.CityBoundsType.ZONE.extents * 0.5f,MBServerStatics.MASK_PLAYER);
         while (iter.hasNext()) {
 
             playerUUID = iter.next();
@@ -626,15 +679,33 @@ public class Mine extends AbstractGameObject {
 
             player = PlayerCharacter.getFromCache(playerUUID);
 
-            if (inRange.contains(player))
+            if (currentPlayers.contains(player))
                 continue;
 
             toRemove.add(playerUUID);
+            if(_recentMemory.containsKey(playerUUID) == false) {
+                _recentMemory.put(playerUUID, System.currentTimeMillis());
+            }
+            player.ZergMultiplier = 1.0f; // reset damage modifier to 1.0
         }
 
         // Remove players from mine memory
 
-        _playerMemory.removeAll(toRemove);
-        PowersManager.removeZergBuff(toRemove);
+        //_playerMemory.removeAll(toRemove);
+        HashSet<Integer> purge = new HashSet<>();
+        for(Integer id : _recentMemory.keySet()){
+            if(System.currentTimeMillis() > _recentMemory.get(playerUUID) + 60000){
+                purge.add(id);
+            }
+        }
+        for(Integer id : purge){
+            _recentMemory.remove(id);
+        }
+        if(toRemove.isEmpty()){
+            return false;
+        }else{
+            return true;
+        }
     }
+
 }

@@ -1244,13 +1244,33 @@ public class CharacterItemManager {
 
                 return false;
             }
+        if (i.getItemBase().getType().equals(ItemType.RESOURCE) && this.getOwner().getObjectType().equals(GameObjectType.PlayerCharacter)) {
+            boolean added = false;
+            for(Item item : this.getInventory()){
+                if(item.getItemBaseID() == i.getItemBaseID()){
+                    if(item.getNumOfItems() + i.getNumOfItems() <= Warehouse.getMaxResources().get(item.getItemBaseID())) {
+                        item.setNumOfItems(item.getNumOfItems() + i.getNumOfItems());
+                        updateInventory();
+                        added = true;
+                    }
+                }
+            }
+            if(!added){
+                this.inventory.add(i);
+                this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
 
-        this.inventory.add(i);
-        this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
+                ItemBase ib = i.getItemBase();
+                if (ib != null)
+                    this.inventoryWeight += ib.getWeight();
+            }
+        }else {
+            this.inventory.add(i);
+            this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
 
-        ItemBase ib = i.getItemBase();
-        if (ib != null)
-            this.inventoryWeight += ib.getWeight();
+            ItemBase ib = i.getItemBase();
+            if (ib != null)
+                this.inventoryWeight += ib.getWeight();
+        }
         return true;
     }
 
@@ -2095,7 +2115,7 @@ public class CharacterItemManager {
         if (this.absCharacter.getObjectType() == GameObjectType.PlayerCharacter) {
             PlayerCharacter pc = (PlayerCharacter) this.absCharacter;
             int newWeight = this.getCarriedWeight() + weight;
-            return newWeight <= pc.getInventoryCapacity();
+            return newWeight <= (int) pc.statStrBase * 3;
         } else if (this.absCharacter.getObjectType() == GameObjectType.NPC) {
             int newWeight = this.getCarriedWeight() + weight;
             return newWeight <= 1900 + (this.absCharacter.getLevel() * 3);
@@ -2128,7 +2148,7 @@ public class CharacterItemManager {
         tradeWeight = tradeWeight + tradeCharacter.getCharItemManager().getTradingWeight();
         tradeWeight = tradeWeight - this.getTradingWeight();
 
-        return tradeWeight <= playerCharacter.getInventoryCapacity();
+        return tradeWeight <= (int) playerCharacter.statStrBase * 3;
     }
 
     public boolean hasRoomBank(short weight) {
@@ -2432,9 +2452,9 @@ public class CharacterItemManager {
         if (item == null || amount < 1 || amount > 5)
             return;
 
-        //dont damage items when dieing in safezone
-        if(ZoneManager.findSmallestZone(this.absCharacter.getLoc()).getSafeZone() == 0)
+        if(ZoneManager.findSmallestZone(this.getOwner().loc).getSafeZone() == 1){
             return;
+        }
 
         //verify the item is equipped by this player
         int slot = item.getEquipSlot();

@@ -176,6 +176,10 @@ public class HealthEffectModifier extends AbstractEffectModifier {
             if (!ac.isAlive())
                 return;
 
+            if(source.getObjectType().equals(GameObjectType.PlayerCharacter)){
+                modAmount *= ((PlayerCharacter)source).ZergMultiplier;
+            }
+
             int powerID = 0, effectID = 0;
             String powerName = "";
             if (effect.getPower() != null) {

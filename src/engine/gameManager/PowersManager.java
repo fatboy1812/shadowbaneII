@@ -300,15 +300,15 @@ public enum PowersManager {
         int time = pb.getRecycleTime(trains);
 
         // verify player is in correct mode (combat/nonCombat)
-        if (playerCharacter.isCombat()) {
-            if (!pb.allowedInCombat())
+        //if (playerCharacter.isCombat()) {
+        //    if (!pb.allowedInCombat())
                 // ChatManager.chatPowerError(pc,
                 // "This power is not allowed in combat mode.");
-                return true;
-        } else if (!pb.allowedOutOfCombat())
+       //        return true;
+        //} else if (!pb.allowedOutOfCombat())
             // ChatManager.chatPowerError(pc,
             // "You must be in combat mode to use this power.");
-            return true;
+        //    return true;
 
         // verify player is not stunned or prohibited from casting
         PlayerBonuses bonus = playerCharacter.getBonuses();
@@ -842,8 +842,6 @@ public enum PowersManager {
             return;
         }
 
-        playerCharacter.setHateValue(pb.getHateValue(trains));
-
         //Send Cast Message.
 //		PerformActionMsg castMsg = new PerformActionMsg(msg);
 //		castMsg.setNumTrains(9999);
@@ -894,8 +892,6 @@ public enum PowersManager {
             //Power is aiding a target, handle aggro if combat target is a Mob.
             if (!pb.isHarmful() && target.getObjectType() == GameObjectType.PlayerCharacter) {
                 PlayerCharacter pcTarget = (PlayerCharacter) target;
-                if (!pb.isHarmful())
-                    Mob.HandleAssistedAggro(playerCharacter, pcTarget);
             }
 
             // update target of used power timer
@@ -1467,6 +1463,27 @@ public enum PowersManager {
         // create list of characters
         HashSet<AbstractCharacter> trackChars = RangeBasedAwo.getTrackList(
                 allTargets, playerCharacter, maxTargets);
+
+        trackChars = new HashSet<>();
+        HashSet<AbstractWorldObject> allInRange = WorldGrid.getObjectsInRangePartial(playerCharacter.loc,MBServerStatics.CHARACTER_LOAD_RANGE,MBServerStatics.MASK_PLAYER);
+        ArrayList<Guild> nationsInRange = new ArrayList<>();
+        //first round to add players in range
+        for(AbstractWorldObject trackChar : allInRange){
+            if(allInRange.contains(trackChar)) {
+                trackChars.add((AbstractCharacter)trackChar);
+                Guild nation = ((AbstractCharacter)trackChar).guild.getNation();
+                if(nationsInRange.contains(nation) == false)
+                    nationsInRange.add(nation);
+            }
+        }
+        //second round add all others in window if they share a nation with a current
+        for(AbstractWorldObject trackChar : allInRange) {
+            Guild nation = ((AbstractCharacter) trackChar).guild.getNation();
+            if (allInRange.contains(trackChar) == true && nationsInRange.add(nation) == true && trackChars.contains(trackChar) == false)
+                trackChars.add((AbstractCharacter) trackChar);
+            else if(((AbstractCharacter) trackChar).guild.getNation().equals(playerCharacter.guild.getNation()))
+                trackChars.add((AbstractCharacter) trackChar);
+        }
 
         TrackWindowMsg trackWindowMsg = new TrackWindowMsg(msg);
 

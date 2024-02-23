@@ -19,16 +19,12 @@ import engine.job.JobScheduler;
 import engine.jobs.DeferredPowerJob;
 import engine.jobs.UpgradeNPCJob;
 import engine.math.Bounds;
-import engine.math.Quaternion;
-import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
-import engine.mobileAI.Threads.MobAIThread;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.PetMsg;
 import engine.net.client.msg.PlaceAssetMsg;
-import engine.powers.EffectsBase;
 import engine.powers.MobPowerEntry;
 import engine.server.MBServerStatics;
 import org.joda.time.DateTime;
@@ -36,64 +32,45 @@ import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-import static engine.math.FastMath.acos;
 import static engine.net.client.msg.ErrorPopupMsg.sendErrorPopup;
 
 public class Mob extends AbstractIntelligenceAgent {
 
-    private static final ReentrantReadWriteLock createLock = new ReentrantReadWriteLock();
-    private static final ConcurrentHashMap<Integer, Mob> mobMapByDBID = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
-    // Variables NOT to be stored in db
     private static int staticID = 0;
     //mob specific
-    public final ConcurrentHashMap<Integer, Boolean> playerAgroMap = new ConcurrentHashMap<>();
-    public final ConcurrentHashMap<Mob, Integer> siegeMinionMap = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
+    public final ConcurrentHashMap<Integer, Float> playerAgroMap = new ConcurrentHashMap<>(); //key = Player value = hate value
+
     public final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
     public long nextCastTime = 0;
     public long nextCallForHelp = 0;
     public ReentrantReadWriteLock minionLock = new ReentrantReadWriteLock();
     public boolean despawned = false;
     public Vector3fImmutable destination = Vector3fImmutable.ZERO;
-    public Vector3fImmutable localLoc = Vector3fImmutable.ZERO;
     public LinkedHashMap<Integer, Integer> mobPowers = new LinkedHashMap<>();
     public MobBase mobBase;
     public int spawnTime;
     public Zone parentZone;
-    public Building building;
     public boolean hasLoot = false;
-    public boolean isPlayerGuard = false;
-    public AbstractCharacter npcOwner;
     public long deathTime = 0;
     public int equipmentSetID = 0;
     public int runeSet = 0;
     public int bootySet = 0;
-    public EnumBitSet<MonsterType> notEnemy;
-    public EnumBitSet<Enum.MonsterType> enemy;
-    public MobBehaviourType BehaviourType;
-    public ArrayList<Vector3fImmutable> patrolPoints;
-    public int lastPatrolPointIndex = 0;
-    public long stopPatrolTime = 0;
-    public City guardedCity;
-    protected int dbID; //the database ID
-    protected int loadID;
-    protected float spawnRadius;
+
+    public int loadID;
+    public float spawnRadius;
     //used by static mobs
-    protected int parentZoneID;
-    protected float statLat;
-    protected float statLon;
-    protected float statAlt;
+    public int parentZoneUUID;
+    protected int dbID; //the database ID
+
     private int currentID;
-    private int ownerUID = 0; //only used by pets
-    private AbstractWorldObject fearedObject = null;
-    private int buildingID;
-    private boolean isSiege = false;
+
+    //TODO implement feared object system
+    public AbstractWorldObject fearedObject = null;
     private long lastAttackTime = 0;
     private int lastMobPowerToken = 0;
     private HashMap<Integer, MobEquipment> equip = null;
@@ -101,86 +78,17 @@ public class Mob extends AbstractIntelligenceAgent {
     private DateTime upgradeDateTime = null;
     private boolean lootSync = false;
 
-
-    /**
-     * No Id Constructor
-     */
-    public Mob(String firstName, String lastName, short statStrCurrent, short statDexCurrent, short statConCurrent, short statIntCurrent, short statSpiCurrent, short level, int exp, boolean sit, boolean walk, boolean combat, Vector3fImmutable bindLoc, Vector3fImmutable currentLoc, Vector3fImmutable faceDir, short healthCurrent, short manaCurrent, short stamCurrent, Guild guild, byte runningTrains, int npcType, boolean isMob, Zone parent, Building building, int contractID) {
-        super(firstName, lastName, statStrCurrent, statDexCurrent, statConCurrent, statIntCurrent, statSpiCurrent, level, exp, sit, walk, combat, bindLoc, currentLoc, faceDir, healthCurrent, manaCurrent, stamCurrent, guild, runningTrains);
-
+    // New Mobile constructor.  Fill in the blanks and then call
+    // PERSIST.
+    public Mob() {
+        super();
         this.dbID = MBServerStatics.NO_DB_ROW_ASSIGNED_YET;
-        this.loadID = npcType;
-        this.mobBase = MobBase.getMobBase(loadID);
         this.currentID = MBServerStatics.NO_DB_ROW_ASSIGNED_YET;
-        this.parentZone = parent;
-        this.parentZoneID = (parent != null) ? parent.getObjectUUID() : 0;
-        this.building = building;
-
-        if (building != null)
-            this.buildingID = building.getObjectUUID();
-        else
-            this.buildingID = 0;
-
-        if (contractID == 0)
-            this.contract = null;
-        else
-            this.contract = DbManager.ContractQueries.GET_CONTRACT(contractID);
-        if (building != null && building.getOwner() != null) {
-            this.lastName = "the " + contract.getName();
-        }
-        clearStatic();
+        this.bindLoc = Vector3fImmutable.ZERO;
+        this.gridObjectType = GridObjectType.DYNAMIC;
+        this.agentType = AIAgentType.MOBILE;
     }
 
-    /**
-     * Normal Constructor
-     */
-    public Mob(String firstName, String lastName, short statStrCurrent, short statDexCurrent, short statConCurrent, short statIntCurrent, short statSpiCurrent, short level, int exp, boolean sit, boolean walk, boolean combat, Vector3fImmutable bindLoc, Vector3fImmutable currentLoc, Vector3fImmutable faceDir, short healthCurrent, short manaCurrent, short stamCurrent, Guild guild, byte runningTrains, int npcType, boolean isMob, Zone parent, int newUUID, Building building, int contractID) {
-        super(firstName, lastName, statStrCurrent, statDexCurrent, statConCurrent, statIntCurrent, statSpiCurrent, level, exp, sit, walk, combat, bindLoc, currentLoc, faceDir, healthCurrent, manaCurrent, stamCurrent, guild, runningTrains, newUUID);
-        this.dbID = newUUID;
-        this.loadID = npcType;
-
-        if (contractID == 0)
-            this.contract = null;
-        else
-            this.contract = DbManager.ContractQueries.GET_CONTRACT(contractID);
-
-        this.mobBase = MobBase.getMobBase(loadID);
-        this.parentZone = parent;
-        this.parentZoneID = (parent != null) ? parent.getObjectUUID() : 0;
-        this.building = building;
-        initializeMob(false, false, false);
-        clearStatic();
-    }
-
-    /**
-     * Pet Constructor
-     */
-    public Mob(MobBase mobBase, Guild guild, Zone parent, short level, PlayerCharacter owner, int tableID) {
-        super(mobBase.getFirstName(), "", (short) 0, (short) 0, (short) 0, (short) 0, (short) 0, level, 0, false, true, false, owner.getLoc(), owner.getLoc(), owner.getFaceDir(), (short) mobBase.getHealthMax(), (short) 0, (short) 0, guild, (byte) 0, tableID);
-        this.dbID = tableID;
-        this.loadID = mobBase.getObjectUUID();
-        this.mobBase = mobBase;
-        this.parentZone = parent;
-        this.parentZoneID = (parent != null) ? parent.getObjectUUID() : 0;
-        this.ownerUID = owner.getObjectUUID();
-        this.BehaviourType = Enum.MobBehaviourType.Pet1;
-        initializeMob(true, false, false);
-        clearStatic();
-    }
-
-    //SIEGE CONSTRUCTOR
-    public Mob(MobBase mobBase, Guild guild, Zone parent, short level, Vector3fImmutable loc, int tableID, boolean isPlayerGuard) {
-        super(mobBase.getFirstName(), "", (short) 0, (short) 0, (short) 0, (short) 0, (short) 0, level, 0, false, true, false, loc, loc, Vector3fImmutable.ZERO, (short) mobBase.getHealthMax(), (short) 0, (short) 0, guild, (byte) 0, tableID);
-        this.dbID = tableID;
-        this.loadID = mobBase.getObjectUUID();
-        this.mobBase = mobBase;
-        this.parentZone = parent;
-        this.parentZoneID = (parent != null) ? parent.getObjectUUID() : 0;
-        this.ownerUID = 0;
-        this.equip = new HashMap<>();
-        initializeMob(false, true, isPlayerGuard);
-        clearStatic();
-    }
 
     /**
      * ResultSet Constructor
@@ -189,52 +97,33 @@ public class Mob extends AbstractIntelligenceAgent {
 
         super(rs);
 
+        float statLat;
+        float statAlt;
+        float statLon;
+
         try {
             this.dbID = rs.getInt(1);
-            //this.state = STATE.Idle;
             this.loadID = rs.getInt("mob_mobbaseID");
             this.gridObjectType = GridObjectType.DYNAMIC;
+
             this.spawnRadius = rs.getFloat("mob_spawnRadius");
             this.spawnTime = rs.getInt("mob_spawnTime");
-            this.parentZone = null;
-            this.statLat = rs.getFloat("mob_spawnX");
-            this.statAlt = rs.getFloat("mob_spawnY");
-            this.statLon = rs.getFloat("mob_spawnZ");
 
-            this.localLoc = new Vector3fImmutable(this.statLat, this.statAlt, this.statLon);
+            statLat = rs.getFloat("mob_spawnX");
+            statAlt = rs.getFloat("mob_spawnY");
+            statLon = rs.getFloat("mob_spawnZ");
+            this.bindLoc = new Vector3fImmutable(statLat, statAlt, statLon);
 
-            this.parentZoneID = rs.getInt("parent");
+            this.parentZoneUUID = rs.getInt("parent");
             this.level = (short) rs.getInt("mob_level");
-            int buildingID = rs.getInt("mob_buildingID");
 
-            try {
-                this.building = BuildingManager.getBuilding(buildingID);
-            } catch (Exception e) {
-                this.building = null;
-                Logger.error(e.getMessage());
-            }
+            this.buildingUUID = rs.getInt("mob_buildingID");
 
-            int contractID = rs.getInt("mob_contractID");
+            this.contractUUID = rs.getInt("mob_contractID");
 
-            if (contractID == 0)
-                this.contract = null;
-            else
-                this.contract = DbManager.ContractQueries.GET_CONTRACT(contractID);
+            this.guildUUID = rs.getInt("mob_guildUID");
 
-            if (this.contract != null && NPC.ISGuardCaptain(contract.getContractID())) {
-                this.spawnTime = 60 * 15;
-                this.isPlayerGuard = true;
-            }
-
-            int guildID = rs.getInt("mob_guildUID");
-
-            if (this.building != null)
-                this.guild = this.building.getGuild();
-            else
-                this.guild = Guild.getGuild(guildID);
-
-            if (this.guild == null)
-                this.guild = Guild.getErrantGuild();
+            this.equipmentSetID = rs.getInt("equipmentSet");
 
             java.util.Date sqlDateTime;
             sqlDateTime = rs.getTimestamp("upgradeDate");
@@ -249,14 +138,8 @@ public class Mob extends AbstractIntelligenceAgent {
             if (this.upgradeDateTime != null)
                 Mob.submitUpgradeJob(this);
 
-            this.mobBase = MobBase.getMobBase(loadID);
-
-            this.setObjectTypeMask(MBServerStatics.MASK_MOB | this.getTypeMasks());
-
             if (this.mobBase != null && this.spawnTime == 0)
                 this.spawnTime = this.mobBase.getSpawnTime();
-
-            this.bindLoc = new Vector3fImmutable(this.statLat, this.statAlt, this.statLon);
 
             this.runeSet = rs.getInt("runeSet");
             this.bootySet = rs.getInt("bootySet");
@@ -265,27 +148,14 @@ public class Mob extends AbstractIntelligenceAgent {
             this.enemy = EnumBitSet.asEnumBitSet(rs.getLong("enemy"), Enum.MonsterType.class);
             this.firstName = rs.getString("mob_name");
 
-            if (this.firstName.isEmpty())
-                this.firstName = this.mobBase.getFirstName();
-
-            if (this.contract != null) {
-                this.equipmentSetID = this.contract.getEquipmentSet();
-                this.lastName = this.getContract().getName();
-            } else
-                this.equipmentSetID = rs.getInt("equipmentSet");
-
-
             if (rs.getString("fsm").length() > 1)
-                this.BehaviourType = MobBehaviourType.valueOf(rs.getString("fsm"));
+                this.behaviourType = MobBehaviourType.valueOf(rs.getString("fsm"));
 
+            this.currentID = this.dbID;
+
+            this.agentType = AIAgentType.MOBILE;
         } catch (Exception e) {
             Logger.error(e + " " + this.dbID);
-        }
-
-        try {
-            initializeMob(false, false, this.isPlayerGuard);
-        } catch (Exception e) {
-            Logger.error("Mobile:" + this.dbID + ": " + e);
         }
 
     }
@@ -418,7 +288,7 @@ public class Mob extends AbstractIntelligenceAgent {
 
         writer.putInt(0); // NPC menu options
 
-        if (mob.contract != null && mob.npcOwner == null) {
+        if (mob.contract != null && mob.guardCaptain == null) {
             writer.put((byte) 1);
             writer.putLong(0);
             writer.putLong(0);
@@ -431,12 +301,12 @@ public class Mob extends AbstractIntelligenceAgent {
         } else
             writer.put((byte) 0);
 
-        if (mob.npcOwner != null) {
+        if (mob.guardCaptain != null) {
             writer.put((byte) 1);
             writer.putInt(GameObjectType.PlayerCharacter.ordinal());
             writer.putInt(131117009);
-            writer.putInt(mob.npcOwner.getObjectType().ordinal());
-            writer.putInt(mob.npcOwner.getObjectUUID());
+            writer.putInt(mob.guardCaptain.getObjectType().ordinal());
+            writer.putInt(mob.guardCaptain.getObjectUUID());
             writer.putInt(8);
         } else
             writer.put((byte) 0);
@@ -445,9 +315,14 @@ public class Mob extends AbstractIntelligenceAgent {
 
             writer.put((byte) 1);
 
-            if (mob.getOwner() != null) {
-                writer.putInt(mob.getOwner().getObjectType().ordinal());
-                writer.putInt(mob.getOwner().getObjectUUID());
+
+            if ((PlayerCharacter) mob.guardCaptain != null) {
+
+
+                writer.putInt(((PlayerCharacter) mob.guardCaptain).getObjectType().ordinal());
+
+
+                writer.putInt(((PlayerCharacter) mob.guardCaptain).getObjectUUID());
             } else {
                 writer.putInt(0); //ownerType
                 writer.putInt(0); //ownerID
@@ -465,7 +340,7 @@ public class Mob extends AbstractIntelligenceAgent {
         writer.putInt(0);
         writer.putInt(0);
 
-        if (!mob.isAlive() && !mob.isPet() && !mob.isNecroPet() && !mob.isSiege && !mob.isPlayerGuard) {
+        if (!mob.isAlive() && !mob.isPet() && !mob.isNecroPet() && !mob.behaviourType.equals(MobBehaviourType.SiegeEngine) && !mob.isPlayerGuard) {
             writer.putInt(0);
             writer.putInt(0);
         }
@@ -476,7 +351,7 @@ public class Mob extends AbstractIntelligenceAgent {
             writer.putInt(2);
             writer.putInt(0x00008A2E);
             writer.putInt(0x1AB84003);
-        } else if (mob.isSiege) {
+        } else if (mob.behaviourType.equals(MobBehaviourType.SiegeEngine)) {
             writer.putInt(1);
             writer.putInt(74620179);
         } else
@@ -526,31 +401,38 @@ public class Mob extends AbstractIntelligenceAgent {
         writer.putInt(mob.currentID);
     }
 
-    public static Mob createMob(int loadID, Vector3fImmutable spawn, Guild guild, boolean isMob, Zone parent, Building building, int contractID, String pirateName, int level) {
+    public static Mob createMob(int loadID, Vector3fImmutable spawn, Guild guild, Zone parent, Building building, Contract contract, String pirateName, int level) {
 
-        Mob mobWithoutID = new Mob(pirateName, "", (short) 0, (short) 0, (short) 0, (short) 0, (short) 0, (short) 1, 0, false, false, false, spawn, spawn, Vector3fImmutable.ZERO, (short) 1, (short) 1, (short) 1, guild, (byte) 0, loadID, isMob, parent, building, contractID);
+        Mob mobile = new Mob();
+        mobile.dbID = MBServerStatics.NO_DB_ROW_ASSIGNED_YET;
+        mobile.loadID = loadID;
+        mobile.level = (short) level;
 
-        if (mobWithoutID.mobBase == null)
-            return null;
+        if (guild == null || guild.isEmptyGuild())
+            mobile.guildUUID = 0;
+        else
+            mobile.guildUUID = guild.getObjectUUID();
 
-        mobWithoutID.level = (short) level;
+        mobile.parentZoneUUID = parent.getObjectUUID();
+        mobile.buildingUUID = building.getObjectUUID();
 
-        // Parent zone is required by dbhandler.  Can likely
-        // refactor that out and just use the id.
+        if (mobile.buildingUUID != 0)
+            mobile.bindLoc = Vector3fImmutable.ZERO;
+        else
+            mobile.bindLoc = spawn;
 
-        mobWithoutID.parentZone = parent;
-        mobWithoutID.parentZoneID = parent.getObjectUUID();
+        mobile.firstName = pirateName;
 
-        // NPC in a Building derives position from slot
-
-        if (mobWithoutID.building != null)
-            mobWithoutID.bindLoc = Vector3fImmutable.ZERO;
+        if (contract == null)
+            mobile.contractUUID = 0;
+        else
+            mobile.contractUUID = contract.getContractID();
 
         Mob mob;
 
+        mobile.agentType = AIAgentType.GUARD;
         try {
-            mob = DbManager.MobQueries.ADD_MOB(mobWithoutID);
-            mob.setObjectTypeMask(MBServerStatics.MASK_MOB | mob.getTypeMasks());
+            mob = DbManager.MobQueries.PERSIST(mobile);
 
         } catch (Exception e) {
             Logger.error("SQLException:" + e.getMessage());
@@ -560,38 +442,130 @@ public class Mob extends AbstractIntelligenceAgent {
         return mob;
     }
 
-    public static Mob createPet(int loadID, Guild guild, Zone parent, PlayerCharacter owner, short level) {
-        MobBase mobBase = MobBase.getMobBase(loadID);
-        Mob mob = null;
+    public static synchronized Mob createGuardMinion(Mob guardCaptain, short level, String minionName) {
 
-        if (mobBase == null || owner == null)
-            return null;
+        Mob minionMobile;
 
-        createLock.writeLock().lock();
-        level += 20;
+        minionMobile = new Mob();
+        minionMobile.currentID = (--Mob.staticID);
 
-        try {
-            mob = new Mob(mobBase, guild, parent, level, owner, 0);
-            if (mob.mobBase == null)
-                return null;
-            mob.runAfterLoad();
-            Vector3fImmutable loc = owner.getLoc();
-            DbManager.addToCache(mob);
-            mob.setPet(owner, true);
-            mob.setWalkMode(false);
+        minionMobile.level = level;
+        minionMobile.loadID = guardCaptain.loadID;
+        minionMobile.firstName = minionName;
+        minionMobile.equipmentSetID = guardCaptain.equipmentSetID;
+        minionMobile.buildingUUID = guardCaptain.building.getObjectUUID();
+        minionMobile.guildUUID = guardCaptain.guildUUID;
+        minionMobile.runeSet = guardCaptain.runeSet;
+        minionMobile.enemy = guardCaptain.enemy;
+        minionMobile.notEnemy = guardCaptain.notEnemy;
 
-        } catch (Exception e) {
-            Logger.error(e);
-        } finally {
-            createLock.writeLock().unlock();
+        minionMobile.deathTime = System.currentTimeMillis();
+        minionMobile.guardCaptain = guardCaptain;
+        minionMobile.spawnTime = (int) (-2.500 * guardCaptain.building.getRank() + 22.5) * 60;
+        minionMobile.behaviourType = Enum.MobBehaviourType.GuardMinion;
+        minionMobile.agentType = AIAgentType.GUARD;
+        minionMobile.isPlayerGuard = true;
+        minionMobile.guardedCity = guardCaptain.guardedCity;
+        minionMobile.patrolPoints = guardCaptain.building.patrolPoints;
+
+        minionMobile.parentZoneUUID = guardCaptain.parentZoneUUID;
+        minionMobile.bindLoc = Vector3fImmutable.ZERO;
+
+        //grab name from minionbase.
+
+        Enum.MinionType minionType = Enum.MinionType.ContractToMinionMap.get(guardCaptain.contract.getContractID());
+
+        if (minionType != null) {
+            String rank;
+
+            if (guardCaptain.getRank() < 3)
+                rank = MBServerStatics.JUNIOR;
+            else if (guardCaptain.getRank() < 6)
+                rank = "";
+            else if (guardCaptain.getRank() == 6)
+                rank = MBServerStatics.VETERAN;
+            else
+                rank = MBServerStatics.ELITE;
+
+            minionMobile.lastName = rank + " " + minionType.getRace() + " " + minionType.getName();
+
         }
-        parent.zoneMobSet.add(mob);
-        mob.level = level;
-        mob.healthMax = mob.getMobBase().getHealthMax() * (mob.level * 0.5f);
-        mob.health.set(mob.healthMax);
-        return mob;
+
+        // Configure and spawn minion
+
+        minionMobile.runAfterLoad();
+        DbManager.addToCache(minionMobile);
+
+        minionMobile.setLoc(minionMobile.bindLoc);
+        minionMobile.despawn();
+
+        int slot = guardCaptain.siegeMinionMap.size() + 1;
+        guardCaptain.siegeMinionMap.put(minionMobile, slot);
+
+        return minionMobile;
     }
 
+    public static synchronized Mob createSiegeMinion(NPC artyCaptain, int loadID) {
+
+        Mob siegeMinion;
+
+        siegeMinion = new Mob();
+        siegeMinion.currentID = (--Mob.staticID);
+
+        siegeMinion.level = 1;
+        siegeMinion.loadID = loadID;
+        siegeMinion.guildUUID = artyCaptain.guildUUID;
+        siegeMinion.equipmentSetID = 0;
+        siegeMinion.buildingUUID = artyCaptain.buildingUUID;
+        siegeMinion.guardCaptain = artyCaptain;
+        siegeMinion.parentZoneUUID = artyCaptain.parentZoneUUID;
+        siegeMinion.behaviourType = MobBehaviourType.SiegeEngine;
+        siegeMinion.agentType = AIAgentType.SIEGEENGINE;
+        siegeMinion.bindLoc = Vector3fImmutable.ZERO;
+        siegeMinion.spawnTime = (60 * 15);
+
+        siegeMinion.runAfterLoad();
+
+        DbManager.addToCache(siegeMinion);
+        siegeMinion.setLoc(siegeMinion.bindLoc);
+        siegeMinion.despawn();
+
+        int slot = artyCaptain.siegeMinionMap.size() + 1;
+        artyCaptain.siegeMinionMap.put(siegeMinion, slot);
+
+        return siegeMinion;
+    }
+
+    public static synchronized Mob createPetMinion(int loadID, Zone parent, PlayerCharacter petOwner, short level) {
+
+        if (petOwner == null)
+            return null;
+
+        Mob petMinion = new Mob();
+
+        petMinion.currentID = (--Mob.staticID);
+
+        petMinion.level = (short) (level + 20);
+        petMinion.loadID = loadID;
+        petMinion.bindLoc = petOwner.getLoc();
+        petMinion.loc = petOwner.getLoc();
+        petMinion.guardCaptain = petOwner;
+        petMinion.parentZoneUUID = parent.getObjectUUID();
+        petMinion.walkMode = false;
+        petMinion.healthMax = MobBase.getMobBase(loadID).getHealthMax() * (petMinion.level * 0.5f);
+        petMinion.health.set(petMinion.healthMax);
+        petMinion.behaviourType = MobBehaviourType.Pet1;
+        petMinion.agentType = AIAgentType.PET;
+        petMinion.firstName = "";
+        petMinion.lastName = "";
+
+        petMinion.despawned = false;
+        petMinion.runAfterLoad();
+        DbManager.addToCache(petMinion);
+        petMinion.setLoc(petMinion.bindLoc);
+
+        return petMinion;
+    }
     public static Mob getMob(int id) {
 
         if (id == 0)
@@ -609,40 +583,12 @@ public class Mob extends AbstractIntelligenceAgent {
         return (Mob) DbManager.getFromCache(GameObjectType.Mob, id);
     }
 
-    public static Mob getFromCacheDBID(int id) {
-        if (Mob.mobMapByDBID.containsKey(id))
-            return Mob.mobMapByDBID.get(id);
-        return null;
-    }
-
     private static float getModifiedAmount(CharacterSkill skill) {
 
         if (skill == null)
             return 0f;
 
         return skill.getModifiedAmount();
-    }
-
-    public static void HandleAssistedAggro(PlayerCharacter source, PlayerCharacter target) {
-
-        HashSet<AbstractWorldObject> mobsInRange = WorldGrid.getObjectsInRangePartial(source, MobAIThread.AI_DROP_AGGRO_RANGE, MBServerStatics.MASK_MOB);
-
-        for (AbstractWorldObject awo : mobsInRange) {
-            Mob mob = (Mob) awo;
-
-            //Mob is not attacking anyone, skip.
-            if (mob.getCombatTarget() == null)
-                continue;
-
-            //Mob not attacking target's target, let's not be failmu and skip this target.
-            if (mob.getCombatTarget() != target)
-                continue;
-
-            //target is mob's combat target, LETS GO.
-
-            if (source.getHateValue() > target.getHateValue())
-                mob.setCombatTarget(source);
-        }
     }
 
     public static void submitUpgradeJob(Mob mob) {
@@ -690,302 +636,6 @@ public class Mob extends AbstractIntelligenceAgent {
         mob.upgradeDateTime = upgradeDateTime;
     }
 
-    public static synchronized Mob createGuardMob(Mob guardCaptain, Guild guild, Zone parent, Vector3fImmutable loc, short level, String pirateName) {
-
-        MobBase minionMobBase;
-        Mob mob;
-        int maxSlots;
-
-        switch (guardCaptain.getRank()) {
-            case 3:
-                maxSlots = 2;
-                break;
-            case 4:
-            case 5:
-                maxSlots = 3;
-                break;
-            case 6:
-                maxSlots = 4;
-                break;
-            case 7:
-                maxSlots = 5;
-                break;
-            case 1:
-            case 2:
-            default:
-                maxSlots = 1;
-
-        }
-
-        if (guardCaptain.siegeMinionMap.size() == maxSlots)
-            return null;
-
-        minionMobBase = guardCaptain.mobBase;
-
-        if (minionMobBase == null)
-            return null;
-
-        mob = new Mob(minionMobBase, guild, parent, level, new Vector3fImmutable(1, 1, 1), 0, true);
-        mob.setLevel(level);
-        if (guardCaptain.equipmentSetID != 0)
-            mob.equipmentSetID = guardCaptain.equipmentSetID;
-
-        mob.runAfterLoad();
-        mob.despawned = true;
-        mob.despawn();
-
-        //grab equipment and name from minionbase.
-
-        if (guardCaptain.contract != null) {
-            Enum.MinionType minionType = Enum.MinionType.ContractToMinionMap.get(guardCaptain.contract.getContractID());
-            if (minionType != null) {
-                String rank;
-
-                if (guardCaptain.getRank() < 3)
-                    rank = MBServerStatics.JUNIOR;
-                else if (guardCaptain.getRank() < 6)
-                    rank = "";
-                else if (guardCaptain.getRank() == 6)
-                    rank = MBServerStatics.VETERAN;
-                else
-                    rank = MBServerStatics.ELITE;
-
-                mob.firstName = NPCManager.getPirateName(mob.getMobBaseID());
-                mob.lastName = rank + " " + minionType.getRace() + " " + minionType.getName();
-            }
-        }
-
-        mob.setObjectTypeMask(MBServerStatics.MASK_MOB | mob.getTypeMasks());
-
-        mob.isPlayerGuard = true;
-
-        DbManager.addToCache(mob);
-
-        RuneBase guardRune = RuneBase.getRuneBase(252621);
-
-        for (MobBaseEffects mbe : guardRune.getEffectsList()) {
-
-            EffectsBase eb = PowersManager.getEffectByToken(mbe.getToken());
-
-            if (eb == null) {
-                Logger.info("EffectsBase Null for Token " + mbe.getToken());
-                continue;
-            }
-
-            //check to upgrade effects if needed.
-            if (mob.effects.containsKey(Integer.toString(eb.getUUID()))) {
-                if (mbe.getReqLvl() > (int) mob.level) {
-                    continue;
-                }
-
-                Effect eff = mob.effects.get(Integer.toString(eb.getUUID()));
-
-                if (eff == null)
-                    continue;
-
-                //Current effect is a higher rank, dont apply.
-                if (eff.getTrains() > mbe.getRank())
-                    continue;
-
-                //new effect is of a higher rank. remove old effect and apply new one.
-                eff.cancelJob();
-                mob.addEffectNoTimer(Integer.toString(eb.getUUID()), eb, mbe.getRank(), true);
-            } else {
-
-                if (mbe.getReqLvl() > (int) mob.level)
-                    continue;
-
-                mob.addEffectNoTimer(Integer.toString(eb.getUUID()), eb, mbe.getRank(), true);
-            }
-        }
-
-        int slot = 0;
-        slot += guardCaptain.siegeMinionMap.size() + 1;
-
-        guardCaptain.siegeMinionMap.put(mob, slot);
-        mob.deathTime = System.currentTimeMillis();
-        mob.npcOwner = guardCaptain;
-        mob.spawnTime = (int) (-2.500 * guardCaptain.building.getRank() + 22.5) * 60;
-        mob.BehaviourType = Enum.MobBehaviourType.GuardMinion;
-        mob.guardedCity = guardCaptain.guardedCity;
-        mob.parentZone = parent;
-        parent.zoneMobSet.add(mob);
-        MovementManager.translocate(mob, guardCaptain.bindLoc, guardCaptain.region);
-        mob.bindLoc = guardCaptain.bindLoc;
-        return mob;
-    }
-
-    public static synchronized Mob createSiegeMob(NPC owner, int loadID, Guild guild, Zone parent, Vector3fImmutable loc, short level) {
-
-        MobBase minionMobBase;
-        Mob mob;
-
-        if (owner.getSiegeMinionMap().size() == 3)
-            return null;
-
-        minionMobBase = MobBase.getMobBase(loadID);
-
-        if (minionMobBase == null)
-            return null;
-
-        mob = new Mob(minionMobBase, guild, parent, level, new Vector3fImmutable(1, 1, 1), 0, false);
-        //mob.runAfterLoad();
-        mob.despawned = true;
-        DbManager.addToCache(mob);
-
-        mob.setObjectTypeMask(MBServerStatics.MASK_MOB | mob.getTypeMasks());
-
-        //mob.setMob();
-        mob.setSiege(true);
-
-        int slot = 0;
-
-        if (!owner.getSiegeMinionMap().containsValue(1))
-            slot = 1;
-        else if (!owner.getSiegeMinionMap().containsValue(2))
-            slot = 2;
-
-        owner.getSiegeMinionMap().put(mob, slot);
-
-        mob.setNpcOwner(owner);
-        mob.BehaviourType = MobBehaviourType.Pet1;
-        mob.BehaviourType.canRoam = false;
-        return mob;
-    }
-
-    private void clearStatic() {
-
-        if (this.parentZone != null)
-            this.parentZone.zoneMobSet.remove(this);
-
-        this.parentZone = null;
-        this.statLat = 0f;
-        this.statLon = 0f;
-        this.statAlt = 0f;
-    }
-
-    private void initializeMob(boolean isPet, boolean isSiege, boolean isGuard) {
-
-        int slot;
-        Vector3fImmutable slotLocation;
-        Quaternion slotRotation;
-
-        if (ConfigManager.serverType.equals(ServerType.LOGINSERVER))
-            return;
-
-        // Configure parent zone adding this NPC to the
-        // zone collection
-
-        this.parentZone = ZoneManager.getZoneByUUID(this.parentZoneID);
-        this.parentZone.zoneMobSet.remove(this);
-        this.parentZone.zoneMobSet.add(this);
-
-        // Setup location for this Mobile
-
-        this.bindLoc = new Vector3fImmutable(this.statLat, this.statAlt, this.statLon);
-        this.bindLoc = this.parentZone.getLoc().add(this.bindLoc);
-        this.loc = new Vector3fImmutable(bindLoc);
-        this.endLoc = new Vector3fImmutable(bindLoc);
-
-        // Handle Mobiles within buildings
-
-        if (this.building != null) {
-
-            if (this.contract == null) {
-
-                // Mobiles inside buildings are offset from it not the zone
-
-                this.bindLoc = new Vector3fImmutable(this.statLat, this.statAlt, this.statLon);
-                this.bindLoc = this.building.getLoc().add(this.bindLoc);
-
-            } else {
-
-                // Get next available slot for this Mobile and then
-                // add it to the building's hireling list
-
-                slot = BuildingManager.getAvailableSlot(building);
-
-                if (slot == -1)
-                    Logger.error("No available slot for Mobile: " + this.getObjectUUID());
-
-                building.getHirelings().put(this, slot);
-
-                // Override bind and location for this contracted Mobile
-                // derived from BuildingManager slot location data.
-
-                slotLocation = BuildingManager.getSlotLocation(building, slot).getLocation();
-
-                this.bindLoc = building.getLoc().add(slotLocation);
-
-            }
-
-            // Rotate slot position by the building rotation
-
-            this.bindLoc = Vector3fImmutable.rotateAroundPoint(building.getLoc(), this.bindLoc, building.getBounds().getQuaternion().angleY);
-
-            this.loc = new Vector3fImmutable(bindLoc);
-            this.endLoc = new Vector3fImmutable(bindLoc);
-
-            // Rotate mobile rotation by the building's rotation
-
-            slotRotation = new Quaternion().fromAngles(0, acos(this.getRot().y) * 2, 0);
-            slotRotation = slotRotation.mult(building.getBounds().getQuaternion());
-            this.setRot(new Vector3f(0, slotRotation.y, 0));
-
-            // Configure building region and floor/level for this Mobile
-
-            this.region = BuildingManager.GetRegion(this.building, bindLoc.x, bindLoc.y, bindLoc.z);
-        }
-
-        if (this.mobBase != null) {
-            this.gridObjectType = GridObjectType.DYNAMIC;
-            this.healthMax = this.mobBase.getHealthMax();
-            this.manaMax = 0;
-            this.staminaMax = 0;
-            this.setHealth(this.healthMax);
-            this.mana.set(this.manaMax);
-            this.stamina.set(this.staminaMax);
-
-            if (isPet)
-                this.setObjectTypeMask(MBServerStatics.MASK_PET | this.getTypeMasks());
-
-            if (this.contract == null)
-                this.level = (short) this.mobBase.getLevel();
-        }
-
-        //set bonuses
-        this.bonuses = new PlayerBonuses(this);
-
-        //TODO set these correctly later
-        this.rangeHandOne = 8;
-        this.rangeHandTwo = -1;
-        this.minDamageHandOne = 0;
-        this.maxDamageHandOne = 0;
-        this.minDamageHandTwo = 1;
-        this.maxDamageHandTwo = 4;
-        this.atrHandOne = 300;
-        this.defenseRating = (short) this.mobBase.getDefenseRating();
-        this.isActive = true;
-
-        this.charItemManager.load();
-
-        //load AI for general mobs.
-        if (this.contract != null && NPC.ISWallArcher(this.contract)) {
-            this.BehaviourType = MobBehaviourType.GuardWallArcher;
-            this.isPlayerGuard = true;
-            this.spawnTime = 450;
-        }
-        if (isPet || isSiege || (isGuard && this.contract == null))
-            this.currentID = (--Mob.staticID);
-        else
-            this.currentID = this.dbID;
-
-        //store mobs by Database ID
-
-        if (!isPet && !isSiege)
-            Mob.mobMapByDBID.put(this.dbID, this);
-
-    }
 
     /*
      * Getters
@@ -1008,29 +658,12 @@ public class Mob extends AbstractIntelligenceAgent {
         return currentID;
     }
 
-    public float getSpawnX() {
-        return this.statLat;
-    }
-
-    public float getSpawnY() {
-        return this.statAlt;
-    }
-
-    public float getSpawnZ() {
-        return this.statLon;
-    }
-
     public float getSpawnRadius() {
         return this.spawnRadius;
     }
 
     public void setSpawnTime(int value) {
         this.spawnTime = value;
-    }
-
-    //use getSpawnTime instead. This is just for init tables
-    public int getTrueSpawnTime() {
-        return this.spawnTime;
     }
 
     public String getSpawnTimeAsString() {
@@ -1062,14 +695,6 @@ public class Mob extends AbstractIntelligenceAgent {
         return this.parentZone;
     }
 
-    public int getParentZoneID() {
-
-        if (this.parentZone != null)
-            return this.parentZone.getObjectUUID();
-
-        return 0;
-    }
-
     @Override
     public int getGuildUUID() {
 
@@ -1080,35 +705,12 @@ public class Mob extends AbstractIntelligenceAgent {
     }
 
     @Override
-    public PlayerCharacter getOwner() {
-
-        if (!this.isPet())
-            return null;
-
-        if (this.ownerUID == 0)
-            return null;
-
-        return PlayerCharacter.getFromCache(this.ownerUID);
-    }
-
-    public void setOwner(PlayerCharacter value) {
-
-        if (value == null)
-            this.ownerUID = 0;
-        else
-            this.ownerUID = value.getObjectUUID();
-    }
-
-    public void setFearedObject(AbstractWorldObject awo) {
-        this.fearedObject = awo;
-    }
-
-    @Override
     public Vector3fImmutable getBindLoc() {
 
-        if (this.isPet() && !this.isSiege)
-            return this.getOwner() != null ? this.getOwner().getLoc() : this.getLoc();
-        return this.bindLoc;
+        if (this.isPet() && !this.behaviourType.equals(MobBehaviourType.SiegeEngine))
+            return (PlayerCharacter) this.guardCaptain != null ? ((PlayerCharacter) this.guardCaptain).getLoc() : this.getLoc();
+        else
+            return this.bindLoc;
     }
 
     public void calculateModifiedStats() {
@@ -1230,7 +832,8 @@ public class Mob extends AbstractIntelligenceAgent {
 
                 if (mobAttacker.isPet()) {
 
-                    PlayerCharacter owner = mobAttacker.getOwner();
+
+                    PlayerCharacter owner = (PlayerCharacter) mobAttacker.guardCaptain;
 
                     if (owner != null)
                         if (!this.isPet() && !this.isNecroPet() && !(this.agentType.equals(AIAgentType.PET)) && !this.isPlayerGuard) {
@@ -1282,57 +885,60 @@ public class Mob extends AbstractIntelligenceAgent {
 
         try {
             //resync corpses
-            //this.setLoc(this.getMovementLoc());
-            if (this.isSiege) {
+
+            if (this.behaviourType.equals(MobBehaviourType.SiegeEngine)) {
                 this.deathTime = System.currentTimeMillis();
-                //this.state = STATE.Dead;
+
                 try {
                     this.clearEffects();
                 } catch (Exception e) {
                     Logger.error(e.getMessage());
                 }
+
                 this.setCombatTarget(null);
                 this.hasLoot = false;
                 this.playerAgroMap.clear();
 
-                if (this.BehaviourType.ordinal() == Enum.MobBehaviourType.GuardMinion.ordinal())
-                    this.spawnTime = (int) (-2.500 * ((Mob) this.npcOwner).building.getRank() + 22.5) * 60;
+                if (this.behaviourType.ordinal() == Enum.MobBehaviourType.GuardMinion.ordinal())
+                    this.spawnTime = (int) (-2.500 * this.guardCaptain.building.getRank() + 22.5) * 60;
 
                 if (this.isPet()) {
 
-                    PlayerCharacter petOwner = this.getOwner();
+                    PlayerCharacter petOwner = (PlayerCharacter) this.guardCaptain;
 
                     if (petOwner != null) {
-                        this.setOwner(null);
+
+                        this.guardCaptain = null;
                         petOwner.setPet(null);
                         PetMsg petMsg = new PetMsg(5, null);
-                        dispatch = Dispatch.borrow(this.getOwner(), petMsg);
+
+
+                        dispatch = Dispatch.borrow((PlayerCharacter) this.guardCaptain, petMsg);
                         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.PRIMARY);
                     }
                 }
 
             } else if (this.isPet() || this.isNecroPet()) {
-                //this.state = STATE.Disabled;
 
                 this.setCombatTarget(null);
                 this.hasLoot = false;
-
-                //if (this.parentZone != null)
-                //this.parentZone.zoneMobSet.remove(this);
                 ZoneManager.getSeaFloor().zoneMobSet.remove(this);
+
                 try {
                     this.clearEffects();
                 } catch (Exception e) {
                     Logger.error(e.getMessage());
                 }
+
                 this.playerAgroMap.clear();
                 WorldGrid.RemoveWorldObject(this);
 
                 DbManager.removeFromCache(this);
-                PlayerCharacter petOwner = this.getOwner();
+                PlayerCharacter petOwner = (PlayerCharacter) this.guardCaptain;
 
                 if (petOwner != null) {
-                    this.setOwner(null);
+
+                    this.guardCaptain = null;
                     petOwner.setPet(null);
                     PetMsg petMsg = new PetMsg(5, null);
                     dispatch = Dispatch.borrow(petOwner, petMsg);
@@ -1341,6 +947,7 @@ public class Mob extends AbstractIntelligenceAgent {
             } else {
 
                 //cleanup effects
+
                 playerAgroMap.clear();
 
                 if (!this.isPlayerGuard && this.equip != null)
@@ -1385,14 +992,12 @@ public class Mob extends AbstractIntelligenceAgent {
         this.recalculateStats();
         this.setHealth(this.healthMax);
 
-        if (this.building == null && this.npcOwner != null && ((Mob) this.npcOwner).BehaviourType.ordinal() == MobBehaviourType.GuardCaptain.ordinal())
-            this.building = ((Mob) this.npcOwner).building;
+        if (this.building == null && this.guardCaptain != null && ((Mob) this.guardCaptain).behaviourType.equals(MobBehaviourType.GuardCaptain))
+            this.building = this.guardCaptain.building;
         else if (this.building != null)
             this.region = BuildingManager.GetRegion(this.building, bindLoc.x, bindLoc.y, bindLoc.z);
 
-        //MovementManager.translocate(this, this.bindLoc, this.region);
-
-        if (!this.isSiege && !this.isPlayerGuard && contract == null)
+        if (!this.behaviourType.equals(MobBehaviourType.SiegeEngine) && !this.isPlayerGuard && contract == null)
             loadInventory();
 
         this.updateLocation();
@@ -1439,7 +1044,6 @@ public class Mob extends AbstractIntelligenceAgent {
 
     @Override
     public void updateDatabase() {
-        //		DbManager.MobQueries.updateDatabase(this);
     }
 
     public void refresh() {
@@ -1925,19 +1529,140 @@ public class Mob extends AbstractIntelligenceAgent {
     @Override
     public void runAfterLoad() {
 
+        this.charItemManager = new CharacterItemManager(this);
+
+        if (ConfigManager.serverType.equals(ServerType.LOGINSERVER))
+            return;
+
+        this.mobBase = MobBase.getMobBase(loadID);
+
+        this.setObjectTypeMask(MBServerStatics.MASK_MOB | this.getTypeMasks());
+
+        this.building = BuildingManager.getBuilding(this.buildingUUID);
+
+        if (this.contractUUID == 0)
+            this.contract = null;
+        else
+            this.contract = DbManager.ContractQueries.GET_CONTRACT(this.contractUUID);
+
+        // Setup mobile AI and equipset for contract
+
+        if (this.contract != null) {
+
+            this.equipmentSetID = this.contract.getEquipmentSet();
+
+            // Load AI for guard captains
+
+            if (NPC.ISGuardCaptain(contract.getContractID()) || this.contract.getContractID() == 910) {  // Guard Dog
+                this.behaviourType = MobBehaviourType.GuardCaptain;
+                this.spawnTime = 60 * 15;
+                this.isPlayerGuard = true;
+                this.guardedCity = ZoneManager.getCityAtLocation(this.building.getLoc());
+            }
+
+            // Load AI for wall archers
+
+            if (NPC.ISWallArcher(this.contract)) {
+                this.gridObjectType = GridObjectType.DYNAMIC;
+                this.behaviourType = MobBehaviourType.GuardWallArcher;
+                this.isPlayerGuard = true;
+                this.spawnTime = 450;
+                this.guardedCity = ZoneManager.getCityAtLocation(this.building.getLoc());
+            }
+        }
+
+        // Default to the mobbase for AI if nothing is hte mob field to override.
+
+        if (this.behaviourType == null || this.behaviourType.equals(MobBehaviourType.None))
+            this.behaviourType = this.getMobBase().fsm;
+
+        if (this.behaviourType == null)
+            this.behaviourType = MobBehaviourType.None;
+
+        if (this.building != null)
+            this.guild = this.building.getGuild();
+        else
+            this.guild = Guild.getGuild(guildUUID);
+
+        if (this.guild == null)
+            this.guild = Guild.getErrantGuild();
+
+        if (this.firstName.isEmpty())
+            this.firstName = this.mobBase.getFirstName();
+
+        if (this.contract != null)
+            if (this.lastName.isEmpty())
+                this.lastName = this.getContract().getName();
+
+        this.healthMax = this.mobBase.getHealthMax();
+        this.manaMax = 0;
+        this.staminaMax = 0;
+        this.setHealth(this.healthMax);
+        this.mana.set(this.manaMax);
+        this.stamina.set(this.staminaMax);
+
+        // Don't override level for guard minions or pets
+
+        if (this.contract == null)
+            if (!this.agentType.equals(AIAgentType.GUARD) && !this.agentType.equals(AIAgentType.PET))
+                this.level = (short) this.mobBase.getLevel();
+
+        //set bonuses
+
+        this.bonuses = new PlayerBonuses(this);
+
+        //TODO set these correctly later
+        this.rangeHandOne = this.mobBase.getAttackRange();
+        this.rangeHandTwo = -1;
+        this.minDamageHandOne = (int)this.mobBase.getMinDmg();
+        this.maxDamageHandOne = (int)this.mobBase.getMaxDmg();
+        this.minDamageHandTwo = 0;
+        this.maxDamageHandTwo = 0;
+        this.atrHandOne = this.mobBase.getAtr();
+        this.defenseRating = (short) this.mobBase.getDefenseRating();
+        this.isActive = true;
+
+        // Configure parent zone adding this NPC to the
+        // zone collection
+
+        this.parentZone = ZoneManager.getZoneByUUID(this.parentZoneUUID);
+        this.parentZone.zoneMobSet.remove(this);
+        this.parentZone.zoneMobSet.add(this);
+
+        // Handle Mobiles within buildings
+
+        if (this.building == null) {
+
+            // Do not adjust a pet's bindloc.
+
+            if (!this.agentType.equals(AIAgentType.PET))
+                this.bindLoc = this.parentZone.getLoc().add(this.bindLoc);
+        } else {
+
+            // Mobiles inside buildings are offset from it not the zone
+            // with the exceptions being  mobiles
+            // with a contract.
+
+            if (this.contract != null || this.behaviourType.equals(MobBehaviourType.SiegeEngine))
+                NPCManager.slotCharacterInBuilding(this);
+            else
+                this.bindLoc = building.getLoc().add(bindLoc);
+        }
+
+        // Setup location for this Mobile
+
+        this.loc = new Vector3fImmutable(bindLoc);
+        this.endLoc = new Vector3fImmutable(bindLoc);
+
         // Initialize inventory
 
-        this.charItemManager = new CharacterItemManager(this);
+        this.charItemManager.load();
         this.loadInventory();
-        try {
-            if (this.equipmentSetID != 0)
-                this.equip = MobBase.loadEquipmentSet(this.equipmentSetID);
-            else
-                this.equip = new HashMap<>();
 
-        } catch (Exception e) {
-            Logger.error(e.getMessage());
-        }
+        if (this.equipmentSetID != 0)
+            this.equip = MobBase.loadEquipmentSet(this.equipmentSetID);
+        else
+            this.equip = new HashMap<>();
 
         // Powers from mobbase
 
@@ -1959,7 +1684,7 @@ public class Mob extends AbstractIntelligenceAgent {
         // Combine mobbase and mob aggro arrays into one bitvector
         //skip for pets
 
-        if (this.isPet() == false && (this.agentType.equals(AIAgentType.PET)) == false && this.isNecroPet() == false) {
+        if (this.isPet() == false && this.isNecroPet() == false) {
             if (this.getMobBase().notEnemy.size() > 0)
                 this.notEnemy.addAll(this.getMobBase().notEnemy);
 
@@ -1978,46 +1703,12 @@ public class Mob extends AbstractIntelligenceAgent {
             mobBounds.setBounds(this.getLoc());
             this.setBounds(mobBounds);
 
-            if (this.contract != null && this.contract.getContractID() == 910) {
-                this.isPlayerGuard = true;
-                this.BehaviourType = MobBehaviourType.GuardCaptain;
-                this.spawnTime = 900;
-                this.guardedCity = ZoneManager.getCityAtLocation(this.bindLoc);
-            }
             //assign 5 random patrol points for regular mobs
 
-            if (!(this.agentType.equals(AIAgentType.GUARD)) && !this.isPlayerGuard() && !this.isPet() && !this.isNecroPet() && !(this.agentType.equals(AIAgentType.PET)) && !(this.agentType.equals(AIAgentType.CHARMED))) {
-                this.patrolPoints = new ArrayList<>();
+            if (this.agentType.equals(AIAgentType.MOBILE)) {
 
-                for (int i = 0; i < 5; ++i) {
-                    float patrolRadius = this.getSpawnRadius();
-
-                    if (patrolRadius > 256)
-                        patrolRadius = 256;
-
-                    if (patrolRadius < 60)
-                        patrolRadius = 60;
-
-                    Vector3fImmutable newPatrolPoint = Vector3fImmutable.getRandomPointInCircle(this.getBindLoc(), patrolRadius);
-                    this.patrolPoints.add(newPatrolPoint);
-
-                    if (i == 1)
-                        MovementManager.translocate(this, newPatrolPoint, null);
-                }
+                NPCManager.AssignPatrolPoints(this);
             }
-
-            if (this.BehaviourType == null)
-                this.BehaviourType = this.getMobBase().fsm;
-
-            if (this.isPlayerGuard() && this.contract != null)
-                if (NPC.ISWallArcher(this.getContract())) {
-                    this.BehaviourType = MobBehaviourType.GuardWallArcher;
-                    this.spawnTime = 450;
-                } else {
-                    this.BehaviourType = MobBehaviourType.GuardCaptain;
-                    this.spawnTime = 900;
-                    this.guardedCity = ZoneManager.getCityAtLocation(this.bindLoc);
-                }
 
             this.deathTime = 0;
         } catch (Exception e) {
@@ -2035,23 +1726,19 @@ public class Mob extends AbstractIntelligenceAgent {
     }
 
     public int getBuildingID() {
-        return buildingID;
+        return buildingUUID;
     }
 
     public void setBuildingID(int buildingID) {
-        this.buildingID = buildingID;
+        this.buildingUUID = buildingID;
     }
 
     public boolean isSiege() {
-        return isSiege;
+        return this.behaviourType.equals(MobBehaviourType.SiegeEngine);
     }
 
-    public void setSiege(boolean isSiege) {
-        this.isSiege = isSiege;
-    }
-
-    public void setNpcOwner(AbstractCharacter npcOwner) {
-        this.npcOwner = npcOwner;
+    public void setGuardCaptain(AbstractCharacter guardCaptain) {
+        this.guardCaptain = guardCaptain;
     }
 
     public boolean isNecroPet() {
@@ -2073,9 +1760,6 @@ public class Mob extends AbstractIntelligenceAgent {
         if (player.getObjectUUID() == this.getCombatTarget().getObjectUUID())
             return;
 
-        if (this.getCombatTarget().getObjectType() == GameObjectType.PlayerCharacter)
-            if (ac.getHateValue() > ((PlayerCharacter) this.getCombatTarget()).getHateValue())
-                this.setCombatTarget(player);
     }
 
     public void setRank(int newRank) {
@@ -2139,13 +1823,6 @@ public class Mob extends AbstractIntelligenceAgent {
 
     public boolean isPlayerGuard() {
         return isPlayerGuard;
-    }
-
-    public void setPlayerGuard(boolean isPlayerGuard) {
-        this.isPlayerGuard = isPlayerGuard;
-    }
-
-    public void setPatrolPointIndex(int patrolPointIndex) {
     }
 
     public int getLastMobPowerToken() {
@@ -2223,44 +1900,6 @@ public class Mob extends AbstractIntelligenceAgent {
             Logger.error(e);
         } finally {
             lock.writeLock().unlock();
-        }
-    }
-
-    public void dismiss() {
-
-        if (this.isPet()) {
-
-            if ((this.agentType.equals(AIAgentType.PET))) { //delete summoned pet
-                this.despawn();
-                WorldGrid.RemoveWorldObject(this);
-                DbManager.removeFromCache(this);
-
-                if (this.getObjectType() == GameObjectType.Mob)
-                    if (this.getParentZone() != null)
-                        this.getParentZone().zoneMobSet.remove(this);
-
-            } else { //revert charmed pet
-                this.agentType = AIAgentType.MOBILE;
-                this.setCombatTarget(null);
-            }
-            //clear owner
-
-            PlayerCharacter owner = this.getOwner();
-
-            //close pet window
-
-            if (owner != null) {
-                Mob pet = owner.getPet();
-                PetMsg pm = new PetMsg(5, null);
-                Dispatch dispatch = Dispatch.borrow(owner, pm);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
-
-                if (pet != null && pet.getObjectUUID() == this.getObjectUUID())
-                    owner.setPet(null);
-
-                if (this.getObjectType().equals(GameObjectType.Mob))
-                    this.setOwner(null);
-            }
         }
     }
 

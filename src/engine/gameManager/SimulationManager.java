@@ -10,7 +10,6 @@ package engine.gameManager;
 
 import engine.Enum;
 import engine.Enum.GameObjectType;
-import engine.math.Vector3fImmutable;
 import engine.objects.*;
 import org.pmw.tinylog.Logger;
 
@@ -31,7 +30,6 @@ public enum SimulationManager {
     SERVERHEARTBEAT;
 
     private static final long CITY_PULSE = 2000;
-    private static final long MINE_PULSE = 2000;
     private static final long RUNEGATE_PULSE = 3000;
     private static final long UPDATE_PULSE = 1000;
     private static final long FlIGHT_PULSE = 100;
@@ -39,7 +37,7 @@ public enum SimulationManager {
     public static Duration executionMax = Duration.ofNanos(1);
     private static SimulationManager instance = null;
     private long _cityPulseTime = System.currentTimeMillis() + CITY_PULSE;
-    private long _minePulseTime = System.currentTimeMillis() + MINE_PULSE;
+    private long _minePulseTime = System.currentTimeMillis() + CITY_PULSE;
     private long _runegatePulseTime = System.currentTimeMillis()
             + RUNEGATE_PULSE;
     private long _updatePulseTime = System.currentTimeMillis() + UPDATE_PULSE;
@@ -132,18 +130,7 @@ public enum SimulationManager {
                 pulseMines();
         } catch (Exception e) {
             Logger.error(
-                    "Fatal error in City Pulse: DISABLED. Error Message : "
-                            + e.getMessage());
-            e.printStackTrace();
-
-        }
-        try {
-            if ((_minePulseTime != 0)
-                    && (System.currentTimeMillis() > _minePulseTime))
-                pulseMines();
-        } catch (Exception e) {
-            Logger.error(
-                    "Fatal error in City Pulse: DISABLED. Error Message : "
+                    "Fatal error in Mine Pulse: DISABLED. Error Message : "
                             + e.getMessage());
             e.printStackTrace();
 
@@ -175,8 +162,6 @@ public enum SimulationManager {
 
             if (player == null)
                 continue;
-
-
             player.update();
         }
 
@@ -226,31 +211,9 @@ public enum SimulationManager {
             city = (City) cityObject;
             city.onEnter();
         }
-
         _cityPulseTime = System.currentTimeMillis() + CITY_PULSE;
     }
-    private void pulseMines() {
 
-        Mine mine;
-
-        // *** Refactor: Need a list cached somewhere as it doesn't change very
-        // often at all.  Have a cityListIsDirty boolean that gets set if it
-        // needs an update.  Will speed up this method a great deal.
-
-        Collection<AbstractGameObject> mineList = DbManager.getList(Enum.GameObjectType.Mine);
-
-        if (mineList == null) {
-            Logger.info("City List null");
-            return;
-        }
-
-        for (AbstractGameObject mineObject : mineList) {
-            mine = (Mine) mineObject;
-            mine.onEnter();
-        }
-
-        _minePulseTime = System.currentTimeMillis() + MINE_PULSE;
-    }
     /*
      * Method runs proximity collision detection for all active portals on the
      * game's Runegates
@@ -263,5 +226,22 @@ public enum SimulationManager {
 
         _runegatePulseTime = System.currentTimeMillis() + RUNEGATE_PULSE;
 
+    }
+    private void pulseMines(){
+        Mine mine;
+        Collection<AbstractGameObject> mineList = DbManager.getList(Enum.GameObjectType.Mine);
+
+        if (mineList == null) {
+            Logger.info("Mine List null");
+            return;
+        }
+
+        for (AbstractGameObject mineObject : mineList) {
+            mine = (Mine) mineObject;
+            if(mine.isActive)
+                mine.onEnter();
+        }
+
+        _minePulseTime = System.currentTimeMillis() + CITY_PULSE;
     }
 }

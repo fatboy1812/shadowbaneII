@@ -8,16 +8,17 @@
 
 package engine.InterestManagement;
 
+import com.sun.corba.se.spi.orbutil.fsm.ActionBase;
+import com.sun.corba.se.spi.orbutil.fsm.FSM;
+import com.sun.corba.se.spi.orbutil.fsm.Input;
 import engine.Enum;
 import engine.Enum.DispatchChannel;
 import engine.Enum.GameObjectType;
-import engine.gameManager.ChatManager;
 import engine.gameManager.GroupManager;
 import engine.gameManager.PowersManager;
 import engine.gameManager.SessionManager;
 import engine.job.JobScheduler;
 import engine.jobs.RefreshGroupJob;
-import engine.math.Vector3fImmutable;
 import engine.net.AbstractNetMsg;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -27,12 +28,13 @@ import engine.net.client.msg.LoadStructureMsg;
 import engine.net.client.msg.MoveToPointMsg;
 import engine.net.client.msg.UnloadObjectsMsg;
 import engine.objects.*;
-import engine.powers.EffectsBase;
+import engine.powers.ActionsBase;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Map;
 
 import static engine.math.FastMath.sqr;
 
@@ -471,7 +473,7 @@ public enum InterestManager implements Runnable {
                     if (awonpc.despawned == true)
                         continue;
 
-                    awonpc.playerAgroMap.put(player.getObjectUUID(), false);
+                    awonpc.playerAgroMap.put(player.getObjectUUID(), 0f);
                     ((Mob) awonpc).setCombatTarget(null);
                     lcm = new LoadCharacterMsg(awonpc, PlayerCharacter.hideNonAscii());
 
@@ -484,7 +486,7 @@ public enum InterestManager implements Runnable {
                     if (!awonpc.isAlive())
                         continue;
 
-                    awonpc.playerAgroMap.put(player.getObjectUUID(), false);
+                    awonpc.playerAgroMap.put(player.getObjectUUID(), 0f);
 
                     if ((awonpc.agentType.equals(Enum.AIAgentType.MOBILE)))
                         ((Mob) awonpc).setCombatTarget(null);
@@ -529,15 +531,19 @@ public enum InterestManager implements Runnable {
         updateStaticList(player, origin);
         updateMobileList(player, origin);
 
-        // apply the 1 box restriction
+        if(player.level < 10) {
+            player.setLevel((short) 10);
+            MobLoot conc = new MobLoot(player,ItemBase.getItemBase(980066),false);
+            //player.getCharItemManager().addItemToInventory(conc);
+            player.getCharItemManager().addItemToInventory(conc.promoteToItem(player),1);
+            player.getCharItemManager().updateInventory();
+        }
         player.isBoxed = false;
         for(PlayerCharacter pc : SessionManager.getAllActivePlayers()){
             if(pc.isActive() == false)
                 continue;
-
             if(pc.isEnteredWorld() == false)
                 continue;
-
             if(origin.machineID.equals(pc.getClientConnection().machineID)){
                 //add deatshroud effect
                 if(pc.isBoxed == true)
@@ -546,12 +552,7 @@ public enum InterestManager implements Runnable {
                 return;
             }
         }
-        if(player.getPromotionClass() == null && player.getLevel() < 10){
-            player.setLevel((short)10);
-            MobLoot ml = new MobLoot(player,ItemBase.getItemBase(980066),false);
-            ml.promoteToItem(player);
-            player.getCharItemManager().addGoldToInventory(50000, true);
-        }
+
     }
 
     public synchronized void HandleLoadForTeleport(PlayerCharacter playerCharacter) {

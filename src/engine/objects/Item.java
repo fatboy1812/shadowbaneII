@@ -61,7 +61,7 @@ public class Item extends AbstractWorldObject {
     private ArrayList<EnchantmentBase> enchants = new ArrayList<>();
     private long dateToUpgrade;
     private String customName = "";
-    private int magicValue;
+    public int magicValue;
 
     /**
      * No Id Constructor
@@ -889,6 +889,8 @@ public class Item extends AbstractWorldObject {
     }
 
     public boolean isCanDestroy() {
+        if(this.getItemBaseID() == 7)//gold
+            return false;
         return canDestroy;
     }
 

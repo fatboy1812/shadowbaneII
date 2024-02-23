@@ -213,6 +213,7 @@ public class TransferStatPowerAction extends AbstractPowerAction {
 
                 // put it back between min and max
                 damage += min;
+                damage *= ((PlayerCharacter) source).ZergMultiplier;
             }
 
             // Apply any power effect modifiers (such as stances)

@@ -144,7 +144,6 @@ public class PlayerCharacter extends AbstractCharacter {
     private long lastUpdateTime = System.currentTimeMillis();
     private long lastStamUpdateTime = System.currentTimeMillis();
     private boolean safeZone = false;
-    private int bindBuildingID;
 
     /*
     DataWarehouse based kill/death tracking.
@@ -177,8 +176,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public boolean isBoxed = false;
 
-    public boolean receivedConc = false;
-
+    public float ZergMultiplier = 1.0f;
     /**
      * No Id Constructor
      */
@@ -209,14 +207,17 @@ public class PlayerCharacter extends AbstractCharacter {
         this.spiMod.set(spiMod);
 
         this.guildStatus = new AtomicInteger(0);
-        this.bindBuildingID = -1;
+        this.buildingUUID = -1;
     }
 
     /**
      * ResultSet Constructor
      */
     public PlayerCharacter(ResultSet rs) throws SQLException {
+
         super(rs, true);
+
+        this.charItemManager = new CharacterItemManager(this);
 
         this.runes = DbManager.CharacterRuneQueries.GET_RUNES_FOR_CHARACTER(this.getObjectUUID());
         int accountID = rs.getInt("parent");
@@ -269,7 +270,7 @@ public class PlayerCharacter extends AbstractCharacter {
         this.intMod.set(rs.getShort("char_intMod"));
         this.spiMod.set(rs.getShort("char_spiMod"));
 
-        this.bindBuildingID = rs.getInt("char_bindBuilding");
+        this.buildingUUID = rs.getInt("char_bindBuilding");
 
         this.hash = rs.getString("hash");
 
@@ -2191,11 +2192,8 @@ public class PlayerCharacter extends AbstractCharacter {
 
     }
 
-    //public int getInventoryCapacity() {
-    //    return statStrBase * 3;
-    //}
     public int getInventoryCapacity() {
-        return 1000;
+        return statStrBase * 3;
     }
 
     public int getInventoryCapacityRemaining() {
@@ -2230,7 +2228,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
         // Warehouse this event
         CharacterRecord.updatePromotionClass(this);
-
         return true;
     }
 
@@ -2729,12 +2726,12 @@ public class PlayerCharacter extends AbstractCharacter {
      */
 
     public synchronized int getBindBuildingID() {
-        return this.bindBuildingID;
+        return this.buildingUUID;
     }
 
     public synchronized void setBindBuildingID(int value) {
         DbManager.PlayerCharacterQueries.SET_BIND_BUILDING(this, value);
-        this.bindBuildingID = value;
+        this.buildingUUID = value;
     }
 
     public AbstractGameObject getLastTarget() {
@@ -4569,10 +4566,6 @@ public class PlayerCharacter extends AbstractCharacter {
     @Override
     public void runAfterLoad() {
 
-        // Init inventory
-
-        this.charItemManager = new CharacterItemManager(this);
-
         Bounds playerBounds = Bounds.borrow();
         playerBounds.setBounds(this.getLoc());
         this.setBounds(playerBounds);
@@ -4700,7 +4693,8 @@ public class PlayerCharacter extends AbstractCharacter {
 
             } else if (currentPet.isSiege()) {
                 currentPet.agentType = AIAgentType.MOBILE;
-                currentPet.setOwner(null);
+
+                currentPet.guardCaptain = null;
                 currentPet.setCombatTarget(null);
                 if (currentPet.isAlive())
                     WorldGrid.updateObject(currentPet);
@@ -4819,9 +4813,14 @@ public class PlayerCharacter extends AbstractCharacter {
                 updateBlessingMessage();
 
                 this.safeZone = this.isInSafeZone();
-                if(this.isBoxed == true && this.containsEffect(1672601862) == false)
-                    PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
 
+                if(this.isBoxed && this.containsEffect(1672601862) == false) {//Deathshroud
+                    PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
+                }
+                //if(this.isBoxed && this.containsEffect(429611355) == false) {//pathfinding
+                //    PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 429611355, 40, false);
+                //}
+                
             } catch (Exception e) {
                 Logger.error(e);
             } finally {
