@@ -95,8 +95,8 @@ public class HourlyJobThread implements Runnable {
                     // Open Mines owned by nations having their WOO
                     // set to the current mine window.
 
-                    if (mine.getOwningGuild().getNation().getMineTime() ==
-                            LocalDateTime.now().getHour() && mine.wasClaimed == false) {
+                    //if (mine.getOwningGuild().getNation().getMineTime() == LocalDateTime.now().getHour() && mine.wasClaimed == false) {
+                    if(mine.mineTime == LocalDateTime.now().getHour() && mine.wasClaimed == false) {
                         HourlyJobThread.mineWindowOpen(mine);
                         continue;
                     }
