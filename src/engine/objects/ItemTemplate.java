@@ -56,8 +56,8 @@ public class ItemTemplate {
 
     public EnumSet<Enum.ClassType> item_class_req = EnumSet.noneOf(Enum.ClassType.class);
     public EnumSet<Enum.ClassType> item_class_res = EnumSet.noneOf(Enum.ClassType.class);
-    public EnumSet<Enum.ClassType> item_disc_req = EnumSet.noneOf(Enum.ClassType.class);
-    public EnumSet<Enum.ClassType> item_disc_res = EnumSet.noneOf(Enum.ClassType.class);
+    public EnumSet<Enum.DisciplineType> item_disc_req = EnumSet.noneOf(Enum.DisciplineType.class);
+    public EnumSet<Enum.DisciplineType> item_disc_res = EnumSet.noneOf(Enum.DisciplineType.class);
 
     public ItemTemplate(JSONObject jsonObject) {
 
@@ -215,9 +215,9 @@ public class ItemTemplate {
                 disc = disc.replaceAll(",", "");
 
                 if (restrict)
-                    item_disc_res.add(Enum.ClassType.valueOf(disc));
+                    item_disc_res.add(Enum.DisciplineType.valueOf(disc));
                 else
-                    item_disc_req.add(Enum.ClassType.valueOf(disc));
+                    item_disc_req.add(Enum.DisciplineType.valueOf(disc));
             }
 
         } catch (Exception e) {
