@@ -185,9 +185,6 @@ public class ItemTemplate {
                 race = race.replaceAll(",", "");
                 race = race.replaceAll("-", "");
 
-                if (race.equals("HalfGiant"))
-                    race = "Half-Giant";
-
                 if (restrict)
                     item_race_res.add(Enum.MonsterType.valueOf(race));
                 else
