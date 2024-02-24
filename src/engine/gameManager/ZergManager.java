@@ -1,11 +1,15 @@
 package engine.gameManager;
 
+import engine.objects.Bane;
+import engine.objects.Guild;
+
 public class ZergManager {
     public static float getMultiplier5Man(int count){
         float multiplier = 1.0f;
         switch(count){
             case 1:
             case 2:
+            case 5:
                 multiplier += 0.0f;
                 break;
             case 3:
@@ -13,9 +17,6 @@ public class ZergManager {
                 break;
             case 4:
                 multiplier += 0.2f;
-                break;
-            case 5:
-                multiplier += 0.0f;
                 break;
             case 6:
                 multiplier -= 0.2f;
@@ -162,5 +163,35 @@ public class ZergManager {
             }
         }
         return multiplier;
+    }
+
+    public static int getBaneCapSize(Bane bane){
+        Guild defender = bane.getCity().getGuild();
+        int treesInNation = defender.getNation().getSubGuildList().size() + 1;
+        int capSize;
+        switch(treesInNation){
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                capSize = 20;
+                break;
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+                capSize = 30;
+                break;
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+                capSize = 40;
+                break;
+            default: capSize = 9999999;
+        }
+        return capSize;
     }
 }

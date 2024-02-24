@@ -582,7 +582,7 @@ public class Mine extends AbstractGameObject {
             amount = amount / value;
         return (int) amount;
     }
-    public void onEnter() {
+    public void onEnterZerg() {
 
         HashSet<AbstractWorldObject> currentPlayers;
         PlayerCharacter player;
@@ -616,7 +616,7 @@ public class Mine extends AbstractGameObject {
         }
         this.totalPlayers = this._playerMemory.size();
         try {
-            if(onExit(currentPlayers)){
+            if(onExitZerg(currentPlayers)){
                 updated = true;
             }
         } catch (Exception e) {
@@ -657,7 +657,7 @@ public class Mine extends AbstractGameObject {
         }
     }
 
-    private Boolean onExit(HashSet<AbstractWorldObject> currentPlayers) {
+    private Boolean onExitZerg(HashSet<AbstractWorldObject> currentPlayers) {
 
         PlayerCharacter player;
         int playerUUID = 0;
