@@ -194,4 +194,18 @@ public class ZergManager {
         }
         return capSize;
     }
+    public static float getMultiplier30Man(int count){
+        float multiplier = 1.0f;
+
+        return multiplier;
+    }
+    public static float getMultiplier40Man(int count){
+        float multiplier = 1.0f;
+
+        return multiplier;
+    }
+    public static float getMultiplierUnlimited(int count){
+        float multiplier = 1.0f;
+        return multiplier;
+    }
 }

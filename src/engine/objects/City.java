@@ -1450,6 +1450,15 @@ public class City extends AbstractWorldObject {
                         case 20:
                             player.ZergMultiplier = ZergManager.getMultiplier20Man(count);
                             break;
+                        case 30:
+                            player.ZergMultiplier = ZergManager.getMultiplier30Man(count);
+                            break;
+                        case 40:
+                            player.ZergMultiplier = ZergManager.getMultiplier40Man(count);
+                            break;
+                        case 9999999:
+                            player.ZergMultiplier = ZergManager.getMultiplierUnlimited(count);
+                            break;
                     }
                 } else{
                     player.ZergMultiplier = 1.0f; //something went wrong reset to default until next cycle
