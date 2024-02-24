@@ -3037,4 +3037,14 @@ public class Enum {
         CHARMED,
         SIEGEENGINE
     }
+
+    public enum ItemFlags {
+        Indestructible,
+        Identified,
+        NoBond,
+        NoQuit,
+        Magic,
+        NoDrop,
+        Rare;
+    }
 }
