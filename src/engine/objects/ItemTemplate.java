@@ -131,6 +131,8 @@ public class ItemTemplate {
 
         item_parry_anim_id = ((Long) jsonObject.get("item_parry_anim_id")).intValue();
 
+        // Item Type == ARMOR?
+
         if (jsonObject.containsValue("item_bulk_factor"))
             item_bulk_factor = ((Double) jsonObject.get("item_bulk_factor")).floatValue();
 
