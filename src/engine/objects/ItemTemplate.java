@@ -102,7 +102,7 @@ public class ItemTemplate {
             JSONArray eq_slots_and = (JSONArray) jsonObject.get("item_eq_slots_and");
 
             if (eq_slots_and.isEmpty() == false)
-                for (Object o : eq_slots_or)
+                for (Object o : eq_slots_and)
                     item_eq_slots_and.add(Enum.ItemEquipSlotType.valueOf((String) o));
 
             item_value = ((Long) jsonObject.get("item_value")).intValue();
@@ -144,8 +144,11 @@ public class ItemTemplate {
             JSONArray itemflags = (JSONArray) jsonObject.get("item_flags");
 
             if (itemflags.isEmpty() == false)
-                for (Object o : itemflags)
-                    item_flags.add(Enum.ItemFlags.valueOf((String) o));
+                for (Object o : itemflags) {
+                    String flag = (String) o;
+                    if (flag.equals("None") == false)
+                        item_flags.add(Enum.ItemFlags.valueOf((String) o));
+                }
 
             JSONArray itemUseflags = (JSONArray) jsonObject.get("item_use_flags");
 
