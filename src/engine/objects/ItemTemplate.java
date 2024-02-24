@@ -183,6 +183,7 @@ public class ItemTemplate {
                 String race = (String) o;
                 race = race.replaceAll("\\s", "");
                 race = race.replaceAll(",", "");
+                race = race.replaceAll("-", "");
 
                 if (restrict)
                     item_race_res.add(Enum.MonsterType.valueOf(race));
