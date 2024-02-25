@@ -82,8 +82,6 @@ public class TeleportRepledgeListMsg extends ClientNetMsg {
         else
             cities = City.getCitiesToRepledgeTo(player);
 
-        cities.add(City.getCity(34275));//bastion
-        cities.add(City.getCity(34081));//perdition
     }
 
     /**
