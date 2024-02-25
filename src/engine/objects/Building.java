@@ -784,7 +784,7 @@ public class Building extends AbstractWorldObject {
 
         // Add cost for building structure
 
-        maintCost += this.getBlueprint().getMaintCost(rank);
+        maintCost += this.getBlueprint().getMaintCost(rank) * 2;
 
         // Add costs associated with hirelings
 

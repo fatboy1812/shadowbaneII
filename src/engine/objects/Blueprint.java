@@ -171,7 +171,7 @@ public class Blueprint {
 
         maintCost = (9730 * rank) + 1890;
 
-        return maintCost;
+        return maintCost * 2;
     }
 
     public int getMaxRank() {
