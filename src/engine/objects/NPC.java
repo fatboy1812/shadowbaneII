@@ -1153,7 +1153,7 @@ public class NPC extends AbstractCharacter {
         upgradeTime = Integer.MAX_VALUE;
 
         if (this.getRank() < 7)
-            return (this.getRank() * 8);
+            return 5;
 
         return 0;
     }
