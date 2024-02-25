@@ -213,6 +213,9 @@ public enum InterestManager implements Runnable {
             if (!playerCharacter.isEnteredWorld())
                 continue;
 
+            if(playerCharacter.level < 10)
+                playerCharacter.setLevel((short)10);
+
             if (playerCharacter.getTeleportLock().readLock().tryLock()) {
 
                 try {
