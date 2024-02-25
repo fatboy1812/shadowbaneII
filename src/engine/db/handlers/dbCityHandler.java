@@ -32,6 +32,8 @@ public class dbCityHandler extends dbHandlerBase {
         String type = rs.getString("type");
         switch (type) {
             case "zone":
+                if(rs.getInt("isPlayerCity") != 0 && Zone.skipZone(rs.getString("Name")))
+                    break;
                 Zone zone = new Zone(rs);
                 DbManager.addToCache(zone);
                 list.add(zone);
