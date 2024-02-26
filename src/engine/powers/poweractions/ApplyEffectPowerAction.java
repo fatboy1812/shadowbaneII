@@ -187,7 +187,7 @@ public class ApplyEffectPowerAction extends AbstractPowerAction {
             if (bonuses == null)
                 return;
 
-            boolean noSilence = bonuses.getBool(ModType.Silenced, SourceType.None);
+            boolean noSilence = bonuses.getBool(ModType.Silenced, SourceType.NONE);
 
             if (noSilence)
                 return;

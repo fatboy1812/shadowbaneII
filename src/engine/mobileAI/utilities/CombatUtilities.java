@@ -126,7 +126,7 @@ public class CombatUtilities {
     }
 
     public static boolean canSwing(Mob agent) {
-        return (agent.isAlive() && !agent.getBonuses().getBool(ModType.Stunned, SourceType.None));
+        return (agent.isAlive() && !agent.getBonuses().getBool(ModType.Stunned, SourceType.NONE));
     }
 
     public static void swingIsMiss(Mob agent, AbstractWorldObject target, int animation) {
@@ -216,10 +216,10 @@ public class CombatUtilities {
         else
             speed = agent.getSpeedHandTwo();
 
-        SourceType dt = SourceType.Crushing;
+        SourceType dt = SourceType.CRUSHING;
 
         if (agent.isSiege())
-            dt = SourceType.Siege;
+            dt = SourceType.SIEGE;
         if (wb != null) {
             anim = CombatManager.getSwingAnimation(wb, null, mainHand);
             dt = wb.getDamageType();
@@ -246,7 +246,7 @@ public class CombatUtilities {
 
         //must not be immune to all or immune to attack
 
-        if (bonus != null && !bonus.getBool(ModType.NoMod, SourceType.ImmuneToAttack))
+        if (bonus != null && !bonus.getBool(ModType.NoMod, SourceType.IMMUNETOATTACK))
             if (res != null && (res.immuneToAll() || res.immuneToAttacks() || res.immuneTo(dt)))
                 return;
 
@@ -330,7 +330,7 @@ public class CombatUtilities {
     }
 
     public static SourceType getDamageType(Mob agent) {
-        SourceType dt = SourceType.Crushing;
+        SourceType dt = SourceType.CRUSHING;
         if (agent.getEquip().get(1) != null) {
             return agent.getEquip().get(1).getItemBase().getDamageType();
         }

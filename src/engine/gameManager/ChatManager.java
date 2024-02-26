@@ -165,7 +165,7 @@ public enum ChatManager {
 
         PlayerBonuses bonus = pc.getBonuses();
 
-        if (bonus != null && bonus.getBool(ModType.Silenced, SourceType.None)) {
+        if (bonus != null && bonus.getBool(ModType.Silenced, SourceType.NONE)) {
             ChatManager.chatSayError(pc, SILENCED);
             return true;
         }

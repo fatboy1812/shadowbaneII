@@ -1642,7 +1642,7 @@ public class ClientMessagePump implements NetMsgHandler {
             short dur = toRepair.getDurabilityCurrent();
             short max = toRepair.getDurabilityMax();
             //account for durability modifications
-            float durMod = toRepair.getBonusPercent(ModType.Durability, SourceType.None);
+            float durMod = toRepair.getBonusPercent(ModType.Durability, SourceType.NONE);
             max *= (1 + (durMod * 0.01f));
             if (dur >= max || dur < 1) {
                 //redundancy message to clear item from window in client
