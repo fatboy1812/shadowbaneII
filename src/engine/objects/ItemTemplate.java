@@ -169,7 +169,7 @@ public class ItemTemplate {
 
                 for (Object o : weapon_damage) {
                     JSONObject damage_entry = (JSONObject) o;
-                    item_weapon_damage_type = Enum.SourceType.valueOf((String) damage_entry.get("damage_type"));
+                    item_weapon_damage_type = Enum.SourceType.valueOf(((String) damage_entry.get("damage_type")).toUpperCase());
                     item_weapon_damage_min = ((Long) damage_entry.get("damage_min")).intValue();
                     item_weapon_damage_max = ((Long) damage_entry.get("damage_max")).intValue();
                 }

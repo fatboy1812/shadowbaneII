@@ -132,7 +132,7 @@ public class ItemBase {
         this.requiredDiscs = DbManager.parseEnumSet(rs.getString("disc_required"), Enum.DisciplineType.class);
 
         this.mastery = rs.getString("mastery");
-        damageType = Enum.SourceType.valueOf(rs.getString("damageType"));
+        damageType = Enum.SourceType.valueOf(rs.getString("damageType").toUpperCase());
 
         this.twoHanded = (rs.getInt("twoHanded") == 1);
 

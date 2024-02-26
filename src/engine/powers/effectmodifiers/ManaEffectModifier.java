@@ -37,10 +37,10 @@ public class ManaEffectModifier extends AbstractEffectModifier {
         super(rs);
         String damageTypeDB = rs.getString("type");
         try {
-            this.damageType = SourceType.valueOf(damageTypeDB);
+            this.damageType = SourceType.valueOf(damageTypeDB.toUpperCase());
         } catch (IllegalArgumentException e) {
             Logger.error("DamageType could not be loaded from database. " + "UUID = " + this.UUID
-                    + " value received = '" + damageTypeDB + '\'', e);
+                    + " value received = '" + damageTypeDB.toUpperCase() + '\'', e);
         }
     }
 

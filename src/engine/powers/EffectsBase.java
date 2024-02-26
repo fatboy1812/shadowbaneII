@@ -285,7 +285,7 @@ public class EffectsBase {
         if (name.isEmpty())
             return null;
         else
-            return Enum.SourceType.valueOf(name);
+            return Enum.SourceType.valueOf(name.toUpperCase());
 
     }
 

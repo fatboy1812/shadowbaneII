@@ -48,11 +48,14 @@ public class DamageShieldEffectModifier extends AbstractEffectModifier {
                 amount *= (1 + mod);
         }
 
-        Enum.SourceType dt = Enum.SourceType.valueOf(this.type);
+        Enum.SourceType dt = Enum.SourceType.valueOf(this.type.toUpperCase());
 
         if (dt != null) {
+
             DamageShield ds = new DamageShield(dt, amount, usePercent);
+
             PlayerBonuses bonus = ac.getBonuses();
+
             if (bonus != null)
                 bonus.addDamageShield(this, ds);
         }

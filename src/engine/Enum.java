@@ -920,7 +920,7 @@ public class Enum {
                 return SourceType.NONE;
 
             try {
-                returnMod = SourceType.valueOf(modName.replace(",", ""));
+                returnMod = SourceType.valueOf(modName.replace(",", "").toUpperCase());
             } catch (Exception e) {
                 Logger.error(modName);
                 Logger.error(e);
