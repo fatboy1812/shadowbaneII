@@ -9,7 +9,7 @@
 
 package engine.objects;
 
-import engine.Enum.DamageType;
+import engine.Enum;
 import engine.Enum.EffectSourceType;
 import engine.gameManager.PowersManager;
 import engine.job.AbstractJob;
@@ -592,7 +592,7 @@ public class Effect {
     }
 
     //Used for verifying when damage absorbers fails
-    public boolean cancelOnTakeDamage(DamageType type, float amount) {
+    public boolean cancelOnTakeDamage(Enum.SourceType type, float amount) {
         if (!this.eb.cancelOnTakeDamage())
             return false;
         if (this.eb == null || amount < 0f)

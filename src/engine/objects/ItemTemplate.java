@@ -54,7 +54,7 @@ public class ItemTemplate {
     public int item_weapon_projectile_id;
     public float item_weapon_projectile_speed;
     public int item_weapon_combat_idle_anim;
-    public Enum.DamageType item_weapon_damage_type;
+    public Enum.SourceType item_weapon_damage_type;
     public int item_weapon_damage_min;
     public int item_weapon_damage_max;
     public EnumSet<Enum.ItemFlags> item_flags = EnumSet.noneOf(Enum.ItemFlags.class);
@@ -169,7 +169,7 @@ public class ItemTemplate {
 
                 for (Object o : weapon_damage) {
                     JSONObject damage_entry = (JSONObject) o;
-                    item_weapon_damage_type = Enum.DamageType.valueOf((String) damage_entry.get("damage_type"));
+                    item_weapon_damage_type = Enum.SourceType.valueOf((String) damage_entry.get("damage_type"));
                     item_weapon_damage_min = ((Long) damage_entry.get("damage_min")).intValue();
                     item_weapon_damage_max = ((Long) damage_entry.get("damage_max")).intValue();
                 }
