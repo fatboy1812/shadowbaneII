@@ -950,6 +950,7 @@ public enum CombatManager {
 
         } catch (Exception e) {
             Logger.error(ac.getName() + ' ' + errorTrack + ' ' + e);
+            e.printStackTrace();
         }
     }
 
