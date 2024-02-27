@@ -156,6 +156,8 @@ public class ItemTemplate {
                 item_defense_rating = ((Long) jsonObject.get("item_defense_rating")).intValue();
             }
 
+            // Fields only present for WEAPON
+
             if (item_type.equals(Enum.ItemType.WEAPON)) {
 
                 JSONObject item_weapon = (JSONObject) jsonObject.get("item_weapon");
@@ -166,6 +168,8 @@ public class ItemTemplate {
                 item_weapon_combat_idle_anim = ((Long) item_weapon.get("weapon_combat_idle_anim")).intValue();
 
                 JSONArray weapon_damage = (JSONArray) item_weapon.get("weapon_damage");
+
+                // Need a pojo for this or a PAIR<>
 
                 for (Object o : weapon_damage) {
                     JSONObject damage_entry = (JSONObject) o;
