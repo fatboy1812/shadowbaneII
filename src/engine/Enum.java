@@ -2991,4 +2991,12 @@ public class Enum {
         EMPTY_NEWITEM;
     }
 
+    public enum AttributeType {
+        None,
+        Strength,
+        Dexterity,
+        Constitution,
+        Intelligence,
+        Spirit,
+    }
 }
