@@ -49,10 +49,8 @@ public class ItemTemplate {
     public int item_parry_anim_id;
     public EnumSet<Enum.CharacterSkills> item_skill_used = EnumSet.noneOf(Enum.CharacterSkills.class);
     public EnumSet<Enum.CharacterSkills> item_skill_mastery_used = EnumSet.noneOf(Enum.CharacterSkills.class);
-    // Armor specific fields
     public float item_bulk_factor;
     public int item_defense_rating;
-    // Weapon specific fields
     public float item_weapon_wepspeed;
     public float item_weapon_max_range;
     public int item_weapon_projectile_id;
