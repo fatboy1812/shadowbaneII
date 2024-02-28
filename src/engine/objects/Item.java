@@ -1212,10 +1212,13 @@ public class Item extends AbstractWorldObject {
 
     @Override
     public String getName() {
-        if (this.customName.isEmpty())
-            if (this.getItemBase() != null)
-                return this.getItemBase().getName();
-        return this.customName;
+
+        if (this.customName.isEmpty() == false)
+            return this.customName;
+
+        ItemTemplate template = ItemTemplate.itemTemplates.get(this.getItemBaseID());
+        return template.item_base_name;
+
     }
 
     public void setName(String name) {

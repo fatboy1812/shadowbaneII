@@ -242,8 +242,11 @@ public enum BuildingManager {
                     if (resourceAmount <= 0)
                         continue;
 
-                    if (Warehouse.loot(warehouse, player, resourceBase, resourceAmount, true))
-                        ChatManager.chatInfoInfo(player, "You have looted " + resourceAmount + ' ' + resourceBase.getName());
+                    if (Warehouse.loot(warehouse, player, resourceBase, resourceAmount, true)) {
+                        ItemTemplate template = ItemTemplate.itemTemplates.get(resourceBase.getUUID());
+                        ChatManager.chatInfoInfo(player, "You have looted " + resourceAmount + ' ' + template.item_base_name);
+                    }
+
                 }
                 break;
 

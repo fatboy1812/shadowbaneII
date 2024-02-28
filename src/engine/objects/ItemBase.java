@@ -37,7 +37,7 @@ public class ItemBase {
     private static final HashMap<String, Integer> _IDsByNames = new HashMap<>();
     private static final ArrayList<ItemBase> _resourceList = new ArrayList<>();
     private final int uuid;
-    private final String name;
+    private String name;
     //requirements/restrictions
     public EnumSet<Enum.MonsterType> restrictedRaces;
     public EnumSet<Enum.MonsterType> requiredRaces;
@@ -91,7 +91,7 @@ public class ItemBase {
     public ItemBase(ResultSet rs) throws SQLException {
 
         this.uuid = rs.getInt("ID");
-        this.name = rs.getString("name");
+
         this.durability = rs.getInt("durability");
         this.value = rs.getInt("value");
         this.weight = rs.getShort("weight");

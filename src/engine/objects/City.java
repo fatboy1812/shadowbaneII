@@ -1381,10 +1381,14 @@ public class City extends AbstractWorldObject {
 
         for (Integer itemBaseID : resources) {
             ItemBase ib = ItemBase.getItemBase(itemBaseID);
+
             if (ib == null)
                 continue;
+
+            ItemTemplate template = ItemTemplate.itemTemplates.get(itemBaseID);
+
             if (Warehouse.isAboveCap(ruledWarehouse, ib, (int) (city.getWarehouse().resources.get(ib) * taxPercent))) {
-                ErrorPopupMsg.sendErrorMsg(player, "You're warehouse has enough " + ib.getName() + " already!");
+                ErrorPopupMsg.sendErrorMsg(player, "You're warehouse has enough " + template.item_base_name + " already!");
                 return true;
             }
 

@@ -215,17 +215,17 @@ public class MobEquipment extends AbstractGameObject {
             if (mobEquipment.itemBase == null)
                 name = eb.getName();
             else
-                name = eb.getName() + ' ' + mobEquipment.itemBase.getName();
+                name = eb.getName() + ' ' + ItemTemplate.itemTemplates.get(mobEquipment.itemBase.getUUID()).item_base_name;
         } else if (eb.isSuffix()) {
             if (mobEquipment.itemBase == null)
                 name = eb.getName();
             else
-                name = mobEquipment.itemBase.getName() + ' ' + eb.getName();
+                name = ItemTemplate.itemTemplates.get(mobEquipment.itemBase.getUUID()).item_base_name + ' ' + eb.getName();
         } else {
             if (mobEquipment.itemBase == null)
                 name = "";
             else
-                name = mobEquipment.itemBase.getName();
+                name = ItemTemplate.itemTemplates.get(mobEquipment.itemBase.getUUID()).item_base_name;
         }
 
         writer.putInt(eb.getToken());

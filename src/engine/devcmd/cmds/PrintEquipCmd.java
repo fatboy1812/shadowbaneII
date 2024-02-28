@@ -65,7 +65,8 @@ public class PrintEquipCmd extends AbstractDevCmd {
             throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
             for (int slot : tarMob.getEquip().keySet()) {
                 MobEquipment equip = tarMob.getEquip().get(slot);
-                throwbackInfo(pc, equip.getItemBase().getUUID() + "  :  " + equip.getItemBase().getName() + ", slot: " + slot);
+                ItemTemplate template = ItemTemplate.itemTemplates.get(equip.getItemBase().getUUID());
+                throwbackInfo(pc, equip.getItemBase().getUUID() + "  :  " + template.item_base_name + ", slot: " + slot);
             }
             return;
         }
@@ -75,7 +76,8 @@ public class PrintEquipCmd extends AbstractDevCmd {
             throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
             for (int slot : tarMob.getEquip().keySet()) {
                 MobEquipment equip = tarMob.getEquip().get(slot);
-                throwbackInfo(pc, equip.getItemBase().getUUID() + "  :  " + equip.getItemBase().getName() + ", slot: " + slot);
+                ItemTemplate template = ItemTemplate.itemTemplates.get(equip.getItemBase().getUUID());
+                throwbackInfo(pc, equip.getItemBase().getUUID() + "  :  " + template.item_base_name + ", slot: " + slot);
             }
             return;
         }
@@ -85,7 +87,8 @@ public class PrintEquipCmd extends AbstractDevCmd {
         throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
         for (Integer slot : list.keySet()) {
             Item item = list.get(slot);
-            throwbackInfo(pc, "    " + item.getItemBase().getName() + ", slot: " + slot);
+            ItemTemplate template = ItemTemplate.itemTemplates.get(item.getItemBaseID());
+            throwbackInfo(pc, "    " + template.item_base_name + ", slot: " + slot);
         }
     }
 
