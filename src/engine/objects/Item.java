@@ -1232,17 +1232,24 @@ public class Item extends AbstractWorldObject {
             return;
 
         if (this.getItemBase() != null)
-
-            for (Integer token : this.getItemBase().getBakedInStats().keySet()) {
-
-                effect = PowersManager.getEffectByToken(token);
-
-                if (effect == null) {
-                    Logger.error("missing effect of token " + token);
-                    continue;
+            if(this.getItemBase().isVorg()){
+                this.clearEffects();
+                for(String powerString : this.getItemBase().getVorgStats()){
+                    AbstractPowerAction apa = PowersManager.getPowerActionByIDString(powerString);
+                    apa.applyBakedInStatsForItem(this, 0);
                 }
-                AbstractPowerAction apa = PowersManager.getPowerActionByIDString(effect.getIDString());
-                apa.applyBakedInStatsForItem(this, this.getItemBase().getBakedInStats().get(token));
+            }else {
+                for (Integer token : this.getItemBase().getBakedInStats().keySet()) {
+
+                    effect = PowersManager.getEffectByToken(token);
+
+                    if (effect == null) {
+                        Logger.error("missing effect of token " + token);
+                        continue;
+                    }
+                    AbstractPowerAction apa = PowersManager.getPowerActionByIDString(effect.getIDString());
+                    apa.applyBakedInStatsForItem(this, this.getItemBase().getBakedInStats().get(token));
+                }
             }
     }
 
