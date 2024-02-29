@@ -19,6 +19,7 @@ import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.ClientMessagePump;
 import engine.net.client.msg.*;
+import engine.powers.poweractions.AbstractPowerAction;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
 
@@ -638,6 +639,7 @@ public class CharacterItemManager {
 
         dispatch = Dispatch.borrow(other, utwm);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.PRIMARY);
+        stripTempEnchants(i);
         return true;
     }
 
@@ -1053,7 +1055,7 @@ public class CharacterItemManager {
         i.addToCache();
 
         calculateWeights();
-
+        stripTempEnchants(i);
         return true;
     }
 
@@ -1198,8 +1200,12 @@ public class CharacterItemManager {
         i.addToCache();
 
         calculateWeights();
-
+        stripTempEnchants(i);
         return true;
+    }
+
+    private static void stripTempEnchants(Item i) {
+        i.clearEffects();
     }
 
     //Used for buying MobEquipment from NPC
@@ -2444,7 +2450,7 @@ public class CharacterItemManager {
         i.setOwnerID(0);
 
         calculateWeights();
-
+        stripTempEnchants(i);
         return true;
     }
 
