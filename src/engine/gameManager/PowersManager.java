@@ -186,6 +186,8 @@ public enum PowersManager {
                 pc.setIsCasting(false);
             }
 
+        } else{
+            ChatManager.chatSystemInfo(PlayerCharacter.getPlayerCharacter(((PerformActionMsg) msg).getSourceID()), "Failed To Cast");
         }
     }
 
