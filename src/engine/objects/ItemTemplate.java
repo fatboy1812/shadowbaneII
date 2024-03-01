@@ -23,6 +23,8 @@ public class ItemTemplate {
     // Global template lookup
     public static HashMap<Integer, ItemTemplate> itemTemplates = new HashMap<>();
 
+    public int template_id;
+
     // Template Properties
     public String obj_name;
     public boolean obj_pickable;
