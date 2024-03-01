@@ -70,7 +70,7 @@ public class Item extends AbstractWorldObject {
      */
 
     public Item(int templateID) {
-
+        super();
         this.template = ItemTemplate.itemTemplates.get(templateID);
 
     }
