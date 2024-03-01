@@ -248,6 +248,9 @@ public enum PowersManager {
             return true;
             // return false;
         }
+
+        ChatManager.chatSystemInfo(playerCharacter,pb.name);
+        ChatManager.chatSystemInfo(playerCharacter,pb.powerCategory.name());
         if (playerCharacter.getLastPower() != null)
             return true;
         //Check if Power Target is allowed to cast.
