@@ -259,7 +259,7 @@ public class Mine extends AbstractGameObject {
         } else if(AmericaMines.contains(mine)){
             writer.putString("American" + " {" + mine.capSize + " Man}");
         } else if(EuroMines.contains(mine)){
-            writer.putString("Euro" + " {" + mine.capSize + " Man}");
+            writer.putString("European" + " {" + mine.capSize + " Man}");
         }else{
             writer.putString("Unknown" + " {" + mine.capSize + " Man}");
         }
