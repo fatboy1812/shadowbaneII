@@ -64,12 +64,10 @@ public class AuditFailedItemsCmd extends AbstractDevCmd {
             else
                 playerName = roller.getName();
 
-            ItemBase ib = ItemBase.getItemBase(failedItem.getItemBaseID());
             ItemTemplate template = ItemTemplate.itemTemplates.get(failedItem.getItemBaseID());
 
-            if (ib != null) {
+            if (template != null)
                 itemName = template.item_base_name;
-            }
 
             if (failedItem.isRandom() == false) {
                 if (failedItem.getPrefix().isEmpty() == false) {
