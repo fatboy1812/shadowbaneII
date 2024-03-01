@@ -1446,22 +1446,22 @@ public class City extends AbstractWorldObject {
                     int count = this.dividedPlayers.get(player.getGuild().getNation()).size();
                     switch(this.getBane().capSize){
                         case 5:
-                            player.ZergMultiplier = ZergManager.getMultiplier5Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier5Man(count,player);
                             break;
                         case 10:
-                            player.ZergMultiplier = ZergManager.getMultiplier10Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier10Man(count,player);
                             break;
                         case 20:
-                            player.ZergMultiplier = ZergManager.getMultiplier20Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier20Man(count,player);
                             break;
                         case 30:
-                            player.ZergMultiplier = ZergManager.getMultiplier30Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier30Man(count,player);
                             break;
                         case 40:
-                            player.ZergMultiplier = ZergManager.getMultiplier40Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier40Man(count,player);
                             break;
                         case 9999999:
-                            player.ZergMultiplier = ZergManager.getMultiplierUnlimited(count);
+                            player.ZergMultiplier = ZergManager.getMultiplierUnlimited(count,player);
                             break;
                     }
                 } else{

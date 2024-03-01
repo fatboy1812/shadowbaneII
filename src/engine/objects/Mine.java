@@ -642,13 +642,13 @@ public class Mine extends AbstractGameObject {
                     int count = this.dividedPlayers.get(player.getGuild().getNation()).size();
                     switch(this.capSize){
                         case 5:
-                            player.ZergMultiplier = ZergManager.getMultiplier5Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier5Man(count,player);
                             break;
                         case 10:
-                            player.ZergMultiplier = ZergManager.getMultiplier10Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier10Man(count,player);
                             break;
                         case 20:
-                            player.ZergMultiplier = ZergManager.getMultiplier20Man(count);
+                            player.ZergMultiplier = ZergManager.getMultiplier20Man(count,player);
                             break;
                     }
                 } else{
