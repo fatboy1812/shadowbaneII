@@ -134,6 +134,7 @@ public class CreateMobPowerAction extends AbstractPowerAction {
                 NPCManager.resetNecroPets(owner);
             }
         }
+        DbManager.addToCache(pet);
 
         owner.setPet(pet);
 
