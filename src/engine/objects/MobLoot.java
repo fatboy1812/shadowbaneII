@@ -17,7 +17,6 @@ import engine.gameManager.PowersManager;
 import engine.powers.poweractions.AbstractPowerAction;
 import org.pmw.tinylog.Logger;
 
-import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -64,14 +63,14 @@ public final class MobLoot extends Item {
      * @param quantity Quantity of the item
      */
     public MobLoot(AbstractCharacter mob, ItemBase ib, int quantity, boolean noSteal) {
-        super(ib, mob.getObjectUUID(),
-                OwnerType.Mob, (byte) 0, (byte) 0, (short) 0,
-                (short) 0, true, false, false, false, true,
-                false, (byte) 0, new ArrayList<>(), generateId());
+
+        super(ib.getUUID());
+        this.ownerType = OwnerType.Mob;
+        this.ownerID = mob.getObjectUUID();
+        this.objectUUID = generateId();
 
         if (quantity == 0 && ib.getType() == ItemType.RESOURCE)
             quantity = 1;
-
 
         if (quantity > 0)
             this.setNumOfItems(quantity);
