@@ -731,10 +731,10 @@ public class Mine extends AbstractGameObject {
                             break;
                     }
                     player.mineAppliedID = this.getObjectUUID();
-                    ChatManager.chatSystemInfo(player,"ZergBuff: " + player.ZergMultiplier);
+                    //ChatManager.chatSystemInfo(player,"ZergBuff: " + player.ZergMultiplier);
                 } else{
                     player.ZergMultiplier = 1.0f; //something went wrong reset to default until next cycle
-                    ChatManager.chatSystemInfo(player,"There Was a Problem");
+                    //ChatManager.chatSystemInfo(player,"There Was a Problem");
                 }
             }
         //}
@@ -746,7 +746,7 @@ public class Mine extends AbstractGameObject {
             if(currentPlayers.contains(player) == false){
                 purge.add(id);
                 player.ZergMultiplier = 1.0f;
-                ChatManager.chatSystemInfo(player,"Left Mine, Multiplier: " + player.ZergMultiplier);
+                //ChatManager.chatSystemInfo(player,"Left Mine, Multiplier: " + player.ZergMultiplier);
             }
         }
 
@@ -757,7 +757,7 @@ public class Mine extends AbstractGameObject {
                     this._recentMemory.put(id, System.currentTimeMillis() + 60000);
                 } else if(this._recentMemory.get(id) > System.currentTimeMillis()){
                     this._playerMemory.remove(id);
-                    ChatManager.chatSystemInfo(PlayerCharacter.getPlayerCharacter(id),"Left Have Been Removed from The Mine List");
+                    //ChatManager.chatSystemInfo(PlayerCharacter.getPlayerCharacter(id),"Left Have Been Removed from The Mine List");
                 }
             }
         }
