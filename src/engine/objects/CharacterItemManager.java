@@ -640,6 +640,7 @@ public class CharacterItemManager {
         dispatch = Dispatch.borrow(other, utwm);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.PRIMARY);
         stripTempEnchants(i);
+        this.updateInventory();
         return true;
     }
 
@@ -1056,6 +1057,7 @@ public class CharacterItemManager {
 
         calculateWeights();
         stripTempEnchants(i);
+        this.updateInventory();
         return true;
     }
 
@@ -1201,6 +1203,7 @@ public class CharacterItemManager {
 
         calculateWeights();
         stripTempEnchants(i);
+        this.updateInventory();
         return true;
     }
 
@@ -2456,6 +2459,7 @@ public class CharacterItemManager {
 
         calculateWeights();
         stripTempEnchants(i);
+        this.updateInventory();
         return true;
     }
 
