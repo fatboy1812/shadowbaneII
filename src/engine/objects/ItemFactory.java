@@ -61,7 +61,7 @@ public class ItemFactory {
                     (short) 1, (short) 1, true, false, ItemContainerType.INVENTORY, (byte) 0,
                     new ArrayList<>(), "");
             try {
-                item = DbManager.ItemQueries.ADD_ITEM(item);
+                item = DbManager.ItemQueries.PERSIST(item);
                 worked = true;
             } catch (Exception e) {
                 Logger.error(e);

@@ -1198,7 +1198,7 @@ public class PlayerCharacter extends AbstractCharacter {
             Item hair;
 
             try {
-                hair = DbManager.ItemQueries.ADD_ITEM(tempHair);
+                hair = DbManager.ItemQueries.PERSIST(tempHair);
             } catch (Exception e) {
                 hair = null;
             }
@@ -1218,7 +1218,7 @@ public class PlayerCharacter extends AbstractCharacter {
                     (byte) MBServerStatics.SLOT_BEARDSTYLE, new ArrayList<>(), "");
             Item beard;
             try {
-                beard = DbManager.ItemQueries.ADD_ITEM(tempBeard);
+                beard = DbManager.ItemQueries.PERSIST(tempBeard);
             } catch (Exception e) {
                 beard = null;
             }

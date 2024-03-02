@@ -57,7 +57,7 @@ public class MakeItemCmd extends AbstractDevCmd {
                 item.setNumOfItems(Warehouse.getMaxResources().get(ibID));
 
                 try {
-                    item = DbManager.ItemQueries.ADD_ITEM(item);
+                    item = DbManager.ItemQueries.PERSIST(item);
                     worked = true;
                 } catch (Exception e) {
                     throwbackError(pc, "DB error 1: Unable to create item. " + e.getMessage());
@@ -214,7 +214,7 @@ public class MakeItemCmd extends AbstractDevCmd {
                 item.setNumOfItems(numItems);
 
             try {
-                item = DbManager.ItemQueries.ADD_ITEM(item);
+                item = DbManager.ItemQueries.PERSIST(item);
                 worked = true;
             } catch (Exception e) {
                 throwbackError(pc, "DB error 1: Unable to create item. " + e.getMessage());

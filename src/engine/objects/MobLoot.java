@@ -149,7 +149,7 @@ public final class MobLoot extends Item {
             item.setNumOfItems(this.getNumOfItems());
 
         try {
-            item = DbManager.ItemQueries.ADD_ITEM(item);
+            item = DbManager.ItemQueries.PERSIST(item);
         } catch (Exception e) {
             Logger.error("e");
             return null;
@@ -187,7 +187,7 @@ public final class MobLoot extends Item {
             item.setNumOfItems(this.getNumOfItems());
 
         try {
-            item = DbManager.ItemQueries.ADD_ITEM(item);
+            item = DbManager.ItemQueries.PERSIST(item);
         } catch (Exception e) {
             Logger.error(e);
             return null;
