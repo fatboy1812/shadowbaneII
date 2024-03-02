@@ -245,7 +245,7 @@ public abstract class AbstractWorldObject extends AbstractGameObject {
         }
 
         JobContainer jc = new JobContainer(ntj);
-        Effect eff = new Effect(jc, eb, trains);
+        Effect eff = new Effect(jc, eb, trains,true);
         if (isStatic)
             eff.setIsStatic(isStatic);
         this.effects.put(name, eff);
