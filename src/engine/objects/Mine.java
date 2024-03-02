@@ -762,8 +762,10 @@ public class Mine extends AbstractGameObject {
             toRemove.add(playerUUID);
             if(_recentMemory.containsKey(playerUUID) == false) {
                 _recentMemory.put(playerUUID, System.currentTimeMillis());
+                PlayerCharacter.getPlayerCharacter(playerUUID).mineAppliedID = 0;
+                PlayerCharacter.getPlayerCharacter(playerUUID).ZergMultiplier = 1.0f;
             }
-            player.ZergMultiplier = 1.0f; // reset damage modifier to 1.0
+            //player.ZergMultiplier = 1.0f; // reset damage modifier to 1.0
         }
 
         // Remove players from mine memory
@@ -776,7 +778,6 @@ public class Mine extends AbstractGameObject {
             }
         }
         for(Integer id : purge){
-            PlayerCharacter.getPlayerCharacter(id).mineAppliedID = 0;
             _recentMemory.remove(id);
         }
         if(toRemove.isEmpty()){
