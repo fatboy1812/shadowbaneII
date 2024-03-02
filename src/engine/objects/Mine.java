@@ -701,9 +701,7 @@ public class Mine extends AbstractGameObject {
         }
         this.totalPlayers = this._playerMemory.size();
         try {
-            if(onExitZerg(currentPlayers)){
-                updated = true;
-            }
+            updated = onExitZerg(currentPlayers);
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
@@ -736,8 +734,10 @@ public class Mine extends AbstractGameObject {
                             break;
                     }
                     player.mineAppliedID = this.getObjectUUID();
+                    ChatManager.chatSystemInfo(player,"ZergBuff: " + player.ZergMultiplier);
                 } else{
                     player.ZergMultiplier = 1.0f; //something went wrong reset to default until next cycle
+                    ChatManager.chatSystemInfo(player,"There Was a Problem");
                 }
             }
         }
