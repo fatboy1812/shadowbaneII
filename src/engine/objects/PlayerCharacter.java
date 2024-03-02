@@ -4838,8 +4838,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public static boolean checkIfBoxed(PlayerCharacter player){
         for(PlayerCharacter pc : SessionManager.getAllActivePlayers()){
-            if(pc.isBoxed)
-                continue;
 
             if(!pc.isActive)
                 continue;
@@ -4847,8 +4845,9 @@ public class PlayerCharacter extends AbstractCharacter {
             if(!pc.enteredWorld)
                 continue;
 
-            if(pc.getClientConnection().machineID.equals(player.getClientConnection().machineID))
+            if(!pc.isBoxed && pc.getClientConnection().machineID.equals(player.getClientConnection().machineID))
                 return true;
+
         }
         return false;
     }
