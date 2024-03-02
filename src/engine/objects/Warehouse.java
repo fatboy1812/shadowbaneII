@@ -344,7 +344,7 @@ public class Warehouse extends AbstractWorldObject {
         if (resource.getItemBase().getType().equals(Enum.ItemType.GOLD))
             resourceType = Resource.GOLD;
         else
-            resourceType = Resource.valueOf(ItemTemplate.itemTemplates.get(resource.getItemBaseID()).item_base_name.toUpperCase());
+            resourceType = Resource.valueOf(ItemTemplate.itemTemplates.get(resource.getTemplsteID()).item_base_name.toUpperCase());
 
         if (transaction)
             AddTransactionToWarehouse(warehouse, pc.getObjectType(), pc.getObjectUUID(), Enum.TransactionType.DEPOSIT, resourceType, amount);

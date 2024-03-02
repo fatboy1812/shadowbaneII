@@ -506,14 +506,14 @@ public class InfoCmd extends AbstractDevCmd {
             case MobLoot:
                 Item item = (Item) target;
                 ItemBase itemBase = item.getItemBase();
-                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getItemBaseID());
+                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplsteID());
                 output += StringUtils.addWS("ItemBase: " + itemBase.getUUID(), 20);
                 output += "Weight: " + itemBase.getWeight();
                 output += newline;
                 DecimalFormat df = new DecimalFormat("###,###,###,###,##0");
                 output += StringUtils.addWS("Qty: "
                         + df.format(item.getNumOfItems()), 20);
-                output += "Charges: " + item.getChargesRemaining()
+                output += "Charges: " + (byte) item.chargesRemaining
                         + '/' + item.getChargesMax();
                 output += newline;
                 output += "Name: " + template.item_base_name;

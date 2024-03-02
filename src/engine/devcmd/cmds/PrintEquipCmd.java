@@ -87,7 +87,7 @@ public class PrintEquipCmd extends AbstractDevCmd {
         throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
         for (Integer slot : list.keySet()) {
             Item item = list.get(slot);
-            ItemTemplate template = ItemTemplate.itemTemplates.get(item.getItemBaseID());
+            ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplsteID());
             throwbackInfo(pc, "    " + template.item_base_name + ", slot: " + slot);
         }
     }

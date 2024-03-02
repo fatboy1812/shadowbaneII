@@ -33,7 +33,7 @@ public class PrintBonusesCmd extends AbstractDevCmd {
             if (target instanceof Item) {
                 type = "Item";
                 tar = (Item) target;
-                ItemTemplate template = ItemTemplate.itemTemplates.get(((Item) tar).getItemBaseID());
+                ItemTemplate template = ItemTemplate.itemTemplates.get(((Item) tar).getTemplsteID());
                 name = template.item_base_name;
             } else if (target instanceof AbstractCharacter) {
                 tar = (AbstractCharacter) target;

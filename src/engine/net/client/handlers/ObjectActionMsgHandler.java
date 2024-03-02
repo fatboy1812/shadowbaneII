@@ -493,7 +493,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                                     removeRune(player, origin, comps.get(1).intValue());
                                 }
                                 break;
-                            } else if (item.getChargesRemaining() > 0) {
+                            } else if ((byte) item.chargesRemaining > 0) {
                                 ArrayList<Long> tarList = msg.getTargetCompID();
                                 AbstractWorldObject target = player;
                                 if (tarList.size() > 1) {

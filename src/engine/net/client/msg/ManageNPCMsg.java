@@ -449,15 +449,15 @@ public class ManageNPCMsg extends ClientNetMsg {
                             writer.putInt(i.getObjectUUID());
 
                                 writer.putInt(0);
-                                writer.putInt(i.getItemBaseID());
-                                writer.putInt(ib.getBaseValue());
+                            writer.putInt(i.getTemplsteID());
+                            writer.putInt(ib.getBaseValue());
 
                                 long timeLife = i.getDateToUpgrade() - System.currentTimeMillis();
 
                                 timeLife /= 1000;
-                                writer.putInt((int) timeLife);
-                                writer.putInt(npc.getRollingTimeInSeconds(i.getItemBaseID()));
-                                writer.putInt(1);
+                            writer.putInt((int) timeLife);
+                            writer.putInt(npc.getRollingTimeInSeconds(i.getTemplsteID()));
+                            writer.putInt(1);
 
                                 if (i.isComplete())
                                     writer.put((byte) 1);

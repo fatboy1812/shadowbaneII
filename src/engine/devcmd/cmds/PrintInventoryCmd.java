@@ -79,10 +79,10 @@ public class PrintInventoryCmd extends AbstractDevCmd {
                 String chargeInfo = "";
                 byte chargeMax = item.getChargesMax();
                 if (chargeMax > 0) {
-                    byte charges = item.getChargesRemaining();
+                    byte charges = (byte) item.chargesRemaining;
                     chargeInfo = " charges: " + charges + '/' + chargeMax;
                 }
-                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getItemBaseID());
+                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplsteID());
                 throwbackInfo(pc, "    " + template.item_base_name + ", count: " + item.getNumOfItems() + chargeInfo);
             } else
                 goldCount += item.getNumOfItems();
