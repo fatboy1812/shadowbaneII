@@ -89,9 +89,11 @@ public class MobBase extends AbstractGameObject {
         }else {
             this.bootySet = rs.getInt("bootySet");
         }
-
-        this.fsm = Enum.MobBehaviourType.valueOf(rs.getString("fsm"));
-
+        if(this.loadID == 14104){
+            this.fsm = Enum.MobBehaviourType.Aggro;
+        }else {
+            this.fsm = Enum.MobBehaviourType.valueOf(rs.getString("fsm"));
+        }
         this.flags = EnumBitSet.asEnumBitSet(rs.getLong("flags"), Enum.MobFlagType.class);
         this.notEnemy = EnumBitSet.asEnumBitSet(rs.getLong("notEnemy"), Enum.MonsterType.class);
         this.enemy = EnumBitSet.asEnumBitSet(rs.getLong("enemy"), Enum.MonsterType.class);
