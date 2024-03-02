@@ -735,6 +735,7 @@ public class Mine extends AbstractGameObject {
                             player.ZergMultiplier = ZergManager.getMultiplier20Man(count,player);
                             break;
                     }
+                    player.mineAppliedID = this.getObjectUUID();
                 } else{
                     player.ZergMultiplier = 1.0f; //something went wrong reset to default until next cycle
                 }
