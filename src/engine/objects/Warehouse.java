@@ -753,11 +753,12 @@ public class Warehouse extends AbstractWorldObject {
                 itemMan.updateInventory();
             } else {
                 boolean itemWorked = false;
-                Item item = new Item(ib, pc.getObjectUUID(), Enum.OwnerType.PlayerCharacter, (byte) 0, (byte) 0,
-                        (short) 1, (short) 1, true, false, Enum.ItemContainerType.INVENTORY, (byte) 0,
-                        new ArrayList<>(), "");
-                item.setNumOfItems(amount);
+
+                Item item = new Item(ib.getUUID());
+                item.ownerID = pc.getObjectUUID();
+                item.ownerType = Enum.OwnerType.PlayerCharacter;
                 item.containerType = Enum.ItemContainerType.INVENTORY;
+                item.numberOfItems = amount;
 
                 try {
                     item = DbManager.ItemQueries.PERSIST(item);
@@ -829,11 +830,11 @@ public class Warehouse extends AbstractWorldObject {
                 itemMan.updateInventory();
             } else {
                 boolean itemWorked = false;
-                Item item = new Item(ib, pc.getObjectUUID(), Enum.OwnerType.PlayerCharacter, (byte) 0, (byte) 0,
-                        (short) 1, (short) 1, true, false, Enum.ItemContainerType.INVENTORY, (byte) 0,
-                        new ArrayList<>(), "");
-                item.setNumOfItems(amount);
+                Item item = new Item(ib.getUUID());
+                item.ownerID = pc.getObjectUUID();
+                item.ownerType = Enum.OwnerType.PlayerCharacter;
                 item.containerType = Enum.ItemContainerType.INVENTORY;
+                item.numberOfItems = amount;
 
                 try {
                     item = DbManager.ItemQueries.PERSIST(item);

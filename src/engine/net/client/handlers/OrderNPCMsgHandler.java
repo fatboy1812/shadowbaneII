@@ -68,8 +68,10 @@ public class OrderNPCMsgHandler extends AbstractClientMsgHandler {
 
         boolean itemWorked = false;
 
-        item = new Item(itemBase, player.getObjectUUID(), Enum.OwnerType.PlayerCharacter, (byte) ((byte) hireling.getRank() - 1), (byte) ((byte) hireling.getRank() - 1), (short) 1, (short) 1, true, false, Enum.ItemContainerType.INVENTORY, (byte) 0, new ArrayList<>(), "");
-        item.setNumOfItems(1);
+        item = new Item(itemBase.getUUID());
+        item.ownerID = player.getObjectUUID();
+        item.ownerType = Enum.OwnerType.PlayerCharacter;
+        item.chargesRemaining = (byte) hireling.getRank() - 1;
         item.containerType = Enum.ItemContainerType.INVENTORY;
 
         try {
