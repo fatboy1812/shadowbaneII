@@ -64,7 +64,7 @@ public class dbItemHandler extends dbHandlerBase {
             preparedStatement.setInt(2, toAdd.getTemplsteID());
             preparedStatement.setInt(3, (byte) toAdd.chargesRemaining);
             preparedStatement.setInt(4, (short) toAdd.durabilityCurrent);
-            preparedStatement.setInt(5, toAdd.getDurabilityMax());
+            preparedStatement.setInt(5, (int) toAdd.template.item_health_full);
 
             if (toAdd.getNumOfItems() < 1)
                 preparedStatement.setInt(6, 1);
