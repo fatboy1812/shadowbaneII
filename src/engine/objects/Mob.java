@@ -1724,6 +1724,10 @@ public class Mob extends AbstractIntelligenceAgent {
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
+
+        if(this.behaviourType.equals(MobBehaviourType.HamletGuard) && this.getMobBaseID() == 14104) {//guards
+            this.behaviourType = MobBehaviourType.Aggro;
+        }
     }
 
     @Override
