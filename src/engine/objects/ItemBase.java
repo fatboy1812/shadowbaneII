@@ -45,7 +45,6 @@ public class ItemBase {
     public EnumSet<Enum.ClassType> requiredClasses;
     public EnumSet<Enum.DisciplineType> requiredDiscs;
     public EnumSet<Enum.DisciplineType> restrictedDiscs;
-    private final int value;
     private final short weight;
     private final short color;
     private final ItemType type;
@@ -91,7 +90,6 @@ public class ItemBase {
 
         this.uuid = rs.getInt("ID");
 
-        this.value = rs.getInt("value");
         this.weight = rs.getShort("weight");
         this.color = rs.getShort("color");
         this.type = ItemType.valueOf(rs.getString("Type"));
@@ -256,15 +254,6 @@ public class ItemBase {
 
     private void initBakedInStats() {
         DbManager.ItemBaseQueries.LOAD_BAKEDINSTATS(this);
-    }
-
-    //TODO fix this later. Shouldn't be gotten from item base
-    public int getMagicValue() {
-        return this.value;
-    }
-
-    public int getBaseValue() {
-        return this.value;
     }
 
     public short getWeight() {
@@ -463,7 +452,7 @@ public class ItemBase {
             if (this.canCharacterEquip(abstractCharacter) == false)
                 return false;
 
-            return item.getItemBase().value != 0 || Kit.IsNoobGear(item.getItemBase().uuid);
+            return item.template.item_value != 0 || Kit.IsNoobGear(item.getItemBase().uuid);
             //players can't wear 0 value items.
 
         }

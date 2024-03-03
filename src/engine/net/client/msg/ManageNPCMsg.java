@@ -423,10 +423,11 @@ public class ManageNPCMsg extends ClientNetMsg {
 
                         for (int ib : rollableSet) {
                             ItemBase item = ItemBase.getItemBase(ib);
+                            ItemTemplate template = ItemTemplate.itemTemplates.get(ib);
                             writer.put((byte) 1);
                             writer.putInt(0);
                             writer.putInt(ib); //itemID
-                            writer.putInt(item.getBaseValue());
+                            writer.putInt(template.item_value);
                             writer.putInt(600);
                             writer.put((byte) 1);
                             writer.put((byte) item.getModTable());
@@ -443,14 +444,14 @@ public class ManageNPCMsg extends ClientNetMsg {
                         for (Item i : itemList) {
 
                             ItemBase ib = i.getItemBase();
-
+                            ItemTemplate template = ItemTemplate.itemTemplates.get(ib);
                             writer.put((byte) 0); // ? Unknown45
                             writer.putInt(i.getObjectType().ordinal());
                             writer.putInt(i.getObjectUUID());
 
                                 writer.putInt(0);
                             writer.putInt(i.getTemplsteID());
-                            writer.putInt(ib.getBaseValue());
+                            writer.putInt(template.item_value);
 
                                 long timeLife = i.getDateToUpgrade() - System.currentTimeMillis();
 
