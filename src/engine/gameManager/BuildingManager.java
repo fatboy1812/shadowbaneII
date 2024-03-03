@@ -208,10 +208,9 @@ public enum BuildingManager {
 
                 ItemBase elanIB = ItemBase.getItemBase(1705032);
 
-                if (elanIB == null)
-                    return false;
+                ItemTemplate template = ItemTemplate.itemTemplates.get(1705032); // Elan Stone
 
-                if (!player.getCharItemManager().hasRoomInventory(elanIB.getWeight()))
+                if (!player.getCharItemManager().hasRoomInventory(template.item_wt))
                     return false;
 
                 if (!Item.MakeItemForPlayer(elanIB, player, amount))
@@ -227,7 +226,10 @@ public enum BuildingManager {
                     return false;
 
                 for (ItemBase resourceBase : ItemBase.getResourceList()) {
-                    if (!player.getCharItemManager().hasRoomInventory(resourceBase.getWeight())) {
+
+                    template = ItemTemplate.itemTemplates.get(resourceBase.getUUID());
+
+                    if (!player.getCharItemManager().hasRoomInventory(template.item_wt)) {
                         ChatManager.chatSystemInfo(player, "You can not carry any more of that item.");
                         return false;
                     }
@@ -240,7 +242,6 @@ public enum BuildingManager {
                         continue;
 
                     if (Warehouse.loot(warehouse, player, resourceBase, resourceAmount, true)) {
-                        ItemTemplate template = ItemTemplate.itemTemplates.get(resourceBase.getUUID());
                         ChatManager.chatInfoInfo(player, "You have looted " + resourceAmount + ' ' + template.item_base_name);
                     }
 

@@ -508,7 +508,7 @@ public class InfoCmd extends AbstractDevCmd {
                 ItemBase itemBase = item.getItemBase();
                 ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplsteID());
                 output += StringUtils.addWS("ItemBase: " + itemBase.getUUID(), 20);
-                output += "Weight: " + itemBase.getWeight();
+                output += "Weight: " + template.item_wt;
                 output += newline;
                 DecimalFormat df = new DecimalFormat("###,###,###,###,##0");
                 output += StringUtils.addWS("Qty: "

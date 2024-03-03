@@ -218,7 +218,7 @@ public class Account extends AbstractGameObject {
             return;
 
         if (item.containerType == Enum.ItemContainerType.INVENTORY && player.getCharItemManager().isVaultOpen()) {
-            if (!player.getCharItemManager().hasRoomVault(item.getItemBase().getWeight())) {
+            if (!player.getCharItemManager().hasRoomVault(item.template.item_wt)) {
                 ClientMessagePump.forceTransferFromVaultToInventory(msg, origin, "There is no room in your vault.");
                 return;
             }
@@ -264,7 +264,7 @@ public class Account extends AbstractGameObject {
             return;
 
         if (item.containerType == Enum.ItemContainerType.VAULT && itemManager.isVaultOpen()) {
-            if (!itemManager.hasRoomInventory(item.getItemBase().getWeight())) {
+            if (!itemManager.hasRoomInventory(item.template.item_wt)) {
                 ClientMessagePump.forceTransferFromInventoryToVault(msg, origin, "There is no room in your inventory.");
                 return;
             }

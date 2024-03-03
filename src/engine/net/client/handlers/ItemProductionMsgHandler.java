@@ -129,7 +129,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 if (targetItem.getItemBase().getType() == ItemType.GOLD)
                     return;
 
-                if (!vendor.getCharItemManager().hasRoomInventory(targetItem.getItemBase().getWeight())) {
+                if (!vendor.getCharItemManager().hasRoomInventory(targetItem.template.item_wt)) {
 
                     ErrorPopupMsg.sendErrorPopup(player, 21);
                     return;
@@ -407,7 +407,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             if (vendor.getCharItemManager().inventoryContains(targetItem) == false)
                 return;
 
-            if (player.getCharItemManager().hasRoomInventory(targetItem.getItemBase().getWeight()) == false)
+            if (player.getCharItemManager().hasRoomInventory(targetItem.template.item_wt) == false)
                 return;
 
             player.getCharItemManager().buyFromNPC(targetItem, vendor);
