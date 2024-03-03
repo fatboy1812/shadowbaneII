@@ -274,7 +274,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     if (vendor.getCharItemManager().inventoryContains(targetItem) == false)
                         continue;
 
-                    itemValue = targetItem.getBaseValue();
+                    itemValue = targetItem.template.item_value;
 
                     if (vendor.getBuilding().getStrongboxValue() + itemValue > vendor.getBuilding().getMaxGold()) {
                         ErrorPopupMsg.sendErrorPopup(player, 201);

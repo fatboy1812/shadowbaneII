@@ -311,7 +311,7 @@ public final class MobLoot extends Item {
     /**
      * Not implemented
      */
-    @Override
+
     @Deprecated
     public void setLastOwner(AbstractWorldObject value) {
     }
