@@ -235,6 +235,9 @@ public class LoginServer {
         Logger.info("Initializing Database layer");
         initDatabaseLayer();
 
+        Logger.info("Loading Item Templates");
+        DbManager.ItemQueries.LOAD_ITEM_TEMPLATES();
+
         Logger.info("Initializing Network");
         Network.init();
 
