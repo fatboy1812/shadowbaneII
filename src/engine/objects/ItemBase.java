@@ -57,9 +57,6 @@ public class ItemBase {
     private final int restrictFlag;
     private final String skillRequired;
     private final short percentRequired;
-    private final float slashResist;
-    private final float crushResist;
-    private final float pierceResist;
     private final float blockMod;
     private final short defense;
     private final float dexPenalty;
@@ -104,9 +101,6 @@ public class ItemBase {
         this.restrictFlag = rs.getInt("restrictFlag");
         this.skillRequired = rs.getString("skillRequired");
         this.percentRequired = rs.getShort("percentRequired");
-        this.slashResist = rs.getFloat("slashResist");
-        this.crushResist = rs.getFloat("crushResist");
-        this.pierceResist = rs.getFloat("pierceResist");
         this.blockMod = rs.getFloat("blockMod");
         this.defense = rs.getShort("defense");
         this.dexPenalty = rs.getFloat("dexPenalty");
@@ -757,27 +751,6 @@ public class ItemBase {
      */
     public int getRestrictFlag() {
         return restrictFlag;
-    }
-
-    /**
-     * @return the slashResist
-     */
-    public float getSlashResist() {
-        return slashResist;
-    }
-
-    /**
-     * @return the crushResist
-     */
-    public float getCrushResist() {
-        return crushResist;
-    }
-
-    /**
-     * @return the pierceResist
-     */
-    public float getPierceResist() {
-        return pierceResist;
     }
 
     /**
