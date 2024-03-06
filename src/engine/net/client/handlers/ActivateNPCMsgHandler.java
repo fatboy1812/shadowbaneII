@@ -100,7 +100,6 @@ public class ActivateNPCMsgHandler extends AbstractClientMsgHandler {
 
             if (contractItem == null)
                 return false;
-
             if (msg.getContractItem() == 850) {//runemaster
                 for (AbstractCharacter abs : building.getHirelings().keySet()) {
                     NPC npc = (NPC) abs;
