@@ -1859,6 +1859,8 @@ public class PlayerCharacter extends AbstractCharacter {
         }
 
         ChatManager.chatPVP(message);
+        ChatManager.chatNationInfo(att.getGuild().getNation(),message);
+        ChatManager.chatNationInfo(this.getGuild().getNation(),message);
 
 		/*
             Update kill / death tracking lists
