@@ -10,19 +10,11 @@
 package engine.devcmd.cmds;
 
 import engine.Enum;
-import engine.Enum.BuildingGroup;
 import engine.Enum.GameObjectType;
-import engine.Enum.TargetColor;
 import engine.devcmd.AbstractDevCmd;
-import engine.gameManager.BuildingManager;
-import engine.gameManager.SessionManager;
-import engine.math.Vector3fImmutable;
-import engine.objects.*;
-import engine.util.StringUtils;
-
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.concurrent.ConcurrentHashMap;
+import engine.objects.AbstractGameObject;
+import engine.objects.Item;
+import engine.objects.PlayerCharacter;
 
 
 /**
@@ -47,22 +39,22 @@ public class ItemInfoCmd extends AbstractDevCmd {
         String newline = "\r\n ";
         String output = "";
         output += "Required Races:" + newline;
-        for(Enum.MonsterType required : item.getItemBase().requiredRaces)
+        for (Enum.MonsterType required : item.template.item_race_req)
             output += "     " + required.name() + newline;
         output += "Restricted Races:" + newline;
-        for(Enum.MonsterType required : item.getItemBase().restrictedRaces)
+        for (Enum.MonsterType required : item.template.item_race_res)
             output += "     " + required.name() + newline;
         output += "Required Classes:" + newline;
-        for(Enum.ClassType required : item.getItemBase().requiredClasses)
+        for (Enum.ClassType required : item.template.item_class_req)
             output += "     " + required.name() + newline;
         output += "Restricted Classes:" + newline;
-        for(Enum.ClassType required : item.getItemBase().restrictedClasses)
+        for (Enum.ClassType required : item.template.item_class_res)
             output += "     " + required.name() + newline;
         output += "Required Disciplines:" + newline;
-        for(Enum.DisciplineType required : item.getItemBase().requiredDiscs)
+        for (Enum.DisciplineType required : item.template.item_disc_req)
             output += "     " + required.name() + newline;
         output += "Restricted Disciplines:" + newline;
-        for(Enum.DisciplineType required : item.getItemBase().restrictedDiscs)
+        for (Enum.DisciplineType required : item.template.item_disc_res)
             output += "     " + required.name() + newline;
         throwbackInfo(pc, output);
     }
