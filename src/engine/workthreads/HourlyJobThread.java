@@ -96,11 +96,15 @@ public class HourlyJobThread implements Runnable {
 
                     if (mine.liveTime == LocalDateTime.now().getHour() && mine.wasClaimed == false) {
                         if(mine.firstThirty == true && LocalDateTime.now().isAfter(LocalDateTime.now().withHour(mine.liveTime).withMinute(0).withSecond(0)) && LocalDateTime.now().isBefore(LocalDateTime.now().withHour(mine.liveTime).withMinute(30).withSecond(0))){
-                            mineWindowOpen(mine);
+                            if(mine.isActive == false) {
+                                mineWindowOpen(mine);
+                            }
                             continue;
                         }
                         if(mine.firstThirty == false && LocalDateTime.now().isAfter(LocalDateTime.now().withHour(mine.liveTime).withMinute(30).withSecond(0)) && LocalDateTime.now().isBefore(LocalDateTime.now().withHour(mine.liveTime).withMinute(0).withSecond(0).plusHours(1))){
-                            mineWindowOpen(mine);
+                            if(mine.isActive == false) {
+                                mineWindowOpen(mine);
+                            }
                             continue;
                         }
 
