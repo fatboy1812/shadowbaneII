@@ -239,7 +239,7 @@ public final class MobLoot extends Item {
     /**
      * Not implemented
      */
-    @Override
+
     @Deprecated
     protected boolean equipItem(NPC npc, byte slot) {
         return false;
@@ -248,7 +248,6 @@ public final class MobLoot extends Item {
     /**
      * Not implemented
      */
-    @Override
     @Deprecated
     protected boolean equipItem(PlayerCharacter pc, byte slot) {
         return false;
