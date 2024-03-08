@@ -92,7 +92,7 @@ public class dbItemHandler extends dbHandlerBase {
                     break;
             }
 
-            preparedStatement.setByte(8, toAdd.getEquipSlot());
+            preparedStatement.setByte(8, (byte) toAdd.equipSlot.ordinal());
             preparedStatement.setInt(9, toAdd.getFlags());
             preparedStatement.setString(10, toAdd.getCustomName());
 
