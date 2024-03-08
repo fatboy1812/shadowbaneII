@@ -230,7 +230,11 @@ public class WorldServer {
 				Thread hourlyJobThread = new Thread(new HourlyJobThread());
 				hourlyJobThread.setName("hourlyJob");
 				hourlyJobThread.start();
-				nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
+				if(LocalDateTime.now().isAfter(LocalDateTime.now().withMinute(30).withSecond(0))) {
+					nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
+				}else{
+					nextHourlyJobTime = LocalDateTime.now().withMinute(30).withSecond(0);
+				}
 			}
 
 			if (LocalDateTime.now().isAfter(nextWareHousePushTime)) {
