@@ -2155,7 +2155,7 @@ public class Enum {
         WAREHOUSE
     }
 
-    public enum ItemEquipSlotType {
+    public enum EquipSlotType {
         NONE,
         RHELD,
         LHELD,
