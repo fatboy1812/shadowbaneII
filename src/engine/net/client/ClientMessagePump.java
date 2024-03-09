@@ -9,6 +9,7 @@
 
 package engine.net.client;
 
+import engine.Enum;
 import engine.Enum.*;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
@@ -164,7 +165,7 @@ public class ClientMessagePump implements NetMsgHandler {
         if (itemManager == null)
             return;
 
-        int slot = msg.getSlotNumber();
+        Enum.EquipSlotType slot = msg.slot;
 
         Item i = itemManager.getItemFromEquipped(slot);
         if (i == null)
@@ -754,7 +755,7 @@ public class ClientMessagePump implements NetMsgHandler {
 
                                     for (MobEquipment equip : mobTarget.getEquip().values()) {
 
-                                        TransferItemFromEquipToInventoryMsg back = new TransferItemFromEquipToInventoryMsg(mobTarget, equip.getSlot());
+                                        TransferItemFromEquipToInventoryMsg back = new TransferItemFromEquipToInventoryMsg(mobTarget, equip.slot);
                                         DispatchMessage.dispatchMsgToInterestArea(mobTarget, back, DispatchChannel.SECONDARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
 
                                         LootMsg lootMsg = new LootMsg(0, 0, tar.getObjectType().ordinal(), tar.getObjectUUID(), equip);

@@ -44,8 +44,7 @@ public class TransferItemFromInventoryToEquipHandler extends AbstractClientMsgHa
         }
 
         int itemUUID = transferMsg.getUUID();
-        int slotOrdinal = transferMsg.getSlotNumber();
-        Enum.EquipSlotType equipSlot = Enum.EquipSlotType.values()[slotOrdinal];
+        Enum.EquipSlotType equipSlot = transferMsg.slot;
 
         Item item = itemManager.getItemByUUID(itemUUID);
 
@@ -109,7 +108,7 @@ public class TransferItemFromInventoryToEquipHandler extends AbstractClientMsgHa
         if (player == null)
             return;
 
-        TransferItemFromEquipToInventoryMsg back = new TransferItemFromEquipToInventoryMsg(player, msg.getSlotNumber());
+        TransferItemFromEquipToInventoryMsg back = new TransferItemFromEquipToInventoryMsg(player, msg.slot);
         Dispatch dispatch = Dispatch.borrow(player, back);
         DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 

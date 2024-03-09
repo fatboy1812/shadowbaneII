@@ -70,7 +70,7 @@ public class dbContractHandler extends dbHandlerBase {
 
                 if (ib != null) {
 
-                    MobEquipment me = new MobEquipment(ib, 0, 0);
+                    MobEquipment me = new MobEquipment(ib, Enum.EquipSlotType.NONE, 0);
                     contract.getSellInventory().add(me);
 
                     //handle magic effects
