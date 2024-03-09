@@ -370,15 +370,6 @@ public class ItemTemplate {
 
     }
 
-    public static boolean isTwoHanded(Item item) {
-
-        if (!item.template.item_type.equals(Enum.ItemType.WEAPON))
-            return false;
-
-        return item.template.item_eq_slots_and.contains(EnumSet.of(Enum.EquipSlotType.LHELD, Enum.EquipSlotType.RHELD));
-    }
-
-
     public static Boolean ValidRace(Item item, Enum.MonsterType race) {
 
         if (item.template.item_race_req.isEmpty() && item.template.item_race_res.isEmpty())
@@ -466,6 +457,14 @@ public class ItemTemplate {
         }
 
         return false;
+    }
+
+    public static boolean isTwoHanded(Item item) {
+
+        if (!item.template.item_type.equals(Enum.ItemType.WEAPON))
+            return false;
+
+        return item.template.item_eq_slots_and.contains(EnumSet.of(Enum.EquipSlotType.LHELD, Enum.EquipSlotType.RHELD));
     }
 
     public static boolean isShield(Item item) {
