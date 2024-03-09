@@ -9,7 +9,6 @@
 
 package engine.net.client;
 
-import engine.Enum;
 import engine.Enum.*;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
@@ -154,62 +153,6 @@ public class ClientMessagePump implements NetMsgHandler {
         if (pc == null)
             return;
         DispatchMessage.dispatchMsgToInterestArea(pc, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, true);
-    }
-
-    private static void TransferItemFromEquipToInventory(TransferItemFromEquipToInventoryMsg msg, ClientConnection origin) {
-        PlayerCharacter pc = origin.getPlayerCharacter();
-        if (pc == null)
-            return;
-
-        CharacterItemManager itemManager = pc.getCharItemManager();
-        if (itemManager == null)
-            return;
-
-        Enum.EquipSlotType slot = msg.slot;
-
-        Item i = itemManager.getItemFromEquipped(slot);
-        if (i == null)
-            return;
-
-        if (!itemManager.doesCharOwnThisItem(i.getObjectUUID()))
-            return;
-
-        //dupe check
-        if (!i.validForEquip(origin, pc, itemManager))
-            return;
-
-        if (i.containerType == ItemContainerType.EQUIPPED)
-            itemManager.moveItemToInventory(i);
-
-        int ItemType = i.getObjectType().ordinal();
-        int ItemID = i.getObjectUUID();
-        for (String name : i.getEffects().keySet()) {
-            Effect eff = i.getEffects().get(name);
-            if (eff == null)
-                return;
-            ApplyEffectMsg pum = new ApplyEffectMsg();
-            pum.setEffectID(eff.getEffectToken());
-            pum.setSourceType(pc.getObjectType().ordinal());
-            pum.setSourceID(pc.getObjectUUID());
-            pum.setTargetType(pc.getObjectType().ordinal());
-            pum.setTargetID(pc.getObjectUUID());
-            pum.setNumTrains(eff.getTrains());
-            pum.setUnknown05(1);
-            pum.setUnknown02(2);
-            pum.setUnknown06((byte) 1);
-            pum.setEffectSourceType(ItemType);
-            pum.setEffectSourceID(ItemID);
-            pum.setDuration(-1);
-
-
-            DispatchMessage.dispatchMsgToInterestArea(pc, pum, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
-            ;
-
-        }
-        // Update player formulas
-        pc.applyBonuses();
-        DispatchMessage.dispatchMsgToInterestArea(pc, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
-
     }
 
     public static Boolean NPCVaultBankRangeCheck(PlayerCharacter pc, ClientConnection origin, String bankorvault) {
@@ -1830,9 +1773,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case IGNORE:
                     ((IgnoreMsg) msg).handleRequest(origin);
-                    break;
-                case UNEQUIP:
-                    TransferItemFromEquipToInventory((TransferItemFromEquipToInventoryMsg) msg, origin);
                     break;
                 case DELETEOBJECT:
                     DeleteItem((DeleteItemMsg) msg, origin);
