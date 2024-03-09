@@ -158,6 +158,12 @@ public class HourlyJobThread implements Runnable {
             return false;
         }
 
+        for(Integer id : mine._playerMemory ){
+            PlayerCharacter.getPlayerCharacter(id).ZergMultiplier = 1.0f;
+        }
+        for(Integer id : mine._recentMemory.keySet()){
+            PlayerCharacter.getPlayerCharacter(id).ZergMultiplier = 1.0f;
+        }
         // Mine building still stands; nothing to do.
         // We can early exit here.
 

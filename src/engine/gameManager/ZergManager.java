@@ -253,7 +253,7 @@ public class ZergManager {
         float returnMultiplier = 1.0f;
         if(source.ZergMultiplier > 0 && target.ZergMultiplier > 0){
             if(source.ZergMultiplier > target.ZergMultiplier) {
-                returnMultiplier =  1 + (target.ZergMultiplier - source.ZergMultiplier);
+                returnMultiplier =  1 + (source.ZergMultiplier - target.ZergMultiplier);
             } else{
                 returnMultiplier =  1.0f;
             }
