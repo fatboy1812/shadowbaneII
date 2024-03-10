@@ -1037,8 +1037,9 @@ public enum CombatManager {
             }
         }
 
+        ItemTemplate template = ItemTemplate.itemTemplates.get(wb.getUUID());
 
-        String required = wb.getSkillRequired();
+        String required = template.item_skill_used;
         String mastery = wb.getMastery();
 
         if (required.equals("Unarmed Combat"))
