@@ -80,24 +80,29 @@ public class ItemBase {
 
         this.twoHanded = (rs.getInt("twoHanded") == 1);
 
-        switch (ItemTemplate.itemTemplates.get(this.getUUID()).item_type) {
-            case RUNE:
-            case SCROLL:
-            case WAND:
-            case POTION:
-            case CHARTER:
-            case DEED:
-            case EMPLOYMENTCONTRACT:
-            case BUCKET:
-            case REALMCHARTER:
-            case TREASURE:
-                this.isConsumable = true;
-                break;
-            case OFFERING:
-                this.isConsumable = true;
-                Boon.HandleBoonListsForItemBase(uuid);
-                break;
-        }
+        ItemTemplate template = ItemTemplate.itemTemplates.get(this.getUUID());
+
+        if (template == null)
+            Logger.error(this.getUUID() + " null template");
+        else
+            switch (ItemTemplate.itemTemplates.get(this.getUUID()).item_type) {
+                case RUNE:
+                case SCROLL:
+                case WAND:
+                case POTION:
+                case CHARTER:
+                case DEED:
+                case EMPLOYMENTCONTRACT:
+                case BUCKET:
+                case REALMCHARTER:
+                case TREASURE:
+                    this.isConsumable = true;
+                    break;
+                case OFFERING:
+                    this.isConsumable = true;
+                    Boon.HandleBoonListsForItemBase(uuid);
+                    break;
+            }
 
         try {
             DbManager.ItemBaseQueries.LOAD_ANIMATIONS(this);
