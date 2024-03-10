@@ -114,7 +114,7 @@ public class Zone extends AbstractGameObject {
         if (zone.playerCityID > 0) {
             writer.put((byte) 1); // Player City - True
             writer.putFloat(Enum.CityBoundsType.GRID.extents);
-            writer.putFloat(Enum.CityBoundsType.GRID.extents - 10);
+            writer.putFloat(Enum.CityBoundsType.GRID.extents);
         } else
             writer.put((byte) 0); // Player City - False
 
