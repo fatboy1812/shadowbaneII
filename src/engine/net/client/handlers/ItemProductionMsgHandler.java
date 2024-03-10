@@ -126,7 +126,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 if (targetItem == null)
                     return;
 
-                if (targetItem.getItemBase().getType() == ItemType.GOLD)
+                if (targetItem.template.item_type.equals(ItemType.GOLD))
                     return;
 
                 if (!vendor.getCharItemManager().hasRoomInventory(targetItem.template.item_wt)) {
@@ -266,7 +266,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     if (targetItem == null)
                         continue;
 
-                    if (targetItem.getItemBase().getType() == ItemType.GOLD)
+                    if (targetItem.template.item_type.equals(ItemType.GOLD))
                         return;
 
                     if (!vendor.getCharItemManager().doesCharOwnThisItem(targetItem.getObjectUUID()))
@@ -281,13 +281,13 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                         break;
                     }
 
-                    switch (targetItem.getItemBase().getType()) {
-                        case CONTRACT:
-                        case GUILDCHARTER:
+                    switch (targetItem.template.item_type) {
+                        case EMPLOYMENTCONTRACT:
+                        case CHARTER:
                         case DEED:
                         case REALMCHARTER:
                         case SCROLL:
-                        case TEARS:
+                        case POTION:
                             itemValue = 0;
                             continue;
                     }
@@ -402,7 +402,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 return;
 
 
-            if (targetItem.getItemBase().getType() == ItemType.GOLD)
+            if (targetItem.template.item_type.equals(ItemType.GOLD))
                 return;
             if (vendor.getCharItemManager().inventoryContains(targetItem) == false)
                 return;

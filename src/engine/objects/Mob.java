@@ -1295,7 +1295,7 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
         if (ib == null)
             return 0;
 
-        if (!ib.getType().equals(ItemType.ARMOR))
+        if (!armor.template.item_type.equals(ItemType.ARMOR))
             return 0;
 
         if (ib.getSkillRequired().isEmpty())
@@ -1334,7 +1334,7 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
 
             if (ib == null)
                 noWeapon = true;
-            else if (ib.getType().equals(ItemType.WEAPON) == false) {
+            else if (weapon.template.item_type.equals(ItemType.WEAPON) == false) {
                 defaultAtrAndDamage(mainHand);
                 return;
             } else

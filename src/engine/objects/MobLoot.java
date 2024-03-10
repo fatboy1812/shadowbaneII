@@ -69,7 +69,7 @@ public final class MobLoot extends Item {
         this.ownerID = mob.getObjectUUID();
         this.objectUUID = generateId();
 
-        if (quantity == 0 && ib.getType() == ItemType.RESOURCE)
+        if (quantity == 0 && ItemTemplate.itemTemplates.get(ib.getUUID()).item_type == ItemType.RESOURCE)
             quantity = 1;
 
         if (quantity > 0)
@@ -129,9 +129,8 @@ public final class MobLoot extends Item {
         if (isDeleted)
             return null;
 
-        if (this.getItemBase().getType().equals(ItemType.GOLD))
+        if (this.template.item_type.equals(ItemType.GOLD))
             return null;
-
 
         Item item = (Item) this;
 
