@@ -1265,6 +1265,7 @@ public class CharacterItemManager {
                     }
                 }
             }
+            i.setNumOfItems(count);
         }
         this.inventory.add(i);
         this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
