@@ -267,10 +267,6 @@ public class ItemBase {
         return modTable;
     }
 
-    public void setVendorType(int vendorType) {
-        this.vendorType = vendorType;
-    }
-
     public int getHashID() {
         return hashID;
     }
