@@ -43,7 +43,6 @@ public class ItemBase {
     private final short maxDamage;
     private final String mastery;
     private final engine.Enum.SourceType damageType;
-    private final boolean twoHanded;
     private boolean isConsumable;
 
     // Item stat modifiers
@@ -73,8 +72,6 @@ public class ItemBase {
 
         this.mastery = rs.getString("mastery");
         damageType = Enum.SourceType.valueOf(rs.getString("damageType").toUpperCase());
-
-        this.twoHanded = (rs.getInt("twoHanded") == 1);
 
         ItemTemplate template = ItemTemplate.itemTemplates.get(this.getUUID());
 
@@ -210,10 +207,6 @@ public class ItemBase {
 
     public final int getUUID() {
         return uuid;
-    }
-
-    public boolean isTwoHanded() {
-        return this.twoHanded;
     }
     public String getMastery() {
         return mastery;
