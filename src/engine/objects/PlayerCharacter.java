@@ -209,7 +209,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
         this.guildStatus = new AtomicInteger(0);
         this.buildingUUID = -1;
-        this.setLevel((short)10);
     }
 
     /**

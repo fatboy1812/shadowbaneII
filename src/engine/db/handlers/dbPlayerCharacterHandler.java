@@ -52,7 +52,7 @@ public class dbPlayerCharacterHandler extends dbHandlerBase {
             preparedStatement.setInt(8, toAdd.getConMod());
             preparedStatement.setInt(9, toAdd.getIntMod());
             preparedStatement.setInt(10, toAdd.getSpiMod());
-            preparedStatement.setInt(11, toAdd.getExp());
+            preparedStatement.setInt(11, 109351); // auto level 10
             preparedStatement.setInt(12, toAdd.getSkinColor());
             preparedStatement.setInt(13, toAdd.getHairColor());
             preparedStatement.setByte(14, toAdd.getHairStyle());
