@@ -1265,7 +1265,7 @@ public class CharacterItemManager {
                     }
                 }
             }
-            i.setNumOfItems(count);
+            i = new MobLoot(this.getOwner(),i.getItemBase(),count,false).promoteToItem((PlayerCharacter)this.getOwner());
         }
         this.inventory.add(i);
         this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
