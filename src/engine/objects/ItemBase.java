@@ -207,9 +207,7 @@ public class ItemBase {
         AnniversaryGifts.add(5101060);
         AnniversaryGifts.add(5101080);
 
-
     }
-
 
     private void initBakedInStats() {
         DbManager.ItemBaseQueries.LOAD_BAKEDINSTATS(this);
@@ -227,11 +225,6 @@ public class ItemBase {
             return ID > 249999 && ID < 252137;
     }
 
-    public boolean isStatRune() {
-        int ID = uuid;
-        return ID > 249999 && ID < 250045;
-    }
-
     public boolean isDiscRune() {
         int ID = uuid;
         //class, discipline runes
@@ -241,29 +234,6 @@ public class ItemBase {
     public boolean isGlass() {
         int ID = uuid;
         return ID > 7000099 && ID < 7000281;
-    }
-
-
-    public boolean isMasteryRune() {
-        int ID = uuid;
-        if (ID > 250114 && ID < 252128)
-            switch (ID) {
-                case 250115:
-                case 250118:
-                case 250119:
-                case 250120:
-                case 250121:
-                case 250122:
-                case 252123:
-                case 252124:
-                case 252125:
-                case 252126:
-                case 252127:
-                    return true;
-                default:
-                    return false;
-            }
-        return false;
     }
 
     //returns powers tokens baked in to item
@@ -297,20 +267,12 @@ public class ItemBase {
         return modTable;
     }
 
-    public int getVendorType() {
-        return vendorType;
-    }
-
     public void setVendorType(int vendorType) {
         this.vendorType = vendorType;
     }
 
     public int getHashID() {
         return hashID;
-    }
-
-    public void setHashID(int hashID) {
-        this.hashID = hashID;
     }
 
     public boolean canEquip(Enum.EquipSlotType slot, CharacterItemManager itemManager, AbstractCharacter abstractCharacter, Item item) {
@@ -389,13 +351,6 @@ public class ItemBase {
     }
 
     /**
-     * @return the blockMod
-     */
-    public float getBlockMod() {
-        return blockMod;
-    }
-
-    /**
      * @return the defense
      */
     public short getDefense() {
@@ -428,13 +383,6 @@ public class ItemBase {
      */
     public boolean isStrBased() {
         return isStrBased;
-    }
-
-    /**
-     * @return the parryBonus
-     */
-    public float getParryBonus() {
-        return parryBonus;
     }
 
     /**
