@@ -493,7 +493,6 @@ public class ItemTemplate {
 
         if (equipped == null)
             return false;
-
         //Item not valid for slot
 
         if(item.template.item_eq_slots_or.contains(slot) == false)
