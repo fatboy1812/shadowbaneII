@@ -166,14 +166,6 @@ public class ItemBase {
         return this.isConsumable;
     }
 
-    public boolean isRune() {
-        int ID = uuid;
-        if (ID > 2499 && ID < 3050) //class, discipline runes
-            return true;
-        else
-            return ID > 249999 && ID < 252137;
-    }
-
     public boolean isDiscRune() {
         int ID = uuid;
         //class, discipline runes
