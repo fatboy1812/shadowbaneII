@@ -23,7 +23,6 @@ public class ItemBase {
 
     public static ItemBase GOLD_ITEM_BASE = null;
     public static int GOLD_BASE_ID = 7;
-    public static ArrayList<Integer> AnniversaryGifts = new ArrayList<>();
     public static HashMap<Integer, ItemBase> _itemBaseByUUID = new HashMap<>();
     private static final HashMap<Integer, Integer> itemHashIDMap = new HashMap<>();
     private static final HashMap<String, Integer> _IDsByNames = new HashMap<>();
@@ -157,27 +156,6 @@ public class ItemBase {
 
     public static void loadAllItemBases() {
         DbManager.ItemBaseQueries.LOAD_ALL_ITEMBASES();
-
-        AnniversaryGifts.add(971000);
-        AnniversaryGifts.add(971001);
-        AnniversaryGifts.add(971002);
-        AnniversaryGifts.add(971003);
-        AnniversaryGifts.add(971004);
-        AnniversaryGifts.add(971005);
-        AnniversaryGifts.add(971006);
-        AnniversaryGifts.add(971007);
-        AnniversaryGifts.add(971008);
-        AnniversaryGifts.add(971009);
-        AnniversaryGifts.add(971010);
-        AnniversaryGifts.add(5101000);
-        AnniversaryGifts.add(5101020);
-        AnniversaryGifts.add(5101100);
-        AnniversaryGifts.add(5101120);
-        AnniversaryGifts.add(5101040);
-        AnniversaryGifts.add(5101140);
-        AnniversaryGifts.add(5101060);
-        AnniversaryGifts.add(5101080);
-
     }
 
     private void initBakedInStats() {
