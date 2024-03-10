@@ -153,6 +153,10 @@ public class Race {
 
         //create Saetor race
         ArrayList<BaseClass>  baseClassesSaetor = new ArrayList<>();
+        baseClassesSaetor.add(BaseClass.getBaseClass(2500));
+        baseClassesSaetor.add(BaseClass.getBaseClass(2501));
+        baseClassesSaetor.add(BaseClass.getBaseClass(2502));
+        baseClassesSaetor.add(BaseClass.getBaseClass(2503));
         ArrayList<SkillReq> skillsGrantedSaetor = new ArrayList<>();
         ArrayList<PowerReq> powersGrantedSaetor = new ArrayList<>();
         ArrayList<MobBaseEffects> effectsListSaetor = new ArrayList<>();
