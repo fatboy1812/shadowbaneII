@@ -171,7 +171,7 @@ public class dbItemHandler extends dbHandlerBase {
         JSONParser jsonParser = new JSONParser();
 
         try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `cache_data_items`;")) {
+             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `static_item_templates`;")) {
 
             ResultSet rs = preparedStatement.executeQuery();
 
