@@ -351,10 +351,6 @@ public class LoginServerMsgHandler implements NetMsgHandler {
                 this.sendCharacterSelectScreen(session, true);
                 return;
             }
-            pc.level = 10;
-            MobLoot conc = new MobLoot(pc, ItemBase.getItemBase(980066),false);
-            //player.getCharItemManager().addItemToInventory(conc);
-            pc.getCharItemManager().addItemToInventory(conc.promoteToItem(pc),1);
             PlayerCharacter.initializePlayer(pc);
             session.getAccount().characterMap.putIfAbsent(pc.getObjectUUID(), pc);
             // Send back to Character Select Screen
