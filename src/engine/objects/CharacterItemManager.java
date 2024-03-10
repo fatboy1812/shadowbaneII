@@ -1272,6 +1272,7 @@ public class CharacterItemManager {
             Item resource = new MobLoot(this.getOwner(),i.getItemBase(),count,false).promoteToItem((PlayerCharacter)this.getOwner());
             this.inventory.add(resource);
             this.itemIDtoType.put(resource.getObjectUUID(), resource.getObjectType().ordinal());
+            this.updateInventory(purge,false);
             return true;
         }
         this.inventory.add(i);
