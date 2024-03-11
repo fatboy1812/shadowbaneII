@@ -93,7 +93,8 @@ public class ViewResourcesMessage extends ClientNetMsg {
 
         for (ItemBase ib : (warehouseObject.resources.keySet())) {
 
-            writer.putInt(ib.getHashID());
+            Enum.ResourceType resourceType = Enum.ResourceType.resourceLookup.get(ib.getUUID());
+            writer.putInt(resourceType.hash);
             writer.putInt((warehouseObject.resources.get(ib)));
 
 
@@ -106,7 +107,8 @@ public class ViewResourcesMessage extends ClientNetMsg {
         writer.putInt(warehouseObject.resources.size());
 
         for (ItemBase ib : warehouseObject.resources.keySet()) {
-            writer.putInt(ib.getHashID());
+            Enum.ResourceType resourceType = Enum.ResourceType.resourceLookup.get(ib.getUUID());
+            writer.putInt(resourceType.hash);
             writer.putInt(0); //available?
             writer.putInt(Warehouse.getMaxResources().get(ib.getUUID())); //max?
         }
