@@ -347,7 +347,8 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
         Item contract = null;
 
         for (Item inventoryItem : playerCharacter.getInventory()) {
-            if (inventoryItem.getItemBase().getUseID() == buildingList.getBlueprintUUID()) {
+            if (inventoryItem.template.item_type.equals(ItemType.DEED) &&
+                    inventoryItem.template.deed_structure_id == buildingList.getBlueprintUUID()) {
                 contract = inventoryItem;
                 break;
             }
