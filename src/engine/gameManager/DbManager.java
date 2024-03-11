@@ -69,7 +69,6 @@ public enum DbManager {
     public static final dbZoneHandler ZoneQueries = new dbZoneHandler();
     public static final dbRealmHandler RealmQueries = new dbRealmHandler();
     public static final dbBlueprintHandler BlueprintQueries = new dbBlueprintHandler();
-    public static final dbBoonHandler BoonQueries = new dbBoonHandler();
     public static final dbShrineHandler ShrineQueries = new dbShrineHandler();
     public static final dbRunegateHandler RunegateQueries = new dbRunegateHandler();
 

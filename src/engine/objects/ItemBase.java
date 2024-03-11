@@ -89,11 +89,8 @@ public class ItemBase {
                 case BUCKET:
                 case REALMCHARTER:
                 case TREASURE:
-                    this.isConsumable = true;
-                    break;
                 case OFFERING:
                     this.isConsumable = true;
-                    Boon.HandleBoonListsForItemBase(uuid);
                     break;
             }
 
