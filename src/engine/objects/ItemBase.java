@@ -44,7 +44,6 @@ public class ItemBase {
     private final String mastery;
     private final engine.Enum.SourceType damageType;
     private boolean isConsumable;
-    private final HashMap<Integer, Integer> usedStats = new HashMap<>();
     private final boolean isStrBased;
     private ArrayList<Integer> animations = new ArrayList<>();
     private ArrayList<Integer> offHandAnimations = new ArrayList<>();
@@ -161,11 +160,6 @@ public class ItemBase {
     public boolean isGlass() {
         int ID = uuid;
         return ID > 7000099 && ID < 7000281;
-    }
-
-    //returns power tokens granted when using item, such as scrolls and potions
-    public HashMap<Integer, Integer> getUsedStats() {
-        return this.usedStats;
     }
 
     public final void initializeHashes() {
