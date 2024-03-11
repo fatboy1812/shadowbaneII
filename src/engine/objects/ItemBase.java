@@ -99,7 +99,6 @@ public class ItemBase {
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
-        initBakedInStats();
         initializeHashes();
 
     }
@@ -150,10 +149,6 @@ public class ItemBase {
 
     public static void loadAllItemBases() {
         DbManager.ItemBaseQueries.LOAD_ALL_ITEMBASES();
-    }
-
-    private void initBakedInStats() {
-        DbManager.ItemBaseQueries.LOAD_BAKEDINSTATS(this);
     }
 
     public boolean isConsumable() {
