@@ -113,6 +113,7 @@ public class PromotionClass extends AbstractGameObject {
             case "Wizard":
             case "Necromancer":
                 this.allowedRunes.add(19991999);
+                this.allowedRunes.add(19981998);
         }
 
     }
