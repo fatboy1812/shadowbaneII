@@ -384,7 +384,17 @@ public class Kit extends AbstractGameObject {
                     case 2503:
                         return 38;
                 }
-
+            case 1998:
+                switch (classID) {
+                    case 2500:
+                        return 53;
+                    case 2501:
+                        return 54;
+                    case 2502:
+                        return 37;
+                    case 2503:
+                        return 38;
+                }
 
         }
         return -1;
