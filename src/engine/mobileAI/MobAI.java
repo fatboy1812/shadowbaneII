@@ -249,7 +249,7 @@ public class MobAI {
             if(target.isPet() && target.isAlive() == false && target.guardCaptain.isAlive() == true){
                 mob.setCombatTarget(target.guardCaptain);
             }
-            if(target.level > 75){
+            if(mob.isPet()){
                 AttackMob(target,mob);
             }
         } catch (Exception e) {
