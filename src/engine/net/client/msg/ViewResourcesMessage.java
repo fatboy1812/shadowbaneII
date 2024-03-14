@@ -110,7 +110,7 @@ public class ViewResourcesMessage extends ClientNetMsg {
             Enum.ResourceType resourceType = Enum.ResourceType.resourceLookup.get(ib.getUUID());
             writer.putInt(resourceType.hash);
             writer.putInt(0); //available?
-            writer.putInt(Warehouse.getMaxResources().get(ib.getUUID())); //max?
+            writer.putInt(Enum.ResourceType.resourceLookup.get(ib.getUUID()).deposit_limit); //max?
         }
         GuildTag._serializeForDisplay(guild.getGuildTag(), writer);
 
