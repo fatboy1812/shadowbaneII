@@ -29,8 +29,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class Warehouse extends AbstractWorldObject {
 
-
-    public static ConcurrentHashMap<Integer, Integer> maxResources = new ConcurrentHashMap<>();
     public static ConcurrentHashMap<Integer, Warehouse> warehouseByBuildingUUID = new ConcurrentHashMap<>();
     public EnumBitSet<Enum.ResourceType> lockedResourceTypes;
     public int UID;
