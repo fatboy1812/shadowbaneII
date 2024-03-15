@@ -14,10 +14,7 @@ import engine.gameManager.PowersManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector2f;
 import engine.math.Vector3fImmutable;
-import engine.objects.AbstractCharacter;
-import engine.objects.Item;
-import engine.objects.Shrine;
-import engine.objects.Zone;
+import engine.objects.*;
 import engine.powers.EffectsBase;
 import org.pmw.tinylog.Logger;
 
@@ -2690,12 +2687,14 @@ public class Enum {
         public static HashMap<Integer, ResourceType> resourceLookup = new HashMap<>();
         public static HashMap<Integer, ResourceType> hashLookup = new HashMap<>();
         public int templateID;
+        public ItemTemplate template;
         public int hash;
         public int deposit_limit;
         public int mine_production;
 
         ResourceType(int templateID, int hash, int deposit_limit, int mine_production) {
             this.templateID = templateID;
+            this.template = ItemTemplate.itemTemplates.get(this.templateID);
             this.hash = hash;
             this.deposit_limit = deposit_limit;
             this.mine_production = mine_production;

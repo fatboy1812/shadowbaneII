@@ -99,7 +99,7 @@ public class SimulateBootyCmd extends AbstractDevCmd {
                     if (equipmentRoll > (dropChance))
                         continue;
 
-                    MobLoot ml = new MobLoot(mob, me.getItemBase(), false);
+                    MobLoot ml = new MobLoot(mob, me.template, false);
 
                     if (ml != null)
                         EquipmentDrops.add(ml);
