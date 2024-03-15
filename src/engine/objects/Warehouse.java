@@ -223,7 +223,7 @@ public class Warehouse extends AbstractWorldObject {
             return false;
         }
 
-        Enum.ResourceType resourceType = Enum.ResourceType.resourceLookup.get(resource.templsteID);
+        Enum.ResourceType resourceType = Enum.ResourceType.resourceLookup.get(resource.templateID);
 
         if (warehouse.resources.get(resourceType) == null)
             return false;
@@ -251,7 +251,7 @@ public class Warehouse extends AbstractWorldObject {
 
         int newAmount = oldAmount + amount;
 
-        if (newAmount > Enum.ResourceType.resourceLookup.get(resource.templsteID).deposit_limit) {
+        if (newAmount > Enum.ResourceType.resourceLookup.get(resource.templateID).deposit_limit) {
             //ChatManager.chatSystemInfo(pc, "The Warehouse is at it's maximum for this type of resource.");
             return false;
         }
@@ -293,7 +293,7 @@ public class Warehouse extends AbstractWorldObject {
         if (resource.template.item_type.equals(Enum.ItemType.GOLD))
             resourceType = Enum.ResourceType.GOLD;
         else
-            resourceType = Enum.ResourceType.valueOf(ItemTemplate.itemTemplates.get(resource.getTemplsteID()).item_base_name.toUpperCase());
+            resourceType = Enum.ResourceType.valueOf(ItemTemplate.itemTemplates.get(resource.getTemplateID()).item_base_name.toUpperCase());
 
         if (transaction)
             AddTransactionToWarehouse(warehouse, pc.getObjectType(), pc.getObjectUUID(), Enum.TransactionType.DEPOSIT, resourceType, amount);

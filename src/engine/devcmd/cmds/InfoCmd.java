@@ -506,7 +506,7 @@ public class InfoCmd extends AbstractDevCmd {
             case MobLoot:
                 Item item = (Item) target;
                 ItemBase itemBase = item.getItemBase();
-                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplsteID());
+                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplateID());
                 output += StringUtils.addWS("ItemBase: " + itemBase.getUUID(), 20);
                 output += "Weight: " + template.item_wt;
                 output += newline;

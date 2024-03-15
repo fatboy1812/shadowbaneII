@@ -77,7 +77,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
 
             if (itemMan.doesCharOwnThisItem(item.getObjectUUID())) {
 
-                int uuid = item.templsteID;
+                int uuid = item.templateID;
 
                     switch (item.template.item_type) {
 

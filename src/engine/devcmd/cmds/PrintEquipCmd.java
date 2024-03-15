@@ -89,7 +89,7 @@ public class PrintEquipCmd extends AbstractDevCmd {
 
         for (Enum.EquipSlotType slot : list.keySet()) {
             Item item = list.get(slot);
-            ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplsteID());
+            ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplateID());
             throwbackInfo(pc, "    " + template.item_base_name + ", slot: " + slot);
         }
     }
