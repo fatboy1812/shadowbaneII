@@ -1254,11 +1254,35 @@ public class CharacterItemManager {
                 }
                 return false;
             }
+        } else if (i.getItemBase().getType().equals(ItemType.RESOURCE)) {
+            if(this.inventoryContainsResource(i)){
+                Item resource = getResource(i);
+                if(resource != null){
+                    resource.setNumOfItems(resource.getNumOfItems() + i.getNumOfItems());
+                    return true;
+                }
+            }
         }
-
+        
         this.inventory.add(i);
         this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
         return true;
+    }
+
+    private boolean inventoryContainsResource(Item resource) {
+        for(Item i : this.inventory){
+            if(i.getItemBaseID() == resource.getItemBaseID())
+                return true;
+        }
+        return false;
+    }
+
+    private Item getResource(Item resource) {
+        for(Item i : this.inventory){
+            if(i.getItemBaseID() == resource.getItemBaseID())
+                return i;
+        }
+        return null;
     }
 
     //called for adding gold of a specified amount
