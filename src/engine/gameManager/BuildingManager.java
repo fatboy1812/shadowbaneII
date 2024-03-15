@@ -207,14 +207,12 @@ public enum BuildingManager {
                     return false;
                 }
 
-                ItemBase elanIB = ItemBase.getItemBase(1705032);
-
                 ItemTemplate template = ItemTemplate.itemTemplates.get(1705032); // Elan Stone
 
                 if (!player.getCharItemManager().hasRoomInventory(template.item_wt))
                     return false;
 
-                if (!Item.MakeItemForPlayer(elanIB, player, amount))
+                if (!Item.MakeItemForPlayer(template.template_id, player, amount))
                     return false;
 
                 shrine.setFavors(0);
