@@ -393,7 +393,7 @@ public enum LootManager {
                     dropCount = 1;
                     //break; // Exit on first successful roll.
                 }
-                if(ml != null && genericIB.isVorg()){
+                if(ml != null && genericIB.isVorg() && mob.getMobBaseID() != 14062){
                     ml.setIsID(true);
                     ml.setDurabilityCurrent(ml.getDurabilityMax());
                     mob.getCharItemManager().addItemToInventory(ml);

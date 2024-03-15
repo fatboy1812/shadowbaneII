@@ -1738,7 +1738,7 @@ public class Mob extends AbstractIntelligenceAgent {
         }
 
         for(MobEquipment equipped: this.equip.values()){
-            if(equipped.getItemBase().isVorg()){
+            if(equipped.getItemBase().isVorg() && this.getMobBaseID() != 14062){
                 this.healthMax = 7500;
                 this.setHealth(this.healthMax);
                 this.level = 65;
