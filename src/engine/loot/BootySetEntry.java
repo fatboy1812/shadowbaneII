@@ -17,7 +17,7 @@ public class BootySetEntry {
     public String bootyType;
     public int lowGold;
     public int highGold;
-    public int itemBase;
+    public int templateID;
     public int genTable;
     public float dropChance;
 
@@ -29,7 +29,7 @@ public class BootySetEntry {
         this.bootyType = (rs.getString("bootyType"));
         this.lowGold = (rs.getInt("lowGold"));
         this.highGold = (rs.getInt("highGold"));
-        this.itemBase = (rs.getInt("itemBase"));
+        this.templateID = (rs.getInt("itemBase"));
         this.genTable = (rs.getInt("genTable"));
         this.dropChance = (rs.getFloat("dropChance"));
     }

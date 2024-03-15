@@ -125,7 +125,7 @@ public class MobBase extends AbstractGameObject {
 
         for (BootySetEntry equipmentSetEntry : equipList) {
 
-            MobEquipment mobEquipment = new MobEquipment(equipmentSetEntry.itemBase, equipmentSetEntry.dropChance);
+            MobEquipment mobEquipment = new MobEquipment(equipmentSetEntry.templateID, equipmentSetEntry.dropChance);
             ItemBase itemBase = mobEquipment.getItemBase();
 
             //          if (itemBase.getType().equals(Enum.ItemType.WEAPON))
