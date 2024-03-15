@@ -1267,9 +1267,9 @@ public class CharacterItemManager {
             }
             for(Item item : purge){
                 count += item.getNumOfItems();
-                this.removeItemFromInventory(item);
-                item.setOwner(null);
-                item.junk();
+                //this.removeItemFromInventory(item);
+                //item.setOwner(null);
+                junk(item);
 
             }
             Item resource = new MobLoot(this.getOwner(),i.getItemBase(),count,false).promoteToItem((PlayerCharacter)this.getOwner());
