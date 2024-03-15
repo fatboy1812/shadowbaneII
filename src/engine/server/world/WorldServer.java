@@ -210,6 +210,11 @@ public class WorldServer {
 		this.isRunning = true;
 
 		while (true) {
+			if (LocalDateTime.now().isAfter(nextHeartbeatTime)) {
+				SERVERHEARTBEAT.tick();
+				nextHeartbeatTime = LocalDateTime.now().plusNanos(50000000);
+			}
+
 			LocalDateTime currentTime = LocalDateTime.now();
 			if(currentTime.getHour() == 2 && currentTime.getMinute() == 0){
 				//daily reboot
@@ -219,10 +224,6 @@ public class WorldServer {
 				} catch (java.io.IOException err) {
 					Logger.info(err.getMessage());
 				}
-			}
-			if (LocalDateTime.now().isAfter(nextHeartbeatTime)) {
-				SERVERHEARTBEAT.tick();
-				nextHeartbeatTime = LocalDateTime.now().plusNanos(50000000);
 			}
 
 			if (LocalDateTime.now().isAfter(nextPopulationFileTime)) {
