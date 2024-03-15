@@ -1255,21 +1255,7 @@ public class CharacterItemManager {
                 return false;
             }
         }
-        if(ItemBase.getItemBase(i.getItemBaseID()).getType().ordinal() == Enum.ItemType.RESOURCE.ordinal()) {
-            int count = i.getNumOfItems();
-            for(Item item : this.inventory){
-                if(item.getItemBaseID() == i.getItemBaseID()){
-                    if(item.getNumOfItems() + count <= Warehouse.getMaxResources().get(i.getItemBaseID())){
-                        count += item.getNumOfItems();
-                        delete(item);
-                    }
-                }
-            }
-            Item resource = new MobLoot(this.getOwner(),i.getItemBase(),count,false).promoteToItem((PlayerCharacter)this.getOwner());
-            this.inventory.add(resource);
-            this.itemIDtoType.put(resource.getObjectUUID(), resource.getObjectType().ordinal());
-            return true;
-        }
+
         this.inventory.add(i);
         this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
         return true;
