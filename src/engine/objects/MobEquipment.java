@@ -41,11 +41,11 @@ public class MobEquipment extends AbstractGameObject {
     /**
      * No Id Constructor
      */
-    public MobEquipment(ItemBase itemBase, Enum.EquipSlotType slot, int parentID) {
+    public MobEquipment(ItemTemplate template, Enum.EquipSlotType slot, int parentID) {
         super(MobEquipment.getNewID());
-        this.itemBase = itemBase;
-        this.templateID = this.itemBase.getUUID();
+        this.templateID = template.template_id;
         this.template = ItemTemplate.templates.get(templateID);
+        this.itemBase = ItemBase.getItemBase(templateID);
         this.slot = slot;
         this.parentID = parentID;
         this.enchanted = false;
