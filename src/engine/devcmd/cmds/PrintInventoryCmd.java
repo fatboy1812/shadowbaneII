@@ -75,7 +75,7 @@ public class PrintInventoryCmd extends AbstractDevCmd {
         int goldCount = 0;
 
         for (Item item : inventory) {
-            ItemTemplate template = ItemTemplate.itemTemplates.get(item.templateID);
+            ItemTemplate template = ItemTemplate.templates.get(item.templateID);
 
             if (item.template.item_type.equals(ItemType.GOLD) == false) {
 

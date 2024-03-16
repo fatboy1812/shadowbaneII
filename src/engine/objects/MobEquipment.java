@@ -45,7 +45,7 @@ public class MobEquipment extends AbstractGameObject {
         super(MobEquipment.getNewID());
         this.itemBase = itemBase;
         this.templateID = this.itemBase.getUUID();
-        this.template = ItemTemplate.itemTemplates.get(templateID);
+        this.template = ItemTemplate.templates.get(templateID);
         this.slot = slot;
         this.parentID = parentID;
         this.enchanted = false;
@@ -59,7 +59,7 @@ public class MobEquipment extends AbstractGameObject {
     public MobEquipment(int itemBaseID, float dropChance) {
         super(MobEquipment.getNewID());
         this.itemBase = ItemBase.getItemBase(itemBaseID);
-        this.template = ItemTemplate.itemTemplates.get(itemBaseID);
+        this.template = ItemTemplate.templates.get(itemBaseID);
 
         Enum.EquipSlotType equipSlot = template.item_eq_slots_and.iterator().next();
 
@@ -184,17 +184,17 @@ public class MobEquipment extends AbstractGameObject {
             if (mobEquipment.itemBase == null)
                 name = eb.getName();
             else
-                name = eb.getName() + ' ' + ItemTemplate.itemTemplates.get(mobEquipment.itemBase.getUUID()).item_base_name;
+                name = eb.getName() + ' ' + ItemTemplate.templates.get(mobEquipment.itemBase.getUUID()).item_base_name;
         } else if (eb.isSuffix()) {
             if (mobEquipment.itemBase == null)
                 name = eb.getName();
             else
-                name = ItemTemplate.itemTemplates.get(mobEquipment.itemBase.getUUID()).item_base_name + ' ' + eb.getName();
+                name = ItemTemplate.templates.get(mobEquipment.itemBase.getUUID()).item_base_name + ' ' + eb.getName();
         } else {
             if (mobEquipment.itemBase == null)
                 name = "";
             else
-                name = ItemTemplate.itemTemplates.get(mobEquipment.itemBase.getUUID()).item_base_name;
+                name = ItemTemplate.templates.get(mobEquipment.itemBase.getUUID()).item_base_name;
         }
 
         writer.putInt(eb.getToken());

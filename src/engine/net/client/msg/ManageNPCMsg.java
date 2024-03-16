@@ -423,7 +423,7 @@ public class ManageNPCMsg extends ClientNetMsg {
 
                         for (int templateID : rollableSet) {
                             ItemBase item = ItemBase.getItemBase(templateID);
-                            ItemTemplate template = ItemTemplate.itemTemplates.get(templateID);
+                            ItemTemplate template = ItemTemplate.templates.get(templateID);
                             writer.put((byte) 1);
                             writer.putInt(0);
                             writer.putInt(templateID); //itemID
@@ -444,7 +444,7 @@ public class ManageNPCMsg extends ClientNetMsg {
                         for (Item i : itemList) {
 
                             ItemBase ib = i.getItemBase();
-                            ItemTemplate template = ItemTemplate.itemTemplates.get(ib);
+                            ItemTemplate template = ItemTemplate.templates.get(ib);
                             writer.put((byte) 0); // ? Unknown45
                             writer.putInt(i.getObjectType().ordinal());
                             writer.putInt(i.getObjectUUID());

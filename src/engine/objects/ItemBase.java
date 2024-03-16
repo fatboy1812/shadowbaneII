@@ -57,7 +57,7 @@ public class ItemBase {
         this.mastery = rs.getString("mastery");
         damageType = Enum.SourceType.valueOf(rs.getString("damageType").toUpperCase());
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(this.getUUID());
+        ItemTemplate template = ItemTemplate.templates.get(this.getUUID());
 
         if (template == null)
             Logger.error(this.getUUID() + " null template");
@@ -68,10 +68,10 @@ public class ItemBase {
 
         _itemBaseByUUID.put(itemBase.uuid, itemBase);
 
-        if (ItemTemplate.itemTemplates.get(itemBase.uuid).item_type.equals(ItemType.RESOURCE))
+        if (ItemTemplate.templates.get(itemBase.uuid).item_type.equals(ItemType.RESOURCE))
             _resourceList.add(itemBase);
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(itemBase.uuid);
+        ItemTemplate template = ItemTemplate.templates.get(itemBase.uuid);
 
         if (template == null)
             Logger.error("Null template for: " + itemBase.uuid);

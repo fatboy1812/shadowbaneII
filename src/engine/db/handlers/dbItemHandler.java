@@ -180,7 +180,7 @@ public class dbItemHandler extends dbHandlerBase {
                 JSONObject jsonObject = (JSONObject) jsonParser.parse(rs.getString("template"));
                 ItemTemplate itemTemplate = new ItemTemplate(jsonObject);
                 itemTemplate.template_id = templateID;
-                ItemTemplate.itemTemplates.put(templateID, itemTemplate);
+                ItemTemplate.templates.put(templateID, itemTemplate);
             }
 
         } catch (Exception e) {

@@ -294,7 +294,7 @@ public class Warehouse extends AbstractWorldObject {
         if (resource.template.item_type.equals(Enum.ItemType.GOLD))
             resourceType = Enum.ResourceType.GOLD;
         else
-            resourceType = Enum.ResourceType.valueOf(ItemTemplate.itemTemplates.get(resource.getTemplateID()).item_base_name.toUpperCase());
+            resourceType = Enum.ResourceType.valueOf(ItemTemplate.templates.get(resource.getTemplateID()).item_base_name.toUpperCase());
 
         if (transaction)
             AddTransactionToWarehouse(warehouse, pc.getObjectType(), pc.getObjectUUID(), Enum.TransactionType.DEPOSIT, resourceType, amount);
@@ -596,7 +596,7 @@ public class Warehouse extends AbstractWorldObject {
         if (pc == null)
             return false;
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(resourceType.templateID);
+        ItemTemplate template = ItemTemplate.templates.get(resourceType.templateID);
 
         if (warehouse.resources.get(resourceType) == null)
             return false;
@@ -678,7 +678,7 @@ public class Warehouse extends AbstractWorldObject {
         if (pc == null)
             return false;
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(resourceType);
+        ItemTemplate template = ItemTemplate.templates.get(resourceType);
 
         if (template == null)
             return false;

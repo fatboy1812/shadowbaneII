@@ -68,7 +68,7 @@ public class Item extends AbstractWorldObject {
     public Item(int templateID) {
         super();
         this.templateID = templateID;
-        this.template = ItemTemplate.itemTemplates.get(templateID);
+        this.template = ItemTemplate.templates.get(templateID);
         this.chargesRemaining = this.template.item_initial_charges;
         this.durabilityCurrent = this.template.combat_health_full;
         this.equipSlot = EquipSlotType.NONE;
@@ -85,7 +85,7 @@ public class Item extends AbstractWorldObject {
         super(rs);
 
         this.templateID = rs.getInt("item_itemBaseID");
-        this.template = ItemTemplate.itemTemplates.get(this.templateID);
+        this.template = ItemTemplate.templates.get(this.templateID);
 
         if (this.template == null)
             Logger.error("Null template of " + this.templateID)
@@ -1012,7 +1012,7 @@ public class Item extends AbstractWorldObject {
         if (this.customName.isEmpty() == false)
             return this.customName;
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(this.getTemplateID());
+        ItemTemplate template = ItemTemplate.templates.get(this.getTemplateID());
         return template.item_base_name;
 
     }

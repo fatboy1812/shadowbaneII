@@ -34,7 +34,7 @@ public class SimulateBootyCmd extends AbstractDevCmd {
         if (mob.bootySet != 0) {
             for (BootySetEntry entry : LootManager._bootySetMap.get(mob.bootySet)) {
 
-                ItemTemplate template = ItemTemplate.itemTemplates.get(entry.templateID);
+                ItemTemplate template = ItemTemplate.templates.get(entry.templateID);
 
                 if (template != null)
                     output += "[" + entry.bootyType + "] " + template.item_base_name + " [Chance] " + entry.dropChance + newline;

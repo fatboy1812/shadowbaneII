@@ -38,7 +38,7 @@ public class ItemFactory {
         int max = 20;
         CharacterItemManager itemManager = pc.getCharItemManager();
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(templateID);
+        ItemTemplate template = ItemTemplate.templates.get(templateID);
 
         if (count > max)
             count = max;
@@ -86,7 +86,7 @@ public class ItemFactory {
 
         boolean useWarehouse = false;
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(templateID);
+        ItemTemplate template = ItemTemplate.templates.get(templateID);
 
         if (template == null)
             return null;
@@ -641,7 +641,7 @@ public class ItemFactory {
         ModTableEntry suffixEntry = null;
 
         ItemBase ib = ItemBase.getItemBase(itemBaseID);
-        ItemTemplate template = ItemTemplate.itemTemplates.get(itemBaseID);
+        ItemTemplate template = ItemTemplate.templates.get(itemBaseID);
 
         if (template == null)
             return null;
@@ -766,7 +766,7 @@ public class ItemFactory {
         if (npc == null)
             return null;
 
-        ItemTemplate template = ItemTemplate.itemTemplates.get(templateID);
+        ItemTemplate template = ItemTemplate.templates.get(templateID);
 
         Building forge = npc.getBuilding();
 

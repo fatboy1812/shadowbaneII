@@ -505,7 +505,7 @@ public class InfoCmd extends AbstractDevCmd {
             case Item:  //intentional passthrough
             case MobLoot:
                 Item item = (Item) target;
-                ItemTemplate template = ItemTemplate.itemTemplates.get(item.getTemplateID());
+                ItemTemplate template = ItemTemplate.templates.get(item.getTemplateID());
                 output += StringUtils.addWS("ItemBase: " + template.template_id, 20);
                 output += "Weight: " + template.item_wt;
                 output += newline;

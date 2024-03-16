@@ -207,7 +207,7 @@ public enum BuildingManager {
                     return false;
                 }
 
-                ItemTemplate template = ItemTemplate.itemTemplates.get(1705032); // Elan Stone
+                ItemTemplate template = ItemTemplate.templates.get(1705032); // Elan Stone
 
                 if (!player.getCharItemManager().hasRoomInventory(template.item_wt))
                     return false;

@@ -38,7 +38,7 @@ public final class MobLoot extends Item {
     }
 
     public MobLoot(AbstractCharacter mob, int qtyOfGold) {
-        this(mob, ItemTemplate.itemTemplates.get(Enum.ResourceType.GOLD.templateID), qtyOfGold, false);
+        this(mob, ItemTemplate.templates.get(Enum.ResourceType.GOLD.templateID), qtyOfGold, false);
     }
 
     public MobLoot(AbstractCharacter mob, ItemTemplate template, int quantity, boolean noSteal) {
