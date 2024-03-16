@@ -441,32 +441,32 @@ public class ManageNPCMsg extends ClientNetMsg {
 
                         writer.putInt(itemList.size());
 
-                        for (Item i : itemList) {
+                        for (Item item : itemList) {
 
-                            ItemBase ib = i.getItemBase();
+                            ItemBase ib = item.getItemBase();
                             ItemTemplate template = ItemTemplate.templates.get(ib);
                             writer.put((byte) 0); // ? Unknown45
-                            writer.putInt(i.getObjectType().ordinal());
-                            writer.putInt(i.getObjectUUID());
+                            writer.putInt(item.getObjectType().ordinal());
+                            writer.putInt(item.getObjectUUID());
 
-                                writer.putInt(0);
-                            writer.putInt(i.getTemplateID());
+                            writer.putInt(0);
+                            writer.putInt(item.getTemplateID());
                             writer.putInt(template.item_value);
 
-                                long timeLife = i.getDateToUpgrade() - System.currentTimeMillis();
+                            long timeLife = item.getDateToUpgrade() - System.currentTimeMillis();
 
-                                timeLife /= 1000;
+                            timeLife /= 1000;
                             writer.putInt((int) timeLife);
-                            writer.putInt(npc.getRollingTimeInSeconds(i.getTemplateID()));
+                            writer.putInt(npc.getRollingTimeInSeconds(item.getTemplateID()));
                             writer.putInt(1);
 
-                                if (i.isComplete())
-                                    writer.put((byte) 1);
-                                else
-                                    writer.put((byte) 0);
+                            if (item.isComplete())
+                                writer.put((byte) 1);
+                            else
+                                writer.put((byte) 0);
 
-                                ArrayList<String> effectsList = i.getEffectNames();
-                                EffectsBase prefix = null;
+                            ArrayList<String> effectsList = item.getEffectNames();
+                            EffectsBase prefix = null;
                                 EffectsBase suffix = null;
 
                                 for (String effectName : effectsList) {
@@ -483,19 +483,18 @@ public class ManageNPCMsg extends ClientNetMsg {
                                 else
                                     writer.putInt(-1497023830);
 
-                                if ((prefix != null && !i.isRandom()) || (prefix != null && i.isComplete()))
-                                    writer.putInt(prefix.getToken());
-                                else
-                                    writer.putInt(0);
+                            if ((prefix != null && !item.isRandom()) || (prefix != null && item.isComplete()))
+                                writer.putInt(prefix.getToken());
+                            else
+                                writer.putInt(0);
 
-                                if ((suffix != null && !i.isRandom()) || (suffix != null && i.isComplete()))
-                                    writer.putInt(suffix.getToken());
-                                else
-                                    writer.putInt(0);
+                            if ((suffix != null && !item.isRandom()) || (suffix != null && item.isComplete()))
+                                writer.putInt(suffix.getToken());
+                            else
+                                writer.putInt(0);
 
-                                writer.putString(i.getCustomName());
+                            writer.putString(item.name);
                             }
-
 
                         writer.putInt(0);
                         writer.putInt(0);

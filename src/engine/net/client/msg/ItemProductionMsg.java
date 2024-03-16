@@ -278,11 +278,11 @@ public class ItemProductionMsg extends ClientNetMsg {
                     writer.putInt(0);
                 }
 
-                writer.putString(toRoll.getCustomName());
-                ;
+                writer.putString(toRoll.name);
                 writer.putInt(GameObjectType.MobLoot.ordinal());
                 writer.putInt(this.itemUUID);
                 writer.putInt(0); //items left to produce?
+
                 if (toRoll != null) {
                     writer.putInt(toRoll.getTemplateID());
                     writer.putInt(toRoll.getValue());

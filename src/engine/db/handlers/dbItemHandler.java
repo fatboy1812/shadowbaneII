@@ -94,7 +94,7 @@ public class dbItemHandler extends dbHandlerBase {
 
             preparedStatement.setByte(8, (byte) toAdd.equipSlot.ordinal());
             preparedStatement.setInt(9, toAdd.getFlags());
-            preparedStatement.setString(10, toAdd.getCustomName());
+            preparedStatement.setString(10, toAdd.name);
 
             ResultSet rs = preparedStatement.executeQuery();
 
