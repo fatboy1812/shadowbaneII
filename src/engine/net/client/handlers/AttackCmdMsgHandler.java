@@ -3,7 +3,7 @@ package engine.net.client.handlers;
 import engine.Enum;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
-import engine.gameManager.CombatManager;
+import engine.gameManager.FinalCombatManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.AttackCmdMsg;
 import engine.net.client.msg.ClientNetMsg;
@@ -70,15 +70,16 @@ public class AttackCmdMsgHandler extends AbstractClientMsgHandler {
 
         //put in combat if not already
 
-        if (!playerCharacter.isCombat())
-            CombatManager.toggleCombat(true, origin);
-
+        if (!playerCharacter.isCombat()) {
+            //CombatManager.toggleCombat(true, origin);
+            FinalCombatManager.toggleCombat(true,origin);
+        }
         //make character stand if sitting
 
         if (playerCharacter.isSit())
-            CombatManager.toggleSit(false, origin);
+            FinalCombatManager.toggleSit(false, origin);
 
-        CombatManager.AttackTarget(playerCharacter, target);
+        FinalCombatManager.combatCycle(playerCharacter,target);
 
         return true;
     }
