@@ -453,7 +453,7 @@ public class WorldServer {
 		Enum.ResourceType.InitializeResourceTypes();
 
 		Logger.info("Loading Warehouse data.");
-		DbManager.WarehouseQueries.LOAD_ALL_WAREHOUSES();
+		DbManager.WarehouseQueries.LOAD_WAREHOUSES();
 
 		Logger.info("Loading Runegate data.");
 		Runegate.loadAllRunegates();

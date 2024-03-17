@@ -227,7 +227,7 @@ public class Realm {
 
         // Must have the required resources in warehouse to claim realm
 
-        warehouse = city.getWarehouse();
+        warehouse = city.warehouse;
 
         if (warehouse == null) {
             ErrorPopupMsg.sendErrorPopup(player, 188);  // You must have a warehouse to become a capital
@@ -267,52 +267,49 @@ public class Realm {
         // Remove resources from warehouse before claiming realm
 
         resourceValue = warehouse.resources.get(Enum.ResourceType.GOLD);
+        warehouse.resources.put(Enum.ResourceType.GOLD, resourceValue - 5000000);
 
-        if (DbManager.WarehouseQueries.updateGold(warehouse, resourceValue - 5000000) == true) {
-            warehouse.resources.put(Enum.ResourceType.GOLD, resourceValue - 5000000);
-            Warehouse.AddTransactionToWarehouse(warehouse, Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Enum.ResourceType.GOLD, 5000000);
-        } else {
-            Logger.error("gold update failed for warehouse of UUID:" + warehouse.getObjectUUID());
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
+            Logger.error("gold update failed for warehouse of city:" + warehouse.city.getName());
+            warehouse.resources.put(Enum.ResourceType.GOLD, resourceValue);
             return false;
         }
 
-        resourceValue = warehouse.resources.get(Enum.ResourceType.STONE);
+        Warehouse.AddTransactionToWarehouse(warehouse, Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Enum.ResourceType.GOLD, 5000000);
 
-        if (DbManager.WarehouseQueries.updateStone(warehouse, resourceValue - 8000) == true) {
-            warehouse.resources.put(Enum.ResourceType.STONE, resourceValue - 8000);
-            Warehouse.AddTransactionToWarehouse(warehouse, Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Enum.ResourceType.STONE, 8000);
-        } else {
-            Logger.error("stone update failed for warehouse of UUID:" + warehouse.getObjectUUID());
+        resourceValue = warehouse.resources.get(Enum.ResourceType.STONE);
+        warehouse.resources.put(Enum.ResourceType.STONE, resourceValue - 8000);
+
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
+            Logger.error("stone update failed for warehouse of city:" + warehouse.city.getName());
+            warehouse.resources.put(Enum.ResourceType.STONE, resourceValue);
             return false;
         }
 
         resourceValue = warehouse.resources.get(Enum.ResourceType.LUMBER);
+        warehouse.resources.put(Enum.ResourceType.LUMBER, resourceValue - 8000);
 
-        if (DbManager.WarehouseQueries.updateLumber(warehouse, resourceValue - 8000) == true) {
-            warehouse.resources.put(Enum.ResourceType.LUMBER, resourceValue - 8000);
-            Warehouse.AddTransactionToWarehouse(warehouse, Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Enum.ResourceType.LUMBER, 8000);
-        } else {
-            Logger.error("lumber update failed for warehouse of UUID:" + warehouse.getObjectUUID());
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
+            Logger.error("lumber update failed for warehouse of city:" + warehouse.city.getName());
+            warehouse.resources.put(Enum.ResourceType.LUMBER, resourceValue);
             return false;
         }
 
         resourceValue = warehouse.resources.get(Enum.ResourceType.GALVOR);
+        warehouse.resources.put(Enum.ResourceType.GALVOR, resourceValue - 15);
 
-        if (DbManager.WarehouseQueries.updateGalvor(warehouse, resourceValue - 15) == true) {
-            warehouse.resources.put(Enum.ResourceType.GALVOR, resourceValue - 15);
-            Warehouse.AddTransactionToWarehouse(warehouse, Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Enum.ResourceType.GALVOR, 15);
-        } else {
-            Logger.error("galvor update failed for warehouse of UUID:" + warehouse.getObjectUUID());
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
+            Logger.error("GALVOR update failed for warehouse of city:" + warehouse.city.getName());
+            warehouse.resources.put(Enum.ResourceType.GALVOR, resourceValue);
             return false;
         }
 
         resourceValue = warehouse.resources.get(Enum.ResourceType.WORMWOOD);
+        warehouse.resources.put(Enum.ResourceType.WORMWOOD, resourceValue - 15);
 
-        if (DbManager.WarehouseQueries.updateWormwood(warehouse, resourceValue - 15) == true) {
-            warehouse.resources.put(Enum.ResourceType.WORMWOOD, resourceValue - 15);
-            Warehouse.AddTransactionToWarehouse(warehouse, Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Enum.ResourceType.WORMWOOD, 15);
-        } else {
-            Logger.error("wormwood update failed for warehouse of UUID:" + warehouse.getObjectUUID());
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
+            Logger.error("WORMWOOD update failed for warehouse of city:" + warehouse.city.getName());
+            warehouse.resources.put(Enum.ResourceType.WORMWOOD, resourceValue);
             return false;
         }
 

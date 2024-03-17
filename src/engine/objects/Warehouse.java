@@ -166,7 +166,7 @@ public class Warehouse {
 
             boolean worked;
             warehouse.lockedResourceTypes.remove(resourceType);
-            worked = DbManager.WarehouseQueries.updateWarehouse(warehouse);
+            worked = DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
 
             if (worked) {
                 ViewResourcesMessage vrm = new ViewResourcesMessage(player);
@@ -183,7 +183,7 @@ public class Warehouse {
 
         boolean worked;
         warehouse.lockedResourceTypes.add(resourceType);
-        worked = DbManager.WarehouseQueries.updateWarehouse(warehouse);
+        worked = DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
 
         if (worked) {
             warehouse.lockedResourceTypes.add(resourceType);
@@ -273,7 +273,7 @@ public class Warehouse {
 
         warehouse.resources.put(resourceType, newAmount);
 
-        if (!DbManager.WarehouseQueries.updateWarehouse(warehouse)) {
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
             warehouse.resources.put(resourceType, oldAmount);
             return false;
         }
@@ -299,7 +299,7 @@ public class Warehouse {
 
         warehouse.resources.put(resourceType, newAmount);
 
-        if (!DbManager.WarehouseQueries.updateWarehouse(warehouse)) {
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
             warehouse.resources.put(resourceType, oldAmount);
             return false;
         }
@@ -316,7 +316,7 @@ public class Warehouse {
         int newAmount = oldAmount + amount;
         warehouse.resources.put(resourceType, newAmount);
 
-        if (!DbManager.WarehouseQueries.updateWarehouse(warehouse)) {
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
             warehouse.resources.put(resourceType, oldAmount);
             return;
         }
@@ -338,7 +338,7 @@ public class Warehouse {
 
         warehouse.resources.put(resourceType, newAmount);
 
-        if (!DbManager.WarehouseQueries.updateWarehouse(warehouse)) {
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
             warehouse.resources.put(resourceType, oldAmount);
             return;
         }
@@ -365,7 +365,7 @@ public class Warehouse {
 
         warehouse.resources.put(resourceType, newAmount);
 
-        if (!DbManager.WarehouseQueries.updateWarehouse(warehouse)) {
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
             warehouse.resources.put(resourceType, oldAmount);
             return false;
         }
@@ -400,12 +400,13 @@ public class Warehouse {
             if (newAmount < amount)
                 continue;
 
-            if (!WithdrawApproved(resourceType, amount, warehouse)) {
+            msg.getResources().put(resourceType.hash, amount);
+
+            if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
                 msg.getResources().put(resourceType.hash, 0);
+                warehouse.resources.put(resourceType, oldAmount);
                 continue;
             }
-
-            msg.getResources().put(resourceType.hash, amount);
 
             warehouse.resources.put(resourceType, newAmount);
             depositRealmTaxes(taxer, resourceType, amount, warehouse);
@@ -456,7 +457,7 @@ public class Warehouse {
 
         warehouse.resources.put(resourceType, newAmount);
 
-        if (!DbManager.WarehouseQueries.updateWarehouse(warehouse)) {
+        if (!DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse)) {
             warehouse.resources.put(resourceType, oldAmount);
             return false;
         }
@@ -602,13 +603,6 @@ public class Warehouse {
 
     public static boolean isResourceLocked(Warehouse warehouse, Enum.ResourceType resourceType) {
         return resourceType.elementOf(warehouse.lockedResourceTypes);
-    }
-
-    @Override
-    public void updateDatabase() {
-        // TODO Auto-generated method stub
-
-
     }
 
 }

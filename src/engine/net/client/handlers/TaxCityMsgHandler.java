@@ -41,7 +41,7 @@ public class TaxCityMsgHandler extends AbstractClientMsgHandler {
             return true;
         }
 
-        if (city.getWarehouse() == null) {
+        if (city.warehouse == null) {
             ErrorPopupMsg.sendErrorMsg(player, "This city does not have a warehouse!");
             return true;
         }
@@ -57,7 +57,7 @@ public class TaxCityMsgHandler extends AbstractClientMsgHandler {
             return true;
         }
 
-        if (playerGuild.getOwnedCity().getWarehouse() == null) {
+        if (playerGuild.getOwnedCity().warehouse == null) {
             ErrorPopupMsg.sendErrorMsg(player, "Your Guild needs to own a warehouse!");
             return true;
         }
@@ -111,7 +111,7 @@ public class TaxCityMsgHandler extends AbstractClientMsgHandler {
 
         ViewResourcesMessage vrm = new ViewResourcesMessage(player);
         vrm.setGuild(building.getGuild());
-        vrm.setWarehouseBuilding(BuildingManager.getBuildingFromCache(building.getCity().getWarehouse().buildingUID));
+        vrm.setWarehouseBuilding(BuildingManager.getBuildingFromCache(building.getCity().warehouse.buildingUID));
         vrm.configure();
         Dispatch dispatch = Dispatch.borrow(player, msg);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);

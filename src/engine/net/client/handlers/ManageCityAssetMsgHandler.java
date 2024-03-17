@@ -166,7 +166,12 @@ public class ManageCityAssetMsgHandler extends AbstractClientMsgHandler {
                                     return true;
                                 }
 
-                                Warehouse warehouse = Warehouse.warehouseByBuildingUUID.get(building.getObjectUUID());
+                                City city = building.getCity();
+
+                                if (city == null)
+                                    return true;
+
+                                Warehouse warehouse = city.warehouse;
 
                                 if (warehouse == null)
                                     return true;
