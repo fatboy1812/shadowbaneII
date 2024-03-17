@@ -52,7 +52,6 @@ public class Warehouse {
 
     public Warehouse(JSONObject warehouse) throws SQLException {
 
-
         JSONObject resources = (JSONObject) warehouse.get("resources");
 
         for (Object key : resources.keySet()) {
