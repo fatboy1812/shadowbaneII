@@ -46,7 +46,7 @@ public class Warehouse {
             resources.put(resourceType, value);
         }
 
-        JSONArray lockedResources = (JSONArray) warehouse.get("locked");
+        JSONArray lockedResources = (JSONArray) warehouse.get("locks");
 
         if (lockedResources.isEmpty() == false)
             for (Object o : lockedResources)
