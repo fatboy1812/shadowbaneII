@@ -1343,6 +1343,10 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
             return false;
         }
 
+        Warehouse warehouse = new Warehouse(warehouseBuilding);
+        city.warehouse = warehouse;
+        DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
+
         // Load the building into the simulation
 
         warehouseBuilding.setObjectTypeMask(MBServerStatics.MASK_BUILDING);
