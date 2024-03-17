@@ -425,9 +425,10 @@ public class Building extends AbstractWorldObject {
 
         // Special handling of warehouses
 
-        if (blueprint.getBuildingGroup() == BuildingGroup.WAREHOUSE)
-            if (city != null)
-                city.setWarehouseBuildingID(0);
+        if (blueprint.getBuildingGroup() == BuildingGroup.WAREHOUSE) {
+            DbManager.WarehouseQueries.DELETE_WAREHOUSE(city.warehouse);
+            city.warehouse = null;
+        }
 
         // Special handling of destroyed Spires
 
