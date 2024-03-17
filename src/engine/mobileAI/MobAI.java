@@ -48,7 +48,12 @@ public class MobAI {
                 mob.setCombatTarget(null);
                 return;
             }
-
+            if (target.getObjectType() == Enum.GameObjectType.PlayerCharacter){
+                if(((PlayerCharacter)target).getHidden() > 0){
+                    mob.setCombatTarget(null);
+                    return;
+                }
+            }
             if (target.getObjectType() == Enum.GameObjectType.PlayerCharacter && canCast(mob)) {
 
                 if (mob.isPlayerGuard() == false && MobCast(mob)) {
@@ -248,6 +253,9 @@ public class MobAI {
 
             if(target.isPet() && target.isAlive() == false && target.guardCaptain.isAlive() == true){
                 mob.setCombatTarget(target.guardCaptain);
+            }
+            if(mob.isPet()){
+                AttackMob(target,mob);
             }
         } catch (Exception e) {
             Logger.info(mob.getObjectUUID() + " " + mob.getName() + " Failed At: AttackMob" + " " + e.getMessage());
@@ -733,7 +741,7 @@ public class MobAI {
 
                 //Player is Dead, Mob no longer needs to attempt to aggro. Remove them from aggro map.
 
-                if (!loadedPlayer.isAlive()) {
+                if (!loadedPlayer.isAlive() || loadedPlayer.getHidden() > 0) {
                     loadedPlayers.remove(playerID);
                     continue;
                 }
@@ -852,9 +860,6 @@ public class MobAI {
     private static void CheckForRespawn(Mob aiAgent) {
 
         try {
-            if(Mob.disciplineDroppers.contains(aiAgent) == true){
-                return; // disc dropper respawns handled elsewhere
-            }
             if (aiAgent.deathTime == 0) {
                 aiAgent.setDeathTime(System.currentTimeMillis());
                 return;
@@ -891,7 +896,7 @@ public class MobAI {
                 }
             } else if (System.currentTimeMillis() > (aiAgent.deathTime + (aiAgent.spawnTime * 1000))) {
 
-                if (Zone.respawnQue.contains(aiAgent) == false) {
+                if (Zone.respawnQue.contains(aiAgent) == false && Mob.disciplineDroppers.contains(aiAgent) == false){
                     Zone.respawnQue.add(aiAgent);
                 }
             }
@@ -978,7 +983,12 @@ public class MobAI {
     private static void chaseTarget(Mob mob) {
 
         try {
-
+            if (mob.combatTarget.getObjectType() == Enum.GameObjectType.PlayerCharacter){
+                if(((PlayerCharacter)mob.combatTarget).getHidden() > 0){
+                    mob.setCombatTarget(null);
+                    return;
+                }
+            }
             float rangeSquared = mob.getRange() * mob.getRange();
             float distanceSquared = mob.getLoc().distanceSquared2D(mob.getCombatTarget().getLoc());
 
