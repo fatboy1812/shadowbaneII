@@ -13,8 +13,6 @@ import engine.Enum;
 import engine.devcmd.AbstractDevCmd;
 import engine.objects.*;
 
-import java.util.HashMap;
-
 /**
  *
  */
@@ -66,10 +64,11 @@ public class PrintStatsCmd extends AbstractDevCmd {
     }
 
     public void printStatsMob(PlayerCharacter pc, Mob tar) {
+
         MobBase mb = tar.getMobBase();
+
         if (mb == null)
             return;
-
 
         String newline = "\r\n ";
         String out = "Server stats for Mob " + mb.getFirstName() + newline;
@@ -86,22 +85,21 @@ public class PrintStatsCmd extends AbstractDevCmd {
         out += "Defense: " + tar.getDefenseRating() + newline;
 
         //get weapons
-        HashMap<Enum.EquipSlotType, Item> equip = tar.getEquip();
 
-        if(equip != null){
-           if (equip.get(2) != null && !ItemTemplate.isShield(equip.get(2).template)) {
-               //off hand weapon
-               out += "Attack Rating: " + tar.atrHandTwo + newline;
-               out += "Damage: " + tar.minDamageHandTwo + " - " + tar.maxDamageHandTwo + newline;
-               out += "Range: " + tar.rangeHandTwo + newline;
-               out += "Attack Speed: " + tar.speedHandTwo + newline;
-           } else {
-               out += "Attack Rating: " + tar.atrHandOne + newline;
-               out += "Damage: " + tar.minDamageHandOne + " - " + tar.maxDamageHandOne + newline;
-               out += "Range: " + tar.rangeHandOne + newline;
-               out += "Attack Speed: " + tar.speedHandOne + newline;
+        if (tar.charItemManager.equipped.isEmpty() == false)
+            if (tar.charItemManager.equipped.get(Enum.EquipSlotType.LHELD) != null && !ItemTemplate.isShield(tar.charItemManager.equipped.get(Enum.EquipSlotType.LHELD))) {
+                //off hand weapon
+                out += "Attack Rating: " + tar.atrHandTwo + newline;
+                out += "Damage: " + tar.minDamageHandTwo + " - " + tar.maxDamageHandTwo + newline;
+                out += "Range: " + tar.rangeHandTwo + newline;
+                out += "Attack Speed: " + tar.speedHandTwo + newline;
+            } else {
+                out += "Attack Rating: " + tar.atrHandOne + newline;
+                out += "Damage: " + tar.minDamageHandOne + " - " + tar.maxDamageHandOne + newline;
+                out += "Range: " + tar.rangeHandOne + newline;
+                out += "Attack Speed: " + tar.speedHandOne + newline;
             }
-        }
+
         out += "isAlive: " + tar.isAlive() + ", Combat: " + tar.isCombat() + newline;
 
         throwbackInfo(pc, out);

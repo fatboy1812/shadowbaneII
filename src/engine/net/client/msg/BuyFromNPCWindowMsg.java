@@ -147,10 +147,10 @@ public class BuyFromNPCWindowMsg extends ClientNetMsg {
         //add generic sell inventory from contract
         if (sellInventory != null) {
 
-            for (Item Item : sellInventory) {
+            for (Item item : sellInventory) {
                 try {
-                    Item._serializeForVendor(Item, writer, sellPercent);
-                } catch (SerializationException se) {
+                    Item.serializeForClientMsgForVendor(item, writer, sellPercent);
+                } catch (Exception se) {
                     continue;
                 }
                 ++total;
