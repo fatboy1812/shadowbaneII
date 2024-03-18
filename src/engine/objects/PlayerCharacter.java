@@ -448,11 +448,8 @@ public class PlayerCharacter extends AbstractCharacter {
         } else
             writer.putInt(0);
 
-
-        ArrayList<Item> equipped = playerCharacter.charItemManager.getEquippedList();
-
-        writer.putInt(equipped.size());
-        for (Item item : equipped) {
+        writer.putInt(playerCharacter.charItemManager.equipped.size());
+        for (Item item : playerCharacter.charItemManager.equipped.values()) {
             Item._serializeForClientMsg(item, writer);
         }
         writer.putInt(playerCharacter.getRank());
