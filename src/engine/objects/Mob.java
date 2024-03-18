@@ -1015,6 +1015,10 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
         this.charItemManager.clearInventory();
         this.charItemManager.clearEquip();
 
+        // Reload equipment set
+
+        this.charItemManager.equipped = MobBase.loadEquipmentSet(this.equipmentSetID);
+
         // Only generate loot for mobiles
 
         if (!this.agentType.equals(AIAgentType.MOBILE))
