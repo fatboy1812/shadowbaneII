@@ -20,6 +20,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class MobBase extends AbstractGameObject {
 
@@ -110,10 +111,10 @@ public class MobBase extends AbstractGameObject {
 
     }
 
-    public static HashMap<Enum.EquipSlotType, MobEquipment> loadEquipmentSet(int equipmentSetID) {
+    public static ConcurrentHashMap<Enum.EquipSlotType, Item> loadEquipmentSet(int equipmentSetID) {
 
         ArrayList<BootySetEntry> equipList;
-        HashMap<Enum.EquipSlotType, MobEquipment> equip = new HashMap<>();
+        ConcurrentHashMap<Enum.EquipSlotType, Item> equip = new ConcurrentHashMap<>();
 
         if (equipmentSetID == 0)
             return equip;
@@ -125,14 +126,10 @@ public class MobBase extends AbstractGameObject {
 
         for (BootySetEntry equipmentSetEntry : equipList) {
 
-            MobEquipment mobEquipment = new MobEquipment(equipmentSetEntry.templateID, equipmentSetEntry.dropChance);
-            ItemBase itemBase = mobEquipment.getItemBase();
+            Item item = new Item(equipmentSetEntry.templateID);
+            item.drop_chance = equipmentSetEntry.dropChance;
 
-            //          if (itemBase.getType().equals(Enum.ItemType.WEAPON))
-            //              if (mobEquipment.getSlot() == 1 && itemBase.getEquipFlag() == 2)
-            //                  mobEquipment.setSlot(2);
-
-            equip.put(mobEquipment.slot, mobEquipment);
+            equip.put(item.slot, Item);
 
         }
 

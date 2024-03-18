@@ -25,9 +25,9 @@ public class PrintEffectsCmd extends AbstractDevCmd {
         //		super("printstats", MBServerStatics.ACCESS_LEVEL_ADMIN);
     }
 
-    public static ItemBase getWeaponBase(int slot, HashMap<Integer, MobEquipment> equip) {
+    public static ItemBase getWeaponBase(int slot, HashMap<Integer, Item> equip) {
         if (equip.containsKey(slot)) {
-            MobEquipment item = equip.get(slot);
+            Item item = equip.get(slot);
             if (item != null && item.getItemBase() != null) {
                 return item.getItemBase();
             }

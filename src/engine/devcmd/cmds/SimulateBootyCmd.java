@@ -88,7 +88,7 @@ public class SimulateBootyCmd extends AbstractDevCmd {
                 failures++;
             }
             if (mob.getEquip() != null) {
-                for (MobEquipment me : mob.getEquip().values()) {
+                for (Item me : mob.getEquip().values()) {
 
                     if (me.getDropChance() == 0)
                         continue;

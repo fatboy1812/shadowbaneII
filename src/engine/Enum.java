@@ -1648,7 +1648,6 @@ public class Enum {
         Mine,
         Mob,
         MobBase,
-        MobEquipment,
         MobLoot,
         MobType,
         NPC,

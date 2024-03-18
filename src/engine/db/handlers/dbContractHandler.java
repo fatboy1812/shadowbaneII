@@ -13,7 +13,7 @@ import engine.Enum;
 import engine.gameManager.DbManager;
 import engine.objects.Contract;
 import engine.objects.ItemTemplate;
-import engine.objects.MobEquipment;
+import engine.objects.Item;
 import org.pmw.tinylog.Logger;
 
 import java.sql.Connection;
@@ -65,7 +65,7 @@ public class dbContractHandler extends dbHandlerBase {
 
                 int templateID = rs.getInt("itembaseID");
 
-                MobEquipment me = new MobEquipment(ItemTemplate.templates.get(templateID), Enum.EquipSlotType.NONE, 0);
+                Item me = new Item(ItemTemplate.templates.get(templateID), Enum.EquipSlotType.NONE, 0);
                 contract.getSellInventory().add(me);
 
                 //handle magic effects

@@ -86,7 +86,7 @@ public class PrintStatsCmd extends AbstractDevCmd {
         out += "Defense: " + tar.getDefenseRating() + newline;
 
         //get weapons
-        HashMap<Enum.EquipSlotType, MobEquipment> equip = tar.getEquip();
+        HashMap<Enum.EquipSlotType, Item> equip = tar.getEquip();
 
         if(equip != null){
            if (equip.get(2) != null && !ItemTemplate.isShield(equip.get(2).template)) {

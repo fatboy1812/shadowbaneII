@@ -337,7 +337,7 @@ public enum LootManager {
         //do equipment here
         int dropCount = 0;
         if (mob.getEquip() != null)
-            for (MobEquipment me : mob.getEquip().values()) {
+            for (Item me : mob.getEquip().values()) {
 
                 if (me.getDropChance() == 0)
                     continue;
