@@ -19,10 +19,7 @@ import engine.net.client.msg.ApplyEffectMsg;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.TransferItemFromEquipToInventoryMsg;
 import engine.net.client.msg.TransferItemFromInventoryToEquipMsg;
-import engine.objects.CharacterItemManager;
-import engine.objects.Effect;
-import engine.objects.Item;
-import engine.objects.PlayerCharacter;
+import engine.objects.*;
 import engine.server.MBServerStatics;
 
 public class TransferItemFromInventoryToEquipHandler extends AbstractClientMsgHandler {
@@ -36,7 +33,7 @@ public class TransferItemFromInventoryToEquipHandler extends AbstractClientMsgHa
 
         PlayerCharacter playerCharacter = origin.getPlayerCharacter();
         TransferItemFromInventoryToEquipMsg transferMsg = (TransferItemFromInventoryToEquipMsg) baseMsg;
-        CharacterItemManager itemManager = playerCharacter.getCharItemManager();
+        CharacterItemManager itemManager = playerCharacter.charItemManager;
 
         if (itemManager == null) {
             forceTransferFromEquipToInventory(transferMsg, origin, "Can't find your item manager");

@@ -15,10 +15,7 @@ import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
-import engine.objects.AbstractWorldObject;
-import engine.objects.CharacterItemManager;
-import engine.objects.Item;
-import engine.objects.PlayerCharacter;
+import engine.objects.*;
 
 /**
  * Update gold in inventory and/or bank
@@ -76,7 +73,7 @@ public class UpdateGoldMsg extends ClientNetMsg {
     public void configure() {
 
         if (this.looter != null && this.looter.getObjectType() == GameObjectType.PlayerCharacter) {
-            itemManager = ((PlayerCharacter) looter).getCharItemManager();
+            itemManager = ((PlayerCharacter) looter).charItemManager;
             goldInventory = itemManager.getGoldInventory();
             this.tradeGold = itemManager.getGoldTrading();
             goldBank = itemManager.getGoldBank();

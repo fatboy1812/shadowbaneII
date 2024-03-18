@@ -607,7 +607,7 @@ public class VendorDialogMsg extends ClientNetMsg {
         if (ac == null)
             return;
 
-        CharacterItemManager itemManager = playerCharacter.getCharItemManager();
+        CharacterItemManager itemManager = playerCharacter.charItemManager;
         if (itemManager == null)
             return;
 
@@ -660,7 +660,7 @@ public class VendorDialogMsg extends ClientNetMsg {
         if (cc == null)
             return;
 
-        CharacterItemManager itemManager = playerCharacter.getCharItemManager();
+        CharacterItemManager itemManager = playerCharacter.charItemManager;
 
         if (itemManager == null)
             return;

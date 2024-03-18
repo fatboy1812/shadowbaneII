@@ -132,7 +132,6 @@ public enum DevCmdManager {
         DevCmdManager.registerDevCmd(new GotoObj());
         DevCmdManager.registerDevCmd(new convertLoc());
         DevCmdManager.registerDevCmd(new UnloadFurnitureCmd());
-        DevCmdManager.registerDevCmd(new SetNpcEquipSetCmd());
         DevCmdManager.registerDevCmd(new SetBuildingAltitudeCmd());
         DevCmdManager.registerDevCmd(new ResetLevelCmd());
         DevCmdManager.registerDevCmd(new SetNpcNameCmd());

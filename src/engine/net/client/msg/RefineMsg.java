@@ -82,7 +82,7 @@ public class RefineMsg extends ClientNetMsg {
 
             //update player
             pc.applyBonuses();
-            pc.getCharItemManager().RemoveEquipmentFromLackOfSkill(pc, true);
+            pc.charItemManager.RemoveEquipmentFromLackOfSkill(pc, true);
 
             //echo refine message back
 

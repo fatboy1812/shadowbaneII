@@ -451,8 +451,8 @@ public class EffectsBase {
                 }
 
                 if (awo.getObjectType().equals(GameObjectType.Item)) {
-                    if (source.getCharItemManager() != null) {
-                        source.getCharItemManager().updateInventory();
+                    if (source.charItemManager != null) {
+                        source.charItemManager.updateInventory();
                     }
                 }
             }

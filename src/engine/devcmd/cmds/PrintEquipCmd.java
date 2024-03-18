@@ -64,8 +64,8 @@ public class PrintEquipCmd extends AbstractDevCmd {
         if (tar.getObjectType() == GameObjectType.Mob) {
             Mob tarMob = (Mob) tar;
             throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
-            for (Enum.EquipSlotType slot : tarMob.getEquip().keySet()) {
-                Item equip = tarMob.getEquip().get(slot);
+            for (Enum.EquipSlotType slot : tarMob.charItemManager.equipped.keySet()) {
+                Item equip = tarMob.charItemManager.equipped.get(slot);
                 throwbackInfo(pc, equip.templateID + "  :  " + equip.template.item_base_name + ", slot: " + slot);
             }
             return;
@@ -74,14 +74,14 @@ public class PrintEquipCmd extends AbstractDevCmd {
         if (tar.getObjectType() == GameObjectType.NPC) {
             NPC tarMob = (NPC) tar;
             throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
-            for (Enum.EquipSlotType slot : tarMob.getEquip().keySet()) {
-                Item equip = tarMob.getEquip().get(slot);
+            for (Enum.EquipSlotType slot : tarMob.charItemManager.equipped.keySet()) {
+                Item equip = tarMob.charItemManager.equipped.get(slot);
                 throwbackInfo(pc, equip.templateID + "  :  " + equip.template.item_base_name + ", slot: " + slot);
             }
             return;
         }
 
-        CharacterItemManager cim = ((AbstractCharacter) tar).getCharItemManager();
+        CharacterItemManager cim = ((AbstractCharacter) tar).charItemManager;
         ConcurrentHashMap<Enum.EquipSlotType, Item> list = cim.getEquipped();
         throwbackInfo(pc, "Equip for " + type + ' ' + name + " (" + tar.getObjectUUID() + ')');
 

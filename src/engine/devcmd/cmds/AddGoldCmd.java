@@ -11,9 +11,7 @@ package engine.devcmd.cmds;
 
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.ChatManager;
-import engine.objects.AbstractGameObject;
-import engine.objects.Item;
-import engine.objects.PlayerCharacter;
+import engine.objects.*;
 
 /**
  * @author Eighty
@@ -32,7 +30,7 @@ public class AddGoldCmd extends AbstractDevCmd {
             return;
         }
 
-        Item gold = pc.getCharItemManager().getGoldInventory();
+        Item gold = pc.charItemManager.getGoldInventory();
         int curAmt;
         if (gold == null)
             curAmt = 0;
@@ -54,13 +52,13 @@ public class AddGoldCmd extends AbstractDevCmd {
             return;
         }
 
-        if (!pc.getCharItemManager().addGoldToInventory(amt, true)) {
+        if (!pc.charItemManager.addGoldToInventory(amt, true)) {
             throwbackError(pc, "Failed to add gold to inventory");
             return;
         }
 
         ChatManager.chatSayInfo(pc, amt + " gold added to inventory");
-        pc.getCharItemManager().updateInventory();
+        pc.charItemManager.updateInventory();
     }
 
     @Override

@@ -28,7 +28,7 @@ public enum TradeManager {
         if (source == null)
             return;
 
-        source.getCharItemManager().tradeRequest(msg);
+        source.charItemManager.tradeRequest(msg);
 
     }
 
@@ -41,7 +41,7 @@ public enum TradeManager {
             return;
 
         try {
-            source.getCharItemManager().acceptTradeRequest(msg);
+            source.charItemManager.acceptTradeRequest(msg);
         } catch (Exception e) {
             Logger.error(e);
             // TODO Auto-generated catch block
@@ -60,7 +60,7 @@ public enum TradeManager {
         if (source == null || !source.isAlive())
             return;
         try {
-            source.getCharItemManager().addItemToTradeWindow(msg);
+            source.charItemManager.addItemToTradeWindow(msg);
 
         } catch (Exception e) {
             Logger.error(e);
@@ -76,7 +76,7 @@ public enum TradeManager {
             return;
 
 
-        CharacterItemManager sourceItemMan = source.getCharItemManager();
+        CharacterItemManager sourceItemMan = source.charItemManager;
 
         if (sourceItemMan == null)
             return;
@@ -95,7 +95,7 @@ public enum TradeManager {
         if (source == null || !source.isAlive())
             return;
 
-        CharacterItemManager sourceItemMan = source.getCharItemManager();
+        CharacterItemManager sourceItemMan = source.charItemManager;
 
         if (sourceItemMan == null)
             return;
@@ -115,7 +115,7 @@ public enum TradeManager {
         if (source == null || !source.isAlive())
             return;
 
-        CharacterItemManager sourceItemMan = source.getCharItemManager();
+        CharacterItemManager sourceItemMan = source.charItemManager;
 
         if (sourceItemMan == null)
             return;
@@ -137,7 +137,7 @@ public enum TradeManager {
         if (source == null)
             return;
 
-        CharacterItemManager sourceItemMan = source.getCharItemManager();
+        CharacterItemManager sourceItemMan = source.charItemManager;
 
         if (sourceItemMan == null)
             return;

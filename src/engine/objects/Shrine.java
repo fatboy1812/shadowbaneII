@@ -253,7 +253,7 @@ public class Shrine extends AbstractWorldObject implements Comparable<Shrine> {
         if (boonItem == null)
             return false;
 
-        if (!boonOwner.getCharItemManager().doesCharOwnThisItem(boonItem.getObjectUUID()))
+        if (!boonOwner.charItemManager.doesCharOwnThisItem(boonItem.getObjectUUID()))
             return false;
 
         for (ShrineType boonShrineType : boonItem.template.item_offering_info.keySet()) {
@@ -271,8 +271,8 @@ public class Shrine extends AbstractWorldObject implements Comparable<Shrine> {
             }
 
             this.favors += amount;
-            boonOwner.getCharItemManager().delete(boonItem);
-            boonOwner.getCharItemManager().updateInventory();
+            boonOwner.charItemManager.delete(boonItem);
+            boonOwner.charItemManager.updateInventory();
             return true;
         }
         return false;

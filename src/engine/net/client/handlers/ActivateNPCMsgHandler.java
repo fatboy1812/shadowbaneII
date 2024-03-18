@@ -86,12 +86,12 @@ public class ActivateNPCMsgHandler extends AbstractClientMsgHandler {
             if (contractItem == null)
                 return false;
 
-            if (!player.getCharItemManager().doesCharOwnThisItem(contractItem.getObjectUUID())) {
+            if (!player.charItemManager.doesCharOwnThisItem(contractItem.getObjectUUID())) {
                 Logger.error(player.getName() + "has attempted to place Hireling : " + contractItem.getName() + "without a valid contract!");
                 return false;
             }
 
-            itemMan = player.getCharItemManager();
+            itemMan = player.charItemManager;
 
             zone = ZoneManager.findSmallestZone(building.getLoc());
 

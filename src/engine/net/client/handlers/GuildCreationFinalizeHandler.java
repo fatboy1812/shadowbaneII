@@ -26,9 +26,7 @@ import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
 import engine.net.client.msg.guild.GuildCreationFinalizeMsg;
 import engine.net.client.msg.guild.GuildInfoMsg;
-import engine.objects.Guild;
-import engine.objects.Item;
-import engine.objects.PlayerCharacter;
+import engine.objects.*;
 import engine.util.StringUtils;
 
 public class GuildCreationFinalizeHandler extends AbstractClientMsgHandler {
@@ -131,8 +129,8 @@ public class GuildCreationFinalizeHandler extends AbstractClientMsgHandler {
         player.setInnerCouncil(true);
         player.setFullMember(true);
         player.setGuildTitle(charterType.getNumberOfRanks() - 1);
-        player.getCharItemManager().delete(charter);
-        player.getCharItemManager().updateInventory();
+        player.charItemManager.delete(charter);
+        player.charItemManager.updateInventory();
         player.incVer();
 
         DispatchMessage.sendToAllInRange(player, new GuildInfoMsg(player, newGuild, 2));

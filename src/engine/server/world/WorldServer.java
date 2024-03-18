@@ -559,8 +559,8 @@ public class WorldServer {
 			return;
 
 		//cancel any trade
-		if (playerCharacter.getCharItemManager() != null)
-			playerCharacter.getCharItemManager().endTrade(true);
+        if (playerCharacter.charItemManager != null)
+            playerCharacter.charItemManager.endTrade(true);
 
 		// Release any mine claims
 

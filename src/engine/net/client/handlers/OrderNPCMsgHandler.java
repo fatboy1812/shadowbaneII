@@ -44,11 +44,11 @@ public class OrderNPCMsgHandler extends AbstractClientMsgHandler {
         Item item;
 
         player = SessionManager.getPlayerCharacter(origin);
-        itemMan = player.getCharItemManager();
+        itemMan = player.charItemManager;
 
         contract = hireling.contract;
 
-        if (!player.getCharItemManager().hasRoomInventory((short) 1)) {
+        if (!player.charItemManager.hasRoomInventory((short) 1)) {
             ErrorPopupMsg.sendErrorPopup(player, 21);
             return;
         }
@@ -400,7 +400,7 @@ public class OrderNPCMsgHandler extends AbstractClientMsgHandler {
                 return true;
 
 
-            if (player.getCharItemManager().getTradingWith() != null) {
+            if (player.charItemManager.getTradingWith() != null) {
                 ErrorPopupMsg.sendErrorMsg(player, "Cannot barter and trade with same timings.");
                 return true;
             }
@@ -512,7 +512,7 @@ public class OrderNPCMsgHandler extends AbstractClientMsgHandler {
             if (!building.getHirelings().containsKey(mob))
                 return true;
 
-            if (player.getCharItemManager().getTradingWith() != null) {
+            if (player.charItemManager.getTradingWith() != null) {
                 ErrorPopupMsg.sendErrorMsg(player, "Cannot barter and trade with same timings.");
                 return true;
             }

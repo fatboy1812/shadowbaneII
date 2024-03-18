@@ -49,7 +49,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public abstract class AbstractCharacter extends AbstractWorldObject {
 
-    protected CharacterItemManager charItemManager;
+    public CharacterItemManager charItemManager;
     private final ReentrantReadWriteLock healthLock = new ReentrantReadWriteLock();
     public short level;
     public AbstractWorldObject combatTarget;
@@ -655,10 +655,6 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
      */
     public final short getUnusedStatPoints() {
         return this.unusedStatPoints;
-    }
-
-    public final CharacterItemManager getCharItemManager() {
-        return this.charItemManager;
     }
 
     public final void setDebug(

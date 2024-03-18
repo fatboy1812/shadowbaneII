@@ -12,10 +12,7 @@ import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.PlaceAssetMsg;
 import engine.net.client.msg.TransferGoldToFromBuildingMsg;
 import engine.net.client.msg.UpdateGoldMsg;
-import engine.objects.Building;
-import engine.objects.CharacterItemManager;
-import engine.objects.Item;
-import engine.objects.PlayerCharacter;
+import engine.objects.*;
 import org.pmw.tinylog.Logger;
 
 /*
@@ -71,7 +68,7 @@ public class TransferGoldToFromBuildingMsgHandler extends AbstractClientMsgHandl
 
         //building.getTimestamps().put(MBServerStatics.STRONGBOX_DELAY_STRING, System.currentTimeMillis() + MBServerStatics.ONE_MINUTE);
 
-        itemMan = player.getCharItemManager();
+        itemMan = player.charItemManager;
 
         goldItem = itemMan.getGoldInventory();
 

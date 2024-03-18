@@ -400,9 +400,9 @@ public class Resists {
 
         // get resists from equipment
         if (ac.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
-            if (ac.getCharItemManager() != null && ac.getCharItemManager().getEquipped() != null) {
+            if (ac.charItemManager != null && ac.charItemManager.getEquipped() != null) {
                 float[] phys = {0f, 0f, 0f};
-                ConcurrentHashMap<Enum.EquipSlotType, Item> equip = ac.getCharItemManager().getEquipped();
+                ConcurrentHashMap<Enum.EquipSlotType, Item> equip = ac.charItemManager.getEquipped();
 
                 // get base physical resists
                 phys = Resists.getArmorResists(equip.get(Enum.EquipSlotType.HELM), phys);

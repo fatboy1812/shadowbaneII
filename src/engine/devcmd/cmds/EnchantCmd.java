@@ -43,7 +43,7 @@ public class EnchantCmd extends AbstractDevCmd {
             return;
         }
 
-        CharacterItemManager cim = pc.getCharItemManager();
+        CharacterItemManager cim = pc.charItemManager;
         if (cim == null) {
             throwbackError(pc, "Unable to find the character item manager for player " + pc.getFirstName() + '.');
             return;

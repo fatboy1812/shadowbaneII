@@ -127,9 +127,10 @@ public class MobBase extends AbstractGameObject {
         for (BootySetEntry equipmentSetEntry : equipList) {
 
             Item item = new Item(equipmentSetEntry.templateID);
+            item.objectUUID = MobLoot.lastNegativeID.decrementAndGet();
             item.drop_chance = equipmentSetEntry.dropChance;
-
-            equip.put(item.slot, Item);
+            item.equipSlot = item.template.item_eq_slots_or.iterator().next();
+            equip.put(item.equipSlot, item);
 
         }
 

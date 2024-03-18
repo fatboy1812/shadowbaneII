@@ -1944,7 +1944,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         Mine.releaseMineClaims(this);
 
-        this.getCharItemManager().closeTradeWindow();
+        this.charItemManager.closeTradeWindow();
 
         //increment live counter. This is to prevent double kills from casts
         this.liveCounter++;

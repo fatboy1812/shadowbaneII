@@ -46,7 +46,7 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
         if (origin.buyLock.tryLock()) {
 
             try {
-                CharacterItemManager itemMan = sourcePlayer.getCharItemManager();
+                CharacterItemManager itemMan = sourcePlayer.charItemManager;
 
                 if (itemMan == null)
                     return true;
@@ -123,7 +123,7 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                     }
                 } else if (buyFromNPCMsg.getItemType() == Enum.GameObjectType.Item.ordinal()) {
 
-                    CharacterItemManager npcCim = npc.getCharItemManager();
+                    CharacterItemManager npcCim = npc.charItemManager;
 
                     if (npcCim == null)
                         return true;
@@ -189,7 +189,7 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
 
                 } else if (buyFromNPCMsg.getItemType() == Enum.GameObjectType.MobLoot.ordinal()) {
 
-                    CharacterItemManager npcCim = npc.getCharItemManager();
+                    CharacterItemManager npcCim = npc.charItemManager;
 
                     if (npcCim == null)
                         return true;

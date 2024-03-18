@@ -63,7 +63,7 @@ public class UpdateTradeWindowMsg extends ClientNetMsg {
 
         ArrayList<Item> trading1 = new ArrayList<>();
 
-        for (int itemID : pc1.getCharItemManager().getTrading()) {
+        for (int itemID : pc1.charItemManager.getTrading()) {
             Item item = Item.getFromCache(itemID);
             if (item == null)
                 continue;
@@ -71,7 +71,7 @@ public class UpdateTradeWindowMsg extends ClientNetMsg {
         }
 
         ArrayList<Item> trading2 = new ArrayList<>();
-        for (int itemID : pc2.getCharItemManager().getTrading()) {
+        for (int itemID : pc2.charItemManager.getTrading()) {
             Item item = Item.getFromCache(itemID);
             if (item == null)
                 continue;

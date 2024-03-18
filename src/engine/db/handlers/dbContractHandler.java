@@ -65,26 +65,8 @@ public class dbContractHandler extends dbHandlerBase {
 
                 int templateID = rs.getInt("itembaseID");
 
-                Item me = new Item(ItemTemplate.templates.get(templateID), Enum.EquipSlotType.NONE, 0);
+                Item me = new Item(templateID);
                 contract.getSellInventory().add(me);
-
-                //handle magic effects
-
-                String prefix = rs.getString("prefix");
-                int pRank = rs.getInt("pRank");
-
-                String suffix = rs.getString("suffix");
-                int sRank = rs.getInt("sRank");
-
-                if (prefix != null) {
-                    me.setPrefix(prefix, pRank);
-                    me.setIsID(true);
-                }
-
-                if (suffix != null) {
-                    me.setSuffix(suffix, sRank);
-                    me.setIsID(true);
-                }
 
             }
         } catch (SQLException e) {

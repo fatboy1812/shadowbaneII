@@ -49,7 +49,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
             return true;
         }
 
-        itemMan = player.getCharItemManager();
+        itemMan = player.charItemManager;
 
         if (itemMan == null) {
             return true;

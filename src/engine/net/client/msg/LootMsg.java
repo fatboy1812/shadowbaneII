@@ -81,7 +81,7 @@ public class LootMsg extends ClientNetMsg {
         else if (this.Item != null)
             try {
                 Item._serializeForClientMsg(this.Item, writer, false);
-            } catch (SerializationException e) {
+            } catch (Exception e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
             }

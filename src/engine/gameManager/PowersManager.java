@@ -1520,7 +1520,7 @@ public enum PowersManager {
 
             if (owner.getObjectType().equals(GameObjectType.PlayerCharacter) || owner.getObjectType().equals(GameObjectType.Mob)) {
                 AbstractCharacter acOwner = (AbstractCharacter) owner;
-                CharacterItemManager itemMan = acOwner.getCharItemManager();
+                CharacterItemManager itemMan = acOwner.charItemManager;
                 if (itemMan == null)
                     return true;
                 if (itemMan.inventoryContains(item)) {

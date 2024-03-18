@@ -16,10 +16,7 @@ import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyEffectMsg;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.TransferItemFromEquipToInventoryMsg;
-import engine.objects.CharacterItemManager;
-import engine.objects.Effect;
-import engine.objects.Item;
-import engine.objects.PlayerCharacter;
+import engine.objects.*;
 import engine.server.MBServerStatics;
 
 public class TransferItemFromEquipToInventoryHandler extends AbstractClientMsgHandler {
@@ -38,7 +35,7 @@ public class TransferItemFromEquipToInventoryHandler extends AbstractClientMsgHa
 
         TransferItemFromEquipToInventoryMsg msg = (TransferItemFromEquipToInventoryMsg) baseMsg;
 
-        CharacterItemManager itemManager = player.getCharItemManager();
+        CharacterItemManager itemManager = player.charItemManager;
 
         if (itemManager == null)
             return true;

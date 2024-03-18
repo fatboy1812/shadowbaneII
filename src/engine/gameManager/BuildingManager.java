@@ -209,7 +209,7 @@ public enum BuildingManager {
 
                 ItemTemplate template = ItemTemplate.templates.get(1705032); // Elan Stone
 
-                if (!player.getCharItemManager().hasRoomInventory(template.item_wt))
+                if (!player.charItemManager.hasRoomInventory(template.item_wt))
                     return false;
 
                 if (!Item.MakeItemForPlayer(template.template_id, player, amount))
@@ -231,7 +231,7 @@ public enum BuildingManager {
 
                 for (Enum.ResourceType resourceType : EnumSet.allOf(Enum.ResourceType.class)) {
 
-                    if (!player.getCharItemManager().hasRoomInventory(resourceType.template.item_wt)) {
+                    if (!player.charItemManager.hasRoomInventory(resourceType.template.item_wt)) {
                         ChatManager.chatSystemInfo(player, "You can not carry any more of that item.");
                         return false;
                     }

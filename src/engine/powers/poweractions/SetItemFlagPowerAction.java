@@ -47,7 +47,7 @@ public class SetItemFlagPowerAction extends AbstractPowerAction {
             item.setIsID(false); //update failed, reset
 
         //update inventory
-        CharacterItemManager cim = source.getCharItemManager();
+        CharacterItemManager cim = source.charItemManager;
         if (cim != null)
             cim.updateInventory();
     }
