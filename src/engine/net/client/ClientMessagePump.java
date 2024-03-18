@@ -1237,7 +1237,22 @@ public class ClientMessagePump implements NetMsgHandler {
                 && (msg.getTargetType() == GameObjectType.PlayerCharacter.ordinal()))
             return;
 
-        CombatManager.setAttackTarget(msg, conn);
+        //CombatManager.setAttackTarget(msg, conn);
+        if(msg.getTargetType() == GameObjectType.Building.ordinal()){
+            conn.getPlayerCharacter().getPet().setCombatTarget(PlayerCharacter.getPlayerCharacter(msg.getTargetID()));
+        }
+        switch(msg.getTargetType()) {
+            case 53: //player character
+                conn.getPlayerCharacter().getPet().setCombatTarget(PlayerCharacter.getPlayerCharacter(msg.getTargetID()));
+                break;
+            case 37://mob
+                conn.getPlayerCharacter().getPet().setCombatTarget(Mob.getMob(msg.getTargetID()));
+                break;
+            case 8://mob
+                conn.getPlayerCharacter().getPet().setCombatTarget(BuildingManager.getBuilding(msg.getTargetID()));
+                break;
+        }
+
         if (pet.getCombatTarget() == null)
             return;
     }
@@ -1430,10 +1445,10 @@ public class ClientMessagePump implements NetMsgHandler {
                     social((SocialMsg) msg, origin);
                     break;
                 case COMBATMODE:
-                    CombatManager.toggleCombat((ToggleCombatMsg) msg, origin);
+                    FinalCombatManager.toggleCombat(((ToggleCombatMsg) msg).toggleCombat(),origin);
                     break;
                 case ARCCOMBATMODEATTACKING:
-                    CombatManager.toggleCombat((SetCombatModeMsg) msg, origin);
+                    FinalCombatManager.toggleCombat(((SetCombatModeMsg) msg).getToggle(),origin);
                     break;
                 case MODIFYGUILDSTATE:
                     ToggleLfgRecruitingMsg tlrm = (ToggleLfgRecruitingMsg) msg;
