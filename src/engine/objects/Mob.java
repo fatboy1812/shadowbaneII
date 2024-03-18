@@ -1542,8 +1542,6 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
         if (ConfigManager.serverType.equals(ServerType.LOGINSERVER))
             return;
 
-        this.charItemManager = new CharacterItemManager(this);
-
         this.mobBase = MobBase.getMobBase(loadID);
 
         this.building = BuildingManager.getBuilding(this.buildingUUID);
