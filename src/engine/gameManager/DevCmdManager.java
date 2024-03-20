@@ -41,9 +41,7 @@ public enum DevCmdManager {
     private static void registerCommands() {
 
         // Player
-        DevCmdManager.registerDevCmd(new DistanceCmd());
         DevCmdManager.registerDevCmd(new HelpCmd());
-        DevCmdManager.registerDevCmd(new GetZoneCmd());
         DevCmdManager.registerDevCmd(new ZoneSetCmd());
         DevCmdManager.registerDevCmd(new PrintBankCmd());
         DevCmdManager.registerDevCmd(new PrintEffectsCmd());
@@ -58,7 +56,6 @@ public enum DevCmdManager {
         DevCmdManager.registerDevCmd(new PrintResistsCmd());
         DevCmdManager.registerDevCmd(new PrintLocationCmd());
         DevCmdManager.registerDevCmd(new InfoCmd());
-        DevCmdManager.registerDevCmd(new ItemInfoCmd());
         DevCmdManager.registerDevCmd(new aiInfoCmd());
         DevCmdManager.registerDevCmd(new SimulateBootyCmd());
         DevCmdManager.registerDevCmd(new GetHeightCmd());
@@ -75,13 +72,10 @@ public enum DevCmdManager {
         DevCmdManager.registerDevCmd(new SetLevelCmd());
         DevCmdManager.registerDevCmd(new SetBaseClassCmd());
         DevCmdManager.registerDevCmd(new SetPromotionClassCmd());
-        DevCmdManager.registerDevCmd(new EffectCmd());
         DevCmdManager.registerDevCmd(new SetRuneCmd());
         DevCmdManager.registerDevCmd(new GetOffsetCmd());
-        DevCmdManager.registerDevCmd(new DebugCmd());
         DevCmdManager.registerDevCmd(new AddGoldCmd());
         DevCmdManager.registerDevCmd(new ZoneInfoCmd());
-        DevCmdManager.registerDevCmd(new DebugMeleeSyncCmd());
         DevCmdManager.registerDevCmd(new HotzoneCmd());
         DevCmdManager.registerDevCmd(new MineActiveCmd());
         // Dev
@@ -93,12 +87,9 @@ public enum DevCmdManager {
         DevCmdManager.registerDevCmd(new RotateCmd());
         DevCmdManager.registerDevCmd(new FlashMsgCmd());
         DevCmdManager.registerDevCmd(new SysMsgCmd());
-        DevCmdManager.registerDevCmd(new GetBankCmd());
         DevCmdManager.registerDevCmd(new GetVaultCmd());
-        DevCmdManager.registerDevCmd(new CombatMessageCmd());
         DevCmdManager.registerDevCmd(new RenameCmd());
         DevCmdManager.registerDevCmd(new CreateItemCmd());
-        DevCmdManager.registerDevCmd(new GetMemoryCmd());
         DevCmdManager.registerDevCmd(new SetRankCmd());
         DevCmdManager.registerDevCmd(new MakeBaneCmd());
         DevCmdManager.registerDevCmd(new RemoveBaneCmd());
@@ -109,11 +100,7 @@ public enum DevCmdManager {
         DevCmdManager.registerDevCmd(new EnchantCmd());
         DevCmdManager.registerDevCmd(new SetSubRaceCmd());
         // Admin
-        DevCmdManager.registerDevCmd(new GetCacheCountCmd());
-        DevCmdManager.registerDevCmd(new GetRuneDropRateCmd());
-        DevCmdManager.registerDevCmd(new DecachePlayerCmd());
-        DevCmdManager.registerDevCmd(new AuditMobsCmd());
-        DevCmdManager.registerDevCmd(new ChangeNameCmd());
+
         DevCmdManager.registerDevCmd(new SetGuildCmd());
         DevCmdManager.registerDevCmd(new SetOwnerCmd());
         DevCmdManager.registerDevCmd(new NetDebugCmd());
@@ -122,25 +109,16 @@ public enum DevCmdManager {
         DevCmdManager.registerDevCmd(new PurgeObjectsCmd());
         DevCmdManager.registerDevCmd(new SplatMobCmd());
         DevCmdManager.registerDevCmd(new SlotNpcCmd());
-        DevCmdManager.registerDevCmd(new GateInfoCmd());
         DevCmdManager.registerDevCmd(new ShowOffsetCmd());
         DevCmdManager.registerDevCmd(new RealmInfoCmd());
         DevCmdManager.registerDevCmd(new RebootCmd());
-        DevCmdManager.registerDevCmd(new SetMineTypeCmd());
-        DevCmdManager.registerDevCmd(new SetMineExpansion());
         DevCmdManager.registerDevCmd(new SetForceRenameCityCmd());
         DevCmdManager.registerDevCmd(new GotoObj());
-        DevCmdManager.registerDevCmd(new convertLoc());
         DevCmdManager.registerDevCmd(new UnloadFurnitureCmd());
         DevCmdManager.registerDevCmd(new SetBuildingAltitudeCmd());
-        DevCmdManager.registerDevCmd(new ResetLevelCmd());
         DevCmdManager.registerDevCmd(new SetNpcNameCmd());
-        DevCmdManager.registerDevCmd(new SetNpcMobbaseCmd());
-        DevCmdManager.registerDevCmd(new DespawnCmd());
         DevCmdManager.registerDevCmd(new BoundsCmd());
-        DevCmdManager.registerDevCmd(new GotoBoundsCmd());
         DevCmdManager.registerDevCmd(new RegionCmd());
-        DevCmdManager.registerDevCmd(new SetMaintCmd());
         DevCmdManager.registerDevCmd(new ApplyBonusCmd());
         DevCmdManager.registerDevCmd(new SlotTestCmd());
     }
