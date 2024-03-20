@@ -73,6 +73,10 @@ public class SkillReq extends AbstractGameObject {
             skillReqs.add((byte) skillReq);
     }
 
+    public SkillReq(int token, short level){
+        this.skillID = token;
+        this.level = level;
+    }
     /*
      * Getters
      */
