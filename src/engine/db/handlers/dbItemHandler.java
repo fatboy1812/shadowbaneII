@@ -557,6 +557,8 @@ public class dbItemHandler extends dbHandlerBase {
             for (Enum.ItemFlags itemflag : itemFlags)
                 flagString += itemflag.toString() + ";";
 
+            flagString = flagString.replaceAll(";$", "");
+
             preparedStatement.setString(1, flagString);
             preparedStatement.setLong(2, itemUUID);
 
