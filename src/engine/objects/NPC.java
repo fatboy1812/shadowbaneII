@@ -917,7 +917,7 @@ public class NPC extends AbstractCharacter {
             DbManager.NPCQueries.LOAD_ALL_ITEMS_TO_PRODUCE(this);
 
             for (ProducedItem producedItem : this.forgedItems) {
-                MobLoot ml = new MobLoot(this, ItemTemplate.templates.get(producedItem.getItemBaseID()), false);
+                MobLoot ml = new MobLoot(this, ItemTemplate.templates.get(producedItem.getTemplateID()), false);
 
                 DbManager.NPCQueries.UPDATE_ITEM_ID(producedItem.getID(), currentID, ml.getObjectUUID());
 
