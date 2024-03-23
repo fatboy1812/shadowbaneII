@@ -498,29 +498,6 @@ public class dbItemHandler extends dbHandlerBase {
         }
     }
 
-    public void UPDATE_ALL_FLAGS() {
-
-        try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `obj_item`")) {
-
-            ResultSet rs = preparedStatement.executeQuery();
-
-            while (rs.next()) {
-
-                int item_uuid = rs.getInt("UID");
-                int templateID = rs.getInt("item_itembaseID");
-                EnumSet<Enum.ItemFlags> item_flags = EnumSet.noneOf(Enum.ItemFlags.class);
-                item_flags.addAll(ItemTemplate.templates.get(templateID).item_flags);
-
-                UPDATE_FLAGS(item_uuid, item_flags);
-            }
-
-        } catch (SQLException e) {
-            Logger.error(e);
-        }
-
-    }
-
     public boolean UPDATE_FLAGS(Item item) {
 
         try (Connection connection = DbManager.getConnection();
