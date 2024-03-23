@@ -19,7 +19,10 @@ import java.util.EnumSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class FinalCombatManager {
+public enum CombatManager {
+
+    COMBAT_MANAGER;
+
     public static void combatCycle(AbstractCharacter attacker, AbstractWorldObject target) {
 
         //early exit checks

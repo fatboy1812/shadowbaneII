@@ -9,7 +9,7 @@
 
 package engine.jobs;
 
-import engine.gameManager.FinalCombatManager;
+import engine.gameManager.CombatManager;
 import engine.job.AbstractJob;
 import engine.objects.AbstractCharacter;
 
@@ -28,7 +28,7 @@ public class AttackJob extends AbstractJob {
 
     @Override
     protected void doJob() {
-        FinalCombatManager.combatCycle(this.source,this.source.combatTarget);
+        CombatManager.combatCycle(this.source, this.source.combatTarget);
     }
 
     public boolean success() {

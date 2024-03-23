@@ -1445,10 +1445,10 @@ public class ClientMessagePump implements NetMsgHandler {
                     social((SocialMsg) msg, origin);
                     break;
                 case COMBATMODE:
-                    FinalCombatManager.toggleCombat(((ToggleCombatMsg) msg).toggleCombat(),origin);
+                    CombatManager.toggleCombat(((ToggleCombatMsg) msg).toggleCombat(), origin);
                     break;
                 case ARCCOMBATMODEATTACKING:
-                    FinalCombatManager.toggleCombat(((SetCombatModeMsg) msg).getToggle(),origin);
+                    CombatManager.toggleCombat(((SetCombatModeMsg) msg).getToggle(), origin);
                     break;
                 case MODIFYGUILDSTATE:
                     ToggleLfgRecruitingMsg tlrm = (ToggleLfgRecruitingMsg) msg;
