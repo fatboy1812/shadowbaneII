@@ -47,7 +47,7 @@ public class PrintRunesCmd extends AbstractDevCmd {
             String newline = "\r\n ";
             String output = "Applied Runes For Character: " + ((AbstractCharacter) target).getName() + newline;
 
-            for(CharacterRune rune : ((AbstractCharacter)target).runes){
+            for (CharacterRune rune : ((AbstractCharacter) target).runes) {
                 output += rune.getRuneBaseID() + " " + rune.getRuneBase().getName() + newline;
             }
             throwbackInfo(pc, output);

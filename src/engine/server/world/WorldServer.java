@@ -69,705 +69,705 @@ import static java.lang.System.exit;
 
 public class WorldServer {
 
-	public static int worldMapID = Integer.parseInt(ConfigManager.MB_WORLD_MAPID.getValue());
-	public static int worldRealmMap = Integer.parseInt(ConfigManager.MB_WORLD_REALMMAP.getValue());
+    public static int worldMapID = Integer.parseInt(ConfigManager.MB_WORLD_MAPID.getValue());
+    public static int worldRealmMap = Integer.parseInt(ConfigManager.MB_WORLD_REALMMAP.getValue());
 
-	public static int worldUUID = 1; // Root object in database
-	public static Enum.AccountStatus worldAccessLevel = Enum.AccountStatus.valueOf(ConfigManager.MB_WORLD_ACCESS_LVL.getValue());
-	private static LocalDateTime bootTime = LocalDateTime.now();
-	public boolean isRunning = false;
+    public static int worldUUID = 1; // Root object in database
+    public static Enum.AccountStatus worldAccessLevel = Enum.AccountStatus.valueOf(ConfigManager.MB_WORLD_ACCESS_LVL.getValue());
+    private static LocalDateTime bootTime = LocalDateTime.now();
+    public boolean isRunning = false;
 
-	// Member variable declaration
+    // Member variable declaration
 
-	public WorldServer() {
-		super();
-	}
+    public WorldServer() {
+        super();
+    }
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		WorldServer worldServer;
+        WorldServer worldServer;
 
-		// Configure TinyLogger
-		Configurator.defaultConfig()
-				.addWriter(new RollingFileWriter("logs/world/world.txt", 30, new TimestampLabeler(), new StartupPolicy()))
-				.level(Level.DEBUG)
-				.formatPattern("{level} {date:yyyy-MM-dd HH:mm:ss.SSS} [{thread}] {class}.{method}({line}) : {message}")
-				.writingThread("main", 2)
-				.activate();
+        // Configure TinyLogger
+        Configurator.defaultConfig()
+                .addWriter(new RollingFileWriter("logs/world/world.txt", 30, new TimestampLabeler(), new StartupPolicy()))
+                .level(Level.DEBUG)
+                .formatPattern("{level} {date:yyyy-MM-dd HH:mm:ss.SSS} [{thread}] {class}.{method}({line}) : {message}")
+                .writingThread("main", 2)
+                .activate();
 
-		if (ConfigManager.init() == false) {
-			Logger.error("ABORT! Missing config entry!");
-			return;
-		}
+        if (ConfigManager.init() == false) {
+            Logger.error("ABORT! Missing config entry!");
+            return;
+        }
 
-		try {
+        try {
 
-			worldServer = new WorldServer();
+            worldServer = new WorldServer();
 
-			ConfigManager.serverType = Enum.ServerType.WORLDSERVER;
-			ConfigManager.worldServer = worldServer;
-			ConfigManager.handler = new ClientMessagePump(worldServer);
+            ConfigManager.serverType = Enum.ServerType.WORLDSERVER;
+            ConfigManager.worldServer = worldServer;
+            ConfigManager.handler = new ClientMessagePump(worldServer);
 
-			worldServer.init();
+            worldServer.init();
 
-			int retVal = worldServer.exec();
+            int retVal = worldServer.exec();
 
-			if (retVal != 0)
-				Logger.error(
-						".exec() returned value: '" + retVal);
-			exit(retVal);
+            if (retVal != 0)
+                Logger.error(
+                        ".exec() returned value: '" + retVal);
+            exit(retVal);
 
-		} catch (Exception e) {
-			Logger.error(e.getMessage());
-			exit(1);
-		}
-	}
+        } catch (Exception e) {
+            Logger.error(e.getMessage());
+            exit(1);
+        }
+    }
 
-	public static void trainerInfo(TrainerInfoMsg msg, ClientConnection origin) {
+    public static void trainerInfo(TrainerInfoMsg msg, ClientConnection origin) {
 
-		NPC npc = NPC.getFromCache(msg.getObjectID());
-		float sellPercent = 1;
+        NPC npc = NPC.getFromCache(msg.getObjectID());
+        float sellPercent = 1;
 
-		if (npc != null) {
+        if (npc != null) {
 
-			if (origin.getPlayerCharacter() != null)
-				sellPercent = npc.getSellPercent(origin.getPlayerCharacter());
-			else
-				sellPercent = npc.getSellPercent();
+            if (origin.getPlayerCharacter() != null)
+                sellPercent = npc.getSellPercent(origin.getPlayerCharacter());
+            else
+                sellPercent = npc.getSellPercent();
 
-			msg.setTrainPercent(sellPercent); //TrainMsg.getTrainPercent(npc));
-		}
+            msg.setTrainPercent(sellPercent); //TrainMsg.getTrainPercent(npc));
+        }
 
-		Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
-		DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
+        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
 
-	}
+    }
 
-	public static void refinerScreen(RefinerScreenMsg msg, ClientConnection origin)
-			throws MsgSendException {
+    public static void refinerScreen(RefinerScreenMsg msg, ClientConnection origin)
+            throws MsgSendException {
 
-		NPC npc = NPC.getFromCache(msg.getNpcID());
+        NPC npc = NPC.getFromCache(msg.getNpcID());
 
-		if (npc != null)
-			msg.setUnknown02(0); //cost to refine?
+        if (npc != null)
+            msg.setUnknown02(0); //cost to refine?
 
-		Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
-		DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
-	}
+        Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
+        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+    }
 
-	public static String getUptimeString() {
+    public static String getUptimeString() {
 
-		String outString = null;
-		java.time.Duration uptimeDuration;
-		String newLine = System.getProperty("line.separator");
+        String outString = null;
+        java.time.Duration uptimeDuration;
+        String newLine = System.getProperty("line.separator");
 
-		try {
-			outString = "[LUA_UPTIME()]" + newLine;
-			uptimeDuration = java.time.Duration.between(LocalDateTime.now(), WorldServer.bootTime);
-			long uptimeSeconds = Math.abs(uptimeDuration.getSeconds());
-			String uptime = String.format("%d hours %02d minutes %02d seconds", uptimeSeconds / 3600, (uptimeSeconds % 3600) / 60, (uptimeSeconds % 60));
-			outString += "uptime: " + uptime;
-			outString += " pop: " + SessionManager.getActivePlayerCharacterCount() + " max pop: " + SessionManager._maxPopulation;
-		} catch (Exception e) {
-			Logger.error("Failed to build string");
-		}
-		return outString;
-	}
+        try {
+            outString = "[LUA_UPTIME()]" + newLine;
+            uptimeDuration = java.time.Duration.between(LocalDateTime.now(), WorldServer.bootTime);
+            long uptimeSeconds = Math.abs(uptimeDuration.getSeconds());
+            String uptime = String.format("%d hours %02d minutes %02d seconds", uptimeSeconds / 3600, (uptimeSeconds % 3600) / 60, (uptimeSeconds % 60));
+            outString += "uptime: " + uptime;
+            outString += " pop: " + SessionManager.getActivePlayerCharacterCount() + " max pop: " + SessionManager._maxPopulation;
+        } catch (Exception e) {
+            Logger.error("Failed to build string");
+        }
+        return outString;
+    }
 
-	public static void writePopulationFile() {
+    public static void writePopulationFile() {
 
-		int population = SessionManager.getActivePlayerCharacterCount();
-		try {
+        int population = SessionManager.getActivePlayerCharacterCount();
+        try {
 
 
-			File populationFile = new File(ConfigManager.DEFAULT_DATA_DIR + ConfigManager.MB_WORLD_NAME.getValue().replaceAll("'", "") + ".pop");
-			FileWriter fileWriter;
+            File populationFile = new File(ConfigManager.DEFAULT_DATA_DIR + ConfigManager.MB_WORLD_NAME.getValue().replaceAll("'", "") + ".pop");
+            FileWriter fileWriter;
 
-			try {
-				fileWriter = new FileWriter(populationFile, false);
-				fileWriter.write(Integer.toString(population));
-				fileWriter.close();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
+            try {
+                fileWriter = new FileWriter(populationFile, false);
+                fileWriter.write(Integer.toString(population));
+                fileWriter.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 
-		} catch (Exception e) {
-			Logger.error(e);
-		}
-	}
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+    }
 
-	private int exec() {
+    private int exec() {
 
-		LocalDateTime nextHeartbeatTime = LocalDateTime.now();
-		LocalDateTime nextPopulationFileTime = LocalDateTime.now();
-		LocalDateTime nextFlashTrashCheckTime = LocalDateTime.now();
-		LocalDateTime nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
-		LocalDateTime nextWareHousePushTime = LocalDateTime.now();
+        LocalDateTime nextHeartbeatTime = LocalDateTime.now();
+        LocalDateTime nextPopulationFileTime = LocalDateTime.now();
+        LocalDateTime nextFlashTrashCheckTime = LocalDateTime.now();
+        LocalDateTime nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
+        LocalDateTime nextWareHousePushTime = LocalDateTime.now();
 
-		// Begin execution of main game loop
+        // Begin execution of main game loop
 
-		this.isRunning = true;
+        this.isRunning = true;
 
-		while (true) {
+        while (true) {
 
-			if (LocalDateTime.now().isAfter(nextHeartbeatTime)) {
-				SERVERHEARTBEAT.tick();
-				nextHeartbeatTime = LocalDateTime.now().plusNanos(50000000);
-			}
+            if (LocalDateTime.now().isAfter(nextHeartbeatTime)) {
+                SERVERHEARTBEAT.tick();
+                nextHeartbeatTime = LocalDateTime.now().plusNanos(50000000);
+            }
 
-			if (LocalDateTime.now().isAfter(nextPopulationFileTime)) {
-				writePopulationFile();
-				nextPopulationFileTime = LocalDateTime.now().plusMinutes(1);
-			}
+            if (LocalDateTime.now().isAfter(nextPopulationFileTime)) {
+                writePopulationFile();
+                nextPopulationFileTime = LocalDateTime.now().plusMinutes(1);
+            }
 
-			if (LocalDateTime.now().isAfter(nextFlashTrashCheckTime)) {
-				processFlashFile();
-				processTrashFile();
-				nextFlashTrashCheckTime = LocalDateTime.now().plusSeconds(15);
-			}
+            if (LocalDateTime.now().isAfter(nextFlashTrashCheckTime)) {
+                processFlashFile();
+                processTrashFile();
+                nextFlashTrashCheckTime = LocalDateTime.now().plusSeconds(15);
+            }
 
-			if (LocalDateTime.now().isAfter(nextHourlyJobTime)) {
-				Thread hourlyJobThread = new Thread(new HourlyJobThread());
-				hourlyJobThread.setName("hourlyJob");
-				hourlyJobThread.start();
-				nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
-			}
+            if (LocalDateTime.now().isAfter(nextHourlyJobTime)) {
+                Thread hourlyJobThread = new Thread(new HourlyJobThread());
+                hourlyJobThread.setName("hourlyJob");
+                hourlyJobThread.start();
+                nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
+            }
 
-			if (LocalDateTime.now().isAfter(nextWareHousePushTime)) {
-				Thread warehousePushThread = new Thread(new WarehousePushThread());
-				warehousePushThread.setName("warehousePush");
-				warehousePushThread.start();
-				nextWareHousePushTime = LocalDateTime.now().plusMinutes(15);
-			}
+            if (LocalDateTime.now().isAfter(nextWareHousePushTime)) {
+                Thread warehousePushThread = new Thread(new WarehousePushThread());
+                warehousePushThread.setName("warehousePush");
+                warehousePushThread.start();
+                nextWareHousePushTime = LocalDateTime.now().plusMinutes(15);
+            }
 
-			ThreadUtils.sleep(50);
-		}
-	}
+            ThreadUtils.sleep(50);
+        }
+    }
 
-	private void initClientConnectionManager() {
+    private void initClientConnectionManager() {
 
-		try {
+        try {
 
-			String name = ConfigManager.MB_WORLD_NAME.getValue();
+            String name = ConfigManager.MB_WORLD_NAME.getValue();
 
-			if (ConfigManager.MB_EXTERNAL_ADDR.getValue().equals("0.0.0.0")) {
+            if (ConfigManager.MB_EXTERNAL_ADDR.getValue().equals("0.0.0.0")) {
 
-				// Autoconfigure External IP address.  Only used in loginserver but useful
-				// here for bootstrap display
+                // Autoconfigure External IP address.  Only used in loginserver but useful
+                // here for bootstrap display
 
-				Logger.info("AUTOCONFIG EXTERNAL IP ADDRESS");
-				URL whatismyip = new URL("http://checkip.amazonaws.com");
+                Logger.info("AUTOCONFIG EXTERNAL IP ADDRESS");
+                URL whatismyip = new URL("http://checkip.amazonaws.com");
 
-				BufferedReader in = new BufferedReader(new InputStreamReader(
-						whatismyip.openStream()));
-				ConfigManager.MB_EXTERNAL_ADDR.setValue(in.readLine());
-			}
+                BufferedReader in = new BufferedReader(new InputStreamReader(
+                        whatismyip.openStream()));
+                ConfigManager.MB_EXTERNAL_ADDR.setValue(in.readLine());
+            }
 
-			if (ConfigManager.MB_BIND_ADDR.getValue().equals("0.0.0.0")) {
+            if (ConfigManager.MB_BIND_ADDR.getValue().equals("0.0.0.0")) {
 
-				try (final DatagramSocket socket = new DatagramSocket()) {
-					socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
-					ConfigManager.MB_BIND_ADDR.setValue(socket.getLocalAddress().getHostAddress());
-				}
+                try (final DatagramSocket socket = new DatagramSocket()) {
+                    socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
+                    ConfigManager.MB_BIND_ADDR.setValue(socket.getLocalAddress().getHostAddress());
+                }
 
-			}
+            }
 
-			Logger.info("External address: " + ConfigManager.MB_EXTERNAL_ADDR.getValue() + ":" + ConfigManager.MB_WORLD_PORT.getValue());
-			Logger.info("Internal address: " + ConfigManager.MB_BIND_ADDR.getValue() + ":" + ConfigManager.MB_WORLD_PORT.getValue());
+            Logger.info("External address: " + ConfigManager.MB_EXTERNAL_ADDR.getValue() + ":" + ConfigManager.MB_WORLD_PORT.getValue());
+            Logger.info("Internal address: " + ConfigManager.MB_BIND_ADDR.getValue() + ":" + ConfigManager.MB_WORLD_PORT.getValue());
 
-			InetAddress addy = InetAddress.getByName(ConfigManager.MB_BIND_ADDR.getValue());
-			int port = Integer.parseInt(ConfigManager.MB_WORLD_PORT.getValue());
+            InetAddress addy = InetAddress.getByName(ConfigManager.MB_BIND_ADDR.getValue());
+            int port = Integer.parseInt(ConfigManager.MB_WORLD_PORT.getValue());
 
-			ClientConnectionManager connectionManager = new ClientConnectionManager(name + ".ClientConnMan", addy,
-					port);
-			connectionManager.startup();
+            ClientConnectionManager connectionManager = new ClientConnectionManager(name + ".ClientConnMan", addy,
+                    port);
+            connectionManager.startup();
 
-		} catch (IOException e) {
-			Logger.error("Exception while creating a ClientConnectionManager.");
-		}
-	}
+        } catch (IOException e) {
+            Logger.error("Exception while creating a ClientConnectionManager.");
+        }
+    }
 
-	private boolean init() {
+    private boolean init() {
 
-		Logger.info("MAGICBANE SERVER GREETING:");
-		Logger.info(ConfigManager.MB_WORLD_GREETING.getValue());
+        Logger.info("MAGICBANE SERVER GREETING:");
+        Logger.info(ConfigManager.MB_WORLD_GREETING.getValue());
 
-		Logger.info("Initialize network protocol");
-		Protocol.initProtocolLookup();
+        Logger.info("Initialize network protocol");
+        Protocol.initProtocolLookup();
 
-		Logger.info("Initialize database layer");
-		initDatabaselayer();
+        Logger.info("Initialize database layer");
+        initDatabaselayer();
 
-		Logger.info("Starting network Dispatcher");
-		DispatchMessage.startMessagePump();
+        Logger.info("Starting network Dispatcher");
+        DispatchMessage.startMessagePump();
 
-		Logger.info("Setting cross server session behavior");
-		SessionManager.setCrossServerBehavior(1); // Sets cross server behavior
+        Logger.info("Setting cross server session behavior");
+        SessionManager.setCrossServerBehavior(1); // Sets cross server behavior
 
-		Logger.info("Starting Item Production thread");
-		ItemProductionManager.ITEMPRODUCTIONMANAGER.startMessagePump();
+        Logger.info("Starting Item Production thread");
+        ItemProductionManager.ITEMPRODUCTIONMANAGER.startMessagePump();
 
-		Logger.info("Initializing Errant Guild");
-		Guild.getErrantGuild();
+        Logger.info("Initializing Errant Guild");
+        Guild.getErrantGuild();
 
-		Logger.info("Loading zone template data");
-		DbManager.ZoneQueries.LOAD_ALL_ZONE_TEMPLATES();
+        Logger.info("Loading zone template data");
+        DbManager.ZoneQueries.LOAD_ALL_ZONE_TEMPLATES();
 
-		Logger.info("Initializing PowersManager.");
-		PowersManager.initPowersManager(true);
+        Logger.info("Initializing PowersManager.");
+        PowersManager.initPowersManager(true);
 
-		Logger.info("Loading granted Skills for Runes");
-		DbManager.SkillsBaseQueries.LOAD_ALL_RUNE_SKILLS();
+        Logger.info("Loading granted Skills for Runes");
+        DbManager.SkillsBaseQueries.LOAD_ALL_RUNE_SKILLS();
 
-		Logger.info("Loading Player Friends");
-		DbManager.PlayerCharacterQueries.LOAD_PLAYER_FRIENDS();
+        Logger.info("Loading Player Friends");
+        DbManager.PlayerCharacterQueries.LOAD_PLAYER_FRIENDS();
 
-		Logger.info("Loading Building Friends");
-		DbManager.BuildingQueries.LOAD_BUILDING_FRIENDS();
+        Logger.info("Loading Building Friends");
+        DbManager.BuildingQueries.LOAD_BUILDING_FRIENDS();
 
-		Logger.info("Loading Building Condemned");
-		DbManager.BuildingQueries.LOAD_BUILDING_CONDEMNED();
+        Logger.info("Loading Building Condemned");
+        DbManager.BuildingQueries.LOAD_BUILDING_CONDEMNED();
 
-		Logger.info("Loading Barracks Patrol Points");
-		DbManager.BuildingQueries.LOAD_BARRACKS_PATROL_POINTS();
+        Logger.info("Loading Barracks Patrol Points");
+        DbManager.BuildingQueries.LOAD_BARRACKS_PATROL_POINTS();
 
-		Logger.info("Initializing NPC Profits");
-		DbManager.NPCQueries.LOAD_NPC_PROFITS();
+        Logger.info("Initializing NPC Profits");
+        DbManager.NPCQueries.LOAD_NPC_PROFITS();
 
-		Logger.info("Initializing Petition Table");
-		DbManager.PetitionQueries.CREATE_PETITION_TABLE();
+        Logger.info("Initializing Petition Table");
+        DbManager.PetitionQueries.CREATE_PETITION_TABLE();
 
-		Logger.info("Initializing MeshBounds");
-		MeshBounds.InitializeBuildingBounds();
+        Logger.info("Initializing MeshBounds");
+        MeshBounds.InitializeBuildingBounds();
 
-		Logger.info("Loading Item Templates");
-		DbManager.ItemQueries.LOAD_ITEM_TEMPLATES();
+        Logger.info("Loading Item Templates");
+        DbManager.ItemQueries.LOAD_ITEM_TEMPLATES();
 
-		Logger.info("Loading ItemBases");
-		ItemBase.loadAllItemBases();
+        Logger.info("Loading ItemBases");
+        ItemBase.loadAllItemBases();
 
-		Logger.info("Loading PromotionClasses");
-		DbManager.PromotionQueries.GET_ALL_PROMOTIONS();
+        Logger.info("Loading PromotionClasses");
+        DbManager.PromotionQueries.GET_ALL_PROMOTIONS();
 
-		Logger.info("Loading NPC and Mob Rune Sets");
-		NPCManager._runeSetMap = dbNPCHandler.LOAD_RUNES_FOR_NPC_AND_MOBS();
+        Logger.info("Loading NPC and Mob Rune Sets");
+        NPCManager._runeSetMap = dbNPCHandler.LOAD_RUNES_FOR_NPC_AND_MOBS();
 
-		Logger.info("Loading Booty Sets");
-		LootManager._bootySetMap = DbManager.LootQueries.LOAD_BOOTY_TABLES();
+        Logger.info("Loading Booty Sets");
+        LootManager._bootySetMap = DbManager.LootQueries.LOAD_BOOTY_TABLES();
 
-		// Load new loot system
-		Logger.info("Initializing Loot Manager");
-		LootManager.init();
+        // Load new loot system
+        Logger.info("Initializing Loot Manager");
+        LootManager.init();
 
-		RuneBaseAttribute.LoadAllAttributes();
-		RuneBase.LoadAllRuneBases();
-		BaseClass.LoadAllBaseClasses();
-		Race.loadAllRaces();
-		RuneBaseEffect.LoadRuneBaseEffects();
-		Logger.info("Loading MobBases.");
-		DbManager.MobBaseQueries.GET_ALL_MOBBASES();
+        RuneBaseAttribute.LoadAllAttributes();
+        RuneBase.LoadAllRuneBases();
+        BaseClass.LoadAllBaseClasses();
+        Race.loadAllRaces();
+        RuneBaseEffect.LoadRuneBaseEffects();
+        Logger.info("Loading MobBases.");
+        DbManager.MobBaseQueries.GET_ALL_MOBBASES();
 
-		Logger.info("Loading Rune Powers");
-		PowersManager._allRunePowers = dbRuneBaseHandler.LOAD_RUNE_POWERS();
+        Logger.info("Loading Rune Powers");
+        PowersManager._allRunePowers = dbRuneBaseHandler.LOAD_RUNE_POWERS();
 
-		Logger.info("Loading Rune Skill Adjusts");
-		PowersManager._allRuneSkillAdjusts = dbRuneBaseHandler.LOAD_RUNE_SKILL_ADJUSTS();
+        Logger.info("Loading Rune Skill Adjusts");
+        PowersManager._allRuneSkillAdjusts = dbRuneBaseHandler.LOAD_RUNE_SKILL_ADJUSTS();
 
-		Logger.info("Loading item enchants");
-		DbManager.LootQueries.LOAD_ENCHANT_VALUES();
+        Logger.info("Loading item enchants");
+        DbManager.LootQueries.LOAD_ENCHANT_VALUES();
 
-		Logger.info("Loading Realms");
-		Realm.loadAllRealms();
+        Logger.info("Loading Realms");
+        Realm.loadAllRealms();
 
-		Logger.info("Loading RealmMap");
-		RealmMap.loadRealmImageMap();
+        Logger.info("Loading RealmMap");
+        RealmMap.loadRealmImageMap();
 
-		Logger.info("Loading Kits");
-		DbManager.KitQueries.GET_ALL_KITS();
+        Logger.info("Loading Kits");
+        DbManager.KitQueries.GET_ALL_KITS();
 
-		Logger.info("Loading World Grid");
-		WorldGrid.InitializeGridObjects();
+        Logger.info("Loading World Grid");
+        WorldGrid.InitializeGridObjects();
 
-		Logger.info("Starting InterestManager.");
-		WorldGrid.startLoadJob();
+        Logger.info("Starting InterestManager.");
+        WorldGrid.startLoadJob();
 
-		Logger.info("Loading blueprint data.");
-		StaticColliders.loadAllStaticColliders();
-		BuildingRegions.loadAllStaticColliders();
-		Blueprint.loadAllDoorNumbers();
-		Blueprint.loadAllBlueprints();
+        Logger.info("Loading blueprint data.");
+        StaticColliders.loadAllStaticColliders();
+        BuildingRegions.loadAllStaticColliders();
+        Blueprint.loadAllDoorNumbers();
+        Blueprint.loadAllBlueprints();
 
-		Logger.info("Loading Heightmap Pixel data");
-		MapLoader.loadAlHeightMaps();
+        Logger.info("Loading Heightmap Pixel data");
+        MapLoader.loadAlHeightMaps();
 
-		Logger.info("Loading Race data");
-		Enum.RaceType.initRaceTypeTables();
-		Race.loadAllRaces();
+        Logger.info("Loading Race data");
+        Enum.RaceType.initRaceTypeTables();
+        Race.loadAllRaces();
 
-		Logger.info("Loading building slot/stuck location data.");
-		BuildingLocation.loadBuildingLocations();
+        Logger.info("Loading building slot/stuck location data.");
+        BuildingLocation.loadBuildingLocations();
 
-		// Starting before loading of structures/guilds/characters
-		// so the database connections are available to write
-		// historical data.
+        // Starting before loading of structures/guilds/characters
+        // so the database connections are available to write
+        // historical data.
 
-		Logger.info("Starting Data Warehouse");
-		DataWarehouse.bootStrap();
+        Logger.info("Starting Data Warehouse");
+        DataWarehouse.bootStrap();
 
-		Logger.info("Loading Minion Bases.");
-		MinionType.InitializeMinions();
+        Logger.info("Loading Minion Bases.");
+        MinionType.InitializeMinions();
 
-		Logger.info("Loading Pirate Names.");
-		NPCManager.loadAllPirateNames();
+        Logger.info("Loading Pirate Names.");
+        NPCManager.loadAllPirateNames();
 
-		Logger.info("Loading Support Types");
-		SupportMsgType.InitializeSupportMsgType();
+        Logger.info("Loading Support Types");
+        SupportMsgType.InitializeSupportMsgType();
 
-		//Load Buildings, Mobs and NPCs for server
+        //Load Buildings, Mobs and NPCs for server
 
-		Logger.info("Populating world with objects");
+        Logger.info("Populating world with objects");
 
-		long start = System.currentTimeMillis();
+        long start = System.currentTimeMillis();
 
-		DbManager.ZoneQueries.GET_ALL_ZONES();
-		DbManager.BuildingQueries.GET_ALL_BUILDINGS();
-		DbManager.CityQueries.GET_ALL_CITIES();
-		DbManager.NPCQueries.GET_ALL_NPCS();
-		DbManager.MobQueries.GET_ALL_MOBS();
+        DbManager.ZoneQueries.GET_ALL_ZONES();
+        DbManager.BuildingQueries.GET_ALL_BUILDINGS();
+        DbManager.CityQueries.GET_ALL_CITIES();
+        DbManager.NPCQueries.GET_ALL_NPCS();
+        DbManager.MobQueries.GET_ALL_MOBS();
 
-		Logger.info("time to load World Objects: " + (System.currentTimeMillis() - start) + " ms");
+        Logger.info("time to load World Objects: " + (System.currentTimeMillis() - start) + " ms");
 
-		// Configure realms for serialization
-		// Doing this after the world is loaded
+        // Configure realms for serialization
+        // Doing this after the world is loaded
 
-		Logger.info("Configuring realm serialization data");
-		Realm.configureAllRealms();
+        Logger.info("Configuring realm serialization data");
+        Realm.configureAllRealms();
 
-		Logger.info("Loading Mine data.");
-		Mine.loadAllMines();
+        Logger.info("Loading Mine data.");
+        Mine.loadAllMines();
 
-		Logger.info("Loading Shrine data.");
-		DbManager.ShrineQueries.LOAD_ALL_SHRINES();
+        Logger.info("Loading Shrine data.");
+        DbManager.ShrineQueries.LOAD_ALL_SHRINES();
 
-		Logger.info("Initialize Resource type lookup");
-		Enum.ResourceType.InitializeResourceTypes();
+        Logger.info("Initialize Resource type lookup");
+        Enum.ResourceType.InitializeResourceTypes();
 
-		Logger.info("Loading Warehouse data.");
-		DbManager.WarehouseQueries.LOAD_WAREHOUSES();
+        Logger.info("Loading Warehouse data.");
+        DbManager.WarehouseQueries.LOAD_WAREHOUSES();
 
-		Logger.info("Loading Runegate data.");
-		Runegate.loadAllRunegates();
+        Logger.info("Loading Runegate data.");
+        Runegate.loadAllRunegates();
 
-		Logger.info("Loading Max Skills for Trainers");
-		DbManager.SkillsBaseQueries.LOAD_ALL_MAX_SKILLS_FOR_CONTRACT();
+        Logger.info("Loading Max Skills for Trainers");
+        DbManager.SkillsBaseQueries.LOAD_ALL_MAX_SKILLS_FOR_CONTRACT();
 
-		//pick a startup Hotzone
-		ZoneManager.generateAndSetRandomHotzone();
+        //pick a startup Hotzone
+        ZoneManager.generateAndSetRandomHotzone();
 
-		ItemProductionManager.ITEMPRODUCTIONMANAGER.initialize();
+        ItemProductionManager.ITEMPRODUCTIONMANAGER.initialize();
 
-		Logger.info("Loading Player Heraldries");
-		DbManager.PlayerCharacterQueries.LOAD_HERALDY();
+        Logger.info("Loading Player Heraldries");
+        DbManager.PlayerCharacterQueries.LOAD_HERALDY();
 
-		Logger.info("Running Heraldry Audit for Deleted Players");
-		Heraldry.AuditHeraldry();
+        Logger.info("Running Heraldry Audit for Deleted Players");
+        Heraldry.AuditHeraldry();
 
-		//intiate mob ai thread
-		Logger.info("Starting Mob AI Thread");
-		MobAIThread.startAIThread();
+        //intiate mob ai thread
+        Logger.info("Starting Mob AI Thread");
+        MobAIThread.startAIThread();
 
-		Logger.info("World data loaded.");
+        Logger.info("World data loaded.");
 
-		//set default accesslevel for server  *** Refactor who two separate variables?
-		MBServerStatics.accessLevel = worldAccessLevel;
-		Logger.info("Default access level set to " + MBServerStatics.accessLevel);
+        //set default accesslevel for server  *** Refactor who two separate variables?
+        MBServerStatics.accessLevel = worldAccessLevel;
+        Logger.info("Default access level set to " + MBServerStatics.accessLevel);
 
-		Logger.info("Initializing Network");
-		Network.init();
+        Logger.info("Initializing Network");
+        Network.init();
 
-		Logger.info("Initializing Client Connection Manager");
-		initClientConnectionManager();
+        Logger.info("Initializing Client Connection Manager");
+        initClientConnectionManager();
 
-		//intiate mob respawn thread
-		Logger.info("Starting Mob Respawn Thread");
-		Respawner.start();
+        //intiate mob respawn thread
+        Logger.info("Starting Mob Respawn Thread");
+        Respawner.start();
 
-		// Run maintenance
+        // Run maintenance
 
-		MaintenanceManager.dailyMaintenance();
+        MaintenanceManager.dailyMaintenance();
 
-		Logger.info("Starting Orphan Item Purge");
-		PurgeOprhans.startPurgeThread();
+        Logger.info("Starting Orphan Item Purge");
+        PurgeOprhans.startPurgeThread();
 
-		// Open/Close mines for the current window
+        // Open/Close mines for the current window
 
-		Logger.info("Processing mine window.");
-		HourlyJobThread.processMineWindow();
+        Logger.info("Processing mine window.");
+        HourlyJobThread.processMineWindow();
 
-		// Calculate bootstrap time and rest boot time to current time.
+        // Calculate bootstrap time and rest boot time to current time.
 
-		Duration bootDuration = Duration.between(LocalDateTime.now(), bootTime);
-		long bootSeconds = Math.abs(bootDuration.getSeconds());
-		String boottime = String.format("%d hours %02d minutes %02d seconds", bootSeconds / 3600, (bootSeconds % 3600) / 60, (bootSeconds % 60));
-		Logger.info("Bootstrap time was " + boottime);
+        Duration bootDuration = Duration.between(LocalDateTime.now(), bootTime);
+        long bootSeconds = Math.abs(bootDuration.getSeconds());
+        String boottime = String.format("%d hours %02d minutes %02d seconds", bootSeconds / 3600, (bootSeconds % 3600) / 60, (bootSeconds % 60));
+        Logger.info("Bootstrap time was " + boottime);
 
-		bootTime = LocalDateTime.now();
+        bootTime = LocalDateTime.now();
 
-		Logger.info("Running garbage collection...");
-		System.gc();
-		return true;
-	}
+        Logger.info("Running garbage collection...");
+        System.gc();
+        return true;
+    }
 
-	protected boolean initDatabaselayer() {
+    protected boolean initDatabaselayer() {
 
-		// Try starting a GOM <-> DB connection.
-		try {
+        // Try starting a GOM <-> DB connection.
+        try {
 
-			Logger.info("Configuring GameObjectManager to use Database: '"
-					+ ConfigManager.MB_DATABASE_NAME.getValue() + "' on "
-					+ ConfigManager.MB_DATABASE_ADDRESS.getValue() + ':'
-					+ ConfigManager.MB_DATABASE_PORT.getValue());
+            Logger.info("Configuring GameObjectManager to use Database: '"
+                    + ConfigManager.MB_DATABASE_NAME.getValue() + "' on "
+                    + ConfigManager.MB_DATABASE_ADDRESS.getValue() + ':'
+                    + ConfigManager.MB_DATABASE_PORT.getValue());
 
-			DbManager.configureConnectionPool();
+            DbManager.configureConnectionPool();
 
-		} catch (Exception e) {
-			Logger.error(e.getMessage());
-			return false;
-		}
+        } catch (Exception e) {
+            Logger.error(e.getMessage());
+            return false;
+        }
 
-		return true;
-	}
+        return true;
+    }
 
-	/**
-	 * Called to remove a client on "leave world", "quit game", killed client
-	 * process, etc.
-	 */
+    /**
+     * Called to remove a client on "leave world", "quit game", killed client
+     * process, etc.
+     */
 
-	public void removeClient(ClientConnection origin) {
+    public void removeClient(ClientConnection origin) {
 
-		if (origin == null) {
-			Logger.info(
-					"ClientConnection null in removeClient.");
-			return;
-		}
+        if (origin == null) {
+            Logger.info(
+                    "ClientConnection null in removeClient.");
+            return;
+        }
 
-		PlayerCharacter playerCharacter = SessionManager.getPlayerCharacter(
-				origin);
+        PlayerCharacter playerCharacter = SessionManager.getPlayerCharacter(
+                origin);
 
-		if (playerCharacter == null)
-			// TODO log this
-			return;
+        if (playerCharacter == null)
+            // TODO log this
+            return;
 
-		//cancel any trade
+        //cancel any trade
         if (playerCharacter.charItemManager != null)
             playerCharacter.charItemManager.endTrade(true);
 
-		// Release any mine claims
+        // Release any mine claims
 
-		Mine.releaseMineClaims(playerCharacter);
+        Mine.releaseMineClaims(playerCharacter);
 
-		// logout
-		long delta = MBServerStatics.LOGOUT_TIMER_MS;
+        // logout
+        long delta = MBServerStatics.LOGOUT_TIMER_MS;
 
-		if (System.currentTimeMillis() - playerCharacter.getTimeStamp("LastCombatPlayer") < 60000) {
-			delta = 60000;
+        if (System.currentTimeMillis() - playerCharacter.getTimeStamp("LastCombatPlayer") < 60000) {
+            delta = 60000;
 
-		}
-		playerCharacter.stopMovement(playerCharacter.getLoc());
-		UpdateStateMsg updateStateMsg = new UpdateStateMsg();
-		updateStateMsg.setPlayer(playerCharacter);
+        }
+        playerCharacter.stopMovement(playerCharacter.getLoc());
+        UpdateStateMsg updateStateMsg = new UpdateStateMsg();
+        updateStateMsg.setPlayer(playerCharacter);
 
-		updateStateMsg.setActivity(5);
-		DispatchMessage.dispatchMsgToInterestArea(playerCharacter, updateStateMsg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
+        updateStateMsg.setActivity(5);
+        DispatchMessage.dispatchMsgToInterestArea(playerCharacter, updateStateMsg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
 
-		if (playerCharacter.region != null)
-			if (PlayerCharacter.CanBindToBuilding(playerCharacter, playerCharacter.region.parentBuildingID))
-				playerCharacter.bindBuilding = playerCharacter.region.parentBuildingID;
-			else
-				playerCharacter.bindBuilding = 0;
+        if (playerCharacter.region != null)
+            if (PlayerCharacter.CanBindToBuilding(playerCharacter, playerCharacter.region.parentBuildingID))
+                playerCharacter.bindBuilding = playerCharacter.region.parentBuildingID;
+            else
+                playerCharacter.bindBuilding = 0;
 
-		playerCharacter.getLoadedObjects().clear();
-		playerCharacter.getLoadedStaticObjects().clear();
+        playerCharacter.getLoadedObjects().clear();
+        playerCharacter.getLoadedStaticObjects().clear();
 
-		LogoutCharacterJob logoutJob = new LogoutCharacterJob(playerCharacter, this);
-		JobContainer jc = JobScheduler.getInstance().scheduleJob(logoutJob,
-				System.currentTimeMillis() + delta);
-		playerCharacter.getTimers().put("Logout", jc);
-		playerCharacter.getTimestamps().put("logout", System.currentTimeMillis());
+        LogoutCharacterJob logoutJob = new LogoutCharacterJob(playerCharacter, this);
+        JobContainer jc = JobScheduler.getInstance().scheduleJob(logoutJob,
+                System.currentTimeMillis() + delta);
+        playerCharacter.getTimers().put("Logout", jc);
+        playerCharacter.getTimestamps().put("logout", System.currentTimeMillis());
 
-		//send update to friends that you are logged off.
+        //send update to friends that you are logged off.
 
-		PlayerFriends.SendFriendsStatus(playerCharacter, false);
+        PlayerFriends.SendFriendsStatus(playerCharacter, false);
 
-	}
+    }
 
-	public void logoutCharacter(PlayerCharacter player) {
+    public void logoutCharacter(PlayerCharacter player) {
 
-		if (player == null) {
-			Logger.error("Unable to find PlayerCharacter to logout");
-			return;
-		}
-		//remove player from loaded mobs agro maps
-		for (AbstractWorldObject awo : WorldGrid.getObjectsInRangePartial(player.getLoc(), MBServerStatics.CHARACTER_LOAD_RANGE, MBServerStatics.MASK_MOB)) {
-			Mob loadedMob = (Mob) awo;
-			loadedMob.playerAgroMap.remove(player.getObjectUUID());
-		}
-		player.getTimestamps().put("logout", System.currentTimeMillis());
-		player.setEnteredWorld(false);
+        if (player == null) {
+            Logger.error("Unable to find PlayerCharacter to logout");
+            return;
+        }
+        //remove player from loaded mobs agro maps
+        for (AbstractWorldObject awo : WorldGrid.getObjectsInRangePartial(player.getLoc(), MBServerStatics.CHARACTER_LOAD_RANGE, MBServerStatics.MASK_MOB)) {
+            Mob loadedMob = (Mob) awo;
+            loadedMob.playerAgroMap.remove(player.getObjectUUID());
+        }
+        player.getTimestamps().put("logout", System.currentTimeMillis());
+        player.setEnteredWorld(false);
 
-		// remove from simulation and zero current loc
+        // remove from simulation and zero current loc
 
-		WorldGrid.RemoveWorldObject(player);
+        WorldGrid.RemoveWorldObject(player);
 
-		// clear Logout Timer
+        // clear Logout Timer
 
-		if (player.getTimers() != null)
-			player.getTimers().remove("Logout");
+        if (player.getTimers() != null)
+            player.getTimers().remove("Logout");
 
-		if (player.getPet() != null)
-			player.getPet().dismiss();
+        if (player.getPet() != null)
+            player.getPet().dismiss();
 
-		NPCManager.dismissNecroPets(player);
+        NPCManager.dismissNecroPets(player);
 
-		// Set player inactive so they quit loading for other players
+        // Set player inactive so they quit loading for other players
 
-		player.setActive(false);
+        player.setActive(false);
 
-		// Remove from group
+        // Remove from group
 
-		Group group = GroupManager.getGroup(player);
+        Group group = GroupManager.getGroup(player);
 
-		try {
-			if (group != null)
-				GroupManager.LeaveGroup(player);
-		} catch (MsgSendException e) {
-			Logger.error(e.toString());
-		}
+        try {
+            if (group != null)
+                GroupManager.LeaveGroup(player);
+        } catch (MsgSendException e) {
+            Logger.error(e.toString());
+        }
 
-		player.respawnLock.writeLock().lock();
-		try {
-			if (!player.isAlive())
-				player.respawn(false, false, true);
-		} catch (Exception e) {
-			Logger.error(e);
-		} finally {
-			player.respawnLock.writeLock().unlock();
-		}
-	}
+        player.respawnLock.writeLock().lock();
+        try {
+            if (!player.isAlive())
+                player.respawn(false, false, true);
+        } catch (Exception e) {
+            Logger.error(e);
+        } finally {
+            player.respawnLock.writeLock().unlock();
+        }
+    }
 
-	private void processTrashFile() {
+    private void processTrashFile() {
 
-		ArrayList<String> machineList;
-		ArrayList<PlayerCharacter> trashList = new ArrayList<>();
-		ArrayList<Integer> accountList = new ArrayList<>();
+        ArrayList<String> machineList;
+        ArrayList<PlayerCharacter> trashList = new ArrayList<>();
+        ArrayList<Integer> accountList = new ArrayList<>();
 
-		File trashFile = new File("trash");
+        File trashFile = new File("trash");
 
-		if (trashFile.exists() == false)
-			return;
+        if (trashFile.exists() == false)
+            return;
 
-		// Build list of machineID's in the trash file
+        // Build list of machineID's in the trash file
 
-		machineList = DbManager.AccountQueries.GET_TRASH_LIST();
+        machineList = DbManager.AccountQueries.GET_TRASH_LIST();
 
-		// Build list of trash characters associated with that machineID
+        // Build list of trash characters associated with that machineID
 
-		for (String machineID : machineList) {
-			trashList = DbManager.AccountQueries.GET_ALL_CHARS_FOR_MACHINE(machineID);
+        for (String machineID : machineList) {
+            trashList = DbManager.AccountQueries.GET_ALL_CHARS_FOR_MACHINE(machineID);
 
 
-			// Deactivate these players and add them to loginCache table
+            // Deactivate these players and add them to loginCache table
 
-			for (PlayerCharacter trashPlayer : trashList) {
+            for (PlayerCharacter trashPlayer : trashList) {
 
-				if (trashPlayer == null)
-					continue;
+                if (trashPlayer == null)
+                    continue;
 
-				// Need to collate accounts.
+                // Need to collate accounts.
 
-				if (!accountList.contains(trashPlayer.getAccount().getObjectUUID()))
-					accountList.add(trashPlayer.getAccount().getObjectUUID());
+                if (!accountList.contains(trashPlayer.getAccount().getObjectUUID()))
+                    accountList.add(trashPlayer.getAccount().getObjectUUID());
 
-				DbManager.PlayerCharacterQueries.SET_ACTIVE(trashPlayer, false);
-				DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(trashPlayer.getObjectUUID(), "character");
-			}
-		}
+                DbManager.PlayerCharacterQueries.SET_ACTIVE(trashPlayer, false);
+                DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(trashPlayer.getObjectUUID(), "character");
+            }
+        }
 
-		//  delete vault of associated accounts and then invalidate them
-		//  in the login cache.
+        //  delete vault of associated accounts and then invalidate them
+        //  in the login cache.
 
-		for (Integer accountID : accountList) {
-			DbManager.AccountQueries.DELETE_VAULT_FOR_ACCOUNT(accountID);
-			DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(accountID, "account");
-		}
+        for (Integer accountID : accountList) {
+            DbManager.AccountQueries.DELETE_VAULT_FOR_ACCOUNT(accountID);
+            DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(accountID, "account");
+        }
 
-		// Trigger the Login Server to invalidate these accounts in the cache..
+        // Trigger the Login Server to invalidate these accounts in the cache..
 
-		try {
-			Files.write(Paths.get("cacheInvalid"), "".getBytes());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+        try {
+            Files.write(Paths.get("cacheInvalid"), "".getBytes());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-		// If any of these players are active disconnect them.
-		// The account and player should be removed from the login
-		// server cache file by now.
+        // If any of these players are active disconnect them.
+        // The account and player should be removed from the login
+        // server cache file by now.
 
-		Timer timer = new Timer("Disconnect Trash");
-		timer.schedule(new DisconnectTrashTask(trashList), 3000L);
+        Timer timer = new Timer("Disconnect Trash");
+        timer.schedule(new DisconnectTrashTask(trashList), 3000L);
 
-		// Clean up after ourselves
+        // Clean up after ourselves
 
-		try {
-			Files.deleteIfExists(Paths.get("trash"));
-			DbManager.AccountQueries.CLEAR_TRASH_TABLE();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+        try {
+            Files.deleteIfExists(Paths.get("trash"));
+            DbManager.AccountQueries.CLEAR_TRASH_TABLE();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-	}
+    }
 
-	private void processFlashFile() {
+    private void processFlashFile() {
 
-		File flashFile = new File("flash");
-		String flashString;
-		List<String> fileContents;
+        File flashFile = new File("flash");
+        String flashString;
+        List<String> fileContents;
 
-		if (flashFile.exists() == false)
-			return;
+        if (flashFile.exists() == false)
+            return;
 
-		try {
-			fileContents = Files.readAllLines(Paths.get("flash"));
-		} catch (IOException e) {
-			return;
-		}
+        try {
+            fileContents = Files.readAllLines(Paths.get("flash"));
+        } catch (IOException e) {
+            return;
+        }
 
-		// Flash file detected: read contents
-		// and send as a flash.
+        // Flash file detected: read contents
+        // and send as a flash.
 
-		flashString = fileContents.toString();
+        flashString = fileContents.toString();
 
-		if (flashString == null)
-			return;
+        if (flashString == null)
+            return;
 
-		if (flashString == "")
-			flashString = "Rebooting for to fix bug.";
+        if (flashString == "")
+            flashString = "Rebooting for to fix bug.";
 
-		Logger.info("Sending flash from external interface");
-		Logger.info("Msg: " + flashString);
+        Logger.info("Sending flash from external interface");
+        Logger.info("Msg: " + flashString);
 
-		ChatSystemMsg msg = new ChatSystemMsg(null, flashString);
-		msg.setChannel(engine.Enum.ChatChannelType.FLASH.getChannelID());
-		msg.setMessageType(Enum.ChatMessageType.INFO.ordinal());
-		DispatchMessage.dispatchMsgToAll(msg);
+        ChatSystemMsg msg = new ChatSystemMsg(null, flashString);
+        msg.setChannel(engine.Enum.ChatChannelType.FLASH.getChannelID());
+        msg.setMessageType(Enum.ChatMessageType.INFO.ordinal());
+        DispatchMessage.dispatchMsgToAll(msg);
 
-		// Delete file
+        // Delete file
 
-		try {
-			Files.deleteIfExists(Paths.get("flash"));
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+        try {
+            Files.deleteIfExists(Paths.get("flash"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-	}
+    }
 }

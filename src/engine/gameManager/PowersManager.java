@@ -170,11 +170,11 @@ public enum PowersManager {
     public static void usePower(final PerformActionMsg msg, ClientConnection origin,
                                 boolean sendCastToSelf) {
 
-        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
+        if (ConfigManager.MB_RULESET.getValue() == "LORE") {
             PowersBase pb = PowersManager.powersBaseByToken.get(msg.getPowerUsedID());
             PlayerCharacter caster = origin.getPlayerCharacter();
             PlayerCharacter target = PlayerCharacter.getFromCache(msg.getTargetID());
-            if(pb != null && pb.isHarmful == false) {
+            if (pb != null && pb.isHarmful == false) {
                 if (caster.guild.equals(Guild.getErrantGuild()))
                     return;
 
@@ -1271,7 +1271,7 @@ public enum PowersManager {
 
             return;
         }
-        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
+        if (ConfigManager.MB_RULESET.getValue() == "LORE") {
             if (pc.guild.getGuildType().equals(target.guild.getGuildType()) == false) {
                 ChatManager.chatInfoError(pc,
                         "Cannot summon player outside your charter.");

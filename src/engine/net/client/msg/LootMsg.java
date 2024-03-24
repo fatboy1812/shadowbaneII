@@ -10,12 +10,10 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
-import engine.objects.Item;
 import engine.objects.Item;
 
 public class LootMsg extends ClientNetMsg {

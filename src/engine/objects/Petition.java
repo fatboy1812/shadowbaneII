@@ -7,6 +7,7 @@
 //                www.magicbane.com
 
 package engine.objects;
+
 import engine.math.Vector3fImmutable;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.PetitionReceivedMsg;

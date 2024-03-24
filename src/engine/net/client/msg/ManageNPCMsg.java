@@ -467,21 +467,21 @@ public class ManageNPCMsg extends ClientNetMsg {
 
                             ArrayList<String> effectsList = item.getEffectNames();
                             EffectsBase prefix = null;
-                                EffectsBase suffix = null;
+                            EffectsBase suffix = null;
 
-                                for (String effectName : effectsList) {
+                            for (String effectName : effectsList) {
 
-                                    if (effectName.contains("PRE"))
-                                        prefix = PowersManager.getEffectByIDString(effectName);
+                                if (effectName.contains("PRE"))
+                                    prefix = PowersManager.getEffectByIDString(effectName);
 
-                                    if (effectName.contains("SUF"))
-                                        suffix = PowersManager.getEffectByIDString(effectName);
-                                }
+                                if (effectName.contains("SUF"))
+                                    suffix = PowersManager.getEffectByIDString(effectName);
+                            }
 
-                                if ((prefix == null && suffix == null))
-                                    writer.putInt(0);
-                                else
-                                    writer.putInt(-1497023830);
+                            if ((prefix == null && suffix == null))
+                                writer.putInt(0);
+                            else
+                                writer.putInt(-1497023830);
 
                             if ((prefix != null && !item.isRandom()) || (prefix != null && item.isComplete()))
                                 writer.putInt(prefix.getToken());
@@ -494,7 +494,7 @@ public class ManageNPCMsg extends ClientNetMsg {
                                 writer.putInt(0);
 
                             writer.putString(item.name);
-                            }
+                        }
 
                         writer.putInt(0);
                         writer.putInt(0);
@@ -771,6 +771,7 @@ public class ManageNPCMsg extends ClientNetMsg {
     public void setUnknown06(int unknown06) {
         this.unknown06 = unknown06;
     }
+
     public int getMessageType() {
         return messageType;
     }

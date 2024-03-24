@@ -986,7 +986,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
                 return 300;
             }
             float range = 8;
-            if (( this).charItemManager.equipped.get(EquipSlotType.RHELD) != null) {
+            if ((this).charItemManager.equipped.get(EquipSlotType.RHELD) != null) {
                 range = ((Mob) this).charItemManager.equipped.get(EquipSlotType.RHELD).template.item_weapon_max_range;
             } else if (((Mob) this).charItemManager.equipped.get(EquipSlotType.LHELD) != null) {
                 range = ((Mob) this).charItemManager.equipped.get(EquipSlotType.LHELD).template.item_weapon_max_range;
@@ -1046,18 +1046,18 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
 
         Building building = BuildingManager.getBuildingAtLocation(this.loc);
         Regions region = null;
-        if(building != null) {
+        if (building != null) {
             //look for region in the building we are in
             for (Regions regionCycle : building.getBounds().getRegions()) {
                 float regionHeight = regionCycle.highLerp.y - regionCycle.lowLerp.y;
-                if(regionHeight < 10)
+                if (regionHeight < 10)
                     regionHeight = 10;
                 if (regionCycle.isPointInPolygon(value) && Math.abs(regionCycle.highLerp.y - value.y) < regionHeight)
                     region = regionCycle;
             }
         }
         float regionHeightOffset = 0;
-        if(region != null){
+        if (region != null) {
             this.region = region;
             regionHeightOffset = region.lerpY(this);
             this.inBuilding = region.level; // -1 not in building 0 on ground floor, 1 on first floor etc
@@ -1071,7 +1071,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
         }
 
         float terrainHeight = Terrain.getWorldHeight(value);
-        Vector3fImmutable finalLocation = new Vector3fImmutable(value.x,terrainHeight + regionHeightOffset, value.z);
+        Vector3fImmutable finalLocation = new Vector3fImmutable(value.x, terrainHeight + regionHeightOffset, value.z);
         super.setLoc(finalLocation); // set the location in the world
         this.resetLastSetLocUpdate();
 
@@ -1195,7 +1195,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
 
     public final void setCombatTarget(final AbstractWorldObject value) {
 
-        if(this.getObjectTypeMask() == 2050) {//MOB?
+        if (this.getObjectTypeMask() == 2050) {//MOB?
             if (value == null) {
                 if (this.isCombat()) {
                     this.setCombat(false);
@@ -1203,7 +1203,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
                     rwss.setPlayer(this);
                     DispatchMessage.sendToAllInRange(this, rwss);
                 }
-                }else {
+            } else {
                 if (!this.isCombat()) {
                     this.setCombat(true);
                     UpdateStateMsg rwss = new UpdateStateMsg();
@@ -1331,22 +1331,22 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
                     CombatManager.handleRetaliate(this, attacker);
                 }
 
-                if(this.getObjectType().equals(GameObjectType.Mob)){
+                if (this.getObjectType().equals(GameObjectType.Mob)) {
                     //handle hate value addition
-                    Mob target = (Mob)this;
+                    Mob target = (Mob) this;
                     if (attacker.getObjectType().equals(GameObjectType.PlayerCharacter)) {
                         target.playerAgroMap.put(attacker.getObjectUUID(), target.playerAgroMap.get(attacker.getObjectUUID()) + value);
-                        if (target.isPlayerGuard()){
-                            if(target.guardedCity != null && target.guardedCity.cityOutlaws.contains(attacker.getObjectUUID()) == false)
+                        if (target.isPlayerGuard()) {
+                            if (target.guardedCity != null && target.guardedCity.cityOutlaws.contains(attacker.getObjectUUID()) == false)
                                 target.guardedCity.cityOutlaws.add(attacker.getObjectUUID());
                         }
                     }
-                } else if(this.getObjectType().equals(GameObjectType.PlayerCharacter)){
+                } else if (this.getObjectType().equals(GameObjectType.PlayerCharacter)) {
                     City playerCity = ZoneManager.getCityAtLocation(this.loc);
-                    if(playerCity != null){
-                        if(!attacker.getGuild().getNation().equals(playerCity.getGuild().getNation()))
-                            if(!playerCity.getGuild().getNation().getAllyList().contains(attacker.getGuild().getNation()))
-                                if(!playerCity.cityOutlaws.contains(attacker.getObjectUUID()))
+                    if (playerCity != null) {
+                        if (!attacker.getGuild().getNation().equals(playerCity.getGuild().getNation()))
+                            if (!playerCity.getGuild().getNation().getAllyList().contains(attacker.getGuild().getNation()))
+                                if (!playerCity.cityOutlaws.contains(attacker.getObjectUUID()))
                                     playerCity.cityOutlaws.add(attacker.getObjectUUID());
                     }
                 }

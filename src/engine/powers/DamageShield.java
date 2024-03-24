@@ -8,6 +8,7 @@
 
 
 package engine.powers;
+
 import engine.Enum;
 
 public class DamageShield {

@@ -11,13 +11,19 @@ package engine.net.client.handlers;
 
 import engine.Enum.GuildHistoryType;
 import engine.exception.MsgSendException;
-import engine.gameManager.*;
+import engine.gameManager.ChatManager;
+import engine.gameManager.ConfigManager;
+import engine.gameManager.GroupManager;
+import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.guild.LeaveGuildMsg;
-import engine.objects.*;
+import engine.objects.Guild;
+import engine.objects.GuildStatusController;
+import engine.objects.Mine;
+import engine.objects.PlayerCharacter;
 
 public class LeaveGuildHandler extends AbstractClientMsgHandler {
 
@@ -61,8 +67,8 @@ public class LeaveGuildHandler extends AbstractClientMsgHandler {
         ChatManager.chatGuildInfo(oldGuild, playerCharacter.getFirstName() + " has left the guild.");
 
         oldGuild.removePlayer(playerCharacter, GuildHistoryType.LEAVE);
-        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
-            if(GroupManager.getGroup(playerCharacter) != null)
+        if (ConfigManager.MB_RULESET.getValue() == "LORE") {
+            if (GroupManager.getGroup(playerCharacter) != null)
                 GroupManager.getGroup(playerCharacter).removeGroupMember(playerCharacter);
         }
         // Send message back to client

@@ -14,7 +14,6 @@ import engine.Enum.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.GroupManager;
-import engine.gameManager.GuildManager;
 import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -106,8 +105,8 @@ public class GroupInviteHandler extends AbstractClientMsgHandler {
         if (target.isIgnoringPlayer(source))
             return false;
 
-        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
-            if(source.guild.equals(Guild.getErrantGuild()))
+        if (ConfigManager.MB_RULESET.getValue() == "LORE") {
+            if (source.guild.equals(Guild.getErrantGuild()))
                 return false;
 
             if (source.guild.getGuildType() != null) {

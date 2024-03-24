@@ -8,6 +8,7 @@
 
 
 package engine.powers.effectmodifiers;
+
 import engine.Enum.GameObjectType;
 import engine.Enum.ModType;
 import engine.Enum.SourceType;

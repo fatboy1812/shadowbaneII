@@ -494,11 +494,11 @@ public class InfoCmd extends AbstractDevCmd {
                     output += newline;
                     output += "No building found." + newline;
                 }
-                int max = (int)(4.882 * targetMob.level + 121.0);
-                if(max > 321){
+                int max = (int) (4.882 * targetMob.level + 121.0);
+                if (max > 321) {
                     max = 321;
                 }
-                int min = (int)(4.469 * targetMob.level - 3.469);
+                int min = (int) (4.469 * targetMob.level - 3.469);
                 output += "Min Loot Roll = " + min;
                 output += "Max Loot Roll = " + max;
                 break;

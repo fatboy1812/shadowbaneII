@@ -1070,10 +1070,10 @@ public class ClientMessagePump implements NetMsgHandler {
             return;
 
         //CombatManager.setAttackTarget(msg, conn);
-        if(msg.getTargetType() == GameObjectType.Building.ordinal()){
+        if (msg.getTargetType() == GameObjectType.Building.ordinal()) {
             conn.getPlayerCharacter().getPet().setCombatTarget(PlayerCharacter.getPlayerCharacter(msg.getTargetID()));
         }
-        switch(msg.getTargetType()) {
+        switch (msg.getTargetType()) {
             case 53: //player character
                 conn.getPlayerCharacter().getPet().setCombatTarget(PlayerCharacter.getPlayerCharacter(msg.getTargetID()));
                 break;

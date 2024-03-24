@@ -96,9 +96,9 @@ public class aiInfoCmd extends AbstractDevCmd {
             output += "Responds To Call For Help: " + mob.behaviourType.respondsToCallForHelp + newline;
         } else {
             output += "BehaviourType: NULL" + newline;
-            }
-            output += "Aggro Range: " + mob.getAggroRange() + newline;
-            output += "Player Aggro Map Size: " + mob.playerAgroMap.size() + newline;
+        }
+        output += "Aggro Range: " + mob.getAggroRange() + newline;
+        output += "Player Aggro Map Size: " + mob.playerAgroMap.size() + newline;
         if (mob.playerAgroMap.size() > 0) {
             output += "Players Loaded:" + newline;
         }
@@ -112,7 +112,7 @@ public class aiInfoCmd extends AbstractDevCmd {
 
         if (mob.guardedCity != null)
             output += "Patrolling: " + mob.guardedCity.getCityName() + newline;
-        output += "See Invis Level: "  + mob.mobBase.getSeeInvis() + newline;
+        output += "See Invis Level: " + mob.mobBase.getSeeInvis() + newline;
         output += "Can Cast: " + MobAI.canCast(mob) + newline;
         output += "Powers:" + newline;
 

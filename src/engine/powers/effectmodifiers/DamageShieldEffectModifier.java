@@ -8,6 +8,7 @@
 
 
 package engine.powers.effectmodifiers;
+
 import engine.Enum;
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;

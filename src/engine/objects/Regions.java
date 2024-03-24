@@ -279,7 +279,7 @@ public class Regions {
             Building building = (Building) awo;
             if (!Bounds.collide(location, building.getBounds()))
                 continue;
-            if(building != null) {
+            if (building != null) {
                 region = BuildingManager.GetRegion(building, location.x, location.y, location.z);
             }
             //find regions that intersect x and z, check if object can enter.
@@ -289,13 +289,13 @@ public class Regions {
             //        if (region == null)
             //            region = toEnter;
             //        else // we're using a low level to high level tree structure, database not always in order low to high.
-                        //check for highest level index.
+            //check for highest level index.
             //            if (region != null && toEnter.highLerp.y > region.highLerp.y)
             //                region = toEnter;
 
 
             //    }
-           // }
+            // }
         }
         return region;
     }

@@ -12,7 +12,10 @@ package engine.net.client.handlers;
 import engine.Enum;
 import engine.Enum.GameObjectType;
 import engine.exception.MsgSendException;
-import engine.gameManager.*;
+import engine.gameManager.ChatManager;
+import engine.gameManager.ConfigManager;
+import engine.gameManager.DbManager;
+import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -109,8 +112,8 @@ public class InviteToSubHandler extends AbstractClientMsgHandler {
             sendChat(source, "This Guild can't be subbed.");
             return true;
         }
-        if(ConfigManager.MB_RULESET.getValue() == "LORE") {
-            if (source.guild.getGuildType().equals(target.guild.getGuildType()) == false){
+        if (ConfigManager.MB_RULESET.getValue() == "LORE") {
+            if (source.guild.getGuildType().equals(target.guild.getGuildType()) == false) {
                 sendChat(source, "You Must Be The Same Charter To Form A Nation.");
                 return true;
             }

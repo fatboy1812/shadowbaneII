@@ -79,8 +79,12 @@ public class MobBaseStats {
         return baseDex;
     }
 
-    public int getBaseSkill(){return mobbaseSkill;}
+    public int getBaseSkill() {
+        return mobbaseSkill;
+    }
 
-    public int getBaseSkillAmount(){return mobbaseSkillAmount;}
+    public int getBaseSkillAmount() {
+        return mobbaseSkillAmount;
+    }
 
 }

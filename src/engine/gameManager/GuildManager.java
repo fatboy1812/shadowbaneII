@@ -200,11 +200,12 @@ public enum GuildManager {
 
         }
     }
-    public static Boolean meetsLoreRequirements(Guild guild, PlayerCharacter player){
+
+    public static Boolean meetsLoreRequirements(Guild guild, PlayerCharacter player) {
         Enum.GuildCharterType charter = guild.getGuildType();
-        if(charter.requiredClasses.contains(player.absPromotionClass))
-            if(charter.requiredRaces.contains(player.absRace))
-                if(charter.sexRequired.contains(player.absGender))
+        if (charter.requiredClasses.contains(player.absPromotionClass))
+            if (charter.requiredRaces.contains(player.absRace))
+                if (charter.sexRequired.contains(player.absGender))
                     return true;
 
         return false;

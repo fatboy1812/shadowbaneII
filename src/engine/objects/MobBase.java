@@ -19,7 +19,6 @@ import engine.server.MBServerStatics;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class MobBase extends AbstractGameObject {

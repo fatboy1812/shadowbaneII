@@ -9,12 +9,9 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.BuildingManager;
 import engine.objects.*;
-
-import java.lang.reflect.Field;
 
 public class RegionCmd extends AbstractDevCmd {
 
@@ -31,20 +28,20 @@ public class RegionCmd extends AbstractDevCmd {
         output = "Target Region Information:" + newline;
 
         Building building = BuildingManager.getBuildingAtLocation(((AbstractCharacter) target).loc);
-        if(building == null){
-            this.throwbackInfo(pc, "No Building At This Location.") ;
+        if (building == null) {
+            this.throwbackInfo(pc, "No Building At This Location.");
         }
-        Regions region = ((AbstractCharacter)target).region;
+        Regions region = ((AbstractCharacter) target).region;
         if (region == null) {
             this.throwbackInfo(pc, "No Region Found.");
             return;
         }
 
-        if(region != null) {
+        if (region != null) {
             output += "Player Info: " + ((AbstractCharacter) target).getName() + newline;
-            output +=  "Region Building: " + building.getName() + newline;
-            output +=  "Region Height: " + region.lerpY((AbstractCharacter)target) + newline;
-            output +=  "is Stairs: " + region.isStairs() + newline;
+            output += "Region Building: " + building.getName() + newline;
+            output += "Region Height: " + region.lerpY((AbstractCharacter) target) + newline;
+            output += "is Stairs: " + region.isStairs() + newline;
             output += "is Outside: " + region.isOutside();
             this.throwbackInfo(pc, output);
         }
