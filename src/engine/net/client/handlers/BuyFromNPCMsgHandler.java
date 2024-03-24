@@ -10,6 +10,7 @@ package engine.net.client.handlers;
 
 import engine.Enum;
 import engine.exception.MsgSendException;
+import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.BuyFromNPCMsg;
@@ -24,6 +25,21 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
 
     public BuyFromNPCMsgHandler() {
         super(BuyFromNPCMsg.class);
+    }
+
+    public static Item createItemForPlayer(PlayerCharacter pc, int templateID) {
+
+        Item item = new Item(templateID);
+        item.ownerID = pc.getObjectUUID();
+        item.ownerType = Enum.OwnerType.PlayerCharacter;
+        item.containerType = Enum.ItemContainerType.INVENTORY;
+
+        try {
+            item = DbManager.ItemQueries.PERSIST(item);
+        } catch (Exception e) {
+            Logger.error(e);
+        }
+        return item;
     }
 
     @Override
@@ -108,7 +124,7 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                                 return true;
                             }
 
-                            vendorItem = Item.createItemForPlayer(sourcePlayer, me.templateID);
+                            vendorItem = createItemForPlayer(sourcePlayer, me.templateID);
 
                             if (vendorItem != null) {
                                 //   me.transferEnchants(buy);
