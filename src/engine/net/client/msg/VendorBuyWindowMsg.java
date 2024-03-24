@@ -21,7 +21,7 @@ import engine.objects.*;
 
 import java.util.ArrayList;
 
-public class BuyFromNPCWindowMsg extends ClientNetMsg {
+public class VendorBuyWindowMsg extends ClientNetMsg {
 
     private int unknown01;
     private int npcType;
@@ -33,9 +33,9 @@ public class BuyFromNPCWindowMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public BuyFromNPCWindowMsg(int unknown01, int npcType, int npcID,
-                               float unknown02, byte unknown03, int unknown04) {
-        super(Protocol.SHOPLIST);
+    public VendorBuyWindowMsg(int unknown01, int npcType, int npcID,
+                              float unknown02, byte unknown03, int unknown04) {
+        super(Protocol.VENDORBUYWINDOW);
         this.unknown01 = unknown01;
         this.npcType = npcType;
         this.npcID = npcID;
@@ -50,8 +50,8 @@ public class BuyFromNPCWindowMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public BuyFromNPCWindowMsg(AbstractConnection origin, ByteBufferReader reader) {
-        super(Protocol.SHOPLIST, origin, reader);
+    public VendorBuyWindowMsg(AbstractConnection origin, ByteBufferReader reader) {
+        super(Protocol.VENDORBUYWINDOW, origin, reader);
     }
 
     /**

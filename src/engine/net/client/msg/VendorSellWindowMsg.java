@@ -24,7 +24,7 @@ import java.util.ArrayList;
  *
  * @author Eighty
  */
-public class SellToNPCWindowMsg extends ClientNetMsg {
+public class VendorSellWindowMsg extends ClientNetMsg {
 
 //Item Types:
 //1: weapon
@@ -53,10 +53,10 @@ public class SellToNPCWindowMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public SellToNPCWindowMsg(int npcType, int npcID, byte unknownByte02,
-                              ArrayList<Integer> itemTypes, ArrayList<Integer> skillTokens,
-                              ArrayList<Integer> unknownArray02, float unknown05, int unknown06) {
-        super(Protocol.SHOPINFO);
+    public VendorSellWindowMsg(int npcType, int npcID, byte unknownByte02,
+                               ArrayList<Integer> itemTypes, ArrayList<Integer> skillTokens,
+                               ArrayList<Integer> unknownArray02, float unknown05, int unknown06) {
+        super(Protocol.VENDORSELLWINDOW);
         this.npcType = npcType;
         this.npcID = npcID;
         this.unknownByte01 = (byte) 0;
@@ -75,8 +75,8 @@ public class SellToNPCWindowMsg extends ClientNetMsg {
     /**
      * This constructor is used by NetMsgFactory. It attempts to deserialize the ByteBuffer into a message. If a BufferUnderflow occurs (based on reading past the limit) then this constructor Throws that Exception to the caller.
      */
-    public SellToNPCWindowMsg(AbstractConnection origin, ByteBufferReader reader) {
-        super(Protocol.SHOPINFO, origin, reader);
+    public VendorSellWindowMsg(AbstractConnection origin, ByteBufferReader reader) {
+        super(Protocol.VENDORSELLWINDOW, origin, reader);
     }
 
     /**
