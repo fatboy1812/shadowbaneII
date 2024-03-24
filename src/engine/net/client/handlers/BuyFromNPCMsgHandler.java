@@ -117,8 +117,8 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                                 return true;
                             }
                         }
-                        return true;
                     }
+                    return true;
                 }
 
                 CharacterItemManager npcCim = npc.charItemManager;
