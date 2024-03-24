@@ -14,6 +14,7 @@ import engine.Enum.DispatchChannel;
 import engine.Enum.ItemContainerType;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
+import engine.gameManager.NPCManager;
 import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -200,7 +201,7 @@ public class Account extends AbstractGameObject {
         if (player == null)
             return;
 
-        if (!ClientMessagePump.NPCVaultBankRangeCheck(player, origin, "vault")) {
+        if (!NPCManager.NPCVaultBankRangeCheck(player, origin, "vault")) {
             ClientMessagePump.forceTransferFromVaultToInventory(msg, origin, "You are out of range of the vault.");
             return;
         }
@@ -240,7 +241,7 @@ public class Account extends AbstractGameObject {
         if (player == null)
             return;
 
-        if (!ClientMessagePump.NPCVaultBankRangeCheck(player, origin, "vault")) {
+        if (!NPCManager.NPCVaultBankRangeCheck(player, origin, "vault")) {
             ClientMessagePump.forceTransferFromInventoryToVault(msg, origin, "You are out of range of the vault.");
             return;
         }
@@ -292,7 +293,7 @@ public class Account extends AbstractGameObject {
         if (account == null)
             return;
 
-        if (!ClientMessagePump.NPCVaultBankRangeCheck(player, origin, "vault"))
+        if (!NPCManager.NPCVaultBankRangeCheck(player, origin, "vault"))
             return;
 
         NPC npc = player.getLastNPCDialog();
@@ -344,7 +345,7 @@ public class Account extends AbstractGameObject {
         if (account == null)
             return;
 
-        if (!ClientMessagePump.NPCVaultBankRangeCheck(player, origin, "vault"))
+        if (!NPCManager.NPCVaultBankRangeCheck(player, origin, "vault"))
             return;
 
         CharacterItemManager itemManager = player.charItemManager;

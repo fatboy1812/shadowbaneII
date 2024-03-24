@@ -17,12 +17,12 @@ import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
 
 /**
- * Transfer item from inventory to bank
+ * Transfer item from bank to inventory
  *
  * @author Eighty
  */
 
-public class TransferItemFromInventoryToBankMsg extends ClientNetMsg {
+public class TransferItemFromBankMsg extends ClientNetMsg {
 
     private long playerCompID1;
     private long playerCompID2;
@@ -36,10 +36,10 @@ public class TransferItemFromInventoryToBankMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public TransferItemFromInventoryToBankMsg(long playerCompID1,
-                                              long playerCompID2, int type, int objectUUID, int unknown1,
-                                              int unknown2, int numItems, byte unknown4) {
-        super(Protocol.TRANSFERITEMTOBANK);
+    public TransferItemFromBankMsg(long playerCompID1,
+                                   long playerCompID2, int type, int objectUUID, int unknown1,
+                                   int unknown2, int numItems, byte unknown4) {
+        super(Protocol.TRANSFERITEMFROMBANK);
         this.playerCompID1 = playerCompID1;
         this.playerCompID2 = playerCompID2;
         this.type = type;
@@ -50,8 +50,8 @@ public class TransferItemFromInventoryToBankMsg extends ClientNetMsg {
         this.unknown4 = unknown4;
     }
 
-    public TransferItemFromInventoryToBankMsg(TransferItemFromBankToInventoryMsg msg) {
-        super(Protocol.TRANSFERITEMTOBANK);
+    public TransferItemFromBankMsg(TransferItemToBankMsg msg) {
+        super(Protocol.TRANSFERITEMFROMBANK);
         this.playerCompID1 = msg.getPlayerCompID1();
         this.playerCompID2 = msg.getPlayerCompID2();
         this.type = msg.getType();
@@ -65,8 +65,8 @@ public class TransferItemFromInventoryToBankMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public TransferItemFromInventoryToBankMsg() {
-        super(Protocol.TRANSFERITEMTOBANK);
+    public TransferItemFromBankMsg() {
+        super(Protocol.TRANSFERITEMFROMBANK);
     }
 
     /**
@@ -75,9 +75,9 @@ public class TransferItemFromInventoryToBankMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public TransferItemFromInventoryToBankMsg(AbstractConnection origin,
-                                              ByteBufferReader reader) {
-        super(Protocol.TRANSFERITEMTOBANK, origin, reader);
+    public TransferItemFromBankMsg(AbstractConnection origin,
+                                   ByteBufferReader reader) {
+        super(Protocol.TRANSFERITEMFROMBANK, origin, reader);
     }
 
     /**
