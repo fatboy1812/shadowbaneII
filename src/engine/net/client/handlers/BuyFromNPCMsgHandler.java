@@ -114,10 +114,11 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                                 //   me.transferEnchants(buy);
                                 itemMan.addItemToInventory(vendorItem);
                                 //itemMan.updateInventory();
+                                return true;
                             }
                         }
+                        return true;
                     }
-                    return true;
                 }
 
                 CharacterItemManager npcCim = npc.charItemManager;
