@@ -17,12 +17,12 @@ import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
 
 /**
- * Transfer item from Vault to inventory
+ * Transfer item from inventory to vault
  *
  * @author Eighty
  */
 
-public class TransferItemFromVaultToInventoryMsg extends ClientNetMsg {
+public class ItemToVaultMsg extends ClientNetMsg {
 
     private int unknown01;
     private int unknown02;
@@ -35,20 +35,21 @@ public class TransferItemFromVaultToInventoryMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public TransferItemFromVaultToInventoryMsg(int unknown01, int unknown02,
-                                               long playerCompID, int type, int objectUUID, int unknown03, int unknown04) {
-        super(Protocol.TRANSFERITEMFROMVAULTTOINVENTORY);
+    public ItemToVaultMsg(long playerCompID,
+                          int unknown01, int unknown02, int type, int objectUUID, int unknown03,
+                          int unknown04) {
+        super(Protocol.ITEMTOVAULT);
+        this.playerCompID = playerCompID;
         this.unknown01 = unknown01;
         this.unknown02 = unknown02;
-        this.playerCompID = playerCompID;
         this.type = type;
         this.objectUUID = objectUUID;
         this.unknown03 = unknown03;
         this.unknown04 = unknown04;
     }
 
-    public TransferItemFromVaultToInventoryMsg(TransferItemFromInventoryToVaultMsg msg) {
-        super(Protocol.TRANSFERITEMFROMVAULTTOINVENTORY);
+    public ItemToVaultMsg(ItemFromVaultMsg msg) {
+        super(Protocol.ITEMTOVAULT);
         this.playerCompID = msg.getPlayerCompID();
         this.unknown01 = msg.getUnknown01();
         this.unknown02 = msg.getUnknown02();
@@ -61,8 +62,8 @@ public class TransferItemFromVaultToInventoryMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public TransferItemFromVaultToInventoryMsg() {
-        super(Protocol.TRANSFERITEMFROMVAULTTOINVENTORY);
+    public ItemToVaultMsg() {
+        super(Protocol.ITEMTOVAULT);
     }
 
     /**
@@ -71,9 +72,9 @@ public class TransferItemFromVaultToInventoryMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public TransferItemFromVaultToInventoryMsg(AbstractConnection origin,
-                                               ByteBufferReader reader) {
-        super(Protocol.TRANSFERITEMFROMVAULTTOINVENTORY, origin, reader);
+    public ItemToVaultMsg(AbstractConnection origin,
+                          ByteBufferReader reader) {
+        super(Protocol.ITEMTOVAULT, origin, reader);
     }
 
     /**
@@ -81,9 +82,9 @@ public class TransferItemFromVaultToInventoryMsg extends ClientNetMsg {
      */
     @Override
     protected void _deserialize(ByteBufferReader reader) {
+        playerCompID = reader.getLong();
         unknown01 = reader.getInt();
         unknown02 = reader.getInt();
-        playerCompID = reader.getLong();
         type = reader.getInt();
         objectUUID = reader.getInt();
         unknown03 = reader.getInt();
@@ -96,9 +97,9 @@ public class TransferItemFromVaultToInventoryMsg extends ClientNetMsg {
     @Override
     protected void _serialize(ByteBufferWriter writer)
             throws SerializationException {
+        writer.putLong(playerCompID);
         writer.putInt(unknown01);
         writer.putInt(unknown02);
-        writer.putLong(playerCompID);
         writer.putInt(type);
         writer.putInt(objectUUID);
         writer.putInt(unknown03);
