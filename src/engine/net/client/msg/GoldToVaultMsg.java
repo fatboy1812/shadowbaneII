@@ -22,7 +22,7 @@ import engine.net.client.Protocol;
  * @author Eighty
  */
 
-public class TransferGoldFromInventoryToVaultMsg extends ClientNetMsg {
+public class GoldToVaultMsg extends ClientNetMsg {
 
     private int playerID;
     private int accountID;
@@ -33,12 +33,12 @@ public class TransferGoldFromInventoryToVaultMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public TransferGoldFromInventoryToVaultMsg() {
+    public GoldToVaultMsg() {
         super(Protocol.GOLDTOVAULT);
 
     }
 
-    public TransferGoldFromInventoryToVaultMsg(int playerID, int npcID, int accountID, int amount) {
+    public GoldToVaultMsg(int playerID, int npcID, int accountID, int amount) {
         super(Protocol.GOLDTOVAULT);
         this.playerID = playerID;
         this.npcID = npcID;
@@ -52,7 +52,7 @@ public class TransferGoldFromInventoryToVaultMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public TransferGoldFromInventoryToVaultMsg(AbstractConnection origin, ByteBufferReader reader) {
+    public GoldToVaultMsg(AbstractConnection origin, ByteBufferReader reader) {
         super(Protocol.GOLDTOVAULT, origin, reader);
     }
 

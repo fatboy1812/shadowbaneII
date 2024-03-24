@@ -187,39 +187,6 @@ public class ClientMessagePump implements NetMsgHandler {
         ChatManager.chatInfoError(player, "Can't transfer to vault: " + reason);
     }
 
-    private static void transferGoldFromVaultToInventory(TransferGoldFromVaultToInventoryMsg msg, ClientConnection origin) {
-
-        PlayerCharacter player = origin.getPlayerCharacter();
-
-
-        if (player == null)
-            return;
-
-        Account account = player.getAccount();
-
-        if (account == null)
-            return;
-
-        account.transferGoldFromVaultToInventory(msg, origin);
-    }
-
-    private static void transferGoldFromInventoryToVault(TransferGoldFromInventoryToVaultMsg msg, ClientConnection origin) {
-
-        PlayerCharacter player = origin.getPlayerCharacter();
-        Dispatch dispatch;
-
-        if (player == null)
-            return;
-
-        Account account = player.getAccount();
-
-        if (account == null)
-            return;
-
-        account.transferGoldFromInventoryToVault(msg, origin);
-
-    }
-
     private static void DeleteItem(DeleteItemMsg msg, ClientConnection origin) {
 
         CharacterItemManager itemManager = origin.getPlayerCharacter().charItemManager;
@@ -1143,12 +1110,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case SHOWCOMBATINFO:
                     show((ShowMsg) msg, origin);
-                    break;
-                case TRANSFERGOLDFROMVAULTTOINVENTORY:
-                    transferGoldFromVaultToInventory((TransferGoldFromVaultToInventoryMsg) msg, origin);
-                    break;
-                case GOLDTOVAULT:
-                    transferGoldFromInventoryToVault((TransferGoldFromInventoryToVaultMsg) msg, origin);
                     break;
                 case REQUESTTOTRADE:
                     TradeManager.tradeRequest((TradeRequestMsg) msg, origin);
