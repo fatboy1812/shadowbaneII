@@ -12,7 +12,7 @@ package engine.devcmd.cmds;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.SessionManager;
 import engine.net.client.ClientConnection;
-import engine.net.client.msg.VendorDialogMsg;
+import engine.net.client.handlers.VendorDialogMsgHandler;
 import engine.objects.AbstractGameObject;
 import engine.objects.PlayerCharacter;
 
@@ -32,7 +32,7 @@ public class GetVaultCmd extends AbstractDevCmd {
         if (cc == null)
             return;
 
-        VendorDialogMsg.getVault(pcSender, null, cc);
+        VendorDialogMsgHandler.getVault(pcSender, null, cc);
         this.setTarget(pcSender); //for logging
     }
 

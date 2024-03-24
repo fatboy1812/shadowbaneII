@@ -1071,9 +1071,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case ARCREQUESTTRADEBUSY:
                     TradeManager.invalidTradeRequest((InvalidTradeRequestMsg) msg);
                     break;
-                case VENDORDIALOG:
-                    VendorDialogMsg.replyDialog((VendorDialogMsg) msg, origin);
-                    break;
                 case TRAINERLIST:
                     WorldServer.trainerInfo((TrainerInfoMsg) msg, origin);
                     break;
