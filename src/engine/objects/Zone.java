@@ -140,6 +140,7 @@ public class Zone extends AbstractGameObject {
             case "Starkholm":
             case "Aeldreth Havens":
             case "Erkeng Hold":
+            case "Sea Dog's Rest":
                 return false;
         }
         return true;
