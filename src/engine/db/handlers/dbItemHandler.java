@@ -65,7 +65,7 @@ public class dbItemHandler extends dbHandlerBase {
             preparedStatement.setInt(1, toAdd.ownerID);
             preparedStatement.setInt(2, toAdd.getTemplateID());
             preparedStatement.setInt(3, (byte) toAdd.chargesRemaining);
-            preparedStatement.setInt(4, (short) toAdd.durabilityCurrent);
+            preparedStatement.setInt(4, (short) toAdd.combat_health_current);
             preparedStatement.setInt(5, (int) toAdd.template.item_health_full);
 
             if (toAdd.getNumOfItems() < 1)
@@ -401,7 +401,7 @@ public class dbItemHandler extends dbHandlerBase {
 
             preparedStatement.setInt(1, value);
             preparedStatement.setLong(2, item.getObjectUUID());
-            preparedStatement.setInt(3, (short) item.durabilityCurrent);
+            preparedStatement.setInt(3, (short) item.combat_health_current);
 
             return (preparedStatement.executeUpdate() > 0);
 
