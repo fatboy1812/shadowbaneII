@@ -1477,7 +1477,7 @@ public class CharacterItemManager {
                     if (!purchasedItem.moveItemToInventory((PlayerCharacter) this.absCharacter))
                         return false;
 
-                    if (purchasedItem.getValue() != purchasedItem.getMagicValue()) {
+                    if (purchasedItem.getValue() != purchasedItem.magicValue) {
                         DbManager.ItemQueries.UPDATE_VALUE(purchasedItem, 0);
                         purchasedItem.setValue(0);
                     }
