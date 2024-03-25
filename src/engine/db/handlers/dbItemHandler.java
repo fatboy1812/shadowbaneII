@@ -101,6 +101,8 @@ public class dbItemHandler extends dbHandlerBase {
             for (Enum.ItemFlags itemflag : toAdd.flags)
                 flagString += itemflag.toString() + ";";
 
+            flagString = flagString.replaceAll(";$", "");
+
             preparedStatement.setString(9, flagString);
             preparedStatement.setString(10, toAdd.name);
 
