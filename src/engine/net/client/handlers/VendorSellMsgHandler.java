@@ -105,7 +105,7 @@ public class VendorSellMsgHandler extends AbstractClientMsgHandler {
 
                 //get goldItem cost to sell
 
-                cost = sell.value;
+                cost = (int) (sell.template.item_value * (sell.combat_health_current / sell.template.combat_health_full));
 
                 float bargain = player.getBargain();
                 float profit = npc.getBuyPercent(player) + bargain;
