@@ -123,6 +123,11 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
         if (resourceValue < 15)
             hasResources = false;
 
+        resourceValue = warehouse.getResources().get(Warehouse.mithrilIB);
+
+        if (resourceValue < 1)
+            hasResources = false;
+
         if (hasResources == false) {
             ErrorPopupMsg.sendErrorPopup(player, 184);  // Insufficient gold or resources to upgrade to capital
             return false;
@@ -175,6 +180,16 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
         if (DbManager.WarehouseQueries.updateWormwood(warehouse, resourceValue - 15) == true) {
             warehouse.getResources().put(Warehouse.wormwoodIB, resourceValue - 15);
             warehouse.AddTransactionToWarehouse(engine.Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Resource.WORMWOOD, 15);
+        } else {
+            Logger.error("wormwood update failed for warehouse of UUID:" + warehouse.getObjectUUID());
+            return false;
+        }
+
+        resourceValue = warehouse.getResources().get(Warehouse.mithrilIB);
+
+        if (DbManager.WarehouseQueries.updateWormwood(warehouse, resourceValue - 1) == true) {
+            warehouse.getResources().put(Warehouse.mithrilIB, resourceValue - 1);
+            warehouse.AddTransactionToWarehouse(engine.Enum.GameObjectType.Building, tol.getObjectUUID(), Enum.TransactionType.WITHDRAWL, Resource.MITHRIL, 1);
         } else {
             Logger.error("wormwood update failed for warehouse of UUID:" + warehouse.getObjectUUID());
             return false;
