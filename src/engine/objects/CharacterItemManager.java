@@ -2097,7 +2097,7 @@ public class CharacterItemManager {
         this.bankWeight = 0;
         for (Item item : this.bank) {
             if (item.template != null)
-                this.bankWeight += item.template.item_value;
+                this.bankWeight += item.template.item_wt;
         }
     }
 
@@ -2126,12 +2126,6 @@ public class CharacterItemManager {
             if (item.template != null)
                 this.vaultWeight += item.template.item_wt;
         }
-    }
-
-    private int calculateTradingForWeight() {
-        int tradingForWeight = 0;
-
-        return tradingForWeight;
     }
 
     public void updateInventory(Item item, boolean add) {
