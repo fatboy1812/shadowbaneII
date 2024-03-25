@@ -86,7 +86,7 @@ public class RepairMsgHandler extends AbstractClientMsgHandler {
             //make sure item is damaged and not destroyed
 
             short dur = (short) toRepair.combat_health_current;
-            short max = (short) toRepair.template.item_health_full;
+            short max = (short) toRepair.template.combat_health_full;
 
             //account for durability modifications
 

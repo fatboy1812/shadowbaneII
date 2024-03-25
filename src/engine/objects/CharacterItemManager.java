@@ -2333,7 +2333,7 @@ public class CharacterItemManager {
             return;
 
         //don't damage noob gear, hair or beards.
-        if (item.template.item_health_full == 0)
+        if (item.template.combat_health_full == 0)
             return;
 
         if (!item.isCanDestroy())
