@@ -75,6 +75,7 @@ public class Item extends AbstractWorldObject {
         this.containerType = ItemContainerType.NONE;
         this.numberOfItems = 1;
         this.flags.addAll(this.template.item_flags);
+        this.value = this.template.item_value;
 
         loadTemplateEnchantments();
     }
