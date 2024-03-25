@@ -278,7 +278,7 @@ public class ClientConnection extends AbstractConnection {
             //            case ClientOpcodes.ToggleSitStand:
             //            case ClientOpcodes.SocialChannel:
             //            case ClientOpcodes.OpenFriendsCondemnList:
-            case SELLOBJECT:
+            case SELLTONPC:
                 this.setLastMsgTime();
                 break;
             case MOVETOPOINT:

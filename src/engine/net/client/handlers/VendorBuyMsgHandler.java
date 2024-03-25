@@ -13,18 +13,18 @@ import engine.exception.MsgSendException;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
 import engine.net.client.ClientConnection;
-import engine.net.client.msg.BuyFromNPCMsg;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
+import engine.net.client.msg.VendorBuyMsg;
 import engine.objects.*;
 import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
 
-public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
+public class VendorBuyMsgHandler extends AbstractClientMsgHandler {
 
-    public BuyFromNPCMsgHandler() {
-        super(BuyFromNPCMsg.class);
+    public VendorBuyMsgHandler() {
+        super(VendorBuyMsg.class);
     }
 
     public static Item createItemForPlayer(PlayerCharacter pc, int templateID) {
@@ -47,11 +47,11 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
 
         // Member variable declaration
 
-        BuyFromNPCMsg buyFromNPCMsg;
+        VendorBuyMsg vendorBuyMsg;
 
         // Member variable assignment
 
-        buyFromNPCMsg = (BuyFromNPCMsg) baseMsg;
+        vendorBuyMsg = (VendorBuyMsg) baseMsg;
         PlayerCharacter sourcePlayer = SessionManager.getPlayerCharacter(origin);
         Item vendorItem;
 
@@ -66,7 +66,7 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                 if (itemMan == null)
                     return true;
 
-                NPC npc = NPC.getFromCache(buyFromNPCMsg.getNPCID());
+                NPC npc = NPC.getFromCache(vendorBuyMsg.getNPCID());
 
                 if (npc == null)
                     return true;
@@ -81,10 +81,10 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                 if (sellInventory == null)
                     return true;
 
-                if (buyFromNPCMsg.getItemID() < 0) {
+                if (vendorBuyMsg.getItemID() < 0) {
                     for (Item me : sellInventory) {
 
-                        if (me.objectUUID == buyFromNPCMsg.getItemID()) {
+                        if (me.objectUUID == vendorBuyMsg.getItemID()) {
 
                             //test room available for item
                             if (!itemMan.hasRoomInventory(me.template.item_wt))
@@ -142,7 +142,7 @@ public class BuyFromNPCMsgHandler extends AbstractClientMsgHandler {
                 if (npcCim == null)
                     return true;
 
-                vendorItem = Item.getFromCache(buyFromNPCMsg.getItemID());
+                vendorItem = Item.getFromCache(vendorBuyMsg.getItemID());
 
                 if (vendorItem == null)
                     return true;

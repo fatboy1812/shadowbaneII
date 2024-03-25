@@ -21,7 +21,7 @@ import engine.net.client.Protocol;
  *
  * @author Eighty
  */
-public class SellToNPCMsg extends ClientNetMsg {
+public class VendorSellMsg extends ClientNetMsg {
 
     int npcType;
     int npcID;
@@ -32,8 +32,8 @@ public class SellToNPCMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public SellToNPCMsg() {
-        super(Protocol.SELLOBJECT);
+    public VendorSellMsg() {
+        super(Protocol.SELLTONPC);
     }
 
     /**
@@ -42,8 +42,8 @@ public class SellToNPCMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public SellToNPCMsg(AbstractConnection origin, ByteBufferReader reader) {
-        super(Protocol.SELLOBJECT, origin, reader);
+    public VendorSellMsg(AbstractConnection origin, ByteBufferReader reader) {
+        super(Protocol.SELLTONPC, origin, reader);
     }
 
     /**

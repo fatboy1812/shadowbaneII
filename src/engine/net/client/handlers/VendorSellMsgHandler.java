@@ -17,16 +17,16 @@ import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
-import engine.net.client.msg.SellToNPCMsg;
 import engine.net.client.msg.UpdateGoldMsg;
+import engine.net.client.msg.VendorSellMsg;
 import engine.objects.*;
 
 import java.util.ArrayList;
 
-public class SellToNPCMsgHandler extends AbstractClientMsgHandler {
+public class VendorSellMsgHandler extends AbstractClientMsgHandler {
 
-    public SellToNPCMsgHandler() {
-        super(SellToNPCMsg.class);
+    public VendorSellMsgHandler() {
+        super(VendorSellMsg.class);
     }
 
     @Override
@@ -44,9 +44,9 @@ public class SellToNPCMsgHandler extends AbstractClientMsgHandler {
         if (itemMan == null)
             return true;
 
-        SellToNPCMsg sellToNPCMsg = (SellToNPCMsg) baseMsg;
+        VendorSellMsg vendorSellMsg = (VendorSellMsg) baseMsg;
 
-        NPC npc = NPC.getFromCache(sellToNPCMsg.getNPCID());
+        NPC npc = NPC.getFromCache(vendorSellMsg.getNPCID());
 
         if (npc == null)
             return true;
@@ -81,10 +81,10 @@ public class SellToNPCMsgHandler extends AbstractClientMsgHandler {
 
                 // Early exit sanity check
 
-                if (sellToNPCMsg.getItemType() == Enum.GameObjectType.Item.ordinal() == false)
+                if (vendorSellMsg.getItemType() == Enum.GameObjectType.Item.ordinal() == false)
                     return true;
 
-                sell = Item.getFromCache(sellToNPCMsg.getItemID());
+                sell = Item.getFromCache(vendorSellMsg.getItemID());
 
                 if (sell == null)
                     return true;
@@ -183,11 +183,11 @@ public class SellToNPCMsgHandler extends AbstractClientMsgHandler {
                 DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
                 //send the sell message back to update player
-                sellToNPCMsg.setItemType(sell.getObjectType().ordinal());
-                sellToNPCMsg.setItemID(sell.getObjectUUID());
-                sellToNPCMsg.setUnknown01(cost); //not sure if this is correct
+                vendorSellMsg.setItemType(sell.getObjectType().ordinal());
+                vendorSellMsg.setItemID(sell.getObjectUUID());
+                vendorSellMsg.setUnknown01(cost); //not sure if this is correct
 
-                dispatch = Dispatch.borrow(player, sellToNPCMsg);
+                dispatch = Dispatch.borrow(player, vendorSellMsg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
             } finally {
@@ -199,7 +199,7 @@ public class SellToNPCMsgHandler extends AbstractClientMsgHandler {
 
         // Send ping to client
 
-        dispatch = Dispatch.borrow(pc, sellToNPCMsg);
+        dispatch = Dispatch.borrow(pc, vendorSellMsg);
         DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
         return true;

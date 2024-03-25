@@ -17,7 +17,7 @@ import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
 import engine.objects.Item;
 
-public class BuyFromNPCMsg extends ClientNetMsg {
+public class VendorBuyMsg extends ClientNetMsg {
 
     private int npcType;
     private int npcID;
@@ -29,7 +29,7 @@ public class BuyFromNPCMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor
      */
-    public BuyFromNPCMsg() {
+    public VendorBuyMsg() {
         super(Protocol.BUYFROMNPC);
     }
 
@@ -39,7 +39,7 @@ public class BuyFromNPCMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public BuyFromNPCMsg(AbstractConnection origin, ByteBufferReader reader) {
+    public VendorBuyMsg(AbstractConnection origin, ByteBufferReader reader) {
         super(Protocol.BUYFROMNPC, origin, reader);
     }
 
