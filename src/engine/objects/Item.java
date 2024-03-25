@@ -781,8 +781,6 @@ public class Item extends AbstractWorldObject {
         if (this.chargesRemaining < 0)
             this.chargesRemaining = 0;
         DbManager.ItemQueries.UPDATE_REMAINING_CHARGES(this);
-        this.value = this.template.item_value * (this.chargesRemaining / this.template.item_initial_charges);
-        DbManager.ItemQueries.UPDATE_VALUE(this, this.value);
     }
 
     public void zeroItem() {
