@@ -1074,8 +1074,8 @@ public class NPC extends AbstractCharacter {
                 filteredItemList.add(910010 + subID);
             }
 
-            if (this.getRank() == 7)
-                filteredItemList.add(910018);
+            //if (this.getRank() == 7)
+            //    filteredItemList.add(910018);
         }
 
         return filteredItemList;
