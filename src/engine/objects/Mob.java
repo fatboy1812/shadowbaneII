@@ -195,7 +195,7 @@ public class Mob extends AbstractIntelligenceAgent {
             this.loadID = rs.getInt("mob_mobbaseID");
             this.gridObjectType = GridObjectType.DYNAMIC;
             this.spawnRadius = rs.getFloat("mob_spawnRadius");
-            this.spawnTime = (int)(rs.getInt("mob_spawnTime") * 0.5);
+            this.spawnTime = rs.getInt("mob_spawnTime");
             this.parentZone = null;
             this.statLat = rs.getFloat("mob_spawnX");
             this.statAlt = rs.getFloat("mob_spawnY");
