@@ -795,15 +795,8 @@ public class ClientMessagePump implements NetMsgHandler {
                 case LEADERCHANNELMESSAGE:
                     ChatManager.handleChatMsg(s, (AbstractChatMsg) msg);
                     break;
-                case CHECKUNIQUEGUILD:
-                    break;
-                case CANCELGUILDCREATION:
-                    break;
                 case LEAVEREQUEST:
                     origin.disconnect();
-                    break;
-                case POWER:
-                    PowersManager.usePower((PerformActionMsg) msg, origin, false);
                     break;
                 case READYTOENTER:
                     break;
