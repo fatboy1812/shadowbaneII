@@ -23,7 +23,6 @@ import engine.math.Vector3fImmutable;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.MoveToPointMsg;
-import engine.net.client.msg.PromptRecallMsg;
 import engine.net.client.msg.TeleportToPointMsg;
 import engine.net.client.msg.UpdateStateMsg;
 import engine.objects.*;
@@ -487,56 +486,6 @@ public enum MovementManager {
 
     private static void syncLoc(AbstractCharacter ac, Vector3fImmutable clientLoc, boolean useClientLoc) {
         ac.teleport(ac.getLoc());
-    }
-
-    public static void HandlePromptRecall(PromptRecallMsg msg, ClientConnection origin) throws MsgSendException {
-
-        PlayerCharacter player = SessionManager.getPlayerCharacter(origin);
-        boolean recallAccepted;
-
-        if (player == null)
-            return;
-
-        boolean confirmed = msg.getConfirmed();
-
-        if (confirmed == true) {
-            long timeElapsed = System.currentTimeMillis() - player.getTimeStamp("PromptRecall");
-            //send fail message
-            recallAccepted = timeElapsed < 15000;
-        } else
-            recallAccepted = false;
-
-        if (recallAccepted == true) {
-            //handle recall
-            long type = player.getTimeStamp("LastRecallType");
-
-            if (type == 1) { //recall to bind
-                player.teleport(player.getBindLoc());
-                player.setSafeMode();
-            } else { //recall to rg
-                float dist = 9999999999f;
-                Building rg = null;
-                Vector3fImmutable rgLoc;
-
-                for (Runegate runegate : Runegate._runegates.values()) {
-
-                    rgLoc = runegate.gateBuilding.getLoc();
-
-                    float distanceSquaredToRunegate = player.getLoc().distanceSquared2D(rgLoc);
-
-                    if (distanceSquaredToRunegate < sqr(dist))
-                        rg = runegate.gateBuilding;
-
-                }
-
-                //nearest runegate found. teleport characterTarget
-
-                if (rg != null) {
-                    player.teleport(rg.getLoc());
-                    player.setSafeMode();
-                }
-            }
-        }
     }
 
     public static void stuck(ClientConnection origin) {
