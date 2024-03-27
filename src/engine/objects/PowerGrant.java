@@ -53,12 +53,12 @@ public class PowerGrant extends AbstractGameObject {
             ArrayList<Integer> toks = new ArrayList<>();
 
             //get race ID
-            Race race = pc.getRace();
+            Race race = pc.race;
             if (race != null)
                 toks.add(race.getRaceRuneID());
 
             //get baseClass ID
-            BaseClass bc = pc.getBaseClass();
+            BaseClass bc = pc.baseClass;
             if (bc != null)
                 toks.add(bc.getObjectUUID());
 

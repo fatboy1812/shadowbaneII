@@ -12,10 +12,7 @@ import engine.net.client.msg.ArcLoginNotifyMsg;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.HotzoneChangeMsg;
 import engine.net.client.msg.PetMsg;
-import engine.objects.Account;
-import engine.objects.Guild;
-import engine.objects.PlayerCharacter;
-import engine.objects.PlayerFriends;
+import engine.objects.*;
 import engine.server.MBServerStatics;
 import engine.session.Session;
 import org.pmw.tinylog.Logger;
@@ -73,7 +70,7 @@ public class ArcLoginNotifyMsgHandler extends AbstractClientMsgHandler {
             ChatManager.sendSystemMessage(player, ConfigManager.currentRepoBranch);
 
         // Set player mask for QT
-        if (player.getRace() != null && player.getRace().getToken() == -524731385)
+        if (player.race != null && player.race.getToken() == -524731385)
             player.setObjectTypeMask(MBServerStatics.MASK_PLAYER | MBServerStatics.MASK_UNDEAD);
         else
             player.setObjectTypeMask(MBServerStatics.MASK_PLAYER);

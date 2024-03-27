@@ -376,14 +376,14 @@ public class VendorDialogMsgHandler extends AbstractClientMsgHandler {
         }
 
         // verify race valid for profession
-        Race race = pc.getRace();
+        Race race = pc.race;
         if (race == null || !promo.isAllowedRune(race.getToken())) {
             // TODO send client promotion error
             return;
         }
 
         // verify baseclass valid for profession
-        BaseClass bc = pc.getBaseClass();
+        BaseClass bc = pc.baseClass;
         if (bc == null || !promo.isAllowedRune(bc.getToken())) {
             // TODO send client promotion error
             return;
