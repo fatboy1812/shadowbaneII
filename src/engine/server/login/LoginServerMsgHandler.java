@@ -108,7 +108,7 @@ public class LoginServerMsgHandler implements NetMsgHandler {
                     this.RequestGameServer((GameServerIPRequestMsg) clientNetMsg, origin);
                     break;
 
-                case SETSELECTEDOBECT:
+                case TARGETOBJECT:
                     // Why is this being sent to login server?
                     break;
 
