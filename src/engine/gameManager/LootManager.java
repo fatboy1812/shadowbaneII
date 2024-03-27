@@ -89,7 +89,7 @@ public enum LootManager {
 
             ItemTemplate template = ItemTemplate.templates.get(it.getTemplateID());
 
-            if ((it.getTemplateID() > 3000 && it.templateID <= 3050) || template.item_base_name.toLowerCase().contains("of the gods")) {
+            if ((it.getTemplateID() > 2499 && it.templateID <= 3050) || template.item_base_name.toLowerCase().contains("of the gods")) {
                 ChatSystemMsg chatMsg = new ChatSystemMsg(null, mob.getName() + " in " + mob.getParentZone().zoneName + " has found the " + template.item_base_name + ". Are you tough enough to take it?");
                 chatMsg.setMessageType(10);
                 chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
@@ -377,7 +377,7 @@ public enum LootManager {
 
     public static void peddleFate(PlayerCharacter playerCharacter, Item gift) {
 
-        //get table ID for the itembase ID
+        //get table ID for the itemtemplate
 
         int tableID = 0;
 
