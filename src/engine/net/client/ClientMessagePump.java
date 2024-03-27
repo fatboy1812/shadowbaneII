@@ -795,13 +795,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case LEADERCHANNELMESSAGE:
                     ChatManager.handleChatMsg(s, (AbstractChatMsg) msg);
                     break;
-                case ACTIVATECHARTER:
-                    UseCharterMsg ucm = (UseCharterMsg) msg;
-                    ucm.setUnknown02(1);
-                    ucm.configure();
-                    Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), ucm);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-                    break;
                 case CHECKUNIQUEGUILD:
                     break;
                 case CANCELGUILDCREATION:
