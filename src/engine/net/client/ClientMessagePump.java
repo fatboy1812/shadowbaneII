@@ -93,13 +93,6 @@ public class ClientMessagePump implements NetMsgHandler {
         DispatchMessage.dispatchMsgToInterestArea(pc, rwss, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
     }
 
-    private static void social(SocialMsg msg, ClientConnection origin) throws MsgSendException {
-        PlayerCharacter pc = SessionManager.getPlayerCharacter(origin);
-        if (pc == null)
-            return;
-        DispatchMessage.dispatchMsgToInterestArea(pc, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, true);
-    }
-
     private static void DeleteItem(DeleteItemMsg msg, ClientConnection origin) {
 
         CharacterItemManager itemManager = origin.getPlayerCharacter().charItemManager;
@@ -825,9 +818,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case CLIENTADMINCOMMAND:
                     ChatManager.HandleClientAdminCmd((ClientAdminCommandMsg) msg, origin);
-                    break;
-                case SOCIALCHANNEL:
-                    social((SocialMsg) msg, origin);
                     break;
                 case COMBATMODE:
                     CombatManager.toggleCombat(((ToggleCombatMsg) msg).toggleCombat(), origin);
