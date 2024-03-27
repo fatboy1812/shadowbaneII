@@ -853,9 +853,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case ARCUNTRAINLIST:
                     WorldServer.refinerScreen((RefinerScreenMsg) msg, origin);
                     break;
-                case TRAINSKILL:
-                    TrainMsg.train((TrainMsg) msg, origin);
-                    break;
                 case ARCUNTRAINABILITY:
                     RefineMsg.refine((RefineMsg) msg, origin);
                     break;
