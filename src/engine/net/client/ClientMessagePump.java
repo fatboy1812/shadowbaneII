@@ -737,9 +737,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case LEADERCHANNELMESSAGE:
                     ChatManager.handleChatMsg(s, (AbstractChatMsg) msg);
                     break;
-                case LEAVEREQUEST:
-                    origin.disconnect();
-                    break;
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
