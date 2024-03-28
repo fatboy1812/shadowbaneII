@@ -14,7 +14,6 @@ import engine.Enum.ModType;
 import engine.Enum.SourceType;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
-import engine.powers.EffectsBase;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
 
@@ -326,28 +325,15 @@ public class Resists {
     public float getResistedDamage(AbstractCharacter source, AbstractCharacter target, SourceType type, float damage, int trains) {
         //handle fortitudes
         damage = handleFortitude(target, type, damage);
+
         //calculate armor piercing
         float ap = source.getBonuses().getFloatPercentAll(ModType.ArmorPiercing, SourceType.NONE);
         float damageAfterResists = damage * (1 - (this.getResist(type, trains) * 0.01f) + ap);
+
         //check to see if any damage absorbers should cancel
-        if (target != null) {
-            //debug damage shields if any found
-            if (source.getDebug(2) && source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
-                Effect da = target.getDamageAbsorber();
-                if (da != null && da.getEffectsBase() != null) {
-                    EffectsBase eb = da.getEffectsBase();
-                    String text = "Damage: " + damage + '\n';
-                    text += "Damage after resists: " + damageAfterResists + '\n';
-                    text += "Attack damage type: " + type.name() + '\n';
-                    text += "Fortitude damage types; " + eb.getDamageTypes() + '\n';
-                    text += "Fortitude damage before attack: " + da.getDamageAmount() + '\n';
-                    text += "Fortitude total health: " + eb.getDamageAmount(da.getTrains()) + '\n';
-                    text += "Fortitude trains: " + da.getTrains();
-                    ChatManager.chatSystemInfo((PlayerCharacter) source, text);
-                }
-            }
+        if (target != null)
             target.cancelOnTakeDamage(type, (damageAfterResists));
-        }
+
         return damageAfterResists;
     }
 

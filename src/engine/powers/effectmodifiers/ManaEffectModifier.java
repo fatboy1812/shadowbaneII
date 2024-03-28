@@ -12,7 +12,6 @@ package engine.powers.effectmodifiers;
 import engine.Enum;
 import engine.Enum.ModType;
 import engine.Enum.SourceType;
-import engine.gameManager.ChatManager;
 import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.net.DispatchMessage;
@@ -74,15 +73,6 @@ public class ManaEffectModifier extends AbstractEffectModifier {
 
             if (awoac.isSit())
                 modAmount *= 2.5f;
-
-            //debug for spell damage and atr
-            if (source.getDebug(16) && source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
-
-                PlayerCharacter pc = (PlayerCharacter) source;
-                String smsg = "Percent Damage: " + mod * 100 + '%';
-
-                ChatManager.chatSystemInfo(pc, smsg);
-            }
         }
 
         // Modify health by min/max amount
@@ -117,13 +107,8 @@ public class ManaEffectModifier extends AbstractEffectModifier {
                 //				max *= (intt * 0.0117 + 0.13 * (float)Math.sqrt(intt - 0.5) + spi * 0.0024 + (float)Math.sqrt(spi - 0.5) * 0.021 + 0.015 * (int)focus);
                 min = HealthEffectModifier.getMinDamage(min, intt, spi, focus);
                 max = HealthEffectModifier.getMaxDamage(max, intt, spi, focus);
-
-                //debug for spell damage and atr
-                if (pc.getDebug(16)) {
-                    String smsg = "Damage: " + (int) Math.abs(min) + " - " + (int) Math.abs(max);
-                    ChatManager.chatSystemInfo(pc, smsg);
-                }
             }
+
             modAmount = calculateDamage(source, awoac, min, max, awo, trains);
             PlayerBonuses bonus = source.getBonuses();
 

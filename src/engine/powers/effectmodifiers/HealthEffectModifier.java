@@ -12,7 +12,6 @@ package engine.powers.effectmodifiers;
 import engine.Enum.GameObjectType;
 import engine.Enum.ModType;
 import engine.Enum.SourceType;
-import engine.gameManager.ChatManager;
 import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.net.AbstractNetMsg;
@@ -83,12 +82,6 @@ public class HealthEffectModifier extends AbstractEffectModifier {
                     modAmount *= 2.5f;
             }
 
-            //debug for spell damage and atr
-            if (source.getDebug(16) && source.getObjectType().equals(GameObjectType.PlayerCharacter)) {
-                PlayerCharacter pc = (PlayerCharacter) source;
-                String smsg = "Percent Damage: " + mod * 100 + '%';
-                ChatManager.chatSystemInfo(pc, smsg);
-            }
         }
 
         // Modify health by min/max amount
@@ -124,11 +117,6 @@ public class HealthEffectModifier extends AbstractEffectModifier {
                 min = HealthEffectModifier.getMinDamage(min, intt, spi, focus);
                 max = HealthEffectModifier.getMaxDamage(max, intt, spi, focus);
 
-                //debug for spell damage and atr
-                if (pc.getDebug(16)) {
-                    String smsg = "Damage: " + (int) Math.abs(min) + " - " + (int) Math.abs(max);
-                    ChatManager.chatSystemInfo(pc, smsg);
-                }
             } else if (source.getObjectType() == GameObjectType.Mob) {
                 Mob pc = (Mob) source;
 

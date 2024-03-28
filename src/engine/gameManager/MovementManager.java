@@ -316,17 +316,6 @@ public enum MovementManager {
             else
                 Logger.debug("Movement sync is good - desyncDist = " + desyncDist);
 
-        if (ac.getDebug(1) && ac.getObjectType().equals(GameObjectType.PlayerCharacter))
-            if (desyncDist > MBServerStatics.MOVEMENT_DESYNC_TOLERANCE * MBServerStatics.MOVEMENT_DESYNC_TOLERANCE) {
-                PlayerCharacter pc = (PlayerCharacter) ac;
-                ChatManager.chatSystemInfo(pc,
-                        "Movement out of sync for " + ac.getFirstName()
-                                + ", Server Loc: " + serverLoc.getX() + ' ' + serverLoc.getZ()
-                                + " , Client loc: " + clientLoc.getX() + ' ' + clientLoc.getZ()
-                                + " desync distance " + desyncDist
-                                + " moving=" + ac.isMoving());
-            }
-
         // return indicator that the two are in sync or not
         return (desyncDist < 100f * 100f);
 
@@ -350,9 +339,6 @@ public enum MovementManager {
                     + ac.getEndLoc().getX() + ' ' + ac.getEndLoc().getZ()
                     + " moving=" + ac.isMoving()
                     + " and current location is " + curLoc.getX() + ' ' + curLoc.getZ());
-
-        if (ac.getDebug(1) && ac.getObjectType().equals(GameObjectType.PlayerCharacter))
-            ChatManager.chatSystemInfo((PlayerCharacter) ac, "Finished Alt change, setting the end location to " + ac.getEndLoc().getX() + ' ' + ac.getEndLoc().getZ() + " moving=" + ac.isMoving() + " and current location is " + curLoc.getX() + ' ' + curLoc.getZ());
 
         //Send run/walk/sit/stand to tell the client we are flying / landing etc
         ac.update();
