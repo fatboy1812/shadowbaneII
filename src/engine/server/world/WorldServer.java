@@ -346,9 +346,6 @@ public class WorldServer {
         Logger.info("Back fill template modTables");
         DbManager.ItemQueries.LOAD_TEMPLATE_MODTABLES();
 
-        Logger.info("Loading ItemBases");
-        ItemBase.loadAllItemBases();
-
         Logger.info("Loading PromotionClasses");
         DbManager.PromotionQueries.GET_ALL_PROMOTIONS();
 

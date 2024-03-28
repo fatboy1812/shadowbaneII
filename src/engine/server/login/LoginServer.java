@@ -266,9 +266,6 @@ public class LoginServer {
         Logger.info("Loading Kits");
         DbManager.KitQueries.GET_ALL_KITS();
 
-        Logger.info("Initializing ItemBase data.");
-        ItemBase.loadAllItemBases();
-
         Logger.info("Initializing Race data");
         Enum.RaceType.initRaceTypeTables();
         Race.loadAllRaces();
@@ -278,7 +275,6 @@ public class LoginServer {
 
         Logger.info("Loading All Guilds");
         DbManager.GuildQueries.GET_ALL_GUILDS();
-
 
         Logger.info("***Boot Successful***");
         return true;
