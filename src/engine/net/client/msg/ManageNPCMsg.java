@@ -443,15 +443,13 @@ public class ManageNPCMsg extends ClientNetMsg {
 
                         for (Item item : itemList) {
 
-                            ItemBase ib = item.getItemBase();
-                            ItemTemplate template = ItemTemplate.templates.get(ib);
                             writer.put((byte) 0); // ? Unknown45
                             writer.putInt(item.getObjectType().ordinal());
                             writer.putInt(item.getObjectUUID());
 
                             writer.putInt(0);
                             writer.putInt(item.getTemplateID());
-                            writer.putInt(template.item_value);
+                            writer.putInt(item.template.item_value);
 
                             long timeLife = item.getDateToUpgrade() - System.currentTimeMillis();
 
