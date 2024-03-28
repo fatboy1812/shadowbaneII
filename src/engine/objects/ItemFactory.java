@@ -640,7 +640,6 @@ public class ItemFactory {
         ModTableEntry prefixEntry = null;
         ModTableEntry suffixEntry = null;
 
-        ItemBase ib = ItemBase.getItemBase(templateID);
         ItemTemplate template = ItemTemplate.templates.get(templateID);
 
         if (template == null)
@@ -654,7 +653,7 @@ public class ItemFactory {
             return null;
         }
 
-        itemModTable = (byte) ib.getModTable();
+        itemModTable = (byte) template.modTable;
 
         if (!vendor.getItemModTable().contains(itemModTable)) {
 

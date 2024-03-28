@@ -263,9 +263,6 @@ public class LoginServer {
         Logger.info("Initializing Blueprint data.");
         Blueprint.loadAllBlueprints();
 
-        Logger.info("Loading Item Templates");
-        DbManager.ItemQueries.LOAD_ITEM_TEMPLATES();
-
         Logger.info("Loading Kits");
         DbManager.KitQueries.GET_ALL_KITS();
 

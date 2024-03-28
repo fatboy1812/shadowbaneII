@@ -343,6 +343,9 @@ public class WorldServer {
         Logger.info("Loading Item Templates");
         DbManager.ItemQueries.LOAD_ITEM_TEMPLATES();
 
+        Logger.info("Back fill template modTables");
+        DbManager.ItemQueries.LOAD_TEMPLATE_MODTABLES();
+
         Logger.info("Loading ItemBases");
         ItemBase.loadAllItemBases();
 
