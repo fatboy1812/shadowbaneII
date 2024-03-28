@@ -579,7 +579,7 @@ public class ItemTemplate {
 
         //players can't wear 0 value items.
 
-        return item.template.item_value != 0 || Kit.IsNoobGear(item.getItemBase().uuid);
+        return item.template.item_value != 0 || Kit.IsNoobGear(item.templateID);
 
     }
 }
