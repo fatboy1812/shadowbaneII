@@ -10,9 +10,9 @@
 package engine.devcmd.cmds;
 
 import engine.devcmd.AbstractDevCmd;
-import engine.objects.*;
-
-import java.util.HashMap;
+import engine.objects.AbstractCharacter;
+import engine.objects.AbstractGameObject;
+import engine.objects.PlayerCharacter;
 
 /**
  *
@@ -23,16 +23,6 @@ public class PrintEffectsCmd extends AbstractDevCmd {
     public PrintEffectsCmd() {
         super("printeffects");
         //		super("printstats", MBServerStatics.ACCESS_LEVEL_ADMIN);
-    }
-
-    public static ItemBase getWeaponBase(int slot, HashMap<Integer, Item> equip) {
-        if (equip.containsKey(slot)) {
-            Item item = equip.get(slot);
-            if (item != null && item.getItemBase() != null) {
-                return item.getItemBase();
-            }
-        }
-        return null;
     }
 
     @Override
