@@ -1430,7 +1430,6 @@ public class CharacterItemManager {
     public synchronized boolean buyFromNPC(Item purchasedItem, NPC npc) {
 
         CharacterItemManager itemMan;
-        ItemBase itemBase;
 
         if (purchasedItem == null || npc == null)
             return false;
@@ -1439,7 +1438,6 @@ public class CharacterItemManager {
 
         if (itemMan == null)
             return false;
-
 
         synchronized (this) {
             synchronized (itemMan) {
@@ -1659,27 +1657,6 @@ public class CharacterItemManager {
         if (i.template.item_type.equals(ItemType.GOLD))
             return (this.getGoldVault() != null && this.goldVault.getObjectUUID() == i.getObjectUUID());
         return this.account.getVault().contains(i);
-    }
-
-    public synchronized boolean vaultContainsType(ItemBase ib) {
-        if (ib.getUUID() == 7)
-            return (this.getGoldVault() != null);
-        for (Item i : vault) {
-            if (i.getItemBase().getUUID() == ib.getUUID())
-                return true;
-        }
-        return false;
-    }
-
-    //for calling from devCmd fill vault. Already synchronized
-    public boolean vaultContainsTypeA(ItemBase ib) {
-        if (ib.getUUID() == 7)
-            return (this.getGoldVault() != null);
-        for (Item i : vault) {
-            if (i.getItemBase().getUUID() == ib.getUUID())
-                return true;
-        }
-        return false;
     }
 
     public synchronized boolean equippedContains(Item i) {
