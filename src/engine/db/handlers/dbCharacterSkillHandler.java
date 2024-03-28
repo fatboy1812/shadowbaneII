@@ -117,19 +117,19 @@ public class dbCharacterSkillHandler extends dbHandlerBase {
 
             if (playerCharacter.getRace().getName().equals("Saetor")) {
                 SkillsBase staff = SkillsBase.getFromCache(71438003);
-                if(staff != null && playerCharacter.getSkills().containsKey(staff.getName()) == false){
+                if(staff != null && !characterSkills.containsKey(staff.getName())){
                     CharacterSkill newSkill = new CharacterSkill(staff,playerCharacter); //staff
                     playerCharacter.getSkills().put(staff.getName(),newSkill);
                     newSkill.updateDatabase();
                 }
                 SkillsBase staffMastery = SkillsBase.getFromCache(-61022283);
-                if(staffMastery != null && playerCharacter.getSkills().containsKey(staffMastery.getName()) == false){
+                if(staffMastery != null && !characterSkills.containsKey(staffMastery.getName())){
                     CharacterSkill newSkill = new CharacterSkill(staffMastery,playerCharacter); //staff mastery
                     playerCharacter.getSkills().put(staffMastery.getName(),newSkill);
                     newSkill.updateDatabase();
                 }
                 SkillsBase parry = SkillsBase.getFromCache(95961104);
-                if(parry != null && playerCharacter.getSkills().containsKey(parry.getName()) == false){
+                if(parry != null && !characterSkills.containsKey(parry.getName())){
                     CharacterSkill newSkill = new CharacterSkill(parry,playerCharacter); //parry
                     playerCharacter.getSkills().put(parry.getName(),newSkill);
                     newSkill.updateDatabase();
