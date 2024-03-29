@@ -54,34 +54,6 @@ public class ClientMessagePump implements NetMsgHandler {
         Logger.error(msg.toString());
     }
 
-    private static void modifyStat(ModifyStatMsg msg, ClientConnection origin) {
-
-        PlayerCharacter pc = SessionManager.getPlayerCharacter(origin);
-
-        if (pc == null)
-            return;
-
-        int type = msg.getType();
-
-        switch (type) {
-            case MBServerStatics.STAT_STR_ID:
-                pc.addStr(msg.getAmount());
-                break;
-            case MBServerStatics.STAT_DEX_ID:
-                pc.addDex(msg.getAmount());
-                break;
-            case MBServerStatics.STAT_CON_ID:
-                pc.addCon(msg.getAmount());
-                break;
-            case MBServerStatics.STAT_INT_ID:
-                pc.addInt(msg.getAmount());
-                break;
-            case MBServerStatics.STAT_SPI_ID:
-                pc.addSpi(msg.getAmount());
-                break;
-        }
-    }
-
     // called when player clicks respawn button
     private static void respawn(RespawnMsg msg, ClientConnection origin) throws MsgSendException {
 
@@ -262,9 +234,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
-                    break;
-                case RAISEATTR:
-                    modifyStat((ModifyStatMsg) msg, origin);
                     break;
                 case COSTTOOPENBANK:
                     ackBankWindowOpened((AckBankWindowOpenedMsg) msg, origin);
