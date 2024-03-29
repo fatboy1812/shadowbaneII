@@ -16,7 +16,6 @@ import engine.net.client.handlers.AbstractClientMsgHandler;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.CloseTradeWindowMsg;
 import engine.net.client.msg.InvalidTradeRequestMsg;
-import engine.net.client.msg.UncommitToTradeMsg;
 import engine.server.world.WorldServer;
 import engine.session.Session;
 import engine.util.StringUtils;
@@ -75,9 +74,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
-                    break;
-                case TRADEUNCONFIRM:
-                    TradeManager.uncommitToTrade((UncommitToTradeMsg) msg, origin);
                     break;
                 case TRADECLOSE:
                     TradeManager.closeTradeWindow((CloseTradeWindowMsg) msg, origin);
