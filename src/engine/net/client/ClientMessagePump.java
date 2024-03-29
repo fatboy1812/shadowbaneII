@@ -10,7 +10,6 @@
 package engine.net.client;
 
 import engine.gameManager.ChatManager;
-import engine.gameManager.PowersManager;
 import engine.gameManager.SessionManager;
 import engine.gameManager.TradeManager;
 import engine.net.NetMsgHandler;
@@ -122,9 +121,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case ARCREQUESTTRADEBUSY:
                     TradeManager.invalidTradeRequest((InvalidTradeRequestMsg) msg);
-                    break;
-                case ARCSUMMON:
-                    PowersManager.recvSummon((RecvSummonsMsg) msg, origin);
                     break;
                 case CHANNELMUTE:
                     break;
