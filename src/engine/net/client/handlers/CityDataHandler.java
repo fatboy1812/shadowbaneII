@@ -8,7 +8,10 @@ import engine.gameManager.ZoneManager;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
-import engine.net.client.msg.*;
+import engine.net.client.msg.CityDataMsg;
+import engine.net.client.msg.ClientNetMsg;
+import engine.net.client.msg.HotzoneChangeMsg;
+import engine.net.client.msg.WorldRealmMsg;
 import engine.objects.City;
 import engine.objects.PlayerCharacter;
 import engine.session.Session;
@@ -22,7 +25,7 @@ import engine.session.Session;
 public class CityDataHandler extends AbstractClientMsgHandler {
 
     public CityDataHandler() {
-        super(KeepAliveServerClientMsg.class);
+        super(CityDataMsg.class);
     }
 
     @Override
