@@ -73,9 +73,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case OPENVAULT:
                     break;
-                case TRADEADDGOLD:
-                    TradeManager.addGoldToTradeWindow((AddGoldToTradeWindowMsg) msg, origin);
-                    break;
                 case TRADECONFIRM:
                     TradeManager.commitToTrade((CommitToTradeMsg) msg, origin);
                     break;
