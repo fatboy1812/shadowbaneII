@@ -68,25 +68,7 @@ public class ClientMessagePump implements NetMsgHandler {
             protocolMsg = msg.getProtocolMsg();
 
             switch (protocolMsg) {
-                /*
-                 * Chat
-                 */
 
-                // Simplify by fall through. Route in ChatManager
-                case CHATSAY:
-                case CHATSHOUT:
-                case CHATTELL:
-                case CHATGUILD:
-                case CHATGROUP:
-                case CHATPVP:
-                case CHATIC:
-                case CHATCITY:
-                case CHATINFO:
-                case SYSTEMBROADCASTCHANNEL:
-                case CHATCSR:
-                case SYSTEMCHANNEL:
-                case GLOBALCHANNELMESSAGE:
-                case LEADERCHANNELMESSAGE:
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
