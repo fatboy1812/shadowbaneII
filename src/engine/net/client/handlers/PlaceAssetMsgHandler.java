@@ -412,6 +412,9 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
                         break;
                     if (!playerCharacter.getCharItemManager().doesCharOwnThisItem(contract.getObjectUUID()))
                         break;
+                    if(contract.getItemBaseID() == 1035){//saetor shrine override
+                        msg.getFirstPlacementInfo().setBlueprintUUID(1720000);
+                    }
                     buildingCreated = placeShrine(playerCharacter, origin, msg);
                     break;
                 case BARRACK:

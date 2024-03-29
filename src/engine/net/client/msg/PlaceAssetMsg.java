@@ -601,6 +601,9 @@ public class PlaceAssetMsg extends ClientNetMsg {
         public int getBlueprintUUID() {
             return this.blueprintUUID;
         }
+        public void setBlueprintUUID(int id) {
+            this.blueprintUUID = id;
+        }
 
         public Vector3fImmutable getLoc() {
             return this.loc;
