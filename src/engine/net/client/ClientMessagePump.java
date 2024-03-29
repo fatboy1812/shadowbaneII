@@ -48,12 +48,6 @@ public class ClientMessagePump implements NetMsgHandler {
         this.server = server;
     }
 
-    private static void ackBankWindowOpened(AckBankWindowOpenedMsg msg, ClientConnection origin) {
-        // According to the Wiki, the client should not send this message.
-        // Log the instance to investigate, and modify Wiki accordingly.
-        Logger.error(msg.toString());
-    }
-
     // called when player clicks respawn button
     private static void respawn(RespawnMsg msg, ClientConnection origin) throws MsgSendException {
 
@@ -234,9 +228,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
-                    break;
-                case COSTTOOPENBANK:
-                    ackBankWindowOpened((AckBankWindowOpenedMsg) msg, origin);
                     break;
                 case RESETAFTERDEATH:
                     respawn((RespawnMsg) msg, origin);
