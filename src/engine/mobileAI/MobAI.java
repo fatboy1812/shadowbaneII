@@ -120,6 +120,7 @@ public class MobAI {
                     return;
 
                 CombatManager.combatCycle(mob,mob.combatTarget);
+                mob.lastAttackTime = System.currentTimeMillis();
             }
 
             if (target.getPet() != null)

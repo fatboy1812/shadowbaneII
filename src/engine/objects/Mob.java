@@ -71,7 +71,7 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
     public AbstractWorldObject fearedObject = null;
     protected int dbID; //the database ID
     private int currentID;
-    private long lastAttackTime = 0;
+    public long lastAttackTime = 0;
     private int lastMobPowerToken = 0;
     private DeferredPowerJob weaponPower;
     private DateTime upgradeDateTime = null;
@@ -1045,7 +1045,6 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
             NPCManager.setDamageAndSpeedForGuard(this);
             NPCManager.applyGuardStanceModifiers(this);
         } else {
-            AbstractCharacter.calculateAtrDamageForWeapon(this, this.charItemManager.equipped.get(EquipSlotType.RHELD), true, this.charItemManager.equipped.get(EquipSlotType.LHELD));
             AbstractCharacter.calculateAtrDefenseDamage(this);
             calculateMaxHealthManaStamina();
         }
