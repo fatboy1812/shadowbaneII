@@ -40,7 +40,7 @@ public class dbPowerHandler extends dbHandlerBase {
                 IDString = rs.getString("IDString");
                 int token = DbManager.hasher.SBStringHash(IDString);
 
-                source = rs.getString("source").replace("-", "").trim();
+                source = rs.getString("source").replace("-", "").toUpperCase().trim();
                 Enum.EffectSourceType effectSourceType = Enum.EffectSourceType.GetEffectSourceType(source);
 
                 if (EffectsBase.effectSourceTypeMap.containsKey(token) == false)
