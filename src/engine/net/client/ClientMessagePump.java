@@ -13,7 +13,10 @@ import engine.gameManager.SessionManager;
 import engine.gameManager.TradeManager;
 import engine.net.NetMsgHandler;
 import engine.net.client.handlers.AbstractClientMsgHandler;
-import engine.net.client.msg.*;
+import engine.net.client.msg.ClientNetMsg;
+import engine.net.client.msg.CloseTradeWindowMsg;
+import engine.net.client.msg.InvalidTradeRequestMsg;
+import engine.net.client.msg.UncommitToTradeMsg;
 import engine.server.world.WorldServer;
 import engine.session.Session;
 import engine.util.StringUtils;
@@ -72,9 +75,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
-                    break;
-                case TRADECONFIRM:
-                    TradeManager.commitToTrade((CommitToTradeMsg) msg, origin);
                     break;
                 case TRADEUNCONFIRM:
                     TradeManager.uncommitToTrade((UncommitToTradeMsg) msg, origin);
