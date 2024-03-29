@@ -25,7 +25,6 @@ import engine.job.JobScheduler;
 import engine.jobs.LogoutCharacterJob;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.mobileAI.Threads.Respawner;
-import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.ItemProductionManager;
 import engine.net.Network;
@@ -33,7 +32,6 @@ import engine.net.client.ClientConnection;
 import engine.net.client.ClientConnectionManager;
 import engine.net.client.ClientMessagePump;
 import engine.net.client.Protocol;
-import engine.net.client.msg.TrainerInfoMsg;
 import engine.net.client.msg.UpdateStateMsg;
 import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.objects.*;
@@ -120,26 +118,6 @@ public class WorldServer {
             Logger.error(e.getMessage());
             exit(1);
         }
-    }
-
-    public static void trainerInfo(TrainerInfoMsg msg, ClientConnection origin) {
-
-        NPC npc = NPC.getFromCache(msg.getObjectID());
-        float sellPercent = 1;
-
-        if (npc != null) {
-
-            if (origin.getPlayerCharacter() != null)
-                sellPercent = npc.getSellPercent(origin.getPlayerCharacter());
-            else
-                sellPercent = npc.getSellPercent();
-
-            msg.setTrainPercent(sellPercent); //TrainMsg.getTrainPercent(npc));
-        }
-
-        Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
-
     }
 
     public static String getUptimeString() {
