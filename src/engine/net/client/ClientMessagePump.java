@@ -129,9 +129,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case ARCSUMMON:
                     PowersManager.recvSummon((RecvSummonsRequestMsg) msg, origin);
                     break;
-                case ARCTRACKINGLIST:
-                    PowersManager.trackWindow((TrackWindowMsg) msg, origin);
-                    break;
                 case CHANNELMUTE:
                     break;
                 case KEEPALIVESERVERCLIENT:
