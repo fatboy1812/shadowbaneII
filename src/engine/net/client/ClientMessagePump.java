@@ -123,11 +123,8 @@ public class ClientMessagePump implements NetMsgHandler {
                 case ARCREQUESTTRADEBUSY:
                     TradeManager.invalidTradeRequest((InvalidTradeRequestMsg) msg);
                     break;
-                case POWERTARGNAME:
-                    PowersManager.summon((SendSummonsRequestMsg) msg, origin);
-                    break;
                 case ARCSUMMON:
-                    PowersManager.recvSummon((RecvSummonsRequestMsg) msg, origin);
+                    PowersManager.recvSummon((RecvSummonsMsg) msg, origin);
                     break;
                 case CHANNELMUTE:
                     break;

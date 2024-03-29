@@ -15,19 +15,24 @@ import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
 
-public class SendSummonsRequestMsg extends ClientNetMsg {
+public class RecvSummonsMsg extends ClientNetMsg {
 
-    private int powerToken;
     private int sourceType;
     private int sourceID;
-    private String targetName;
-    private int trains;
+    private String sourceName;
+    private String locationName; //where being summoned to
+    private boolean accepted;
 
     /**
      * This is the general purpose constructor.
      */
-    public SendSummonsRequestMsg() {
-        super(Protocol.POWERTARGNAME);
+    public RecvSummonsMsg(int sourceType, int sourceID, String sourceName, String locationName, boolean accepted) {
+        super(Protocol.ARCSUMMON);
+        this.sourceType = sourceType;
+        this.sourceID = sourceID;
+        this.sourceName = sourceName;
+        this.locationName = locationName;
+        this.accepted = accepted;
     }
 
     /**
@@ -36,8 +41,8 @@ public class SendSummonsRequestMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public SendSummonsRequestMsg(AbstractConnection origin, ByteBufferReader reader) {
-        super(Protocol.POWERTARGNAME, origin, reader);
+    public RecvSummonsMsg(AbstractConnection origin, ByteBufferReader reader) {
+        super(Protocol.ARCSUMMON, origin, reader);
     }
 
     /**
@@ -45,11 +50,11 @@ public class SendSummonsRequestMsg extends ClientNetMsg {
      */
     @Override
     protected void _serialize(ByteBufferWriter writer) {
-        writer.putInt(this.powerToken);
         writer.putInt(this.sourceType);
         writer.putInt(this.sourceID);
-        writer.putString(this.targetName);
-        writer.putInt(this.trains);
+        writer.putString(this.sourceName);
+        writer.putString(this.locationName);
+        writer.put(this.accepted ? (byte) 1 : (byte) 0);
     }
 
     /**
@@ -57,19 +62,11 @@ public class SendSummonsRequestMsg extends ClientNetMsg {
      */
     @Override
     protected void _deserialize(ByteBufferReader reader) {
-        this.powerToken = reader.getInt();
         this.sourceType = reader.getInt();
         this.sourceID = reader.getInt();
-        this.targetName = reader.getString();
-        this.trains = reader.getInt();
-    }
-
-    public int getPowerToken() {
-        return this.powerToken;
-    }
-
-    public void setPowerToken(int value) {
-        this.powerToken = value;
+        this.sourceName = reader.getString();
+        this.locationName = reader.getString();
+        this.accepted = (reader.get() == 1) ? true : false;
     }
 
     public int getSourceType() {
@@ -88,19 +85,27 @@ public class SendSummonsRequestMsg extends ClientNetMsg {
         this.sourceID = value;
     }
 
-    public String getTargetName() {
-        return this.targetName;
+    public String getSourceName() {
+        return this.sourceName;
     }
 
-    public void setTargetName(String value) {
-        this.targetName = value;
+    public void setSourceName(String value) {
+        this.sourceName = value;
     }
 
-    public int getTrains() {
-        return this.trains;
+    public String getLocationName() {
+        return this.locationName;
     }
 
-    public void setTrains(int value) {
-        this.trains = value;
+    public void setLocationName(String value) {
+        this.locationName = value;
+    }
+
+    public boolean accepted() {
+        return this.accepted;
+    }
+
+    public void setAccepted(boolean value) {
+        this.accepted = value;
     }
 }
