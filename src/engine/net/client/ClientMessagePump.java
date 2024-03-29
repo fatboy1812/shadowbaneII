@@ -337,9 +337,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case OPENVAULT:
                     break;
-                case IGNORE:
-                    ((IgnoreMsg) msg).handleRequest(origin);
-                    break;
                 case VIEWRESOURCES:
                     ViewResourcesMessage((ViewResourcesMessage) msg, origin);
                     break;
