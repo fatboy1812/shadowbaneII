@@ -21,21 +21,6 @@ public enum TradeManager {
 
     TRADEMANAGER;
 
-    public static void addItemToTradeWindow(AddItemToTradeWindowMsg msg, ClientConnection origin) {
-
-
-        PlayerCharacter source = origin.getPlayerCharacter();
-        if (source == null || !source.isAlive())
-            return;
-        try {
-            source.charItemManager.addItemToTradeWindow(msg);
-
-        } catch (Exception e) {
-            Logger.error(e);
-        }
-
-    }
-
     public static void addGoldToTradeWindow(AddGoldToTradeWindowMsg msg, ClientConnection origin) {
 
         PlayerCharacter source = origin.getPlayerCharacter();
