@@ -22,22 +22,6 @@ public enum TradeManager {
     TRADEMANAGER;
 
 
-    public static void acceptTradeRequest(AcceptTradeRequestMsg msg, ClientConnection origin) {
-
-        PlayerCharacter source = origin.getPlayerCharacter();
-
-        if (source == null)
-            return;
-
-        try {
-            source.charItemManager.acceptTradeRequest(msg);
-        } catch (Exception e) {
-            Logger.error(e);
-            // TODO Auto-generated catch block
-        }
-
-    }
-
     public static void rejectTradeRequest(RejectTradeRequestMsg msg, ClientConnection origin) {
         // TODO Do nothing? If so, delete this method & case above
     }

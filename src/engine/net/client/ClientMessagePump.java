@@ -73,9 +73,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case OPENVAULT:
                     break;
-                case REQUESTTRADEOK:
-                    TradeManager.acceptTradeRequest((AcceptTradeRequestMsg) msg, origin);
-                    break;
                 case REQUESTTRADECANCEL:
                     TradeManager.rejectTradeRequest((RejectTradeRequestMsg) msg, origin);
                     break;
