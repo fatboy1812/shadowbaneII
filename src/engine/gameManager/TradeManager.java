@@ -11,36 +11,12 @@ package engine.gameManager;
 import engine.Enum;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
-import engine.net.client.ClientConnection;
-import engine.net.client.msg.CloseTradeWindowMsg;
 import engine.net.client.msg.InvalidTradeRequestMsg;
-import engine.objects.CharacterItemManager;
 import engine.objects.PlayerCharacter;
-import org.pmw.tinylog.Logger;
 
 public enum TradeManager {
 
     TRADEMANAGER;
-
-    public static void closeTradeWindow(CloseTradeWindowMsg msg, ClientConnection origin) {
-
-        PlayerCharacter source = origin.getPlayerCharacter();
-
-        if (source == null)
-            return;
-
-        CharacterItemManager sourceItemMan = source.charItemManager;
-
-        if (sourceItemMan == null)
-            return;
-
-        try {
-            sourceItemMan.closeTradeWindow(msg, true);
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            Logger.error(e);
-        }
-    }
 
     public static void invalidTradeRequest(InvalidTradeRequestMsg msg) {
         PlayerCharacter requester = PlayerCharacter.getFromCache(msg.getRequesterID());
