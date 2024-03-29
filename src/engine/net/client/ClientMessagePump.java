@@ -92,39 +92,6 @@ public class ClientMessagePump implements NetMsgHandler {
         DispatchMessage.dispatchMsgToInterestArea(pc, rwss, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
     }
 
-    private static void DeleteItem(DeleteItemMsg msg, ClientConnection origin) {
-
-        CharacterItemManager itemManager = origin.getPlayerCharacter().charItemManager;
-        int uuid = msg.getUUID();
-
-
-        PlayerCharacter sourcePlayer = origin.getPlayerCharacter();
-
-        if (sourcePlayer == null)
-            return;
-
-        if (!sourcePlayer.isAlive())
-            return;
-
-        Item i = Item.getFromCache(msg.getUUID());
-
-        if (i == null)
-            return;
-
-        if (!itemManager.doesCharOwnThisItem(i.getObjectUUID()))
-            return;
-
-        if (!itemManager.inventoryContains(i))
-            return;
-
-        if (i.isCanDestroy())
-            if (itemManager.delete(i) == true) {
-                Dispatch dispatch = Dispatch.borrow(sourcePlayer, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-            }
-
-    }
-
     private static void ackBankWindowOpened(AckBankWindowOpenedMsg msg, ClientConnection origin) {
         // According to the Wiki, the client should not send this message.
         // Log the instance to investigate, and modify Wiki accordingly.
@@ -760,9 +727,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case IGNORE:
                     ((IgnoreMsg) msg).handleRequest(origin);
-                    break;
-                case DELETEOBJECT:
-                    DeleteItem((DeleteItemMsg) msg, origin);
                     break;
                 case VIEWRESOURCES:
                     ViewResourcesMessage((ViewResourcesMessage) msg, origin);
