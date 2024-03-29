@@ -21,11 +21,6 @@ public enum TradeManager {
 
     TRADEMANAGER;
 
-
-    public static void rejectTradeRequest(RejectTradeRequestMsg msg, ClientConnection origin) {
-        // TODO Do nothing? If so, delete this method & case above
-    }
-
     public static void addItemToTradeWindow(AddItemToTradeWindowMsg msg, ClientConnection origin) {
 
 
