@@ -378,12 +378,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case OPENVAULT:
                     break;
-                case COMBATMODE:
-                    CombatManager.toggleCombat(((ToggleCombatMsg) msg).toggleCombat(), origin);
-                    break;
-                case ARCCOMBATMODEATTACKING:
-                    CombatManager.toggleCombat(((SetCombatModeMsg) msg).getToggle(), origin);
-                    break;
                 case MODIFYGUILDSTATE:
                     ToggleLfgRecruitingMsg tlrm = (ToggleLfgRecruitingMsg) msg;
                     toggleLfgRecruiting(tlrm, origin);
