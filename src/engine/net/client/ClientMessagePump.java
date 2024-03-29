@@ -126,9 +126,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case TRAINERLIST:
                     WorldServer.trainerInfo((TrainerInfoMsg) msg, origin);
                     break;
-                case ARCUNTRAINLIST:
-                    WorldServer.refinerScreen((RefinerScreenMsg) msg, origin);
-                    break;
                 case POWERTARGNAME:
                     PowersManager.summon((SendSummonsRequestMsg) msg, origin);
                     break;

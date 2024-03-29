@@ -33,7 +33,6 @@ import engine.net.client.ClientConnection;
 import engine.net.client.ClientConnectionManager;
 import engine.net.client.ClientMessagePump;
 import engine.net.client.Protocol;
-import engine.net.client.msg.RefinerScreenMsg;
 import engine.net.client.msg.TrainerInfoMsg;
 import engine.net.client.msg.UpdateStateMsg;
 import engine.net.client.msg.chat.ChatSystemMsg;
@@ -141,18 +140,6 @@ public class WorldServer {
         Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
 
-    }
-
-    public static void refinerScreen(RefinerScreenMsg msg, ClientConnection origin)
-            throws MsgSendException {
-
-        NPC npc = NPC.getFromCache(msg.getNpcID());
-
-        if (npc != null)
-            msg.setUnknown02(0); //cost to refine?
-
-        Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
     }
 
     public static String getUptimeString() {
