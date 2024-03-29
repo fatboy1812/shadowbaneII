@@ -10,11 +10,9 @@
 package engine.net.client;
 
 import engine.gameManager.SessionManager;
-import engine.gameManager.TradeManager;
 import engine.net.NetMsgHandler;
 import engine.net.client.handlers.AbstractClientMsgHandler;
 import engine.net.client.msg.ClientNetMsg;
-import engine.net.client.msg.InvalidTradeRequestMsg;
 import engine.server.world.WorldServer;
 import engine.session.Session;
 import engine.util.StringUtils;
@@ -73,9 +71,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
-                    break;
-                case ARCREQUESTTRADEBUSY:
-                    TradeManager.invalidTradeRequest((InvalidTradeRequestMsg) msg);
                     break;
                 case CHANNELMUTE:
                     break;
