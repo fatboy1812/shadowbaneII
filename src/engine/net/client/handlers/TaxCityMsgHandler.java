@@ -10,7 +10,7 @@ import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
 import engine.net.client.msg.TaxCityMsg;
-import engine.net.client.msg.ViewResourcesMessage;
+import engine.net.client.msg.ViewResourcesMsg;
 import engine.objects.*;
 
 /*
@@ -109,7 +109,7 @@ public class TaxCityMsgHandler extends AbstractClientMsgHandler {
 //			return true;
 
 
-        ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+        ViewResourcesMsg vrm = new ViewResourcesMsg(player);
         vrm.setGuild(building.getGuild());
         vrm.setWarehouseBuilding(BuildingManager.getBuildingFromCache(building.getCity().warehouse.building.getObjectUUID()));
         vrm.configure();

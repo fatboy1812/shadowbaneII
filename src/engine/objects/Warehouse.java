@@ -118,7 +118,7 @@ public class Warehouse {
             return;
         }
 
-        ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+        ViewResourcesMsg vrm = new ViewResourcesMsg(player);
         vrm.setGuild(player.getGuild());
         vrm.setWarehouseBuilding(warehouseBuilding);
         vrm.configure();
@@ -164,7 +164,7 @@ public class Warehouse {
             return;
         }
 
-        ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+        ViewResourcesMsg vrm = new ViewResourcesMsg(player);
         vrm.setGuild(player.getGuild());
         vrm.setWarehouseBuilding(warehouseBuilding);
         vrm.configure();
@@ -205,7 +205,7 @@ public class Warehouse {
             worked = DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
 
             if (worked) {
-                ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+                ViewResourcesMsg vrm = new ViewResourcesMsg(player);
                 vrm.setGuild(player.getGuild());
                 vrm.setWarehouseBuilding(warehouseBuilding);
                 vrm.configure();
@@ -222,7 +222,7 @@ public class Warehouse {
         worked = DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
 
         if (worked) {
-            ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+            ViewResourcesMsg vrm = new ViewResourcesMsg(player);
             vrm.setGuild(player.getGuild());
             vrm.setWarehouseBuilding(warehouseBuilding);
             vrm.configure();
