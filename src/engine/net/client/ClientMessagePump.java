@@ -9,7 +9,10 @@
 
 package engine.net.client;
 
-import engine.gameManager.*;
+import engine.gameManager.ChatManager;
+import engine.gameManager.PowersManager;
+import engine.gameManager.SessionManager;
+import engine.gameManager.TradeManager;
 import engine.net.NetMsgHandler;
 import engine.net.client.handlers.AbstractClientMsgHandler;
 import engine.net.client.msg.*;
@@ -137,9 +140,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     break;
                 case ARCTRACKINGLIST:
                     PowersManager.trackWindow((TrackWindowMsg) msg, origin);
-                    break;
-                case STUCK:
-                    MovementManager.stuck(origin);
                     break;
                 case CHANNELMUTE:
                     break;
