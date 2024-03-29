@@ -21,17 +21,6 @@ public enum TradeManager {
 
     TRADEMANAGER;
 
-    public static void tradeRequest(TradeRequestMsg msg, ClientConnection origin) {
-
-        PlayerCharacter source = origin.getPlayerCharacter();
-
-        if (source == null)
-            return;
-
-        source.charItemManager.tradeRequest(msg);
-
-    }
-
 
     public static void acceptTradeRequest(AcceptTradeRequestMsg msg, ClientConnection origin) {
 
