@@ -22,7 +22,6 @@ import engine.net.NetMsgHandler;
 import engine.net.client.handlers.AbstractClientMsgHandler;
 import engine.net.client.msg.*;
 import engine.net.client.msg.chat.AbstractChatMsg;
-import engine.net.client.msg.commands.ClientAdminCommandMsg;
 import engine.objects.*;
 import engine.server.MBServerStatics;
 import engine.server.world.WorldServer;
@@ -378,9 +377,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 case READYTOENTER:
                     break;
                 case OPENVAULT:
-                    break;
-                case CLIENTADMINCOMMAND:
-                    ChatManager.HandleClientAdminCmd((ClientAdminCommandMsg) msg, origin);
                     break;
                 case COMBATMODE:
                     CombatManager.toggleCombat(((ToggleCombatMsg) msg).toggleCombat(), origin);
