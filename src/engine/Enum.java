@@ -945,7 +945,7 @@ public class Enum {
                 return EffectSourceType.None;
 
             try {
-                returnMod = EffectSourceType.valueOf(modName.replace(",", ""));
+                returnMod = EffectSourceType.valueOf(modName.replace(",", "").toUpperCase());
             } catch (Exception e) {
                 Logger.error(e);
                 return EffectSourceType.None;
