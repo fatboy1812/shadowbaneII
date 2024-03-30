@@ -20,13 +20,11 @@ import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.MessageDispatcher;
 import engine.net.client.ClientConnection;
-import engine.net.client.Protocol;
+import engine.net.client.handlers.ClientAdminCommandMsgHandler;
 import engine.net.client.msg.chat.*;
-import engine.net.client.msg.commands.ClientAdminCommandMsg;
 import engine.objects.*;
 import engine.server.MBServerStatics;
 import engine.server.world.WorldServer;
-import engine.session.Session;
 import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
@@ -42,8 +40,8 @@ public enum ChatManager {
     // (FLOOD_TIME_THRESHOLD) ms will flag as a flood message
     // Example, set to 3 & 2000 to flag the 3rd message within 2000 ms.
 
-    private static final int FLOOD_QTY_THRESHOLD = 3;
-    private static final int FLOOD_TIME_THRESHOLD = 2000;
+    public static final int FLOOD_QTY_THRESHOLD = 3;
+    public static final int FLOOD_TIME_THRESHOLD = 2000;
     private static final String FLOOD_USER_ERROR = "You talk too much!";
     private static final String SILENCED = "You find yourself mute!";
     private static final String UNKNOWN_COMMAND = "No such command.";
@@ -51,74 +49,6 @@ public enum ChatManager {
     /**
      * This method used when handling a ChatMsg received from the network.
      */
-    public static void handleChatMsg(Session sender, AbstractChatMsg msg) {
-
-        if (msg == null) {
-            Logger.warn(
-                    "null message: ");
-            return;
-        }
-
-        if (sender == null) {
-            Logger.warn(
-                    "null sender: ");
-            return;
-        }
-
-        PlayerCharacter pc = sender.getPlayerCharacter();
-
-        if (pc == null) {
-            Logger.warn(
-                    "invalid sender: ");
-            return;
-        }
-
-        Protocol protocolMsg = msg.getProtocolMsg();
-
-        // Flood control, implemented per channel
-
-        boolean isFlood = false;
-        long curMsgTime = System.currentTimeMillis();
-        long checkTime = pc.chatFloodTime(protocolMsg.opcode, curMsgTime, FLOOD_QTY_THRESHOLD - 1);
-
-        if ((checkTime > 0L) && (curMsgTime - checkTime < FLOOD_TIME_THRESHOLD))
-            isFlood = true;
-
-        switch (protocolMsg) {
-            case CHATSAY:
-                ChatManager.chatSay(pc, msg.getMessage(), isFlood);
-                return;
-            case CHATCSR:
-                ChatManager.chatCSR(msg);
-                return;
-            case CHATTELL:
-                ChatTellMsg ctm = (ChatTellMsg) msg;
-                ChatManager.chatTell(pc, ctm.getTargetName(), ctm.getMessage(), isFlood);
-                return;
-            case CHATSHOUT:
-                ChatManager.chatShout(pc, msg.getMessage(), isFlood);
-                return;
-            case CHATGUILD:
-                ChatManager.chatGuild(pc, (ChatGuildMsg) msg);
-                return;
-            case CHATGROUP:
-                ChatManager.chatGroup(pc, (ChatGroupMsg) msg);
-                return;
-            case CHATIC:
-                ChatManager.chatIC(pc, (ChatICMsg) msg);
-                return;
-            case LEADERCHANNELMESSAGE:
-                ChatManager.chatGlobal(pc, msg.getMessage(), isFlood);
-                return;
-            case GLOBALCHANNELMESSAGE:
-            case CHATPVP:
-            case CHATCITY:
-            case CHATINFO:
-            case SYSTEMBROADCASTCHANNEL:
-            default:
-        }
-
-    }
 
     /*
      * Channels
@@ -190,7 +120,7 @@ public enum ChatManager {
         }
 
         if (ChatManager.isDevCommand(text) == true) {
-            ChatManager.processDevCommand(player, text);
+            ClientAdminCommandMsgHandler.processDevCommand(player, text);
             return;
         }
 
@@ -1082,95 +1012,5 @@ public enum ChatManager {
     private static boolean isPopulationRequest(String text) {
         return text.equalsIgnoreCase("lua_population()");
     }
-
-    private static boolean processDevCommand(AbstractWorldObject sender, String text) {
-
-        if (sender.getObjectType().equals(GameObjectType.PlayerCharacter)) {
-
-            PlayerCharacter pcSender = (PlayerCharacter) sender;
-
-            // first remove the DEV_CMD_PREFIX
-            String[] words = text.split(MBServerStatics.DEV_CMD_PREFIX, 2);
-
-            if (words[1].length() == 0)
-                return false;
-
-            // next get the command
-            String[] commands = words[1].split(" ", 2);
-            String cmd = commands[0].toLowerCase();
-            String cmdArgument = "";
-
-            if (commands.length > 1)
-                cmdArgument = commands[1].trim();
-
-            AbstractGameObject target = pcSender.getLastTarget();
-            // return DevCmd.processDevCommand(pcSender, cmd, cmdArgument,
-            // target);
-            return DevCmdManager.handleDevCmd(pcSender, cmd,
-                    cmdArgument, target);
-        }
-        return false;
-    }
-
-    /**
-     * Process an Admin Command, which is a preset command sent from the client
-     */
-    public static void HandleClientAdminCmd(ClientAdminCommandMsg data,
-                                            ClientConnection cc) {
-
-        PlayerCharacter pcSender = SessionManager.getPlayerCharacter(cc);
-
-        if (pcSender == null)
-            return;
-
-        Account acct = SessionManager.getAccount(pcSender);
-
-        if (acct == null)
-            return;
-
-        // require minimal access to continue
-        // specific accessLevel checks performed by the DevCmdManager
-        if (acct.status.equals(Enum.AccountStatus.ADMIN) == false) {
-            Logger.warn(pcSender.getFirstName() + " Attempted to use a client admin command");
-            //wtf?  ChatManager.chatSystemInfo(pcSender, "CHEATER!!!!!!!!!!!!!");
-            return;
-        }
-
-        // First remove the initial slash
-        String d = data.getMsgCommand();
-        String[] words = d.split("/", 2);
-
-        if (words[1].length() == 0)
-            return;
-
-        // Next get the command
-        String[] commands = words[1].split(" ", 2);
-        String cmd = commands[0].toLowerCase();
-        String cmdArgument = "";
-
-        if (commands.length > 1)
-            cmdArgument = commands[1].trim();
-
-        AbstractGameObject target = data.getTarget();
-
-        // Map to a DevCmd
-        String devCmd = "";
-
-        if (cmd.compareTo("goto") == 0)
-            devCmd = "goto";
-        else if (cmd.compareTo("suspend") == 0)
-            devCmd = "suspend";
-        else if (cmd.compareTo("getinfo") == 0)
-            devCmd = "info";
-        else if (devCmd.isEmpty()) {
-            Logger.info("Unhandled admin command was used: /"
-                    + cmd);
-            return;
-        }
-
-        DevCmdManager.handleDevCmd(pcSender, devCmd, cmdArgument,
-                target);
-    }
-
 
 }

@@ -428,7 +428,7 @@ public class MerchantMsgHandler extends AbstractClientMsgHandler {
                 DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
                 break;
             case 16:
-                ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+                ViewResourcesMsg vrm = new ViewResourcesMsg(player);
                 warehouse = npc.getBuilding();
                 vrm.setGuild(player.getGuild());
                 vrm.setWarehouseBuilding(warehouse);

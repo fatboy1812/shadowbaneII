@@ -15,7 +15,7 @@ import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;
 
-public class RecvSummonsRequestMsg extends ClientNetMsg {
+public class RecvSummonsMsg extends ClientNetMsg {
 
     private int sourceType;
     private int sourceID;
@@ -26,7 +26,7 @@ public class RecvSummonsRequestMsg extends ClientNetMsg {
     /**
      * This is the general purpose constructor.
      */
-    public RecvSummonsRequestMsg(int sourceType, int sourceID, String sourceName, String locationName, boolean accepted) {
+    public RecvSummonsMsg(int sourceType, int sourceID, String sourceName, String locationName, boolean accepted) {
         super(Protocol.ARCSUMMON);
         this.sourceType = sourceType;
         this.sourceID = sourceID;
@@ -41,7 +41,7 @@ public class RecvSummonsRequestMsg extends ClientNetMsg {
      * past the limit) then this constructor Throws that Exception to the
      * caller.
      */
-    public RecvSummonsRequestMsg(AbstractConnection origin, ByteBufferReader reader) {
+    public RecvSummonsMsg(AbstractConnection origin, ByteBufferReader reader) {
         super(Protocol.ARCSUMMON, origin, reader);
     }
 
