@@ -284,7 +284,7 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0); //items left to produce?
 
                 if (toRoll != null) {
-                    writer.putInt(toRoll.getTemplateID());
+                    writer.putInt(toRoll.templateID);
                     writer.putInt(toRoll.getValue());
                 } else {
                     writer.putInt(0);
@@ -301,7 +301,7 @@ public class ItemProductionMsg extends ClientNetMsg {
 
                         timeLeft /= 1000;
                         writer.putInt((int) timeLeft);
-                        writer.putInt(vendor.getRollingTimeInSeconds(toRoll.getTemplateID()));
+                        writer.putInt(vendor.getRollingTimeInSeconds(toRoll.templateID));
                     }
 
                 } else {
