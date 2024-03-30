@@ -557,10 +557,10 @@ public class Enum {
         }
     }
 
-    // Enum for ItemBase flags
+    // Enum for Item type flags
 
     public enum ItemType {
-        UNKNOWN,
+        DECORATION,
         WEAPON,
         ARMOR,
         BASE,
