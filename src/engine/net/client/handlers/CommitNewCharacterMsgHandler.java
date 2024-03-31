@@ -15,7 +15,7 @@ import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.login.CommitNewCharacterMsg;
 import engine.objects.PlayerCharacter;
 import engine.server.MBServerStatics;
-import engine.server.login.LoginServerMsgHandler;
+import engine.server.login.LoginServer;
 import org.pmw.tinylog.Logger;
 
 public class CommitNewCharacterMsgHandler extends AbstractClientMsgHandler {
@@ -35,7 +35,7 @@ public class CommitNewCharacterMsgHandler extends AbstractClientMsgHandler {
         try {
             // Check to see if there is an available slot.
             if (origin.getAccount().characterMap.size() >= MBServerStatics.MAX_NUM_OF_CHARACTERS) {
-                LoginServerMsgHandler.sendCharacterSelectScreen(SessionManager.getSession(origin));
+                LoginServer.sendCharacterSelectScreen(SessionManager.getSession(origin));
                 return true;
             }
 
@@ -43,7 +43,7 @@ public class CommitNewCharacterMsgHandler extends AbstractClientMsgHandler {
 
             if (newPlayer == null) {
                 Logger.info("Player returned null while creating character.");
-                LoginServerMsgHandler.sendCharacterSelectScreen(SessionManager.getSession(origin), true);
+                LoginServer.sendCharacterSelectScreen(SessionManager.getSession(origin), true);
                 return true;
             }
 
@@ -51,11 +51,11 @@ public class CommitNewCharacterMsgHandler extends AbstractClientMsgHandler {
             origin.getAccount().characterMap.putIfAbsent(newPlayer.getObjectUUID(), newPlayer);
 
             // Send back to Character Select Screen
-            LoginServerMsgHandler.sendCharacterSelectScreen(SessionManager.getSession(origin), true);
+            LoginServer.sendCharacterSelectScreen(SessionManager.getSession(origin), true);
 
         } catch (Exception e) {
             Logger.error(e);
-            LoginServerMsgHandler.sendCharacterSelectScreen(SessionManager.getSession(origin), true);
+            LoginServer.sendCharacterSelectScreen(SessionManager.getSession(origin), true);
         }
 
         return true;

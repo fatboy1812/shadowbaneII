@@ -15,7 +15,6 @@ import engine.net.client.msg.login.VersionInfoMsg;
 import engine.objects.PlayerCharacter;
 import engine.server.MBServerStatics;
 import engine.server.login.LoginServer;
-import engine.server.login.LoginServerMsgHandler;
 
 public class VersionInfoMsgHandler extends AbstractClientMsgHandler {
 
@@ -43,7 +42,7 @@ public class VersionInfoMsgHandler extends AbstractClientMsgHandler {
         cMinorVer = msg.getMinorVersion();
 
         if (!cMajorVer.equals(LoginServer.getDefaultVersionInfo().getMajorVersion())) {
-            LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_INCORRECT_CLIENT_VERSION, "Major Version Failure: " + cMajorVer, origin);
+            LoginServer.KickToLogin(MBServerStatics.LOGINERROR_INCORRECT_CLIENT_VERSION, "Major Version Failure: " + cMajorVer, origin);
             return true;
         }
 
@@ -53,12 +52,12 @@ public class VersionInfoMsgHandler extends AbstractClientMsgHandler {
         } */
 
         if (cMinorVer == null) {
-            LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_INCORRECT_CLIENT_VERSION, "Minor Version Failure: ", origin);
+            LoginServer.KickToLogin(MBServerStatics.LOGINERROR_INCORRECT_CLIENT_VERSION, "Minor Version Failure: ", origin);
             return true;
         }
 
         if (cMinorVer.length() < 8 || cMinorVer.length() > 16) {
-            LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_INCORRECT_CLIENT_VERSION, "Minor Version Failure: ", origin);
+            LoginServer.KickToLogin(MBServerStatics.LOGINERROR_INCORRECT_CLIENT_VERSION, "Minor Version Failure: ", origin);
             return true;
         }
 

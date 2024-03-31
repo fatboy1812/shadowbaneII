@@ -17,7 +17,7 @@ import engine.net.client.msg.login.GameServerIPResponseMsg;
 import engine.objects.Account;
 import engine.objects.PlayerCharacter;
 import engine.server.MBServerStatics;
-import engine.server.login.LoginServerMsgHandler;
+import engine.server.login.LoginServer;
 import engine.session.CSSession;
 import engine.session.Session;
 import engine.util.ByteUtils;
@@ -45,14 +45,14 @@ public class GameServerIPRequestMsgHandler extends AbstractClientMsgHandler {
 
         if (playerCharacter == null) {
             Logger.info("Unable to find character ID " + msg.getCharacterUUID());
-            LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "PlayerCharacter lookup failed in .RequestGameServer().", origin);
+            LoginServer.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "PlayerCharacter lookup failed in .RequestGameServer().", origin);
             return true;
         }
 
         try {
             if (!CSSession.updateCrossServerSession(ByteUtils.byteArrayToSafeStringHex(origin.getSecretKeyBytes()), msg.getCharacterUUID())) {
                 Logger.info("Failed to update Cross server session, Kicking to Login for Character " + playerCharacter.getObjectUUID());
-                LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "Failed to update Session Information", origin);
+                LoginServer.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "Failed to update Session Information", origin);
                 return true;
             }
         } catch (Exception e) {
@@ -68,7 +68,7 @@ public class GameServerIPRequestMsgHandler extends AbstractClientMsgHandler {
 
         if (!origin.sendMsg(gameServerIPResponseMsg)) {
             Logger.error("Failed to send message");
-            LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "Unable to send GameServerIPResponseMsg to client.", origin);
+            LoginServer.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "Unable to send GameServerIPResponseMsg to client.", origin);
         }
 
 
