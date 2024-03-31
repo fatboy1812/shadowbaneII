@@ -30,7 +30,6 @@ import engine.net.ItemProductionManager;
 import engine.net.Network;
 import engine.net.client.ClientConnection;
 import engine.net.client.ClientConnectionManager;
-import engine.net.client.ClientMessagePump;
 import engine.net.client.Protocol;
 import engine.net.client.msg.UpdateStateMsg;
 import engine.net.client.msg.chat.ChatSystemMsg;
@@ -103,7 +102,6 @@ public class WorldServer {
 
             ConfigManager.serverType = Enum.ServerType.WORLDSERVER;
             ConfigManager.worldServer = worldServer;
-            ConfigManager.handler = new ClientMessagePump(worldServer);
 
             worldServer.init();
 
