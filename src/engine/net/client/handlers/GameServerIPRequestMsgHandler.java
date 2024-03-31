@@ -32,7 +32,6 @@ public class GameServerIPRequestMsgHandler extends AbstractClientMsgHandler {
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
 
-        PlayerCharacter playerCharacter = origin.getPlayerCharacter();
         Session session = SessionManager.getSession(origin);
 
         // Member variable declaration
@@ -42,6 +41,8 @@ public class GameServerIPRequestMsgHandler extends AbstractClientMsgHandler {
         // Member variable assignment
 
         msg = (GameServerIPRequestMsg) baseMsg;
+
+        PlayerCharacter playerCharacter = PlayerCharacter.getPlayerCharacter(msg.getCharacterUUID());
 
         if (playerCharacter == null) {
             Logger.info("Unable to find character ID " + msg.getCharacterUUID());
