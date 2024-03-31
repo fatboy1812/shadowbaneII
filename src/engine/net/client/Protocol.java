@@ -300,12 +300,12 @@ public enum Protocol {
             if (protocol == null)
                 return true;
 
-            AbstractClientMsgHandler msgHandler = protocol.handler;
-
             // Eat this message; no or empty handler
 
-            if (msgHandler == null)
+            if (protocol.handler == null)
                 return true;
+
+            protocol.handler.handleNetMsg(msg);
 
         } catch (Exception e) {
             Logger.error("handler for " + msg.getProtocolMsg() + " failed:  " + e);
