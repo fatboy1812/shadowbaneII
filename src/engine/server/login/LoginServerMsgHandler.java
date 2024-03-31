@@ -21,7 +21,6 @@ import engine.net.NetMsgHandler;
 import engine.net.client.ClientConnection;
 import engine.net.client.Protocol;
 import engine.net.client.msg.ClientNetMsg;
-import engine.net.client.msg.ServerInfoMsg;
 import engine.net.client.msg.login.*;
 import engine.objects.Account;
 import engine.objects.GuildStatusController;
@@ -73,10 +72,6 @@ public class LoginServerMsgHandler implements NetMsgHandler {
         try {
 
             switch (protocolMsg) {
-                case SELECTSERVER:
-                    this.SendServerInfo(origin);
-                    break;
-
                 case CREATECHAR:
                     this.CommitNewCharacter((CommitNewCharacterMsg) clientNetMsg, origin);
                     break;
@@ -139,16 +134,6 @@ public class LoginServerMsgHandler implements NetMsgHandler {
         } else {
             Logger.error("No Account Found: Unable to Send Character Select Screen");
             LoginServerMsgHandler.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "Unable to send Character Select Screen to client.", s.getConn());
-        }
-    }
-
-    private void SendServerInfo(ClientConnection conn) {
-        ServerInfoMsg sim = new ServerInfoMsg();
-
-        if (!conn.sendMsg(sim)) {
-            Logger.error("Failed to send message");
-
-            this.KickToLogin(MBServerStatics.LOGINERROR_UNABLE_TO_LOGIN, "Unable to send ServerInfoMsg to client.", conn);
         }
     }
 
