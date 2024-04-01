@@ -213,10 +213,10 @@ public enum CombatManager {
         Enum.DamageType damageType;
 
         if (attacker.charItemManager.getEquipped().get(slot) == null) {
-            damageType = Enum.DamageType.Crush;
+            damageType = Enum.DamageType.CRUSHING;
             if (attacker.getObjectType().equals(Enum.GameObjectType.Mob))
                 if (((Mob) attacker).isSiege())
-                    damageType = Enum.DamageType.Siege;
+                    damageType = Enum.DamageType.SIEGE;
         } else {
             damageType = (Enum.DamageType) attacker.charItemManager.getEquipped().get(slot).template.item_weapon_damage.keySet().toArray()[0];
         }
