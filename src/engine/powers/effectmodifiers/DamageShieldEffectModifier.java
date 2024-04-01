@@ -49,7 +49,7 @@ public class DamageShieldEffectModifier extends AbstractEffectModifier {
                 amount *= (1 + mod);
         }
 
-        Enum.DamageType dt = Enum.DamageType.GetDamageType(this.type);
+        Enum.DamageType dt = Enum.DamageType.getDamageType(this.type);
 
         if (dt != null) {
 

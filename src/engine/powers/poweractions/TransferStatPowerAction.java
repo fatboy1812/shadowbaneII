@@ -78,7 +78,7 @@ public class TransferStatPowerAction extends AbstractPowerAction {
             // Damage type can sometimes be null in the DB.
 
             if (damageString.isEmpty() == false)
-                this.damageType = Enum.DamageType.GetDamageType(damageString);
+                this.damageType = Enum.DamageType.getDamageType(damageString);
         } catch (Exception e) {
             this.damageType = null;
         }
