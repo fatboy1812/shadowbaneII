@@ -1069,7 +1069,7 @@ public class NPC extends AbstractCharacter {
         for (Integer itemID : fullItemList) {
             itemTemplate = ItemTemplate.templates.get(itemID);
 
-            if(itemTemplate.item_skill_required.values().iterator().hasNext())
+            if (itemTemplate.item_skill_required.values().iterator().hasNext())
                 skillRequired = itemTemplate.item_skill_required.values().iterator().next();
 
             boolean exclude = skillRequired == 0 && ItemTemplate.templates.get(itemID).item_type.equals(ItemType.WEAPON);

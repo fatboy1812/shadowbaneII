@@ -139,7 +139,7 @@ public enum CombatManager {
         //calculate hit chance based off ATR and DEF
 
         int hitChance;
-        if(def == 0)
+        if (def == 0)
             def = 1;
         float dif = atr / def;
 
@@ -152,7 +152,7 @@ public enum CombatManager {
             hitChance = 100;
 
         int passiveAnim = getSwingAnimation(null, null, slot.equals(Enum.EquipSlotType.RHELD));
-        if(attacker.charItemManager.getEquipped().get(slot) != null){
+        if (attacker.charItemManager.getEquipped().get(slot) != null) {
             passiveAnim = getSwingAnimation(attacker.charItemManager.getEquipped().get(slot).template, null, true);
         }
 
@@ -290,9 +290,9 @@ public enum CombatManager {
             else
                 ((Building) target).setCurrentHitPoints(target.getCurrentHitpoints() - damage);
 
-            int attackAnim = getSwingAnimation(null,null,slot.equals(Enum.EquipSlotType.RHELD));
+            int attackAnim = getSwingAnimation(null, null, slot.equals(Enum.EquipSlotType.RHELD));
             if (attacker.charItemManager.getEquipped().get(slot) != null) {
-                attackAnim = getSwingAnimation(attacker.charItemManager.getEquipped().get(slot).template,null,slot.equals(Enum.EquipSlotType.RHELD));
+                attackAnim = getSwingAnimation(attacker.charItemManager.getEquipped().get(slot).template, null, slot.equals(Enum.EquipSlotType.RHELD));
             }
             TargetedActionMsg cmm = new TargetedActionMsg(attacker, target, (float) damage, attackAnim);
             DispatchMessage.sendToAllInRange(target, cmm);

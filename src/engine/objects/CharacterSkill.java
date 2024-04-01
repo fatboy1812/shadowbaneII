@@ -484,7 +484,7 @@ public class CharacterSkill extends AbstractGameObject {
         if (absChar == null && absChar.getObjectType().equals(Enum.GameObjectType.PlayerCharacter) == false)
             return;
 
-        PlayerCharacter pc = (PlayerCharacter)absChar;
+        PlayerCharacter pc = (PlayerCharacter) absChar;
 
         ConcurrentHashMap<String, CharacterSkill> skills = pc.getSkills();
 
