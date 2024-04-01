@@ -729,7 +729,7 @@ public class Enum {
         CRUSHING,
         SLASHING,
         SIEGE,
-        PIERCE,
+        PIERCING,
         MAGIC,
         BLEEDING,
         POISON,
