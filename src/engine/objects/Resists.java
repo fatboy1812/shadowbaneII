@@ -368,11 +368,11 @@ public class Resists {
                 this.immuneTo.put(Enum.DamageType.SNARE, true);
 
             // Handle resists
-            slash += rb.getFloat(ModType.Resistance, SourceType.Slash);
-            crush += rb.getFloat(ModType.Resistance, SourceType.Crush);
-            pierce += rb.getFloat(ModType.Resistance, SourceType.Pierce);
+            slash += rb.getFloat(ModType.Resistance, SourceType.Slashing);
+            crush += rb.getFloat(ModType.Resistance, SourceType.Crushing);
+            pierce += rb.getFloat(ModType.Resistance, SourceType.Piercing);
             magic += rb.getFloat(ModType.Resistance, SourceType.Magic);
-            bleed += rb.getFloat(ModType.Resistance, SourceType.Bleed);
+            bleed += rb.getFloat(ModType.Resistance, SourceType.Bleeding);
             poison += rb.getFloat(ModType.Resistance, SourceType.Poison);
             mental += rb.getFloat(ModType.Resistance, SourceType.Mental);
             holy += rb.getFloat(ModType.Resistance, SourceType.Holy);
