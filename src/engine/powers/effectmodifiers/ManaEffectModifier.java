@@ -36,7 +36,7 @@ public class ManaEffectModifier extends AbstractEffectModifier {
         super(rs);
         String damageTypeDB = rs.getString("type");
         try {
-            this.damageType = Enum.DamageType.valueOf(damageTypeDB);
+            this.damageType = Enum.DamageType.GetDamageType(damageTypeDB);
         } catch (IllegalArgumentException e) {
             Logger.error("DamageType could not be loaded from database. " + "UUID = " + this.UUID
                     + " value received = '" + damageTypeDB.toUpperCase() + '\'', e);
