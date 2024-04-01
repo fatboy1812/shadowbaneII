@@ -40,7 +40,7 @@ public class BlockedPowerTypeEffectModifier extends AbstractEffectModifier {
             ModType toBlock = ModType.None;
 
             switch (this.sourceType) {
-                case INVISIBLE:
+                case Invisible:
                     toBlock = ModType.Invisible;
                     break;
             }

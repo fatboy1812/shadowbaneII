@@ -90,7 +90,7 @@ public class RepairMsgHandler extends AbstractClientMsgHandler {
 
             //account for durability modifications
 
-            float durMod = toRepair.getBonusPercent(Enum.ModType.Durability, Enum.SourceType.NONE);
+            float durMod = toRepair.getBonusPercent(Enum.ModType.Durability, Enum.SourceType.None);
             max *= (1 + (durMod * 0.01f));
 
             if (dur >= max || dur < 1) {

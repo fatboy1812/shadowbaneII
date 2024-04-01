@@ -313,7 +313,7 @@ public class EffectsBase {
 
     }
 
-    public boolean containsDamageType(Enum.SourceType dt) {
+    public boolean containsDamageType(Enum.DamageType dt) {
         if (!EffectsBase.EffectDamageTypes.containsKey(this.token))
             return false;
         return EffectsBase.EffectDamageTypes.get(this.token).contains(dt);
