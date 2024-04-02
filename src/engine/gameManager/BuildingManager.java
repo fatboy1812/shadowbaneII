@@ -213,7 +213,7 @@ public enum BuildingManager {
                 if (!player.charItemManager.hasRoomInventory(template.item_wt))
                     return false;
 
-                if (!Item.MakeItemForPlayer(template.template_id, player, amount))
+                if (!ItemManager.MakeItemForPlayer(template.template_id, player, amount))
                     return false;
 
                 shrine.setFavors(0);

@@ -370,33 +370,6 @@ public class Item extends AbstractWorldObject {
 
     }
 
-    public static boolean MakeItemForPlayer(int templateID, PlayerCharacter reciever, int amount) {
-
-        boolean itemWorked = false;
-
-        Item item = new Item(templateID);
-
-        item.ownerID = reciever.getObjectUUID();
-        item.ownerType = OwnerType.PlayerCharacter;
-        item.containerType = Enum.ItemContainerType.INVENTORY;
-        item.numberOfItems = amount;
-
-        try {
-            item = DbManager.ItemQueries.PERSIST(item);
-            itemWorked = true;
-        } catch (Exception e) {
-            Logger.error(e);
-        }
-
-        if (!itemWorked)
-            return false;
-
-        reciever.charItemManager.addItemToInventory(item);
-        reciever.charItemManager.updateInventory();
-
-        return true;
-    }
-
     public static Item deserializeFromClientMsg(ByteBufferReader reader,
                                                 boolean includeSlot) {
         if (includeSlot)
