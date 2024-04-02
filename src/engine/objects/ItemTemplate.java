@@ -98,6 +98,11 @@ public class ItemTemplate {
     public boolean deed_custom_city;
     public int deed_structure_id;
 
+    // Rune related fields
+
+    public HashMap<Enum.AttributeType, Integer> rune_attr_adj = new HashMap<>();
+    public HashMap<Enum.AttributeType, Integer> rune_max_attr_adj = new HashMap<>();
+
     public ItemTemplate(JSONObject jsonObject) {
 
         try {
@@ -400,6 +405,19 @@ public class ItemTemplate {
                 deed_custom_city = ((Boolean) jsonObject.get("deed_custom_city"));
                 deed_structure_id = ((Long) jsonObject.get("deed_structure_id")).intValue();
             }
+
+            if (item_type.equals(Enum.ItemType.RUNE)) {
+
+                JSONObject attr_adj_json = (JSONObject) jsonObject.get("rune_attr_adj");
+
+                for (Object key : attr_adj_json.keySet()) {
+                    Enum.AttributeType attributeType = Enum.AttributeType.valueOf((String) key);
+                    int value = ((Long) resist_json.get(key)).intValue();
+                    rune_attr_adj.put(attributeType, value);
+                }
+
+            }
+
 
         } catch (Exception e) {
             Logger.error(e);
