@@ -490,7 +490,7 @@ public enum CombatManager {
             return 75;
         else if (required.equals("Sword")) {
 
-            if (ItemTemplate.isTwoHanded(template))
+            if (ItemManager.isTwoHanded(template))
                 return 105;
             else
                 return 98;
@@ -500,7 +500,7 @@ public enum CombatManager {
         } else if (required.equals("Spear")) {
             return 92;
         } else if (required.equals("Hammer") || required.equals("Axe")) {
-            if (ItemTemplate.isTwoHanded(template)) {
+            if (ItemManager.isTwoHanded(template)) {
                 return 105;
             } else if (mastery.equals("Throwing")) {
                 return 115;
@@ -517,7 +517,7 @@ public enum CombatManager {
             return 110;
         } else if (required.equals("Bow")) {
             return 109;
-        } else if (ItemTemplate.isTwoHanded(template)) {
+        } else if (ItemManager.isTwoHanded(template)) {
             return 105;
         } else {
             return 100;

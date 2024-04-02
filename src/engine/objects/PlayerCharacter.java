@@ -3776,7 +3776,7 @@ public class PlayerCharacter extends AbstractCharacter {
             //set block if block found
             this.bonuses.setBool(ModType.Block, SourceType.None, false);
             if (this.baseClass != null && (this.baseClass.getObjectUUID() == 2500 || this.baseClass.getObjectUUID() == 2501))
-                if (off != null && off.template != null && ItemTemplate.isShield(off))
+                if (off != null && off.template != null && ItemManager.isShield(off))
                     this.bonuses.setBool(ModType.Block, SourceType.None, true);
 
             //set dodge if rogue
