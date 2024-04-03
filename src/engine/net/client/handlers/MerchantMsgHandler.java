@@ -147,8 +147,8 @@ public class MerchantMsgHandler extends AbstractClientMsgHandler {
         Building shrineBuilding;
         Shrine shrine;
 
-        if (npc.getGuild().getNation() != player.getGuild().getNation())
-            return;
+        //if (npc.getGuild().getNation() != player.getGuild().getNation())
+        //    return;
 
         shrineBuilding = npc.getBuilding();
 
@@ -190,6 +190,9 @@ public class MerchantMsgHandler extends AbstractClientMsgHandler {
             ChatManager.chatSystemError(player, "FAILED TO APPLY POWER!");
             return;
         }
+
+        if(shrinePower.getName().equals("Boon: Nephilim"))
+            shrinePower.name = "Boon: Chaos";
 
         int trains =  5 * npc.getRank() + 5;//40 - (rank * 10);
         if (trains < 0)

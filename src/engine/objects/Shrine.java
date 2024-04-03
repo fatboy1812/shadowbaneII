@@ -94,6 +94,7 @@ public class Shrine extends AbstractWorldObject implements Comparable<Shrine> {
                         return true;
                     break;
 
+                case 1999://saetor
                 case 2025:
                 case 2026:
                     if (shrine.shrineType == ShrineType.Nephilim)
