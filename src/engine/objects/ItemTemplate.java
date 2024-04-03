@@ -442,7 +442,7 @@ public class ItemTemplate {
             }
 
         } catch (Exception e) {
-            Logger.error(e);
+            Logger.error(template_id + ":" + e);
         }
     }
 
