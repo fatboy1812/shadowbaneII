@@ -369,7 +369,7 @@ public class ItemTemplate {
                         JSONArray skill_entry = (JSONArray) skillGrantEntry;
                         String skill_type = (String) skill_entry.get(0);
                         int skill_level = ((Long) skill_entry.get(1)).intValue();
-                        skill_granted_skills.put(skill_type, skill_level);
+                        power_granted_skills.put(skill_type, skill_level);
                     }
                 }
 
