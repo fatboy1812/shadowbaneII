@@ -526,7 +526,7 @@ public class ItemTemplate {
             }
 
         } catch (Exception e) {
-            Logger.error(template_id + ":" + e);
+            Logger.error(obj_name + ":" + e);
         }
     }
 
