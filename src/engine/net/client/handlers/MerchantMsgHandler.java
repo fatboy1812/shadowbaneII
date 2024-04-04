@@ -147,8 +147,8 @@ public class MerchantMsgHandler extends AbstractClientMsgHandler {
         Building shrineBuilding;
         Shrine shrine;
 
-        //if (npc.getGuild().getNation() != player.getGuild().getNation())
-        //    return;
+        if (npc.getGuild().getNation() != player.getGuild().getNation())
+            return;
 
         shrineBuilding = npc.getBuilding();
 
