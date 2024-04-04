@@ -108,7 +108,7 @@ public class ItemTemplate {
     public float rune_exp_req_to_level;
     public Enum.SexType rune_sex;
     public int rune_class_icon;
-    public float rune_health;
+    public int rune_health;
     public int rune_mana;
     public int rune_stamina;
     public float rune_min_damage;
