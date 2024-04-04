@@ -499,6 +499,7 @@ public class ItemTemplate {
 
                 for (Object o : enemy_types_json) {
                     String enemy = (String) o;
+                    enemy = enemy.replaceAll("-", "");
                     Enum.MonsterType monsterType = Enum.MonsterType.valueOf(enemy);
                     rune_enemy_monster_types.add(monsterType);
                 }
