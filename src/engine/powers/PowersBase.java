@@ -482,6 +482,9 @@ public class PowersBase {
     }
 
     public boolean targetPlayer() {
+        if(this.name.equals("Contagion")){
+            return true;
+        }
         return this.targetPlayer;
     }
 
