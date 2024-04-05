@@ -1,15 +1,15 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
-import engine.Enum.GameObjectType;
-import engine.Enum.ProfitType;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
 import engine.math.FastMath;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.ProfitType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -62,9 +62,9 @@ public class OrderNPCMsgHandler extends AbstractClientMsgHandler {
 
         item = new Item(contract.getContractID());
         item.ownerID = player.getObjectUUID();
-        item.ownerType = Enum.OwnerType.PlayerCharacter;
+        item.ownerType = mbEnums.OwnerType.PlayerCharacter;
         item.chargesRemaining = (byte) hireling.getRank() - 1;
-        item.containerType = Enum.ItemContainerType.INVENTORY;
+        item.containerType = mbEnums.ItemContainerType.INVENTORY;
 
         try {
             item = DbManager.ItemQueries.PERSIST(item);

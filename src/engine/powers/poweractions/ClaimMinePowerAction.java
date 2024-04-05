@@ -9,9 +9,9 @@
 
 package engine.powers.poweractions;
 
-import engine.Enum;
 import engine.gameManager.ChatManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.objects.*;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
@@ -32,12 +32,12 @@ public class ClaimMinePowerAction extends AbstractPowerAction {
         if (source == null || worldObject == null)
             return;
 
-        if (!(source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)))
+        if (!(source.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)))
             return;
 
         PlayerCharacter playerCharacter = (PlayerCharacter) source;
 
-        if (!(worldObject.getObjectType().equals(Enum.GameObjectType.Building)))
+        if (!(worldObject.getObjectType().equals(mbEnums.GameObjectType.Building)))
             return;
 
         Building mineBuilding = (Building) worldObject;

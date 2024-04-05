@@ -10,12 +10,12 @@
 package engine.net.client.handlers;
 
 
-import engine.Enum;
-import engine.Enum.GameObjectType;
-import engine.Enum.ItemType;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.ItemType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -79,11 +79,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             targetItem.setValue(itemPrice);
             outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_DEPOSIT, true);
             dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
             outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_SETPRICE, true);
             dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         } else if (targetItem.getObjectType() == GameObjectType.MobLoot) {
             MobLoot mobLoot = (MobLoot) targetItem;
             if (!DbManager.NPCQueries.UPDATE_ITEM_PRICE(mobLoot.getObjectUUID(), vendor.getObjectUUID(), itemPrice)) {
@@ -93,11 +93,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             targetItem.setValue(itemPrice);
             outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_DEPOSIT, true);
             dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
             outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_SETPRICE, true);
             dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         }
 
         // Set item's price
@@ -160,11 +160,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
                 outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_DEPOSIT, true);
                 dispatch = Dispatch.borrow(player, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
                 outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_CONFIRM_DEPOSIT, true);
                 dispatch = Dispatch.borrow(player, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
                 origin.getPlayerCharacter().charItemManager.updateInventory();
             } catch (Exception e) {
@@ -211,7 +211,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     return;
                 }
 
-                targetItem.containerType = Enum.ItemContainerType.INVENTORY;
+                targetItem.containerType = mbEnums.ItemContainerType.INVENTORY;
                 targetItem.setOwner(vendor);
                 vendor.charItemManager.addItemToInventory(targetItem);
 
@@ -220,7 +220,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 outMsg = new ManageNPCMsg(vendor);
                 outMsg.setMessageType(ACTION_PRODUCE);
                 dispatch = Dispatch.borrow(player, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             } finally {
                 origin.buyLock.unlock();
             }
@@ -302,7 +302,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_TAKE, true);
 
                     dispatch = Dispatch.borrow(origin.getPlayerCharacter(), outMsg);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                    DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 }
 
                 // Refund a portion of the gold
@@ -365,7 +365,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 outMsg = new ManageNPCMsg(vendor);
                 outMsg.setMessageType(1);
                 dispatch = Dispatch.borrow(player, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 ;
             } finally {
                 origin.sellLock.unlock();
@@ -443,7 +443,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
         // Grab reference to vendor we are interacting with
 
-        vendorNPC = (NPC) DbManager.getObject(engine.Enum.GameObjectType.NPC, msg.getNpcUUID());
+        vendorNPC = (NPC) DbManager.getObject(mbEnums.GameObjectType.NPC, msg.getNpcUUID());
 
         // Oops?
 
@@ -476,7 +476,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 recycleItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
                 msg.setActionType(7);
                 dispatch = Dispatch.borrow(player, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
             case ACTION_COMPLETE:
 
@@ -499,7 +499,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             case ACTION_TAKE:
                 takeItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
                 dispatch = Dispatch.borrow(player, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
 
         }

@@ -9,7 +9,7 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.GameObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.exception.SerializationException;
 import engine.math.Vector3fImmutable;
 import engine.net.AbstractConnection;

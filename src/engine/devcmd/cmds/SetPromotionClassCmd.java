@@ -1,6 +1,6 @@
 package engine.devcmd.cmds;
 
-import engine.Enum.DispatchChannel;
+import engine.mbEnums.DispatchChannel;
 import engine.InterestManagement.InterestManager;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.ChatManager;

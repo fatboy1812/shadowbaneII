@@ -1,7 +1,7 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
@@ -50,7 +50,7 @@ public class DestroyBuildingHandler extends AbstractClientMsgHandler {
 
         // Cannot destroy Oblivion database derived buildings.
 
-        if (building.getProtectionState() == Enum.ProtectionState.NPC) {
+        if (building.getProtectionState() == mbEnums.ProtectionState.NPC) {
             return true;
         }
 
@@ -62,7 +62,7 @@ public class DestroyBuildingHandler extends AbstractClientMsgHandler {
         if (city != null)
             bane = city.getBane();
 
-        if (bane != null && bane.getSiegePhase() == Enum.SiegePhase.WAR) {
+        if (bane != null && bane.getSiegePhase() == mbEnums.SiegePhase.WAR) {
             ErrorPopupMsg.sendErrorPopup(pc, 171);
             return true;
         }

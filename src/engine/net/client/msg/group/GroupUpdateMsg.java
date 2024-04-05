@@ -9,7 +9,7 @@
 
 package engine.net.client.msg.group;
 
-import engine.Enum.GameObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.gameManager.GroupManager;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;

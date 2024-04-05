@@ -8,14 +8,14 @@
 
 package discord;
 
-import engine.Enum;
+import engine.mbEnums;
 
 import java.time.LocalDateTime;
 
 public class DiscordAccount {
     public String discordAccount;
     public String gameAccountName;
-    public Enum.AccountStatus status;
+    public mbEnums.AccountStatus status;
     public LocalDateTime registrationDate;
     public LocalDateTime lastUpdateRequest;
     public byte isDiscordAdmin;

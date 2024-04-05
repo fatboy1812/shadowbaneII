@@ -9,7 +9,7 @@
 
 package engine.objects;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.DbManager;
 import engine.net.ByteBufferWriter;
 import engine.server.MBServerStatics;
@@ -83,7 +83,7 @@ public class RuneBase extends AbstractGameObject {
         if (tableId == 0)
             return null;
 
-        RuneBase rb = (RuneBase) DbManager.getFromCache(Enum.GameObjectType.RuneBase, tableId);
+        RuneBase rb = (RuneBase) DbManager.getFromCache(mbEnums.GameObjectType.RuneBase, tableId);
 
         if (rb != null)
             return rb;

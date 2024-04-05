@@ -9,9 +9,9 @@
 
 package engine.powers.poweractions;
 
-import engine.Enum;
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
+import engine.mbEnums;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.gameManager.MovementManager;
 import engine.gameManager.PowersManager;
 import engine.gameManager.ZoneManager;
@@ -39,7 +39,7 @@ public class TeleportPowerAction extends AbstractPowerAction {
 
     private static void failTeleport(PowersBase pb, AbstractCharacter awo) {
 
-        if (pb == null || awo == null || (!(awo.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))))
+        if (pb == null || awo == null || (!(awo.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter))))
             return;
 
         //teleport failed. Reset teleport power

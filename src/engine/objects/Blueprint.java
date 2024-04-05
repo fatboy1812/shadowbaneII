@@ -9,9 +9,9 @@ package engine.objects;
 //                www.magicbane.com
 
 
-import engine.Enum.BuildingGroup;
 import engine.gameManager.DbManager;
 import engine.math.Vector2f;
+import engine.mbEnums.BuildingGroup;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;

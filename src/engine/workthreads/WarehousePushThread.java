@@ -15,7 +15,7 @@ package engine.workthreads;
  *
  */
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.db.archive.*;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
@@ -359,7 +359,7 @@ public class WarehousePushThread implements Runnable {
 
         // Push records to remote database
 
-        for (Enum.DataRecordType recordType : Enum.DataRecordType.values()) {
+        for (mbEnums.DataRecordType recordType : mbEnums.DataRecordType.values()) {
 
             switch (recordType) {
                 case PVP:

@@ -24,6 +24,8 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
+;
+
 /*
  * MagicBane engine enumeration class.
  *
@@ -32,7 +34,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * the imports consolidated.
  */
 
-public class Enum {
+public class mbEnums {
 
     public static <E extends java.lang.Enum<E>> EnumSet<E> fromLong(long bitVector, Class<E> enumClass) {
 

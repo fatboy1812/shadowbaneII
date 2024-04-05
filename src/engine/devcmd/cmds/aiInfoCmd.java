@@ -9,10 +9,10 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum;
-import engine.Enum.GameObjectType;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.PowersManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.mobileAI.MobAI;
 import engine.objects.AbstractGameObject;
 import engine.objects.Mob;
@@ -67,7 +67,7 @@ public class aiInfoCmd extends AbstractDevCmd {
 
         if (mob.isPlayerGuard() == true) {
 
-            if (mob.agentType.equals(Enum.AIAgentType.GUARDMINION))
+            if (mob.agentType.equals(mbEnums.AIAgentType.GUARDMINION))
                 contractID = mob.guardCaptain.contract.getContractID();
             else
                 contractID = mob.contract.getContractID();
@@ -75,7 +75,7 @@ public class aiInfoCmd extends AbstractDevCmd {
 
         if (contractID != 0) {
 
-            if (mob.agentType.equals(Enum.AIAgentType.GUARDMINION)) {
+            if (mob.agentType.equals(mbEnums.AIAgentType.GUARDMINION)) {
                 output += "Captain Contract: " + contractID + newline;
                 output += "Captain UUID: " + mob.guardCaptain.getObjectUUID() + newline;
             } else
@@ -128,7 +128,7 @@ public class aiInfoCmd extends AbstractDevCmd {
             if (mob.contract != null)
                 contractEntries = new ArrayList<>(PowersManager.getPowersForRune(mob.contractUUID));
 
-            if (mob.agentType.equals(Enum.AIAgentType.GUARDMINION))
+            if (mob.agentType.equals(mbEnums.AIAgentType.GUARDMINION))
                 contractEntries = new ArrayList<>(PowersManager.getPowersForRune(mob.guardCaptain.contractUUID));
 
             powerEntries.addAll(contractEntries);

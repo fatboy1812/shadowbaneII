@@ -8,8 +8,8 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
@@ -288,7 +288,7 @@ public class VendorDialogMsgHandler extends AbstractClientMsgHandler {
                 // Vector3f(0f, 0f, 0f), -1661758934, 40, false);
 
                 // join guild
-                GuildManager.joinGuild(pc, guild, Enum.GuildHistoryType.JOIN);
+                GuildManager.joinGuild(pc, guild, mbEnums.GuildHistoryType.JOIN);
 
                 pc.resetGuildStatuses();
 

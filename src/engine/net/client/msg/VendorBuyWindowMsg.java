@@ -9,7 +9,7 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.ItemType;
+import engine.mbEnums.ItemType;
 import engine.exception.SerializationException;
 import engine.net.AbstractConnection;
 import engine.net.AbstractNetMsg;

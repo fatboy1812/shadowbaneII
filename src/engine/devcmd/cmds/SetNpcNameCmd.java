@@ -9,7 +9,7 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum.GameObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.InterestManagement.WorldGrid;
 import engine.devcmd.AbstractDevCmd;
 import engine.objects.AbstractGameObject;

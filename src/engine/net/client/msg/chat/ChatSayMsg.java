@@ -9,8 +9,8 @@
 
 package engine.net.client.msg.chat;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.SessionManager;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;

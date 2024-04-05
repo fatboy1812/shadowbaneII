@@ -1,8 +1,8 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
 import engine.exception.MsgSendException;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -51,7 +51,7 @@ public class ArcMineChangeProductionMsgHandler extends AbstractClientMsgHandler 
 
         //make sure valid resource
 
-        Enum.ResourceType resource = Enum.ResourceType.hashLookup.get(changeProductionMsg.getResourceHash());
+        mbEnums.ResourceType resource = mbEnums.ResourceType.hashLookup.get(changeProductionMsg.getResourceHash());
 
         if (resource == null)
             return true;

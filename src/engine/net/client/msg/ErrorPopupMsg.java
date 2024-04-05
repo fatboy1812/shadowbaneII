@@ -9,7 +9,7 @@
 
 package engine.net.client.msg;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.net.*;
 import engine.net.client.Protocol;
 import engine.objects.PlayerCharacter;
@@ -275,7 +275,7 @@ public class ErrorPopupMsg extends ClientNetMsg {
         popupMessage = new ErrorPopupMsg(300, errorMessage);
 
         errorDispatch = Dispatch.borrow(player, popupMessage);
-        DispatchMessage.dispatchMsgDispatch(errorDispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(errorDispatch, mbEnums.DispatchChannel.SECONDARY);
 
     }
 
@@ -290,7 +290,7 @@ public class ErrorPopupMsg extends ClientNetMsg {
         errorPopup = new ErrorPopupMsg(popupID);
 
         errorDispatch = Dispatch.borrow(player, errorPopup);
-        DispatchMessage.dispatchMsgDispatch(errorDispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(errorDispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     /**

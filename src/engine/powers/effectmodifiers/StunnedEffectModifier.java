@@ -9,7 +9,7 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum.GameObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
 

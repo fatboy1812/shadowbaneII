@@ -9,9 +9,9 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
 import engine.jobs.AbstractEffectJob;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.objects.*;
 import org.pmw.tinylog.Logger;
 

@@ -9,9 +9,9 @@
 
 package engine.net.client.msg.commands;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.DbManager;
 import engine.math.Vector3f;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;

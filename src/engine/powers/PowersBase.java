@@ -9,8 +9,8 @@
 
 package engine.powers;
 
-import engine.Enum.PowerCategoryType;
-import engine.Enum.PowerTargetType;
+import engine.mbEnums.PowerCategoryType;
+import engine.mbEnums.PowerTargetType;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;

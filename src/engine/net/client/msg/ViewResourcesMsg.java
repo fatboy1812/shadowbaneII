@@ -9,7 +9,7 @@
 
 package engine.net.client.msg;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.DbManager;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
@@ -73,7 +73,7 @@ public class ViewResourcesMsg extends ClientNetMsg {
         if (this.warehouseBuilding.getParentZone() == null)
             return false;
 
-        this.city = (City) DbManager.getObject(Enum.GameObjectType.City, this.warehouseBuilding.getParentZone().playerCityUUID);
+        this.city = (City) DbManager.getObject(mbEnums.GameObjectType.City, this.warehouseBuilding.getParentZone().playerCityUUID);
 
         if (this.city == null)
             return false;
@@ -91,7 +91,7 @@ public class ViewResourcesMsg extends ClientNetMsg {
 
         writer.putInt(warehouseObject.resources.size());
 
-        for (Enum.ResourceType resourceType : (warehouseObject.resources.keySet())) {
+        for (mbEnums.ResourceType resourceType : (warehouseObject.resources.keySet())) {
 
             writer.putInt(resourceType.hash);
             writer.putInt((warehouseObject.resources.get(resourceType)));
@@ -105,7 +105,7 @@ public class ViewResourcesMsg extends ClientNetMsg {
 
         writer.putInt(warehouseObject.resources.size());
 
-        for (Enum.ResourceType resourceType : warehouseObject.resources.keySet()) {
+        for (mbEnums.ResourceType resourceType : warehouseObject.resources.keySet()) {
 
             writer.putInt(resourceType.hash);
             writer.putInt(0); //available?

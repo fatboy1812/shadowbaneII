@@ -1,12 +1,12 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
-import engine.Enum.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.GameObjectType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -37,7 +37,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
         Building sourceBuilding;
         OpenFriendsCondemnListMsg msg;
         OpenFriendsCondemnListMsg openFriendsCondemnListMsg;
-        Enum.FriendListType friendListType;
+        mbEnums.FriendListType friendListType;
         Dispatch dispatch;
 
         if (player == null)
@@ -45,7 +45,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
 
         msg = (OpenFriendsCondemnListMsg) baseMsg;
         openFriendsCondemnListMsg = new OpenFriendsCondemnListMsg(msg);
-        friendListType = Enum.FriendListType.getListTypeByID(msg.getMessageType());
+        friendListType = mbEnums.FriendListType.getListTypeByID(msg.getMessageType());
 
         if (friendListType == null) {
             Logger.error("Invalid FriendListType for messageType " + msg.getMessageType());
@@ -112,13 +112,13 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
             case DEALTHS: // Death List
                 openFriendsCondemnListMsg.updateMsg(8, new ArrayList<>(player.pvpDeaths));
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
 
             case KILLS: // Kill List
                 openFriendsCondemnListMsg.updateMsg(10, new ArrayList<>(player.pvpKills));
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
 
             case VIEWCONDEMN:
@@ -131,7 +131,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
                 openFriendsCondemnListMsg = new OpenFriendsCondemnListMsg(12, sourceBuilding.getCondemned(), sourceBuilding.reverseKOS);
                 openFriendsCondemnListMsg.configure();
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
                 //msg.updateMsg(12, DbManager.GuildQueries.)
                 break;
@@ -156,7 +156,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
 
                 sourceBuilding.getCondemned().remove(msg.getRemoveFriendID());
                 dispatch = Dispatch.borrow(player, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
 
             case TOGGLEACTIVE:
@@ -177,7 +177,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
                 condemn.setActive(msg.isReverseKOS());
                 openFriendsCondemnListMsg.setReverseKOS(condemn.active);
                 dispatch = Dispatch.borrow(player, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
             case REVERSEKOS:
 
@@ -276,7 +276,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
                 openFriendsCondemnListMsg = new OpenFriendsCondemnListMsg(12, sourceBuilding.getCondemned(), sourceBuilding.reverseKOS);
                 openFriendsCondemnListMsg.configure();
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
 
             //ADD FRIEND BUILDING
@@ -337,7 +337,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
                 openFriendsCondemnListMsg.configure();
 
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
             //REMOVE from friends list.
             case REMOVEFRIEND:
@@ -363,7 +363,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
                 openFriendsCondemnListMsg = new OpenFriendsCondemnListMsg(26, sourceBuilding.getFriends());
                 openFriendsCondemnListMsg.configure();
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
                 break;
             //view Friends
@@ -384,7 +384,7 @@ public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
 
 
                 dispatch = Dispatch.borrow(player, openFriendsCondemnListMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
 
             default:

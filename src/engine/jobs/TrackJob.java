@@ -9,7 +9,7 @@
 
 package engine.jobs;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.PowersManager;
 import engine.math.Vector3fImmutable;
 import engine.net.Dispatch;
@@ -84,7 +84,7 @@ public class TrackJob extends AbstractEffectJob {
 
             TrackArrowMsg tam = new TrackArrowMsg(rotation);
             Dispatch dispatch = Dispatch.borrow(pc, tam);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.PRIMARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
 
         }
     }

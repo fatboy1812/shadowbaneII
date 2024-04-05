@@ -8,7 +8,7 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
 import engine.net.client.ClientConnection;
@@ -38,7 +38,7 @@ public class TargetObjectMsgHandler extends AbstractClientMsgHandler {
         if (!player.isActive())
             player.setActive(true);
 
-        player.setLastTarget(Enum.GameObjectType.values()[msg.getTargetType()], msg.getTargetID());
+        player.setLastTarget(mbEnums.GameObjectType.values()[msg.getTargetType()], msg.getTargetID());
         return true;
     }
 

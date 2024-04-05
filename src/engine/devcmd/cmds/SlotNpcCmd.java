@@ -9,7 +9,7 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum.BuildingGroup;
+import engine.mbEnums.BuildingGroup;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;

@@ -9,11 +9,11 @@
 
 package engine.net.client.msg;
 
-import engine.Enum;
-import engine.Enum.GameObjectType;
-import engine.Enum.ProtectionState;
 import engine.exception.SerializationException;
 import engine.gameManager.BuildingManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.ProtectionState;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -119,13 +119,13 @@ public class CityAssetMsg extends ClientNetMsg {
             if (building.getBlueprint().isWallPiece())
                 continue;
 
-            if (building.getBlueprint().getBuildingGroup().equals(Enum.BuildingGroup.TOL))
+            if (building.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.TOL))
                 continue;
 
-            if (building.getBlueprint().getBuildingGroup().equals(Enum.BuildingGroup.BANESTONE))
+            if (building.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.BANESTONE))
                 continue;
 
-            if (building.getBlueprint().getBuildingGroup().equals(Enum.BuildingGroup.SHRINE))
+            if (building.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.SHRINE))
                 continue;
 
             if (!city.isLocationOnCityGrid(building.getLoc()))

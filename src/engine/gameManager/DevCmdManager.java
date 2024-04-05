@@ -8,7 +8,7 @@
 
 package engine.gameManager;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.devcmd.AbstractDevCmd;
 import engine.devcmd.cmds.*;
 import engine.objects.AbstractGameObject;
@@ -156,7 +156,7 @@ public enum DevCmdManager {
         //kill any commands not available to everyone on production server
         //only admin level can run dev commands on production
 
-        if (a.status.equals(Enum.AccountStatus.ADMIN) == false) {
+        if (a.status.equals(mbEnums.AccountStatus.ADMIN) == false) {
             Logger.info("Account " + a.getUname() + "attempted to use dev command " + cmd);
             return false;
         }

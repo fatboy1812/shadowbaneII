@@ -1,11 +1,11 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.SessionManager;
 import engine.gameManager.ZoneManager;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -70,14 +70,14 @@ public class RepairBuildingMsgHandler extends AbstractClientMsgHandler {
         UpdateObjectMsg uom = new UpdateObjectMsg(targetBuilding, 3);
 
         dispatch = Dispatch.borrow(origin.getPlayerCharacter(), uom);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
 
         RepairBuildingMsg rbm = new RepairBuildingMsg(targetBuilding.getObjectUUID(), maxHP, missingHealth, repairCost, targetBuilding.getStrongboxValue());
 
 
         dispatch = Dispatch.borrow(origin.getPlayerCharacter(), rbm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     @Override

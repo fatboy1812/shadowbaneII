@@ -9,12 +9,12 @@
 
 package engine.powers.poweractions;
 
-import engine.Enum;
 import engine.InterestManagement.WorldGrid;
 import engine.gameManager.DbManager;
 import engine.gameManager.NPCManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -51,7 +51,7 @@ public class CreateMobPowerAction extends AbstractPowerAction {
     @Override
     protected void _startAction(AbstractCharacter source, AbstractWorldObject awo, Vector3fImmutable targetLoc, int trains, ActionsBase ab, PowersBase pb) {
 
-        if (source == null || !(source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)))
+        if (source == null || !(source.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)))
             return;
 
         PlayerCharacter owner = (PlayerCharacter) source;
@@ -93,7 +93,7 @@ public class CreateMobPowerAction extends AbstractPowerAction {
                 }
 
             } else if (currentPet != null && currentPet.isSiege()) {
-                currentPet.agentType = Enum.AIAgentType.MOBILE;
+                currentPet.agentType = mbEnums.AIAgentType.MOBILE;
 
                 currentPet.guardCaptain = null;
                 currentPet.setCombatTarget(null);
@@ -120,7 +120,7 @@ public class CreateMobPowerAction extends AbstractPowerAction {
                     //currentPet.disableIntelligence();
                 } else {
                     if (currentPet.isSiege()) {
-                        currentPet.agentType = Enum.AIAgentType.MOBILE;
+                        currentPet.agentType = mbEnums.AIAgentType.MOBILE;
 
                         currentPet.guardCaptain = null;
                         currentPet.setCombatTarget(null);
@@ -142,7 +142,7 @@ public class CreateMobPowerAction extends AbstractPowerAction {
         pet.setHealth(pet.healthMax);
         PetMsg pm = new PetMsg(5, pet);
         Dispatch dispatch = Dispatch.borrow(owner, pm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     @Override

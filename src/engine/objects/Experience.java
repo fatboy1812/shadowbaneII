@@ -9,7 +9,7 @@
 
 package engine.objects;
 
-import engine.Enum.TargetColor;
+import engine.mbEnums.TargetColor;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
 import engine.server.MBServerStatics;

@@ -9,8 +9,6 @@
 
 package engine.objects;
 
-import engine.Enum;
-import engine.Enum.*;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.SerializationException;
 import engine.gameManager.*;
@@ -20,6 +18,8 @@ import engine.jobs.UpgradeNPCJob;
 import engine.math.Bounds;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.*;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -671,7 +671,7 @@ public class NPC extends AbstractCharacter {
 
                 PetMsg petMsg = new PetMsg(5, null);
                 Dispatch dispatch = Dispatch.borrow(petOwner, petMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.PRIMARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
 
             }
         }
@@ -940,7 +940,7 @@ public class NPC extends AbstractCharacter {
 
                     ml.setValue(producedItem.getValue());
                     ml.setDateToUpgrade(producedItem.getDateToUpgrade().getMillis());
-                    ml.containerType = Enum.ItemContainerType.FORGE;
+                    ml.containerType = mbEnums.ItemContainerType.FORGE;
                     this.addItemToForge(ml);
 
                 } else {
@@ -956,7 +956,7 @@ public class NPC extends AbstractCharacter {
                     }
 
                     ml.setDateToUpgrade(producedItem.getDateToUpgrade().getMillis());
-                    ml.containerType = Enum.ItemContainerType.INVENTORY;
+                    ml.containerType = mbEnums.ItemContainerType.INVENTORY;
                     ml.flags.add(ItemFlags.Identified);
 
                     this.charItemManager.addItemToInventory(ml);

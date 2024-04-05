@@ -9,9 +9,9 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;

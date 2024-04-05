@@ -8,7 +8,7 @@
 
 package engine.workthreads;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
 import engine.objects.PlayerCharacter;
@@ -45,7 +45,7 @@ public class DisconnectTrashTask extends TimerTask {
 
             // Remove account from cache
 
-            DbManager.removeFromCache(Enum.GameObjectType.Account, accountUID);
+            DbManager.removeFromCache(mbEnums.GameObjectType.Account, accountUID);
         }
     }
 

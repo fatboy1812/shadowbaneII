@@ -8,10 +8,10 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.exception.MsgSendException;
 import engine.gameManager.DevCmdManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.commands.ClientAdminCommandMsg;
@@ -30,7 +30,7 @@ public class ClientAdminCommandMsgHandler extends AbstractClientMsgHandler {
 
     public static boolean processDevCommand(AbstractWorldObject sender, String text) {
 
-        if (sender.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
+        if (sender.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
 
             PlayerCharacter pcSender = (PlayerCharacter) sender;
 
@@ -80,7 +80,7 @@ public class ClientAdminCommandMsgHandler extends AbstractClientMsgHandler {
 
         // require minimal access to continue
         // specific accessLevel checks performed by the DevCmdManager
-        if (acct.status.equals(Enum.AccountStatus.ADMIN) == false) {
+        if (acct.status.equals(mbEnums.AccountStatus.ADMIN) == false) {
             Logger.warn(player.getFirstName() + " Attempted to use a client admin command");
             //wtf?  ChatManager.chatSystemInfo(pcSender, "CHEATER!!!!!!!!!!!!!");
             return true;

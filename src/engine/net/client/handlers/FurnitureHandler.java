@@ -9,7 +9,7 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum.DispatchChannel;
+import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;

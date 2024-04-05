@@ -9,10 +9,6 @@
 
 package engine.objects;
 
-import engine.Enum.DispatchChannel;
-import engine.Enum.EffectSourceType;
-import engine.Enum.GameObjectType;
-import engine.Enum.GridObjectType;
 import engine.InterestManagement.Terrain;
 import engine.InterestManagement.WorldGrid;
 import engine.job.AbstractScheduleJob;
@@ -23,6 +19,10 @@ import engine.math.AtomicFloat;
 import engine.math.Bounds;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.EffectSourceType;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.GridObjectType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;

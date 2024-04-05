@@ -23,8 +23,8 @@ import java.time.LocalDateTime;
 import java.util.LinkedList;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import static engine.Enum.DataRecordType;
-import static engine.Enum.PvpHistoryType;
+import static engine.mbEnums.DataRecordType;
+import static engine.mbEnums.PvpHistoryType;
 
 public class PvpRecord extends DataRecord {
 

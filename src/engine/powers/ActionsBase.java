@@ -9,11 +9,11 @@
 
 package engine.powers;
 
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
-import engine.Enum.StackType;
 import engine.gameManager.DbManager;
 import engine.gameManager.PowersManager;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
+import engine.mbEnums.StackType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.PlayerBonuses;

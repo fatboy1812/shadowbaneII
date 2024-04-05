@@ -9,8 +9,6 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum.BuildingGroup;
-import engine.Enum.DbObjectType;
 import engine.InterestManagement.WorldGrid;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.BuildingManager;
@@ -18,6 +16,8 @@ import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.DbObjectType;
 import engine.objects.*;
 
 /**

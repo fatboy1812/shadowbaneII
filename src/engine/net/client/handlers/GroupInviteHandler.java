@@ -9,8 +9,8 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.GameObjectType;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.GroupManager;
@@ -47,7 +47,7 @@ public class GroupInviteHandler extends AbstractClientMsgHandler {
         msg.setPlayer(pc);
         msg.setMessageType(1);
         Dispatch dispatch = Dispatch.borrow(pc, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         group.addUpdateGroupJob();
 
@@ -128,7 +128,7 @@ public class GroupInviteHandler extends AbstractClientMsgHandler {
         msg.setName(source.getFirstName());
 
         Dispatch dispatch = Dispatch.borrow(target, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         return true;
     }

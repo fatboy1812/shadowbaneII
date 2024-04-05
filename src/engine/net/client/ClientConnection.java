@@ -9,11 +9,11 @@
 
 package engine.net.client;
 
-import engine.Enum;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.SessionManager;
 import engine.job.JobScheduler;
 import engine.jobs.DisconnectJob;
+import engine.mbEnums;
 import engine.net.AbstractConnection;
 import engine.net.AbstractNetMsg;
 import engine.net.Network;
@@ -218,7 +218,7 @@ public class ClientConnection extends AbstractConnection {
         super.disconnect();
         try {
 
-            if (ConfigManager.serverType.equals(Enum.ServerType.WORLDSERVER))
+            if (ConfigManager.serverType.equals(mbEnums.ServerType.WORLDSERVER))
                 ConfigManager.worldServer.removeClient(this);
             else
                 ConfigManager.loginServer.removeClient(this);

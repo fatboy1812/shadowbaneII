@@ -8,11 +8,11 @@
 
 package engine.gameManager;
 
-import engine.Enum;
 import engine.InterestManagement.WorldGrid;
 import engine.math.Quaternion;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -66,7 +66,7 @@ public enum NPCManager {
 
             PetMsg petMsg = new PetMsg(5, null);
             Dispatch dispatch = Dispatch.borrow(petOwner, petMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.PRIMARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
         }
     }
 
@@ -96,7 +96,7 @@ public enum NPCManager {
 
         for (Mob necroPet : player.necroPets)
             if (necroPet.isPet())
-                necroPet.agentType = Enum.AIAgentType.MOBILE;
+                necroPet.agentType = mbEnums.AIAgentType.MOBILE;
     }
 
     public static void spawnNecroPet(PlayerCharacter playerCharacter, Mob mob) {
@@ -170,10 +170,10 @@ public enum NPCManager {
             if (b.getBlueprint() == null)
                 continue;
 
-            if (b.getProtectionState().equals(Enum.ProtectionState.CONTRACT))
+            if (b.getProtectionState().equals(mbEnums.ProtectionState.CONTRACT))
                 protectedBuildings.add(b);
 
-            if (b.getProtectionState().equals(Enum.ProtectionState.PENDING))
+            if (b.getProtectionState().equals(mbEnums.ProtectionState.PENDING))
                 protectedBuildings.add(b);
         }
 
@@ -191,14 +191,14 @@ public enum NPCManager {
         // to add the NPC to the building's hireling list
         // Account for R8's having slots reversed.
 
-        if (abstractCharacter.building.getBlueprint() != null && abstractCharacter.building.getBlueprint().getBuildingGroup().equals(Enum.BuildingGroup.TOL) && abstractCharacter.building.getRank() == 8)
+        if (abstractCharacter.building.getBlueprint() != null && abstractCharacter.building.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.TOL) && abstractCharacter.building.getRank() == 8)
             buildingSlot = BuildingManager.getLastAvailableSlot(abstractCharacter.building);
         else
             buildingSlot = BuildingManager.getAvailableSlot(abstractCharacter.building);
 
         // Override slot for siege engines
 
-        if (abstractCharacter.getObjectType().equals(Enum.GameObjectType.Mob) && ((Mob) abstractCharacter).behaviourType.equals(Enum.MobBehaviourType.SiegeEngine)) {
+        if (abstractCharacter.getObjectType().equals(mbEnums.GameObjectType.Mob) && ((Mob) abstractCharacter).behaviourType.equals(mbEnums.MobBehaviourType.SiegeEngine)) {
             Mob siegeMobile = (Mob) abstractCharacter;
             buildingSlot = siegeMobile.guardCaptain.minions.size() + 2;
         }
@@ -265,7 +265,7 @@ public enum NPCManager {
         float attackSpeedModifier = 1;
         float powerDamageModifier = 1;
         //handle stance modifiers for guard mob
-        if (guard.agentType.equals(Enum.AIAgentType.GUARDWALLARCHER)) {
+        if (guard.agentType.equals(mbEnums.AIAgentType.GUARDWALLARCHER)) {
             //apply rogue bonuses
             attackRatingModifier += 0.5f;
             defenseModifier += 0.5f;
@@ -273,12 +273,12 @@ public enum NPCManager {
             attackSpeedModifier -= 0.36f;
         } else {
             Integer contractID;
-            if (guard.agentType.equals(Enum.AIAgentType.GUARDMINION)) {
+            if (guard.agentType.equals(mbEnums.AIAgentType.GUARDMINION)) {
                 contractID = guard.guardCaptain.contract.getContractID();
             } else {
                 contractID = guard.contract.getContractID();
             }
-            if (Enum.MinionType.ContractToMinionMap.get(contractID) != null && Enum.MinionType.ContractToMinionMap.get(contractID).isMage()) {
+            if (mbEnums.MinionType.ContractToMinionMap.get(contractID) != null && mbEnums.MinionType.ContractToMinionMap.get(contractID).isMage()) {
                 //apply mage offensive Stance
                 powerDamageModifier += 0.5f;
             } else {
@@ -309,11 +309,11 @@ public enum NPCManager {
             guard.maxDamageHandOne = (int) ((guard.mobBase.getDamageMax()) * rankModifier);
             guard.speedHandOne = 30.0f;
         } else {
-            if (guard.charItemManager.equipped.containsKey(Enum.EquipSlotType.RHELD)) {
+            if (guard.charItemManager.equipped.containsKey(mbEnums.EquipSlotType.RHELD)) {
                 //has main hand weapon
-                Item weapon = guard.charItemManager.equipped.get(Enum.EquipSlotType.RHELD);
+                Item weapon = guard.charItemManager.equipped.get(mbEnums.EquipSlotType.RHELD);
 
-                if (weapon.template.item_primary_attr.equals(Enum.AttributeType.Strength))
+                if (weapon.template.item_primary_attr.equals(mbEnums.AttributeType.Strength))
                     primaryStat = guard.getStatStrCurrent();
                 else
                     primaryStat = guard.getStatDexCurrent();
@@ -322,10 +322,10 @@ public enum NPCManager {
                 guard.maxDamageHandOne = (int) ((guard.mobBase.getDamageMax() + weapon.template.item_weapon_damage.values().iterator().next()[1]) * rankModifier) + primaryStat;
                 guard.speedHandOne = weapon.template.item_weapon_wepspeed;
                 guard.rangeHandOne = weapon.template.item_weapon_max_range;
-            } else if (guard.charItemManager.equipped.containsKey(Enum.EquipSlotType.LHELD) && !ItemManager.isShield(guard.charItemManager.equipped.get(Enum.EquipSlotType.LHELD).template)) {
+            } else if (guard.charItemManager.equipped.containsKey(mbEnums.EquipSlotType.LHELD) && !ItemManager.isShield(guard.charItemManager.equipped.get(mbEnums.EquipSlotType.LHELD).template)) {
                 //has off hand weapon
-                Item weapon = guard.charItemManager.equipped.get(Enum.EquipSlotType.LHELD);
-                if (weapon.template.item_primary_attr.equals(Enum.AttributeType.Strength))
+                Item weapon = guard.charItemManager.equipped.get(mbEnums.EquipSlotType.LHELD);
+                if (weapon.template.item_primary_attr.equals(mbEnums.AttributeType.Strength))
                     primaryStat = guard.getStatStrCurrent();
                 else
                     primaryStat = guard.getStatDexCurrent();
@@ -350,7 +350,7 @@ public enum NPCManager {
         int baseDef = guard.mobBase.getDefenseRating();
         int armorDefense = 0;
         for (Item equipped : guard.charItemManager.equipped.values())
-            if (equipped.template.item_type.equals(Enum.ItemType.ARMOR) || ItemManager.isShield(equipped.template))
+            if (equipped.template.item_type.equals(mbEnums.ItemType.ARMOR) || ItemManager.isShield(equipped.template))
                 armorDefense += equipped.template.item_defense_rating;
         guard.defenseRating = dexterity + baseDef + armorDefense;
     }
@@ -358,10 +358,10 @@ public enum NPCManager {
     public static void setAttackRatingForGuard(Mob guard) {
         int strength = guard.getStatStrCurrent();
         int baseAtr = guard.mobBase.getAttackRating();
-        if (guard.charItemManager.equipped.get(Enum.EquipSlotType.RHELD) != null)
-            guard.atrHandOne = baseAtr + (int) ((strength * 0.5f) + ((int) guard.charItemManager.equipped.get(Enum.EquipSlotType.RHELD).template.item_skill_required.values().toArray()[0] * 4) + ((int) guard.charItemManager.equipped.get(Enum.EquipSlotType.RHELD).template.item_skill_required.values().toArray()[0] * 3));
-        else if (guard.charItemManager.equipped.get(Enum.EquipSlotType.LHELD) != null && !ItemManager.isShield(guard.charItemManager.equipped.get(Enum.EquipSlotType.LHELD).template))
-            guard.atrHandTwo = baseAtr + (int) ((strength * 0.5f) + ((int) guard.charItemManager.equipped.get(Enum.EquipSlotType.LHELD).template.item_skill_required.values().toArray()[0] * 4) + ((int) guard.charItemManager.equipped.get(Enum.EquipSlotType.LHELD).template.item_skill_required.values().toArray()[0] * 3));
+        if (guard.charItemManager.equipped.get(mbEnums.EquipSlotType.RHELD) != null)
+            guard.atrHandOne = baseAtr + (int) ((strength * 0.5f) + ((int) guard.charItemManager.equipped.get(mbEnums.EquipSlotType.RHELD).template.item_skill_required.values().toArray()[0] * 4) + ((int) guard.charItemManager.equipped.get(mbEnums.EquipSlotType.RHELD).template.item_skill_required.values().toArray()[0] * 3));
+        else if (guard.charItemManager.equipped.get(mbEnums.EquipSlotType.LHELD) != null && !ItemManager.isShield(guard.charItemManager.equipped.get(mbEnums.EquipSlotType.LHELD).template))
+            guard.atrHandTwo = baseAtr + (int) ((strength * 0.5f) + ((int) guard.charItemManager.equipped.get(mbEnums.EquipSlotType.LHELD).template.item_skill_required.values().toArray()[0] * 4) + ((int) guard.charItemManager.equipped.get(mbEnums.EquipSlotType.LHELD).template.item_skill_required.values().toArray()[0] * 3));
         else
             guard.atrHandOne = baseAtr;
     }
@@ -440,10 +440,10 @@ public enum NPCManager {
             return;
 
         for (Item equipped : mob.charItemManager.equipped.values()) {
-            if (equipped.template.item_type.equals(Enum.ItemType.ARMOR)) {
-                mob.resists.setResist(Enum.DamageType.SLASHING, mob.resists.getResist(Enum.DamageType.SLASHING, 0) + equipped.template.combat_attack_resist.get("SLASHING"));
-                mob.resists.setResist(Enum.DamageType.CRUSHING, mob.resists.getResist(Enum.DamageType.CRUSHING, 0) + equipped.template.combat_attack_resist.get("CRUSHING"));
-                mob.resists.setResist(Enum.DamageType.PIERCING, mob.resists.getResist(Enum.DamageType.PIERCING, 0) + equipped.template.combat_attack_resist.get("PIERCING"));
+            if (equipped.template.item_type.equals(mbEnums.ItemType.ARMOR)) {
+                mob.resists.setResist(mbEnums.DamageType.SLASHING, mob.resists.getResist(mbEnums.DamageType.SLASHING, 0) + equipped.template.combat_attack_resist.get("SLASHING"));
+                mob.resists.setResist(mbEnums.DamageType.CRUSHING, mob.resists.getResist(mbEnums.DamageType.CRUSHING, 0) + equipped.template.combat_attack_resist.get("CRUSHING"));
+                mob.resists.setResist(mbEnums.DamageType.PIERCING, mob.resists.getResist(mbEnums.DamageType.PIERCING, 0) + equipped.template.combat_attack_resist.get("PIERCING"));
             }
         }
     }

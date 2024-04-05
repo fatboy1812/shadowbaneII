@@ -1,7 +1,8 @@
 package engine.devcmd.cmds;
 
-import engine.Enum.DbObjectType;
-import engine.Enum.GameObjectType;
+import engine.mbEnums;
+import engine.mbEnums.DbObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.DbManager;
 import engine.objects.*;
@@ -37,7 +38,7 @@ public class SetOwnerCmd extends AbstractDevCmd {
         // if it's a tol change ownership of the city
 
         if (_targetBuilding.getBlueprint() != null &&
-                _targetBuilding.getBlueprint().getBuildingGroup().equals(engine.Enum.BuildingGroup.TOL)) {
+                _targetBuilding.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.TOL)) {
 
             City city = _targetBuilding.getCity();
 

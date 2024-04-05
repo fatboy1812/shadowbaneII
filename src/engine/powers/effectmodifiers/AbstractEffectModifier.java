@@ -9,9 +9,9 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
 import engine.jobs.AbstractEffectJob;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Building;

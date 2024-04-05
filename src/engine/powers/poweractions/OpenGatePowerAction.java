@@ -9,11 +9,11 @@
 
 package engine.powers.poweractions;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
-import engine.Enum.GameObjectType;
-import engine.Enum.PortalType;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.PortalType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Building;
@@ -50,7 +50,7 @@ public class OpenGatePowerAction extends AbstractPowerAction {
 
         // Sanity check.
 
-        if (source == null || awo == null || !(awo.getObjectType().equals(Enum.GameObjectType.Building)) || pb == null)
+        if (source == null || awo == null || !(awo.getObjectType().equals(mbEnums.GameObjectType.Building)) || pb == null)
             return;
 
         // Make sure building has a blueprint

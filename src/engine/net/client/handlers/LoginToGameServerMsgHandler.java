@@ -1,10 +1,10 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.LoginToGameServerMsg;
@@ -66,7 +66,7 @@ public class LoginToGameServerMsgHandler extends AbstractClientMsgHandler {
 
         // If account is suspended, kick
 
-        if (acc.status.equals(Enum.AccountStatus.BANNED)) {
+        if (acc.status.equals(mbEnums.AccountStatus.BANNED)) {
             origin.kickToLogin(MBServerStatics.LOGINERROR_NO_MORE_PLAYTIME_ON_ACCOUNT, "Account banned.");
             return true;
         }
@@ -114,7 +114,7 @@ public class LoginToGameServerMsgHandler extends AbstractClientMsgHandler {
 
         // Log Admin Login Event
 
-        if (pc.getAccount().status.equals(Enum.AccountStatus.ADMIN))
+        if (pc.getAccount().status.equals(mbEnums.AccountStatus.ADMIN))
             DbManager.AccountQueries.WRITE_ADMIN_LOG(pc.getCombinedName(), "ADMIN LOGIN");
 
         DbManager.AccountQueries.SET_ACCOUNT_LOGIN(sessionInfo.getAccount(), sessionInfo.getPlayerCharacter().getName(), origin.getClientIpAddress(), sessionInfo.getMachineID());

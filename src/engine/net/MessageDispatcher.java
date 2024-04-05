@@ -9,7 +9,7 @@
 
 package engine.net;
 
-import engine.Enum.DispatchChannel;
+import engine.mbEnums.DispatchChannel;
 import org.pmw.tinylog.Logger;
 
 import java.util.concurrent.ConcurrentLinkedQueue;

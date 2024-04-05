@@ -9,11 +9,11 @@
 
 package engine.workthreads;
 
-import engine.Enum;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.MineRecord;
 import engine.gameManager.*;
+import engine.mbEnums;
 import engine.net.DispatchMessage;
 import engine.net.MessageDispatcher;
 import engine.net.client.msg.chat.ChatSystemMsg;
@@ -38,7 +38,7 @@ public class HourlyJobThread implements Runnable {
 
         for (Shrine shrine : Shrine.shrinesByBuildingUUID.values()) {
             try {
-                Building shrineBuilding = (Building) DbManager.getObject(Enum.GameObjectType.Building, shrine.getBuildingID());
+                Building shrineBuilding = (Building) DbManager.getObject(mbEnums.GameObjectType.Building, shrine.getBuildingID());
 
                 if (shrineBuilding == null)
                     continue;
@@ -168,12 +168,12 @@ public class HourlyJobThread implements Runnable {
 
         ChatSystemMsg chatMsg = new ChatSystemMsg(null, mine.lastClaimer.getName() + " has claimed the mine in " + mine.getParentZone().parent.zoneName + " for " + mine.getOwningGuild().getName() + ". The mine is no longer active.");
         chatMsg.setMessageType(10);
-        chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
+        chatMsg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
         DispatchMessage.dispatchMsgToAll(chatMsg);
 
         // Warehouse this claim event
 
-        MineRecord mineRecord = MineRecord.borrow(mine, mine.lastClaimer, Enum.RecordEventType.CAPTURE);
+        MineRecord mineRecord = MineRecord.borrow(mine, mine.lastClaimer, mbEnums.RecordEventType.CAPTURE);
         DataWarehouse.pushToWarehouse(mineRecord);
 
         BuildingManager.setRank(mineBuilding, mineBuilding.getRank());
@@ -233,7 +233,7 @@ public class HourlyJobThread implements Runnable {
         if (LocalDateTime.now().getHour() == MINE_LATE_WINDOW) {
             Guild guild;
 
-            for (AbstractGameObject dbObject : DbManager.getList(Enum.GameObjectType.Guild)) {
+            for (AbstractGameObject dbObject : DbManager.getList(mbEnums.GameObjectType.Guild)) {
                 guild = (Guild) dbObject;
 
                 if (guild != null)
@@ -261,7 +261,7 @@ public class HourlyJobThread implements Runnable {
 
         // Update city population values
 
-        ConcurrentHashMap<Integer, AbstractGameObject> map = DbManager.getMap(Enum.GameObjectType.City);
+        ConcurrentHashMap<Integer, AbstractGameObject> map = DbManager.getMap(mbEnums.GameObjectType.City);
 
         if (map != null) {
 

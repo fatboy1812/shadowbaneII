@@ -9,8 +9,8 @@
 
 package engine.objects;
 
-import engine.Enum.ProfitType;
 import engine.gameManager.DbManager;
+import engine.mbEnums.ProfitType;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

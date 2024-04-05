@@ -1,13 +1,13 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.NPCManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -37,7 +37,7 @@ public class MinionTrainingMsgHandler extends AbstractClientMsgHandler {
         if (playerCharacter == null)
             return true;
 
-        if (minionMsg.getNpcType() == Enum.GameObjectType.NPC.ordinal()) {
+        if (minionMsg.getNpcType() == mbEnums.GameObjectType.NPC.ordinal()) {
 
             NPC npc = NPC.getFromCache(minionMsg.getNpcID());
 
@@ -70,7 +70,7 @@ public class MinionTrainingMsgHandler extends AbstractClientMsgHandler {
 
                         DbManager.removeFromCache(toRemove);
 
-                        if (toRemove.guardCaptain.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
+                        if (toRemove.guardCaptain.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
                             PlayerCharacter petOwner = (PlayerCharacter) toRemove.guardCaptain;
 
                             if (petOwner != null) {
@@ -159,7 +159,7 @@ public class MinionTrainingMsgHandler extends AbstractClientMsgHandler {
                 }
             }
 
-        } else if (minionMsg.getNpcType() == Enum.GameObjectType.Mob.ordinal()) {
+        } else if (minionMsg.getNpcType() == mbEnums.GameObjectType.Mob.ordinal()) {
 
             Mob npc = Mob.getFromCache(minionMsg.getNpcID());
 
@@ -194,7 +194,7 @@ public class MinionTrainingMsgHandler extends AbstractClientMsgHandler {
 
                         DbManager.removeFromCache(toRemove);
 
-                        if (toRemove.agentType.equals(Enum.AIAgentType.SIEGEENGINE)) {
+                        if (toRemove.agentType.equals(mbEnums.AIAgentType.SIEGEENGINE)) {
 
                             PlayerCharacter trebOwner = (PlayerCharacter) toRemove.guardCaptain;
 

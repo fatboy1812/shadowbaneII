@@ -9,8 +9,8 @@
 
 package engine.net.client.msg;
 
-import engine.Enum;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.net.*;
 import engine.net.client.ClientConnection;
 import engine.net.client.Protocol;
@@ -349,7 +349,7 @@ public class PlaceAssetMsg extends ClientNetMsg {
         outMsg.msg = stringData;
 
         Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), outMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     public static void sendPlaceAssetConfirmWall(ClientConnection origin, Zone zone) {
@@ -364,7 +364,7 @@ public class PlaceAssetMsg extends ClientNetMsg {
 
 
         Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), outMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     /**

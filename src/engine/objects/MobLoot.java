@@ -9,11 +9,11 @@
 
 package engine.objects;
 
-import engine.Enum;
-import engine.Enum.ItemType;
-import engine.Enum.OwnerType;
 import engine.gameManager.DbManager;
 import engine.gameManager.PowersManager;
+import engine.mbEnums;
+import engine.mbEnums.ItemType;
+import engine.mbEnums.OwnerType;
 import engine.powers.poweractions.AbstractPowerAction;
 import org.pmw.tinylog.Logger;
 
@@ -38,7 +38,7 @@ public final class MobLoot extends Item {
     }
 
     public MobLoot(AbstractCharacter mob, int qtyOfGold) {
-        this(mob, ItemTemplate.templates.get(Enum.ResourceType.GOLD.templateID), qtyOfGold, false);
+        this(mob, ItemTemplate.templates.get(mbEnums.ResourceType.GOLD.templateID), qtyOfGold, false);
     }
 
     public MobLoot(AbstractCharacter mob, ItemTemplate template, int quantity, boolean noSteal) {
@@ -68,7 +68,7 @@ public final class MobLoot extends Item {
      * @return MobLoot object
      */
     public static MobLoot getFromCache(int id) {
-        return (MobLoot) DbManager.getFromCache(Enum.GameObjectType.MobLoot, id);
+        return (MobLoot) DbManager.getFromCache(mbEnums.GameObjectType.MobLoot, id);
     }
 
     /**
@@ -114,7 +114,7 @@ public final class MobLoot extends Item {
         Item item = this;
 
         item.setOwner(looter);
-        item.containerType = Enum.ItemContainerType.INVENTORY;
+        item.containerType = mbEnums.ItemContainerType.INVENTORY;
         item.setValue(0);
 
         if (this.getNumOfItems() > 1)

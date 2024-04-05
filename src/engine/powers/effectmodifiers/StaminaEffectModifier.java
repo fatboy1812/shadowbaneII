@@ -9,9 +9,9 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum;
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
+import engine.mbEnums;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.net.DispatchMessage;
@@ -30,13 +30,13 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class StaminaEffectModifier extends AbstractEffectModifier {
 
-    private Enum.DamageType damageType;
+    private mbEnums.DamageType damageType;
 
     public StaminaEffectModifier(ResultSet rs) throws SQLException {
         super(rs);
         String damageTypeDB = rs.getString("type");
         try {
-            this.damageType = Enum.DamageType.getDamageType(damageTypeDB);
+            this.damageType = mbEnums.DamageType.getDamageType(damageTypeDB);
         } catch (IllegalArgumentException e) {
             Logger.error("DamageType could not be loaded from database. " + "UUID = " + this.UUID
                     + " value received = '" + damageTypeDB.toUpperCase() + '\'', e);
@@ -87,7 +87,7 @@ public class StaminaEffectModifier extends AbstractEffectModifier {
                     max *= (1 + mod);
                 }
             }
-            if (source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
+            if (source.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
                 PlayerCharacter pc = (PlayerCharacter) source;
 
                 float focus;
@@ -176,7 +176,7 @@ public class StaminaEffectModifier extends AbstractEffectModifier {
         if (AbstractWorldObject.IsAbstractCharacter(awo)) {
             AbstractCharacter ac = (AbstractCharacter) awo;
             resists = ac.getResists();
-        } else if (awo.getObjectType().equals(Enum.GameObjectType.Building))
+        } else if (awo.getObjectType().equals(mbEnums.GameObjectType.Building))
             resists = ((Building) awo).getResists();
 
         // calculate resists in if any

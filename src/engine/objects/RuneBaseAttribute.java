@@ -9,7 +9,7 @@
 
 package engine.objects;
 
-import engine.Enum.GameObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.gameManager.DbManager;
 
 import java.sql.ResultSet;

@@ -8,9 +8,9 @@
 
 package engine.gameManager;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
-import engine.Enum.GuildHistoryType;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.GuildHistoryType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -89,7 +89,7 @@ public enum GuildManager {
 
         if (fromTeleportScreen) {
             dispatch = Dispatch.borrow(playerCharacter, msg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         }
         if (DbManager.GuildQueries.ADD_TO_GUILDHISTORY(guild.getObjectUUID(), playerCharacter, DateTime.now(), historyType)) {
             GuildHistory guildHistory = new GuildHistory(guild.getObjectUUID(), guild.getName(), DateTime.now(), historyType);
@@ -202,7 +202,7 @@ public enum GuildManager {
     }
 
     public static Boolean meetsLoreRequirements(Guild guild, PlayerCharacter player) {
-        Enum.GuildCharterType charter = guild.getGuildType();
+        mbEnums.GuildCharterType charter = guild.getGuildType();
         if (charter.requiredClasses.contains(player.absPromotionClass))
             if (charter.requiredRaces.contains(player.absRace))
                 if (charter.sexRequired.contains(player.absGender))

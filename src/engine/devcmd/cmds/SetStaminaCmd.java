@@ -9,7 +9,7 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum.DispatchChannel;
+import engine.mbEnums.DispatchChannel;
 import engine.devcmd.AbstractDevCmd;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.TargetedActionMsg;

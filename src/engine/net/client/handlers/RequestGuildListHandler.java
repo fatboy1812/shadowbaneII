@@ -10,7 +10,7 @@
 package engine.net.client.handlers;
 
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
@@ -47,7 +47,7 @@ public class RequestGuildListHandler extends AbstractClientMsgHandler {
 
 
         dispatch = Dispatch.borrow(pc, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         return true;
     }

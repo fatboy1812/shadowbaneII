@@ -9,13 +9,13 @@
 
 package engine.objects;
 
-import engine.Enum;
-import engine.Enum.ItemContainerType;
-import engine.Enum.ItemType;
-import engine.Enum.OwnerType;
 import engine.gameManager.*;
 import engine.loot.ModTableEntry;
 import engine.loot.ModTypeTableEntry;
+import engine.mbEnums;
+import engine.mbEnums.ItemContainerType;
+import engine.mbEnums.ItemType;
+import engine.mbEnums.OwnerType;
 import engine.net.ItemProductionManager;
 import engine.net.ItemQueue;
 import engine.net.client.ClientConnection;
@@ -123,7 +123,7 @@ public class ItemFactory {
             // ROLL BANE SCROLL.
 
             if (templateID > 910010 && templateID < 910019) {
-                ConcurrentHashMap<Enum.ResourceType, Integer> resources = cityWarehouse.resources;
+                ConcurrentHashMap<mbEnums.ResourceType, Integer> resources = cityWarehouse.resources;
 
 
                 int buildingWithdraw = BuildingManager.GetWithdrawAmountForRolling(forge, template.item_value);
@@ -135,13 +135,13 @@ public class ItemFactory {
                     return null;
                 }
 
-                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + " " + template.item_base_name);
                     return null;
                 }
 
-                if (overdraft > resources.get(Enum.ResourceType.GOLD)) {
+                if (overdraft > resources.get(mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + " " + template.item_base_name);
                     return null;
@@ -154,7 +154,7 @@ public class ItemFactory {
                         ErrorPopupMsg.sendErrorMsg(pc, "Building does not have enough gold to produce this item." + template.item_base_name);
                         return null;
                     } else {
-                        if (overdraft > resources.get(Enum.ResourceType.GOLD)) {
+                        if (overdraft > resources.get(mbEnums.ResourceType.GOLD)) {
                             ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse to produce this item." + template.item_base_name);
                             return null;
                         }
@@ -162,14 +162,14 @@ public class ItemFactory {
                 }
 
                 if (overdraft > 0)
-                    if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GOLD, overdraft, true)) {
+                    if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GOLD, overdraft, true)) {
                         Logger.error("Warehouse for city " + cityWarehouse.city.getName() + " Failed to Create Item." + template.item_base_name);
                         return null;
                     }
 
                 ml = new MobLoot(npc, template, false);
 
-                ml.containerType = Enum.ItemContainerType.FORGE;
+                ml.containerType = mbEnums.ItemContainerType.FORGE;
                 ml.setValue(0);
                 ml.loadEnchantments();
 
@@ -251,13 +251,13 @@ public class ItemFactory {
                 }
 
             if (galvorAmount > 0) {
-                if (Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GALVOR)) {
+                if (Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GALVOR)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Galvor is locked." + template.item_base_name);
                     return null;
                 }
 
-                if (cityWarehouse.resources.get(Enum.ResourceType.GALVOR) < galvorAmount) {
+                if (cityWarehouse.resources.get(mbEnums.ResourceType.GALVOR) < galvorAmount) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Galvor in warehouse to roll this item." + template.item_base_name);
                     return null;
@@ -265,20 +265,20 @@ public class ItemFactory {
             }
 
             if (wormwoodAmount > 0) {
-                if (Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.WORMWOOD)) {
+                if (Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.WORMWOOD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Wormwood is locked." + template.item_base_name);
                     return null;
                 }
 
-                if (cityWarehouse.resources.get(Enum.ResourceType.WORMWOOD) < wormwoodAmount) {
+                if (cityWarehouse.resources.get(mbEnums.ResourceType.WORMWOOD) < wormwoodAmount) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Wormwood in warehouse to roll this item." + template.item_base_name);
                     return null;
                 }
             }
-            ConcurrentHashMap<Enum.ResourceType, Integer> suffixResourceCosts = null;
-            ConcurrentHashMap<Enum.ResourceType, Integer> prefixResourceCosts = null;
+            ConcurrentHashMap<mbEnums.ResourceType, Integer> suffixResourceCosts = null;
+            ConcurrentHashMap<mbEnums.ResourceType, Integer> prefixResourceCosts = null;
 
             EffectsBase prefix = null;
 
@@ -309,20 +309,20 @@ public class ItemFactory {
                     return null;
                 }
 
-                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + template.item_base_name);
                     return null;
                 }
 
-                if (overdraft > cityWarehouse.resources.get(Enum.ResourceType.GOLD)) {
+                if (overdraft > cityWarehouse.resources.get(mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + template.item_base_name);
                     return null;
                 }
                 prefixResourceCosts = prefix.getResourcesForEffect();
 
-                for (Enum.ResourceType ibResources : prefixResourceCosts.keySet()) {
+                for (mbEnums.ResourceType ibResources : prefixResourceCosts.keySet()) {
                     int warehouseAmount = cityWarehouse.resources.get(ibResources);
                     int creationAmount = prefixResourceCosts.get(ibResources);
 
@@ -361,20 +361,20 @@ public class ItemFactory {
                     return null;
                 }
 
-                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + template.item_base_name);
                     return null;
                 }
 
-                if (overdraft > cityWarehouse.resources.get(Enum.ResourceType.GOLD)) {
+                if (overdraft > cityWarehouse.resources.get(mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + template.item_base_name);
                     return null;
                 }
 
 
-                for (Enum.ResourceType ibResources : suffixResourceCosts.keySet()) {
+                for (mbEnums.ResourceType ibResources : suffixResourceCosts.keySet()) {
                     int warehouseAmount = cityWarehouse.resources.get(ibResources);
                     int creationAmount = suffixResourceCosts.get(ibResources);
 
@@ -396,13 +396,13 @@ public class ItemFactory {
                 return null;
             }
 
-            if (overdraft > 0 && useWarehouse && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+            if (overdraft > 0 && useWarehouse && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
                 if (pc != null)
                     ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + template.item_base_name);
                 return null;
             }
 
-            if (useWarehouse && overdraft > cityWarehouse.resources.get(Enum.ResourceType.GOLD)) {
+            if (useWarehouse && overdraft > cityWarehouse.resources.get(mbEnums.ResourceType.GOLD)) {
                 if (pc != null)
                     ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + template.item_base_name);
                 return null;
@@ -422,7 +422,7 @@ public class ItemFactory {
                     ErrorPopupMsg.sendErrorMsg(pc, "Building does not have enough gold to produce this item." + template.item_base_name);
                     return null;
                 } else {
-                    if (overdraft > cityWarehouse.resources.get(Enum.ResourceType.GOLD)) {
+                    if (overdraft > cityWarehouse.resources.get(mbEnums.ResourceType.GOLD)) {
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse to produce this item." + template.item_base_name);
                         return null;
                     }
@@ -430,7 +430,7 @@ public class ItemFactory {
             }
 
             if (overdraft > 0 && useWarehouse)
-                if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GOLD, overdraft, true)) {
+                if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GOLD, overdraft, true)) {
                     Logger.error("Warehouse for city " + cityWarehouse.city.getName() + " Failed to Create Item." + template.item_base_name);
                     return null;
                 }
@@ -444,7 +444,7 @@ public class ItemFactory {
                 }
 
 
-                for (Enum.ResourceType ibResources : prefixResourceCosts.keySet()) {
+                for (mbEnums.ResourceType ibResources : prefixResourceCosts.keySet()) {
 
                     int creationAmount = prefixResourceCosts.get(ibResources);
 
@@ -467,7 +467,7 @@ public class ItemFactory {
 
             if (suffix != null) {
 
-                for (Enum.ResourceType ibResources : suffixResourceCosts.keySet()) {
+                for (mbEnums.ResourceType ibResources : suffixResourceCosts.keySet()) {
                     int creationAmount = suffixResourceCosts.get(ibResources);
 
                     if (Warehouse.isResourceLocked(cityWarehouse, ibResources) == true) {
@@ -505,14 +505,14 @@ public class ItemFactory {
                     return null;
                 }
 
-                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+                if (overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
 
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + template.item_base_name);
                     return null;
                 }
 
-                if (useWarehouse && overdraft > cityWarehouse.resources.get(Enum.ResourceType.GOLD)) {
+                if (useWarehouse && overdraft > cityWarehouse.resources.get(mbEnums.ResourceType.GOLD)) {
 
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + template.item_base_name);
@@ -527,7 +527,7 @@ public class ItemFactory {
                     ErrorPopupMsg.sendErrorMsg(pc, "Building does not have enough gold to produce this item." + template.item_base_name);
                     return null;
                 } else {
-                    if (overdraft > cityWarehouse.resources.get(Enum.ResourceType.GOLD)) {
+                    if (overdraft > cityWarehouse.resources.get(mbEnums.ResourceType.GOLD)) {
                         ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse to produce this item." + template.item_base_name);
                         return null;
                     }
@@ -535,7 +535,7 @@ public class ItemFactory {
             }
 
             if (overdraft > 0)
-                if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GOLD, overdraft, true)) {
+                if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GOLD, overdraft, true)) {
                     //ChatManager.chatGuildError(pc, "Failed to create Item");
                     Logger.error("Warehouse for city " + cityWarehouse.city.getName() + " Failed to Create Item." + template.item_base_name);
                     return null;
@@ -544,7 +544,7 @@ public class ItemFactory {
             //	ChatManager.chatGuildInfo(pc, "Gold Cost = " + total);
 
             if (galvorAmount > 0) {
-                if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GALVOR, galvorAmount, true)) {
+                if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GALVOR, galvorAmount, true)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Failed to withdraw Galvor from warehouse!" + template.item_base_name);
                     Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                     return null;
@@ -552,7 +552,7 @@ public class ItemFactory {
             }
 
             if (wormwoodAmount > 0) {
-                if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.WORMWOOD, wormwoodAmount, true)) {
+                if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.WORMWOOD, wormwoodAmount, true)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Failed to withdraw Wormwood from warehouse!" + template.item_base_name);
                     Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                     return null;
@@ -561,7 +561,7 @@ public class ItemFactory {
 
             ml = new MobLoot(npc, template, false);
 
-            ml.containerType = Enum.ItemContainerType.FORGE;
+            ml.containerType = mbEnums.ItemContainerType.FORGE;
 
             if (customName.isEmpty() == false)
                 ml.name = customName;
@@ -795,7 +795,7 @@ public class ItemFactory {
             if (cityWarehouse != null && forge.assetIsProtected())
                 useWarehouse = true;
 
-            ConcurrentHashMap<Enum.ResourceType, Integer> resources = null;
+            ConcurrentHashMap<mbEnums.ResourceType, Integer> resources = null;
 
             if (useWarehouse)
                 resources = cityWarehouse.resources;
@@ -833,24 +833,24 @@ public class ItemFactory {
                     return null;
 
             if (galvorAmount > 0) {
-                if (Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GALVOR)) {
+                if (Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GALVOR)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Galvor is locked." + template.item_base_name);
                     return null;
                 }
 
-                if (cityWarehouse.resources.get(Enum.ResourceType.GALVOR) < galvorAmount) {
+                if (cityWarehouse.resources.get(mbEnums.ResourceType.GALVOR) < galvorAmount) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Not enough Galvor in warehouse to roll this item." + template.item_base_name);
                     return null;
                 }
             }
 
             if (wormwoodAmount > 0) {
-                if (Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.WORMWOOD)) {
+                if (Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.WORMWOOD)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Galvor is locked." + template.item_base_name);
                     return null;
                 }
 
-                if (cityWarehouse.resources.get(Enum.ResourceType.WORMWOOD) < wormwoodAmount) {
+                if (cityWarehouse.resources.get(mbEnums.ResourceType.WORMWOOD) < wormwoodAmount) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Not enough Galvor in warehouse to roll this item." + template.item_base_name);
                     return null;
                 }
@@ -887,13 +887,13 @@ public class ItemFactory {
                     return null;
                 }
 
-                if (useWarehouse && overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+                if (useWarehouse && overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + template.item_base_name);
                     return null;
                 }
 
-                if (useWarehouse && overdraft > resources.get(Enum.ResourceType.GOLD)) {
+                if (useWarehouse && overdraft > resources.get(mbEnums.ResourceType.GOLD)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + template.item_base_name);
                     return null;
                 }
@@ -905,7 +905,7 @@ public class ItemFactory {
                         ErrorPopupMsg.sendErrorMsg(pc, "Building does not have enough gold to produce this item." + template.item_base_name);
                         return null;
                     } else {
-                        if (overdraft > resources.get(Enum.ResourceType.GOLD)) {
+                        if (overdraft > resources.get(mbEnums.ResourceType.GOLD)) {
                             ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse to produce this item." + template.item_base_name);
                             return null;
                         }
@@ -915,12 +915,12 @@ public class ItemFactory {
                 // there was an overdraft, withdraw the rest from warehouse.
                 if (overdraft > 0) {
                     if (pc != null) {
-                        if (!Warehouse.withdraw(cityWarehouse, pc, Enum.ResourceType.GOLD, overdraft, false, true)) {
+                        if (!Warehouse.withdraw(cityWarehouse, pc, mbEnums.ResourceType.GOLD, overdraft, false, true)) {
                             Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                             return null;
                         }
                     } else {
-                        if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GOLD, overdraft, true)) {
+                        if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GOLD, overdraft, true)) {
                             Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                             return null;
                         }
@@ -938,13 +938,13 @@ public class ItemFactory {
                     return null;
                 }
 
-                if (useWarehouse && overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, Enum.ResourceType.GOLD)) {
+                if (useWarehouse && overdraft > 0 && Warehouse.isResourceLocked(cityWarehouse, mbEnums.ResourceType.GOLD)) {
                     if (pc != null)
                         ErrorPopupMsg.sendErrorMsg(pc, "Warehouse gold is barred! Overdraft cannot be withdrawn from warehouse." + template.item_base_name);
                     return null;
                 }
 
-                if (useWarehouse && overdraft > resources.get(Enum.ResourceType.GOLD)) {
+                if (useWarehouse && overdraft > resources.get(mbEnums.ResourceType.GOLD)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse for overdraft." + template.item_base_name);
                     return null;
                 }
@@ -956,7 +956,7 @@ public class ItemFactory {
                         ErrorPopupMsg.sendErrorMsg(pc, "Building does not have enough gold to produce this item." + template.item_base_name);
                         return null;
                     } else {
-                        if (overdraft > resources.get(Enum.ResourceType.GOLD)) {
+                        if (overdraft > resources.get(mbEnums.ResourceType.GOLD)) {
                             ErrorPopupMsg.sendErrorMsg(pc, "Not enough Gold in Warehouse to produce this item." + template.item_base_name);
                             return null;
                         }
@@ -966,12 +966,12 @@ public class ItemFactory {
                 if (overdraft > 0 && useWarehouse) {
 
                     if (pc != null) {
-                        if (!Warehouse.withdraw(cityWarehouse, pc, Enum.ResourceType.GOLD, overdraft, false, true)) {
+                        if (!Warehouse.withdraw(cityWarehouse, pc, mbEnums.ResourceType.GOLD, overdraft, false, true)) {
                             Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                             return null;
                         }
                     } else {
-                        if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GOLD, overdraft, true)) {
+                        if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GOLD, overdraft, true)) {
                             Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                             return null;
                         }
@@ -981,7 +981,7 @@ public class ItemFactory {
 
             if (galvorAmount > 0 && useWarehouse) {
                 //ChatManager.chatGuildInfo(pc, "Withdrawing " + galvorAmount + " galvor from warehouse");
-                if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.GALVOR, galvorAmount, true)) {
+                if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.GALVOR, galvorAmount, true)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Failed to withdraw Galvor from warehouse!" + template.item_base_name);
                     Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
                     return null;
@@ -990,7 +990,7 @@ public class ItemFactory {
 
             if (wormwoodAmount > 0 && useWarehouse) {
                 //ChatManager.chatGuildInfo(pc, "Withdrawing " + wormwoodAmount + " wormwood from warehouse");
-                if (!Warehouse.withdraw(cityWarehouse, npc, Enum.ResourceType.WORMWOOD, wormwoodAmount, true)) {
+                if (!Warehouse.withdraw(cityWarehouse, npc, mbEnums.ResourceType.WORMWOOD, wormwoodAmount, true)) {
                     ErrorPopupMsg.sendErrorMsg(pc, "Failed to withdraw Wormwood from warehouse for " + template.item_base_name);
                     Logger.error("Warehouse for city " + cityWarehouse.city.getName() + "Failed to Withdrawl ");
 
@@ -1000,7 +1000,7 @@ public class ItemFactory {
 
             ml = new MobLoot(npc, template, false);
 
-            ml.containerType = Enum.ItemContainerType.FORGE;
+            ml.containerType = mbEnums.ItemContainerType.FORGE;
 
             if (prefix != null) {
                 ml.addPermanentEnchantment(prefix.getIDString(), 0, 0, true);

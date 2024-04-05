@@ -9,6 +9,7 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -68,7 +69,7 @@ public class RefineMsgHandler extends AbstractClientMsgHandler {
             //echo refine message back
 
             Dispatch dispatch = Dispatch.borrow(playerCharacter, msg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
             //			if (type == 0 && token == 1488335491){
             //				dispatch = Dispatch.borrow(pc, msg);
@@ -79,7 +80,7 @@ public class RefineMsgHandler extends AbstractClientMsgHandler {
 
             RefinerScreenMsg refinerScreenMsg = new RefinerScreenMsg(skillPower, npc.getSellPercent(playerCharacter)); //TODO set npc cost
             dispatch = Dispatch.borrow(playerCharacter, refinerScreenMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             playerCharacter.recalculate();
         }
         return true;

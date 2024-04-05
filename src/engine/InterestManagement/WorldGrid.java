@@ -8,7 +8,7 @@
 
 package engine.InterestManagement;
 
-import engine.Enum.GridObjectType;
+import engine.mbEnums.GridObjectType;
 import engine.math.FastMath;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;

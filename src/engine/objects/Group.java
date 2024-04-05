@@ -12,6 +12,7 @@ package engine.objects;
 import engine.gameManager.GroupManager;
 import engine.job.JobScheduler;
 import engine.jobs.UpdateGroupJob;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.group.GroupUpdateMsg;
@@ -132,7 +133,7 @@ public class Group extends AbstractWorldObject {
 
         for (PlayerCharacter pc : this.members) {
             Dispatch dispatch = Dispatch.borrow(pc, msg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         }
     }
 

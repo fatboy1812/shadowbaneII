@@ -1,10 +1,10 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
-import engine.Enum.GuildState;
 import engine.exception.MsgSendException;
 import engine.gameManager.*;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.GuildState;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.AbandonAssetMsg;
 import engine.net.client.msg.ClientNetMsg;
@@ -38,7 +38,7 @@ public class AbandonAssetMsgHandler extends AbstractClientMsgHandler {
 
         if (targetBuilding.getBlueprint().getBuildingGroup().equals(BuildingGroup.BULWARK) ||
                 targetBuilding.getBlueprint().getBuildingGroup().equals(BuildingGroup.SIEGETENT))
-            targetBuilding.setProtectionState(Enum.ProtectionState.NONE);
+            targetBuilding.setProtectionState(mbEnums.ProtectionState.NONE);
 
         DbManager.BuildingQueries.CLEAR_CONDEMNED_LIST(targetBuilding.getObjectUUID());
         targetBuilding.getCondemned().clear();

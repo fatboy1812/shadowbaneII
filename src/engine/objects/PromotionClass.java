@@ -9,8 +9,8 @@
 
 package engine.objects;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.DbManager;
+import engine.mbEnums.GameObjectType;
 import engine.net.ByteBufferWriter;
 
 import java.sql.ResultSet;

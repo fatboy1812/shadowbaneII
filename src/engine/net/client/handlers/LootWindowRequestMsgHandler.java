@@ -8,10 +8,10 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -63,7 +63,7 @@ public class LootWindowRequestMsgHandler extends AbstractClientMsgHandler {
             return true;
 
         LootWindowResponseMsg lwrm = null;
-        Enum.GameObjectType targetType = Enum.GameObjectType.values()[msg.getTargetType()];
+        mbEnums.GameObjectType targetType = mbEnums.GameObjectType.values()[msg.getTargetType()];
         AbstractCharacter characterTarget = null;
         Corpse corpseTarget;
 

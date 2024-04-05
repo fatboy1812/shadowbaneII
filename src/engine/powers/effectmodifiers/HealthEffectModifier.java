@@ -9,12 +9,12 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum;
-import engine.Enum.GameObjectType;
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
 import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.net.AbstractNetMsg;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.ModifyHealthKillMsg;
@@ -28,13 +28,13 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class HealthEffectModifier extends AbstractEffectModifier {
 
-    private Enum.DamageType damageType;
+    private mbEnums.DamageType damageType;
 
     public HealthEffectModifier(ResultSet rs) throws SQLException {
         super(rs);
         String damageTypeDB = rs.getString("type");
         try {
-            this.damageType = Enum.DamageType.getDamageType(damageTypeDB);
+            this.damageType = mbEnums.DamageType.getDamageType(damageTypeDB);
         } catch (IllegalArgumentException e) {
             Logger.error("DamageType could not be loaded from database. " + "UUID = " + this.UUID
                     + " value received = '" + damageTypeDB.toUpperCase() + '\'', e);

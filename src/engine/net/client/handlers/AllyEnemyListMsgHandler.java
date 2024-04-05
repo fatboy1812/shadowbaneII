@@ -1,8 +1,8 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -35,7 +35,7 @@ public class AllyEnemyListMsgHandler extends AbstractClientMsgHandler {
         if (toGuild == null)
             return;
         dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         //		UpdateClientAlliancesMsg ucam = new UpdateClientAlliancesMsg();
         //

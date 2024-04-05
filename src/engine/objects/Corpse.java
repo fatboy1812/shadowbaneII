@@ -9,9 +9,6 @@
 
 package engine.objects;
 
-import engine.Enum.GameObjectType;
-import engine.Enum.GridObjectType;
-import engine.Enum.ItemType;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.SerializationException;
 import engine.gameManager.BuildingManager;
@@ -19,6 +16,9 @@ import engine.gameManager.DbManager;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
 import engine.jobs.RemoveCorpseJob;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.GridObjectType;
+import engine.mbEnums.ItemType;
 import engine.net.ByteBufferWriter;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.UnloadObjectsMsg;

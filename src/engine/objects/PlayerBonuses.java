@@ -9,12 +9,12 @@
 
 package engine.objects;
 
-import engine.Enum;
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
 import engine.gameManager.ChatManager;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.PowersManager;
+import engine.mbEnums;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.powers.DamageShield;
 import engine.powers.EffectsBase;
 import engine.powers.effectmodifiers.AbstractEffectModifier;
@@ -53,7 +53,7 @@ public class PlayerBonuses {
     public static void InitializeBonuses(PlayerCharacter player) {
         if (player.bonuses == null)
             return;
-        if (ConfigManager.serverType.equals(Enum.ServerType.LOGINSERVER))
+        if (ConfigManager.serverType.equals(mbEnums.ServerType.LOGINSERVER))
             return;
 
         player.bonuses.calculateRuneBaseEffects(player);
@@ -61,9 +61,9 @@ public class PlayerBonuses {
 
     public static PlayerBonuses grantBonuses(AbstractCharacter ac) {
 
-        if (ac.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
+        if (ac.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter))
             return new PlayerBonuses((PlayerCharacter) ac);
-        else if (ac.getObjectType().equals(Enum.GameObjectType.Mob))
+        else if (ac.getObjectType().equals(mbEnums.GameObjectType.Mob))
             return new PlayerBonuses((Mob) ac);
         else
             return null;

@@ -9,9 +9,9 @@
 
 package engine.devcmd.cmds;
 
-import engine.Enum.SiegeResult;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.ZoneManager;
+import engine.mbEnums.SiegeResult;
 import engine.objects.*;
 
 /**

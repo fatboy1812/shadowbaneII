@@ -1,7 +1,7 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.InterestManagement.InterestManager;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.CharacterRecord;
@@ -136,7 +136,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
 
         if (player.getHash() == null) {
 
-            if (DataWarehouse.recordExists(Enum.DataRecordType.CHARACTER, player.getObjectUUID()) == false) {
+            if (DataWarehouse.recordExists(mbEnums.DataRecordType.CHARACTER, player.getObjectUUID()) == false) {
                 CharacterRecord characterRecord = CharacterRecord.borrow(player);
                 DataWarehouse.pushToWarehouse(characterRecord);
             }
@@ -148,8 +148,8 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
         // to characters actually logged into the game.
         //
 
-        player.pvpKills = PvpRecord.getCharacterPvPHistory(player.getObjectUUID(), Enum.PvpHistoryType.KILLS);
-        player.pvpDeaths = PvpRecord.getCharacterPvPHistory(player.getObjectUUID(), Enum.PvpHistoryType.DEATHS);
+        player.pvpKills = PvpRecord.getCharacterPvPHistory(player.getObjectUUID(), mbEnums.PvpHistoryType.KILLS);
+        player.pvpDeaths = PvpRecord.getCharacterPvPHistory(player.getObjectUUID(), mbEnums.PvpHistoryType.DEATHS);
 
         SendOwnPlayerMsg sopm = new SendOwnPlayerMsg(SessionManager.getSession(origin));
         dispatch = Dispatch.borrow(player, sopm);

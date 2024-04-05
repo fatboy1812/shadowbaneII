@@ -8,9 +8,9 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.PetAttackMsg;
@@ -51,10 +51,10 @@ public class PetAttackMsgHandler extends AbstractClientMsgHandler {
             return true;
 
         if ((playerCharacter.inSafeZone())
-                && (msg.getTargetType() == Enum.GameObjectType.PlayerCharacter.ordinal()))
+                && (msg.getTargetType() == mbEnums.GameObjectType.PlayerCharacter.ordinal()))
             return true;
 
-        if (msg.getTargetType() == Enum.GameObjectType.Building.ordinal())
+        if (msg.getTargetType() == mbEnums.GameObjectType.Building.ordinal())
             pet.setCombatTarget(PlayerCharacter.getPlayerCharacter(msg.getTargetID()));
 
         switch (msg.getTargetType()) {

@@ -10,8 +10,8 @@
 package engine.net.client.msg;
 
 
-import engine.Enum;
 import engine.exception.SerializationException;
+import engine.mbEnums;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -35,7 +35,7 @@ public class AssetSupportMsg extends ClientNetMsg {
     private int profitTax;
     private int weeklyTax;
     private byte enforceKOS;
-    private Enum.SupportMsgType supportMsgType;
+    private mbEnums.SupportMsgType supportMsgType;
 
 
     /**
@@ -55,10 +55,10 @@ public class AssetSupportMsg extends ClientNetMsg {
     protected void _deserialize(ByteBufferReader reader) {
 
         this.messageType = reader.getInt();
-        this.supportMsgType = Enum.SupportMsgType.typeLookup.get(this.messageType);
+        this.supportMsgType = mbEnums.SupportMsgType.typeLookup.get(this.messageType);
 
         if (this.supportMsgType == null) {
-            this.supportMsgType = Enum.SupportMsgType.NONE;
+            this.supportMsgType = mbEnums.SupportMsgType.NONE;
             Logger.error("No enumeration for support type" + this.messageType);
         }
 
@@ -155,10 +155,10 @@ public class AssetSupportMsg extends ClientNetMsg {
     protected void _serialize(ByteBufferWriter writer) throws SerializationException {
 
         writer.putInt(this.messageType);
-        this.supportMsgType = Enum.SupportMsgType.typeLookup.get(this.messageType);
+        this.supportMsgType = mbEnums.SupportMsgType.typeLookup.get(this.messageType);
 
         if (this.supportMsgType == null) {
-            this.supportMsgType = Enum.SupportMsgType.NONE;
+            this.supportMsgType = mbEnums.SupportMsgType.NONE;
             Logger.error("No enumeration for support type" + this.messageType);
         }
 

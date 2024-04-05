@@ -9,9 +9,9 @@
 
 package engine.objects;
 
-import engine.Enum;
 import engine.gameManager.DbManager;
 import engine.gameManager.PowersManager;
+import engine.mbEnums;
 import engine.net.ByteBufferWriter;
 import engine.net.client.msg.ErrorPopupMsg;
 import engine.powers.PowersBase;
@@ -99,7 +99,7 @@ public class CharacterPower extends AbstractGameObject {
      * Don't Call this directly. Instead call pc.calculateSkills().
      */
     public static void calculatePowers(AbstractCharacter absChar) {
-        if (absChar == null || absChar.getObjectType().equals(Enum.GameObjectType.PlayerCharacter) == false)
+        if (absChar == null || absChar.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter) == false)
             return;
 
         PlayerCharacter pc = (PlayerCharacter) absChar;
@@ -245,7 +245,7 @@ public class CharacterPower extends AbstractGameObject {
     }
 
     public static void grantTrains(AbstractCharacter absChar) {
-        if (absChar == null || absChar.getObjectType().equals(Enum.GameObjectType.PlayerCharacter) == false)
+        if (absChar == null || absChar.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter) == false)
             return;
 
         PlayerCharacter pc = (PlayerCharacter) absChar;

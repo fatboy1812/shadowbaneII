@@ -1,9 +1,9 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.GuildManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -60,7 +60,7 @@ public class CityChoiceMsgHandler extends AbstractClientMsgHandler {
 
                 //if repledge, reguild the player but set his building now.
 
-                GuildManager.joinGuild(player, cityGuild, city.getObjectUUID(), Enum.GuildHistoryType.JOIN);
+                GuildManager.joinGuild(player, cityGuild, city.getObjectUUID(), mbEnums.GuildHistoryType.JOIN);
                 break;
         }
 

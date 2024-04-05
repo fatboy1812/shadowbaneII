@@ -9,8 +9,8 @@
 
 package engine.jobs;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.PowersManager;
+import engine.mbEnums.GameObjectType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Building;

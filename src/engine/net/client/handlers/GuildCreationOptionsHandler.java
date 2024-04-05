@@ -10,6 +10,7 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -39,7 +40,7 @@ public class GuildCreationOptionsHandler extends AbstractClientMsgHandler {
             return true;
 
         dispatch = Dispatch.borrow(sourcePlayer, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         return true;
     }

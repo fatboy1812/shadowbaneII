@@ -9,7 +9,7 @@
 
 package engine.db.handlers;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.DbManager;
 import engine.gameManager.ZoneManager;
 import engine.objects.Zone;
@@ -26,7 +26,7 @@ public class dbZoneHandler extends dbHandlerBase {
 
     public dbZoneHandler() {
         this.localClass = Zone.class;
-        this.localObjectType = Enum.GameObjectType.valueOf(this.localClass.getSimpleName());
+        this.localObjectType = mbEnums.GameObjectType.valueOf(this.localClass.getSimpleName());
     }
 
     public ArrayList<Zone> GET_ALL_ZONES() {
@@ -48,7 +48,7 @@ public class dbZoneHandler extends dbHandlerBase {
 
     public Zone GET_BY_UID(long ID) {
 
-        Zone zone = (Zone) DbManager.getFromCache(Enum.GameObjectType.Zone, (int) ID);
+        Zone zone = (Zone) DbManager.getFromCache(mbEnums.GameObjectType.Zone, (int) ID);
 
         if (zone != null)
             return zone;
@@ -90,8 +90,8 @@ public class dbZoneHandler extends dbHandlerBase {
             zoneTemplate.max_blend = 128;
             zoneTemplate.min_blend = 128;
             zoneTemplate.terrain_max_y = 5;
-            zoneTemplate.major_radius = (int) Enum.CityBoundsType.ZONE.halfExtents;
-            zoneTemplate.minor_radius = (int) Enum.CityBoundsType.ZONE.halfExtents;
+            zoneTemplate.major_radius = (int) mbEnums.CityBoundsType.ZONE.halfExtents;
+            zoneTemplate.minor_radius = (int) mbEnums.CityBoundsType.ZONE.halfExtents;
             zoneTemplate.terrain_type = "PLANAR";
 
             ZoneManager._zone_templates.put(zoneTemplate.templateID, zoneTemplate);

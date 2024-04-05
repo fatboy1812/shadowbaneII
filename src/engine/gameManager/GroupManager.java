@@ -8,7 +8,7 @@
 
 package engine.gameManager;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -80,7 +80,7 @@ public enum GroupManager {
             groupUpdateMsg.setMessageType(3);
             groupUpdateMsg.setPlayer(groupMember);
             Dispatch dispatch = Dispatch.borrow(source, groupUpdateMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         }
 
@@ -160,7 +160,7 @@ public enum GroupManager {
             gum.setPlayerUUID(groupMember.getObjectUUID());
 
             Dispatch dispatch = Dispatch.borrow(groupMember, gum);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         }
     }
@@ -189,7 +189,7 @@ public enum GroupManager {
             gum.setMessageType(1);
             gum.setPlayer(groupMember);
             Dispatch dispatch = Dispatch.borrow(groupMember, gum);
-            DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         }
     }
@@ -217,7 +217,7 @@ public enum GroupManager {
         gum.setPlayer(playerToRefresh);
 
         Dispatch dispatch = Dispatch.borrow(source, gum);
-        DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     public static void RefreshOthersGroupList(PlayerCharacter source) {
@@ -309,7 +309,7 @@ public enum GroupManager {
             return false;
         }
 
-        if (!item.template.item_type.equals(Enum.ItemType.GOLD)) //only split goldItem
+        if (!item.template.item_type.equals(mbEnums.ItemType.GOLD)) //only split goldItem
             return false;
 
         Group group = getGroup(pc);
@@ -343,7 +343,7 @@ public enum GroupManager {
         int dif = total - (size * amount);
 
         if (AbstractWorldObject.IsAbstractCharacter(tar)) {
-        } else if (tar.getObjectType().equals(Enum.GameObjectType.Corpse)) {
+        } else if (tar.getObjectType().equals(mbEnums.GameObjectType.Corpse)) {
             Corpse corpse = (Corpse) tar;
             corpse.getInventory().remove(item);
         } else {
@@ -351,8 +351,8 @@ public enum GroupManager {
             return false;
         }
 
-        if (item.getObjectType() == Enum.GameObjectType.MobLoot) {
-            if (tar.getObjectType() == Enum.GameObjectType.Mob) {
+        if (item.getObjectType() == mbEnums.GameObjectType.MobLoot) {
+            if (tar.getObjectType() == mbEnums.GameObjectType.Mob) {
                 ((Mob) tar).charItemManager.delete(item);
             } else
                 item.setNumOfItems(0);
@@ -372,12 +372,12 @@ public enum GroupManager {
             ugm.configure();
 
             Dispatch dispatch = Dispatch.borrow(splitPlayer, ugm);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         }
 
         UpdateGoldMsg updateTargetGold = new UpdateGoldMsg(tar);
         updateTargetGold.configure();
-        DispatchMessage.dispatchMsgToInterestArea(tar, updateTargetGold, Enum.DispatchChannel.SECONDARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+        DispatchMessage.dispatchMsgToInterestArea(tar, updateTargetGold, mbEnums.DispatchChannel.SECONDARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
 
         //		//TODO send group split message
         String text = "Group Split: " + amount;

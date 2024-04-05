@@ -9,8 +9,8 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum;
 import engine.jobs.AbstractEffectJob;
+import engine.mbEnums;
 import engine.objects.*;
 import engine.powers.DamageShield;
 
@@ -49,7 +49,7 @@ public class DamageShieldEffectModifier extends AbstractEffectModifier {
                 amount *= (1 + mod);
         }
 
-        Enum.DamageType dt = Enum.DamageType.getDamageType(this.type);
+        mbEnums.DamageType dt = mbEnums.DamageType.getDamageType(this.type);
 
         if (dt != null) {
 

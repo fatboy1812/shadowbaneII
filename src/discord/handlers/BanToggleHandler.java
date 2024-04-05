@@ -11,7 +11,7 @@ package discord.handlers;
 import discord.DiscordAccount;
 import discord.MagicBot;
 import discord.RobotSpeak;
-import engine.Enum;
+import engine.mbEnums;
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import org.pmw.tinylog.Logger;
@@ -23,7 +23,7 @@ public class BanToggleHandler {
     public static void handleRequest(MessageReceivedEvent event, String[] args) {
 
         String discordAccountID;
-        Enum.AccountStatus accountStatus;
+        mbEnums.AccountStatus accountStatus;
 
         // Early exit if database unavailable or is not an admin
 
@@ -55,10 +55,10 @@ public class BanToggleHandler {
 
         // toggle ban status
 
-        if (discordAccounts.get(0).status.equals(Enum.AccountStatus.BANNED))
-            accountStatus = Enum.AccountStatus.ACTIVE;
+        if (discordAccounts.get(0).status.equals(mbEnums.AccountStatus.BANNED))
+            accountStatus = mbEnums.AccountStatus.ACTIVE;
         else
-            accountStatus = Enum.AccountStatus.BANNED;
+            accountStatus = mbEnums.AccountStatus.BANNED;
 
         // We have a valid discord ID at this point.  Banstick?
 
@@ -82,7 +82,7 @@ public class BanToggleHandler {
 
         // If we're toggling status to active we're done here.
 
-        if (accountStatus.equals(Enum.AccountStatus.ACTIVE))
+        if (accountStatus.equals(mbEnums.AccountStatus.ACTIVE))
             return;
 
         // Set users role to noob

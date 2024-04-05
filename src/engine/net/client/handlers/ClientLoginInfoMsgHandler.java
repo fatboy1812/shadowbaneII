@@ -8,11 +8,11 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.exception.MsgSendException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.login.ClientLoginInfoMsg;
@@ -120,7 +120,7 @@ public class ClientLoginInfoMsgHandler extends AbstractClientMsgHandler {
 
         // Account deactivated
 
-        if (account.status.equals(Enum.AccountStatus.BANNED)) {
+        if (account.status.equals(mbEnums.AccountStatus.BANNED)) {
             LoginServer.KickToLogin(MBServerStatics.LOGINERROR_NO_MORE_PLAYTIME_ON_ACCOUNT, "", origin);
             return true;
         }

@@ -9,7 +9,7 @@
 
 package engine.net.client.msg;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.SessionManager;
 import engine.net.*;
 import engine.net.client.ClientConnection;
@@ -175,7 +175,7 @@ public class WhoResponseMsg extends ClientNetMsg {
         }
 
         Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
     }
 

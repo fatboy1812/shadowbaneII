@@ -8,7 +8,7 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum.DispatchChannel;
+import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.net.Dispatch;

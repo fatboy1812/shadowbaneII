@@ -9,8 +9,8 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.GuildHistoryType;
+import engine.mbEnums;
+import engine.mbEnums.GuildHistoryType;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.GuildRecord;
@@ -81,7 +81,7 @@ public class DisbandGuildHandler extends AbstractClientMsgHandler {
 
         // Log event to data warehous
 
-        GuildRecord guildRecord = GuildRecord.borrow(guild, Enum.RecordEventType.DISBAND);
+        GuildRecord guildRecord = GuildRecord.borrow(guild, mbEnums.RecordEventType.DISBAND);
         DataWarehouse.pushToWarehouse(guildRecord);
 
         // Remove us as a subguild of our nation
@@ -113,7 +113,7 @@ public class DisbandGuildHandler extends AbstractClientMsgHandler {
         LeaveGuildMsg leaveGuildMsg = new LeaveGuildMsg();
         leaveGuildMsg.setMessage("You guild has been disbanded!");
         dispatch = Dispatch.borrow(player, leaveGuildMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         return true;
     }

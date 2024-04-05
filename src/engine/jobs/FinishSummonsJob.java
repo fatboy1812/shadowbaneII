@@ -9,8 +9,8 @@
 
 package engine.jobs;
 
-import engine.Enum.ModType;
-import engine.Enum.SourceType;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.gameManager.PowersManager;
 import engine.job.AbstractScheduleJob;
 import engine.job.JobContainer;

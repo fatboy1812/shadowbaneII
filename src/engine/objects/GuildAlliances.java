@@ -9,7 +9,7 @@
 
 package engine.objects;
 
-import engine.Enum.AllianceType;
+import engine.mbEnums.AllianceType;
 import engine.gameManager.DbManager;
 
 import java.sql.ResultSet;

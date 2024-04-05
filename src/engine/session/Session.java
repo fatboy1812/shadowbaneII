@@ -9,7 +9,7 @@
 
 package engine.session;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.DbManager;
 import engine.net.client.ClientConnection;
 import engine.objects.Account;
@@ -34,8 +34,8 @@ public class Session {
     public PlayerCharacter getPlayerCharacter() {
         if (this.playerCharacter != null) {
 
-            if (DbManager.inCache(Enum.GameObjectType.PlayerCharacter, this.playerCharacter.getObjectUUID()))
-                this.playerCharacter = (PlayerCharacter) DbManager.getFromCache(Enum.GameObjectType.PlayerCharacter, this.playerCharacter.getObjectUUID());
+            if (DbManager.inCache(mbEnums.GameObjectType.PlayerCharacter, this.playerCharacter.getObjectUUID()))
+                this.playerCharacter = (PlayerCharacter) DbManager.getFromCache(mbEnums.GameObjectType.PlayerCharacter, this.playerCharacter.getObjectUUID());
         }
         return this.playerCharacter;
     }

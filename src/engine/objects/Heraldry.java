@@ -9,8 +9,8 @@
 
 package engine.objects;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.DbManager;
+import engine.mbEnums.GameObjectType;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;

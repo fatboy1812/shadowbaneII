@@ -9,7 +9,7 @@
 
 package engine.jobs;
 
-import engine.Enum.DoorState;
+import engine.mbEnums.DoorState;
 import engine.job.AbstractScheduleJob;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.DoorTryOpenMsg;

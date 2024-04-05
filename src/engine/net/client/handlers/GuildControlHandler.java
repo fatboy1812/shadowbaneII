@@ -9,7 +9,7 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
 import engine.net.Dispatch;
@@ -47,11 +47,11 @@ public class GuildControlHandler extends AbstractClientMsgHandler {
             msg.setGM((byte) (GuildStatusController.isGuildLeader(player.getGuildStatus()) ? 1 : 0));
 
             dispatch = Dispatch.borrow(player, msg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
             if (GuildStatusController.isInnerCouncil(player.getGuildStatus()) || GuildStatusController.isGuildLeader(player.getGuildStatus())) {
                 dispatch = Dispatch.borrow(player, new GuildListMsg(player.getGuild()));
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             } else
                 ErrorPopupMsg.sendErrorMsg(player, "Only guild leader and inner council have such authority!");
 
@@ -64,7 +64,7 @@ public class GuildControlHandler extends AbstractClientMsgHandler {
 
             if (pc != null) {
                 dispatch = Dispatch.borrow(player, new GuildListMsg(pc));
-                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             }
         }
 

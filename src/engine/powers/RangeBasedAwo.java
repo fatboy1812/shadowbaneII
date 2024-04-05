@@ -9,9 +9,9 @@
 
 package engine.powers;
 
-import engine.Enum;
-import engine.Enum.GameObjectType;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.PlayerCharacter;
@@ -52,12 +52,12 @@ public class RangeBasedAwo implements Comparable<RangeBasedAwo> {
                 return awolist;
             AbstractWorldObject awo = rba.awo;
 
-            if (awo.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
+            if (awo.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
                 if (playerCnt < maxPlayers) {
                     awolist.add(awo);
                     playerCnt++;
                 }
-            } else if (awo.getObjectType().equals(Enum.GameObjectType.Mob)) {
+            } else if (awo.getObjectType().equals(mbEnums.GameObjectType.Mob)) {
                 if (mobCnt < maxMobs) {
                     awolist.add(awo);
                     mobCnt++;

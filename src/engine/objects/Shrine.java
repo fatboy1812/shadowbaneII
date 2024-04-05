@@ -9,9 +9,9 @@
 
 package engine.objects;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
-import engine.Enum.ShrineType;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.ShrineType;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import org.pmw.tinylog.Logger;
@@ -218,7 +218,7 @@ public class Shrine extends AbstractWorldObject implements Comparable<Shrine> {
             if (shrine != null) {
                 shrine.shrineType.RemoveShrineFromServerList(shrine);
                 Shrine.shrinesByBuildingUUID.remove(building.getObjectUUID());
-                DbManager.removeFromCache(Enum.GameObjectType.Shrine,
+                DbManager.removeFromCache(mbEnums.GameObjectType.Shrine,
                         shrine.getObjectUUID());
             }
         }

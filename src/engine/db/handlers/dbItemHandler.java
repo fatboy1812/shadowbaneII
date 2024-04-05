@@ -9,10 +9,10 @@
 
 package engine.db.handlers;
 
-import engine.Enum;
-import engine.Enum.ItemContainerType;
-import engine.Enum.ItemType;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
+import engine.mbEnums.ItemContainerType;
+import engine.mbEnums.ItemType;
 import engine.objects.AbstractCharacter;
 import engine.objects.CharacterItemManager;
 import engine.objects.Item;
@@ -33,7 +33,7 @@ public class dbItemHandler extends dbHandlerBase {
 
     public dbItemHandler() {
         this.localClass = Item.class;
-        this.localObjectType = engine.Enum.GameObjectType.valueOf(this.localClass.getSimpleName());
+        this.localObjectType = mbEnums.GameObjectType.valueOf(this.localClass.getSimpleName());
     }
 
     private static String formatTradeString(HashSet<Integer> list) {
@@ -92,14 +92,14 @@ public class dbItemHandler extends dbHandlerBase {
                     break;
             }
 
-            if (toAdd.equipSlot.equals(Enum.EquipSlotType.NONE))
+            if (toAdd.equipSlot.equals(mbEnums.EquipSlotType.NONE))
                 preparedStatement.setString(7, "");
             else
                 preparedStatement.setString(7, toAdd.equipSlot.name());
 
             String flagString = "";
 
-            for (Enum.ItemFlags itemflag : toAdd.flags)
+            for (mbEnums.ItemFlags itemflag : toAdd.flags)
                 flagString += itemflag.toString() + ";";
 
             flagString = flagString.replaceAll(";$", "");
@@ -366,7 +366,7 @@ public class dbItemHandler extends dbHandlerBase {
 
     //Used to transfer a single item between owners or equip or vault or bank or inventory
     public boolean UPDATE_OWNER(final Item item, int newOwnerID,
-                                ItemContainerType containerType, Enum.EquipSlotType slot) {
+                                ItemContainerType containerType, mbEnums.EquipSlotType slot) {
 
         boolean worked = false;
 
@@ -401,7 +401,7 @@ public class dbItemHandler extends dbHandlerBase {
                     break;
             }
 
-            if (slot.equals(Enum.EquipSlotType.NONE))
+            if (slot.equals(mbEnums.EquipSlotType.NONE))
                 preparedStatement.setString(4, "");
             else
                 preparedStatement.setString(4, slot.name());
@@ -531,7 +531,7 @@ public class dbItemHandler extends dbHandlerBase {
 
             String flagString = "";
 
-            for (Enum.ItemFlags itemflag : item.flags)
+            for (mbEnums.ItemFlags itemflag : item.flags)
                 flagString += itemflag.toString() + ";";
 
             flagString = flagString.replaceAll(";$", "");
@@ -573,7 +573,7 @@ public class dbItemHandler extends dbHandlerBase {
         try (Connection connection = DbManager.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement("UPDATE `obj_item` SET `equipSlot`=? WHERE `UID` = ?")) {
 
-            if (item.equipSlot.equals(Enum.EquipSlotType.NONE))
+            if (item.equipSlot.equals(mbEnums.EquipSlotType.NONE))
                 preparedStatement.setString(1, "");
             else
                 preparedStatement.setString(1, item.equipSlot.name());

@@ -9,7 +9,7 @@
 
 package engine.net;
 
-import engine.Enum.DispatchChannel;
+import engine.mbEnums.DispatchChannel;
 import engine.objects.ProducedItem;
 import org.pmw.tinylog.Logger;
 

@@ -9,10 +9,10 @@
 
 package engine.jobs;
 
-import engine.Enum;
-import engine.Enum.ChatChannelType;
 import engine.gameManager.DbManager;
 import engine.job.AbstractScheduleJob;
+import engine.mbEnums;
+import engine.mbEnums.ChatChannelType;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.objects.City;
@@ -33,7 +33,7 @@ public class ActivateBaneJob extends AbstractScheduleJob {
 
         City city;
 
-        city = (City) DbManager.getObject(Enum.GameObjectType.City, cityUUID);
+        city = (City) DbManager.getObject(mbEnums.GameObjectType.City, cityUUID);
 
         if (city == null)
             return;

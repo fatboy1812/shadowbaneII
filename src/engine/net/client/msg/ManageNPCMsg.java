@@ -9,11 +9,11 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.GameObjectType;
-import engine.Enum.MinionType;
-import engine.Enum.ProtectionState;
 import engine.gameManager.NPCManager;
 import engine.gameManager.PowersManager;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.MinionType;
+import engine.mbEnums.ProtectionState;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.client.Protocol;

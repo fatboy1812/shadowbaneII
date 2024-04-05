@@ -1,12 +1,12 @@
 package engine.net.client.handlers;
 
-import engine.Enum.BuildingGroup;
-import engine.Enum.GuildState;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.GuildManager;
 import engine.gameManager.ZoneManager;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.GuildState;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ChatFilterMsg;
 import engine.net.client.msg.ClientNetMsg;

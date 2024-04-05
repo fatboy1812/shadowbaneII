@@ -9,22 +9,22 @@
 
 package engine.powers;
 
-import engine.Enum;
+import engine.mbEnums;
 
 public class DamageShield {
 
-    private final Enum.DamageType damageType;
+    private final mbEnums.DamageType damageType;
     private final float amount;
     private final boolean usePercent;
 
-    public DamageShield(Enum.DamageType damageType, float amount, boolean usePercent) {
+    public DamageShield(mbEnums.DamageType damageType, float amount, boolean usePercent) {
         super();
         this.damageType = damageType;
         this.amount = amount;
         this.usePercent = usePercent;
     }
 
-    public Enum.DamageType getDamageType() {
+    public mbEnums.DamageType getDamageType() {
         return this.damageType;
     }
 

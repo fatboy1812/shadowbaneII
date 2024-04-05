@@ -9,8 +9,8 @@
 
 package engine.db.archive;
 
-import engine.Enum;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
 import engine.objects.AbstractCharacter;
 import engine.objects.Mine;
 import engine.objects.PlayerCharacter;
@@ -23,7 +23,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 public class MineRecord extends DataRecord {
 
     private static final LinkedBlockingQueue<MineRecord> recordPool = new LinkedBlockingQueue<>();
-    private Enum.RecordEventType eventType;
+    private mbEnums.RecordEventType eventType;
     private String zoneHash;
     private String charHash;
     private String mineGuildHash;
@@ -33,12 +33,12 @@ public class MineRecord extends DataRecord {
     private float locY;
 
     private MineRecord() {
-        this.recordType = Enum.DataRecordType.MINE;
-        this.eventType = Enum.RecordEventType.CAPTURE;
+        this.recordType = mbEnums.DataRecordType.MINE;
+        this.eventType = mbEnums.RecordEventType.CAPTURE;
 
     }
 
-    public static MineRecord borrow(Mine mine, AbstractCharacter character, Enum.RecordEventType eventType) {
+    public static MineRecord borrow(Mine mine, AbstractCharacter character, mbEnums.RecordEventType eventType) {
 
         MineRecord mineRecord;
         mineRecord = recordPool.poll();
@@ -48,13 +48,13 @@ public class MineRecord extends DataRecord {
             mineRecord = new MineRecord();
             mineRecord.eventType = eventType;
         } else {
-            mineRecord.recordType = Enum.DataRecordType.MINE;
+            mineRecord.recordType = mbEnums.DataRecordType.MINE;
             mineRecord.eventType = eventType;
         }
 
         mineRecord.zoneHash = mine.getParentZone().hash;
 
-        if (character.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
+        if (character.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
             player = (PlayerCharacter) character;
             mineRecord.charHash = player.getHash();
         } else

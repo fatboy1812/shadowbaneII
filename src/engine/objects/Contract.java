@@ -10,8 +10,8 @@
 package engine.objects;
 
 import ch.claude_martin.enumbitset.EnumBitSet;
-import engine.Enum;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -36,7 +36,7 @@ public class Contract extends AbstractGameObject {
     private ArrayList<Integer> npcModSuffixTable = new ArrayList<>();
     private ArrayList<Byte> itemModTable = new ArrayList<>();
     private ArrayList<Item> sellInventory = new ArrayList<>();
-    private EnumBitSet<Enum.BuildingGroup> allowedBuildings;
+    private EnumBitSet<mbEnums.BuildingGroup> allowedBuildings;
     private ArrayList<Integer> buyItemType = new ArrayList<>();
     private ArrayList<Integer> buySkillToken = new ArrayList<>();
     private ArrayList<Integer> buyUnknownToken = new ArrayList<>();
@@ -85,7 +85,7 @@ public class Contract extends AbstractGameObject {
         this.vendorDialog = VendorDialog.getVendorDialog(rs.getInt("dialogID"));
         this.iconID = rs.getInt("iconID");
         this.vendorID = rs.getInt("vendorID");
-        this.allowedBuildings = EnumBitSet.asEnumBitSet(rs.getLong("allowedBuildingTypeID"), Enum.BuildingGroup.class);
+        this.allowedBuildings = EnumBitSet.asEnumBitSet(rs.getLong("allowedBuildingTypeID"), mbEnums.BuildingGroup.class);
         this.equipmentSet = rs.getInt("equipSetID");
         this.inventorySet = rs.getInt("inventorySet");
 
@@ -220,7 +220,7 @@ public class Contract extends AbstractGameObject {
         DbManager.ContractQueries.updateDatabase(this);
     }
 
-    public EnumBitSet<Enum.BuildingGroup> getAllowedBuildings() {
+    public EnumBitSet<mbEnums.BuildingGroup> getAllowedBuildings() {
         return allowedBuildings;
     }
 

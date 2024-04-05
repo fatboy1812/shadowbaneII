@@ -1,9 +1,9 @@
 package engine.net.client.handlers;
 
-import engine.Enum.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums.GameObjectType;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ArcSiegeSpireMsg;
 import engine.net.client.msg.ClientNetMsg;

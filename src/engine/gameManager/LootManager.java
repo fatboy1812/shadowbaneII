@@ -8,8 +8,8 @@
 
 package engine.gameManager;
 
-import engine.Enum;
 import engine.loot.*;
+import engine.mbEnums;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.ErrorPopupMsg;
 import engine.net.client.msg.chat.ChatSystemMsg;
@@ -92,7 +92,7 @@ public enum LootManager {
             if ((it.templateID > 2499 && it.templateID <= 3050) || template.item_base_name.toLowerCase().contains("of the gods")) {
                 ChatSystemMsg chatMsg = new ChatSystemMsg(null, mob.getName() + " in " + mob.getParentZone().zoneName + " has found the " + template.item_base_name + ". Are you tough enough to take it?");
                 chatMsg.setMessageType(10);
-                chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
+                chatMsg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
                 DispatchMessage.dispatchMsgToAll(chatMsg);
             }
         }
@@ -177,7 +177,7 @@ public enum LootManager {
         if (itemUUID == 0)
             return null;
 
-        if (ItemTemplate.templates.get(itemUUID).item_type.equals(Enum.ItemType.RESOURCE)) {
+        if (ItemTemplate.templates.get(itemUUID).item_type.equals(mbEnums.ItemType.RESOURCE)) {
             int amount = ThreadLocalRandom.current().nextInt(tableRow.minSpawn, tableRow.maxSpawn + 1);
             return new MobLoot(mob, ItemTemplate.templates.get(itemUUID), amount, false);
         }
@@ -187,7 +187,7 @@ public enum LootManager {
         if (selectedRow.pModTable != 0)
             try {
                 outItem = GeneratePrefix(mob, outItem, genTableID, genRoll, inHotzone);
-                outItem.flags.remove(Enum.ItemFlags.Identified);
+                outItem.flags.remove(mbEnums.ItemFlags.Identified);
             } catch (Exception e) {
                 Logger.error("Failed to GeneratePrefix for item: " + outItem.getName());
             }
@@ -195,7 +195,7 @@ public enum LootManager {
         if (selectedRow.sModTable != 0)
             try {
                 outItem = GenerateSuffix(mob, outItem, genTableID, genRoll, inHotzone);
-                outItem.flags.remove(Enum.ItemFlags.Identified);
+                outItem.flags.remove(mbEnums.ItemFlags.Identified);
             } catch (Exception e) {
                 Logger.error("Failed to GenerateSuffix for item: " + outItem.getName());
             }
@@ -338,7 +338,7 @@ public enum LootManager {
 
     public static void GenerateEquipmentDrop(Mob mob) {
 
-        if (mob.behaviourType.equals(Enum.MobBehaviourType.HamletGuard))
+        if (mob.behaviourType.equals(mbEnums.MobBehaviourType.HamletGuard))
             return; // safehold guards don't drop their equipment
         //do equipment here
         int dropCount = 0;
@@ -358,7 +358,7 @@ public enum LootManager {
                 MobLoot ml = new MobLoot(mob, item.template, false);
 
                 if (ml != null && dropCount < 1) {
-                    ml.flags.add(Enum.ItemFlags.Identified);
+                    ml.flags.add(mbEnums.ItemFlags.Identified);
                     ml.setCombat_health_current((short) ((short) ml.combat_health_current - ThreadLocalRandom.current().nextInt(5) + 1));
                     mob.charItemManager.addItemToInventory(ml);
                     dropCount = 1;
@@ -453,7 +453,7 @@ public enum LootManager {
             if (suffix != null)
                 winnings.addPermanentEnchantment(suffix.action, 0, suffix.level, true);
         }
-        winnings.flags.add(Enum.ItemFlags.Identified);
+        winnings.flags.add(mbEnums.ItemFlags.Identified);
 
         //remove gift from inventory
 

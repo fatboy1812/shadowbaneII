@@ -8,11 +8,11 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -90,7 +90,7 @@ public class RepairMsgHandler extends AbstractClientMsgHandler {
 
             //account for durability modifications
 
-            float durMod = toRepair.getBonusPercent(Enum.ModType.Durability, Enum.SourceType.None);
+            float durMod = toRepair.getBonusPercent(mbEnums.ModType.Durability, mbEnums.SourceType.None);
             max *= (1 + (durMod * 0.01f));
 
             if (dur >= max || dur < 1) {
@@ -107,7 +107,7 @@ public class RepairMsgHandler extends AbstractClientMsgHandler {
             Building building = (!npc.isStatic()) ? npc.getBuilding() : null;
 
             if (building != null)
-                if (building.getProtectionState().equals(Enum.ProtectionState.NPC))
+                if (building.getProtectionState().equals(mbEnums.ProtectionState.NPC))
                     building = null;
 
 

@@ -1,13 +1,13 @@
 package engine.net.client.handlers;
 
-import engine.Enum;
-import engine.Enum.DispatchChannel;
-import engine.Enum.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.SessionManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Bounds;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.GameObjectType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -118,7 +118,7 @@ public class ManageCityAssetMsgHandler extends AbstractClientMsgHandler {
 
         if (msg.actionType == 2 || msg.actionType == 22) {
 
-            if (building.getBlueprint() != null && building.getBlueprint().getBuildingGroup() == engine.Enum.BuildingGroup.BANESTONE) {
+            if (building.getBlueprint() != null && building.getBlueprint().getBuildingGroup() == mbEnums.BuildingGroup.BANESTONE) {
 
                 outMsg.actionType = 18;
                 outMsg.setTargetType(building.getObjectType().ordinal());
@@ -308,12 +308,12 @@ public class ManageCityAssetMsgHandler extends AbstractClientMsgHandler {
                 manageCityAssetsMsg.buttonTransfer = 0;
                 manageCityAssetsMsg.buttonAbandon = 0;
                 manageCityAssetsMsg.buttonUpgrade = 0;
-            } else if (building.getBlueprint().getBuildingGroup() == Enum.BuildingGroup.TOL) {
+            } else if (building.getBlueprint().getBuildingGroup() == mbEnums.BuildingGroup.TOL) {
                 manageCityAssetsMsg.buttonDestroy = 0;
                 manageCityAssetsMsg.buttonTransfer = 0;
                 manageCityAssetsMsg.buttonAbandon = 1;
                 manageCityAssetsMsg.buttonUpgrade = 1;
-            } else if (building.getBlueprint().getBuildingGroup() == Enum.BuildingGroup.MINE) {
+            } else if (building.getBlueprint().getBuildingGroup() == mbEnums.BuildingGroup.MINE) {
                 manageCityAssetsMsg.buttonDestroy = 0;
                 manageCityAssetsMsg.buttonTransfer = 0;
                 manageCityAssetsMsg.buttonAbandon = 0;

@@ -9,10 +9,10 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.GameObjectType;
-import engine.Enum.TransactionType;
 import engine.exception.SerializationException;
 import engine.gameManager.BuildingManager;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.TransactionType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;

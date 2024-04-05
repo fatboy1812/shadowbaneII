@@ -10,7 +10,7 @@
 package engine.net.client.msg;
 
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.exception.SerializationException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
@@ -48,7 +48,7 @@ public class WorldDataMsg extends ClientNetMsg {
 
     private static int getTotalMapSize() {
 
-        return DbManager.getList(Enum.GameObjectType.Zone).size();
+        return DbManager.getList(mbEnums.GameObjectType.Zone).size();
     }
 
     /**

@@ -1,14 +1,14 @@
 package engine.devcmd.cmds;
 
-import engine.Enum;
-import engine.Enum.BuildingGroup;
-import engine.Enum.GameObjectType;
 import engine.InterestManagement.WorldGrid;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.GameObjectType;
 import engine.objects.*;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
@@ -163,7 +163,7 @@ public class PurgeObjectsCmd extends AbstractDevCmd {
                         mob.getParentZone().zoneMobSet.remove(mob);
                 }
                 DbManager.NPCQueries.DELETE_NPC(npc);
-                DbManager.removeFromCache(Enum.GameObjectType.NPC,
+                DbManager.removeFromCache(mbEnums.GameObjectType.NPC,
                         npc.getObjectUUID());
                 WorldGrid.RemoveWorldObject(npc);
             } else if (mobA != null) {
@@ -176,7 +176,7 @@ public class PurgeObjectsCmd extends AbstractDevCmd {
                         mob.getParentZone().zoneMobSet.remove(mob);
                 }
                 DbManager.MobQueries.DELETE_MOB(mobA);
-                DbManager.removeFromCache(Enum.GameObjectType.Mob,
+                DbManager.removeFromCache(mbEnums.GameObjectType.Mob,
                         mobA.getObjectUUID());
                 WorldGrid.RemoveWorldObject(mobA);
             }

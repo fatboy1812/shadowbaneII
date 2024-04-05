@@ -9,11 +9,11 @@
 
 package engine.db.archive;
 
-import engine.Enum;
+import engine.mbEnums;
 
 class DataRecord {
 
-    public Enum.DataRecordType recordType;
+    public mbEnums.DataRecordType recordType;
 
     DataRecord() {
 

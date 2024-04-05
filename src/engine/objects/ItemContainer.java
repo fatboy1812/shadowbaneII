@@ -9,7 +9,7 @@
 
 package engine.objects;
 
-import engine.Enum.ContainerType;
+import engine.mbEnums.ContainerType;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
 

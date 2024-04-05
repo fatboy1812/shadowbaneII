@@ -9,8 +9,9 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -515,7 +516,7 @@ public class OpenFriendsCondemnListMsg extends ClientNetMsg {
 
             switch (condemned.friendType) {
                 case 2:
-                    PlayerCharacter playerCharacter = (PlayerCharacter) DbManager.getObject(engine.Enum.GameObjectType.PlayerCharacter, condemned.playerUID);
+                    PlayerCharacter playerCharacter = (PlayerCharacter) DbManager.getObject(mbEnums.GameObjectType.PlayerCharacter, condemned.playerUID);
 
 
                     guild = playerCharacter.getGuild();

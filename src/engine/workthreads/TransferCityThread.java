@@ -15,7 +15,7 @@ package engine.workthreads;
  *
  */
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.GuildManager;
@@ -50,7 +50,7 @@ public class TransferCityThread implements Runnable {
 
         if (formerGuild != null)
             if (DbManager.GuildQueries.SET_GUILD_OWNED_CITY(formerGuild.getObjectUUID(), 0)) {
-                formerGuild.setGuildState(Enum.GuildState.Errant);
+                formerGuild.setGuildState(mbEnums.GuildState.Errant);
                 formerGuild.setNation(null);
                 formerGuild.setCityUUID(0);
                 GuildManager.updateAllGuildTags(formerGuild);

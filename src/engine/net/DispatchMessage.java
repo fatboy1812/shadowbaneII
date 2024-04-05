@@ -9,8 +9,8 @@
 
 package engine.net;
 
-import engine.Enum.DispatchChannel;
-import engine.Enum.GameObjectType;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.GameObjectType;
 import engine.InterestManagement.WorldGrid;
 import engine.gameManager.SessionManager;
 import engine.math.Vector3fImmutable;

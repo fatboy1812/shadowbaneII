@@ -8,12 +8,12 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ArcMineWindowChangeMsg;
 import engine.net.client.msg.ClientNetMsg;
@@ -56,7 +56,7 @@ public class MineWindowChangeHandler extends AbstractClientMsgHandler {
         if (treeOfLife.getBlueprintUUID() == 0)
             return true;
 
-        if (treeOfLife.getBlueprint().getBuildingGroup() != Enum.BuildingGroup.TOL)
+        if (treeOfLife.getBlueprint().getBuildingGroup() != mbEnums.BuildingGroup.TOL)
             return true;
 
         Guild mineGuild = treeOfLife.getGuild();

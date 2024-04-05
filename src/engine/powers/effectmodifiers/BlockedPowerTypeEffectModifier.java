@@ -9,8 +9,8 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum.ModType;
 import engine.jobs.AbstractEffectJob;
+import engine.mbEnums.ModType;
 import engine.objects.*;
 
 import java.sql.ResultSet;

@@ -9,7 +9,7 @@
 
 package engine.jobs;
 
-import engine.Enum.GameObjectType;
+import engine.mbEnums.GameObjectType;
 import engine.InterestManagement.WorldGrid;
 import engine.job.AbstractScheduleJob;
 import engine.objects.AbstractCharacter;

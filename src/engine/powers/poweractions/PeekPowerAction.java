@@ -9,9 +9,9 @@
 
 package engine.powers.poweractions;
 
-import engine.Enum;
 import engine.gameManager.ChatManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.LootWindowResponseMsg;
@@ -77,11 +77,11 @@ public class PeekPowerAction extends AbstractPowerAction {
     @Override
     protected void _startAction(AbstractCharacter source, AbstractWorldObject awo, Vector3fImmutable targetLoc, int trains, ActionsBase ab, PowersBase pb) {
 
-        if (source == null || awo == null || !(source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)))
+        if (source == null || awo == null || !(source.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)))
             return;
 
         PlayerCharacter pc = null;
-        if (source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
+        if (source.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter))
             pc = (PlayerCharacter) source;
 
         AbstractCharacter target = null;
@@ -99,7 +99,7 @@ public class PeekPowerAction extends AbstractPowerAction {
 
         LootWindowResponseMsg lwrm = null;
 
-        if (awo.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)) {
+        if (awo.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
 
             PlayerCharacter tar = (PlayerCharacter) awo;
 
@@ -107,7 +107,7 @@ public class PeekPowerAction extends AbstractPowerAction {
                 return;
 
             lwrm = new LootWindowResponseMsg(tar.getObjectType().ordinal(), tar.getObjectUUID(), tar.getInventory(true));
-        } else if (awo.getObjectType().equals(Enum.GameObjectType.Mob)) {
+        } else if (awo.getObjectType().equals(mbEnums.GameObjectType.Mob)) {
 
             Mob tar = (Mob) awo;
 
@@ -120,7 +120,7 @@ public class PeekPowerAction extends AbstractPowerAction {
             return;
 
         Dispatch dispatch = Dispatch.borrow(pc, lwrm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, engine.Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     @Override

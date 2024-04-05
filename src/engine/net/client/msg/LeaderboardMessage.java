@@ -9,9 +9,9 @@
 
 package engine.net.client.msg;
 
-import engine.Enum.ShrineType;
 import engine.exception.SerializationException;
 import engine.gameManager.BuildingManager;
+import engine.mbEnums.ShrineType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;

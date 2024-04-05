@@ -9,8 +9,8 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum.DispatchChannel;
-import engine.Enum.FriendStatus;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.FriendStatus;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
 import engine.net.Dispatch;

@@ -9,7 +9,7 @@
 
 package engine.net.client.handlers;
 
-import engine.Enum;
+import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.SessionManager;
@@ -69,7 +69,7 @@ public class SwearInHandler extends AbstractClientMsgHandler {
         ChatManager.chatGuildInfo(source, target.getFirstName() + " has been sworn in as a full member!");
 
         dispatch = Dispatch.borrow(source, new GuildListMsg(source.getGuild()));
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         DispatchMessage.sendToAllInRange(target, new GuildInfoMsg(target, target.getGuild(), 2));
 
         return true;

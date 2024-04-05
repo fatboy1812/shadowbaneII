@@ -9,8 +9,8 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.Enum;
 import engine.jobs.AbstractEffectJob;
+import engine.mbEnums;
 import engine.objects.*;
 
 import java.sql.ResultSet;
@@ -31,7 +31,7 @@ public class CannotCastEffectModifier extends AbstractEffectModifier {
     @Override
     public void applyBonus(AbstractCharacter ac, int trains) {
 
-        if (ac.getObjectType().equals(Enum.GameObjectType.Mob)) {
+        if (ac.getObjectType().equals(mbEnums.GameObjectType.Mob)) {
             Mob mob = (Mob) ac;
         }
 

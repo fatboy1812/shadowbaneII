@@ -9,9 +9,9 @@
 
 package engine.jobs;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.DbManager;
 import engine.job.AbstractScheduleJob;
+import engine.mbEnums.GameObjectType;
 import engine.objects.AbstractGameObject;
 import engine.objects.Building;
 import engine.objects.PlayerCharacter;

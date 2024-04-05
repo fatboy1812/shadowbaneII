@@ -22,7 +22,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import static engine.Enum.DataRecordType;
+import static engine.mbEnums.DataRecordType;
 
 public class DataWarehouse implements Runnable {
 

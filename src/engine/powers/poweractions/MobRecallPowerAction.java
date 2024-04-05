@@ -9,9 +9,9 @@
 
 package engine.powers.poweractions;
 
-import engine.Enum.GameObjectType;
 import engine.gameManager.MovementManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums.GameObjectType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Mob;
