@@ -36,7 +36,7 @@ public class Contract extends AbstractGameObject {
     private ArrayList<Integer> npcModSuffixTable = new ArrayList<>();
     private ArrayList<Byte> itemModTable = new ArrayList<>();
     private ArrayList<Item> sellInventory = new ArrayList<>();
-    private EnumSet<mbEnums.BuildingGroup> allowedBuildings;
+    public EnumSet<mbEnums.BuildingGroup> allowedBuildings;
     private ArrayList<Integer> buyItemType = new ArrayList<>();
     private ArrayList<Integer> buySkillToken = new ArrayList<>();
     private ArrayList<Integer> buyUnknownToken = new ArrayList<>();
@@ -88,6 +88,8 @@ public class Contract extends AbstractGameObject {
         this.allowedBuildings = mbEnums.fromLong(rs.getLong("allowedBuildingTypeID"), mbEnums.BuildingGroup.class);
         this.equipmentSet = rs.getInt("equipSetID");
         this.inventorySet = rs.getInt("inventorySet");
+
+        DbManager.ContractQueries.updateAllowedBuildings(this);
 
         try {
             String menuoptions = rs.getString("menuoptions");
@@ -220,10 +222,6 @@ public class Contract extends AbstractGameObject {
         DbManager.ContractQueries.updateDatabase(this);
     }
 
-    public EnumSet<mbEnums.BuildingGroup> getAllowedBuildings() {
-        return allowedBuildings;
-    }
-
     public ArrayList<Integer> getBuyItemType() {
         return this.buyItemType;
     }
@@ -254,7 +252,4 @@ public class Contract extends AbstractGameObject {
         return (this.allowedBuildings.contains(building.getBlueprint().getBuildingGroup()));
     }
 
-    public int getEquipmentSet() {
-        return equipmentSet;
-    }
 }
