@@ -9,10 +9,6 @@
 
 package engine.server.world;
 
-import engine.mbEnums;
-import engine.mbEnums.DispatchChannel;
-import engine.mbEnums.MinionType;
-import engine.mbEnums.SupportMsgType;
 import engine.InterestManagement.RealmMap;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
@@ -23,6 +19,10 @@ import engine.gameManager.*;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
 import engine.jobs.LogoutCharacterJob;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.MinionType;
+import engine.mbEnums.SupportMsgType;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.mobileAI.Threads.Respawner;
 import engine.net.DispatchMessage;
@@ -454,6 +454,10 @@ public class WorldServer {
         //intiate mob respawn thread
         Logger.info("Starting Mob Respawn Thread");
         Respawner.start();
+
+        // Update contract field
+        Logger.info("Starting Mob Respawn Thread");
+        DbManager.ContractQueries.UPDATE_CONTRACTS();
 
         // Run maintenance
 
