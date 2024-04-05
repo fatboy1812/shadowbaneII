@@ -455,10 +455,6 @@ public class WorldServer {
         Logger.info("Starting Mob Respawn Thread");
         Respawner.start();
 
-        // Update contract field
-        Logger.info("Starting Mob Respawn Thread");
-        DbManager.ContractQueries.UPDATE_CONTRACTS();
-
         // Run maintenance
 
         MaintenanceManager.dailyMaintenance();
