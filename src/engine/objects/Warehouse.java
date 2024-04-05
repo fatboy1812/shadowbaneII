@@ -9,9 +9,9 @@
 
 package engine.objects;
 
-import engine.mbEnums;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -637,7 +637,7 @@ public class Warehouse {
     }
 
     public static boolean isResourceLocked(Warehouse warehouse, mbEnums.ResourceType resourceType) {
-        return resourceType.elementOf(warehouse.locked);
+        return warehouse.locked.contains(resourceType);
     }
 
 }
