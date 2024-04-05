@@ -9,7 +9,6 @@
 
 package engine.objects;
 
-import ch.claude_martin.enumbitset.EnumBitSet;
 import engine.InterestManagement.WorldGrid;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
@@ -26,6 +25,7 @@ import engine.server.MBServerStatics;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.EnumSet;
 
 
 public abstract class AbstractIntelligenceAgent extends AbstractCharacter {
@@ -34,8 +34,8 @@ public abstract class AbstractIntelligenceAgent extends AbstractCharacter {
     public mbEnums.AIAgentType agentType = mbEnums.AIAgentType.MOBILE;
 
     public AbstractCharacter guardCaptain;
-    public EnumBitSet<mbEnums.MonsterType> notEnemy = EnumBitSet.noneOf(mbEnums.MonsterType.class);
-    public EnumBitSet<mbEnums.MonsterType> enemy = EnumBitSet.noneOf(mbEnums.MonsterType.class);
+    public EnumSet<mbEnums.MonsterType> notEnemy = EnumSet.noneOf(mbEnums.MonsterType.class);
+    public EnumSet<mbEnums.MonsterType> enemy = EnumSet.noneOf(mbEnums.MonsterType.class);
     ;
     public mbEnums.MobBehaviourType behaviourType;
     public ArrayList<Vector3fImmutable> patrolPoints;

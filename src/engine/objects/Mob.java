@@ -9,7 +9,6 @@
 
 package engine.objects;
 
-import ch.claude_martin.enumbitset.EnumBitSet;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.SerializationException;
 import engine.gameManager.*;
@@ -144,8 +143,8 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
             this.runeSet = rs.getInt("runeSet");
             this.bootySet = rs.getInt("bootySet");
 
-            this.notEnemy = EnumBitSet.asEnumBitSet(rs.getLong("notEnemy"), mbEnums.MonsterType.class);
-            this.enemy = EnumBitSet.asEnumBitSet(rs.getLong("enemy"), mbEnums.MonsterType.class);
+            this.notEnemy = mbEnums.fromLong(rs.getLong("notEnemy"), mbEnums.MonsterType.class);
+            this.enemy = mbEnums.fromLong(rs.getLong("enemy"), mbEnums.MonsterType.class);
             this.firstName = rs.getString("mob_name");
 
             if (rs.getString("fsm").length() > 1)
