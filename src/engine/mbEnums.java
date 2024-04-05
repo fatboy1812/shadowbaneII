@@ -121,7 +121,7 @@ public class mbEnums {
 
     }
 
-    public enum MobFlagType implements EnumBitSetHelper<MobFlagType> {
+    public enum MobFlagType {
         AGGRESSIVE,
         CANROAM,
         CALLSFORHELP,
