@@ -463,14 +463,14 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     int emptySlots = vendorNPC.getRank() - vendorNPC.getRolling().size();
                     if (emptySlots > 0) {
                         for (int i = 0; i < emptySlots; i++) {
-                            vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getItemUUID());
+                            vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getTemplateID());
                         }
                     }
                 } else
-                    vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getItemUUID());
+                    vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getTemplateID());
                 break;
             case ACTION_JUNK:
-                junkItem(msg.getItemUUID(), vendorNPC, origin);
+                junkItem(msg.getTemplateID(), vendorNPC, origin);
                 break;
             case ACTION_RECYCLE:
                 recycleItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
@@ -480,7 +480,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 break;
             case ACTION_COMPLETE:
 
-                vendorNPC.completeItem(msg.getItemUUID());
+                vendorNPC.completeItem(msg.getTemplateID());
 
                 //			ManageNPCMsg outMsg = new ManageNPCMsg(vendorNPC);
                 //			outMsg.setMessageType(1);
@@ -491,10 +491,10 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
                 break;
             case ACTION_DEPOSIT:
-                depositItem(msg.getItemUUID(), vendorNPC, origin);
+                depositItem(msg.getTemplateID(), vendorNPC, origin);
                 break;
             case ACTION_SETPRICE:
-                setItemPrice(msg.getItemType(), msg.getItemUUID(), msg.getItemPrice(), vendorNPC, origin);
+                setItemPrice(msg.getItemType(), msg.getTemplateID(), msg.getItemPrice(), vendorNPC, origin);
                 break;
             case ACTION_TAKE:
                 takeItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
