@@ -463,11 +463,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     int emptySlots = vendorNPC.getRank() - vendorNPC.getRolling().size();
                     if (emptySlots > 0) {
                         for (int i = 0; i < emptySlots; i++) {
-                            vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getTemplateID());
+                            vendorNPC.produceItem(player.getObjectUUID(), msg.getTotal_to_produce(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getTemplateID());
                         }
                     }
                 } else
-                    vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getTemplateID());
+                    vendorNPC.produceItem(player.getObjectUUID(), msg.getTotal_to_produce(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getTemplateID());
                 break;
             case ACTION_JUNK:
                 junkItem(msg.getTemplateID(), vendorNPC, origin);
