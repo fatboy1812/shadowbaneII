@@ -586,6 +586,7 @@ public enum PowersManager {
 
         if(pb.token == 430596127)
             time = 5000;
+
         // set player is casting for regens
 
 
