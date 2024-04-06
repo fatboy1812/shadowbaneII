@@ -18,8 +18,8 @@ public enum ForgeManager implements Runnable {
 
     FORGE_MANAGER;
 
-    private final BlockingQueue<WorkOrder> workQueue = new DelayQueue();
-    public static final AtomicInteger workOrder = new AtomicInteger(0);
+    private final BlockingQueue<WorkOrder> workOrders = new DelayQueue();
+    public static final AtomicInteger wordOrderCounter = new AtomicInteger(0);
 
     @Override
     public void run() {
@@ -28,7 +28,7 @@ public enum ForgeManager implements Runnable {
 
             try {
 
-                WorkOrder workOrder = workQueue.take();
+                WorkOrder workOrder = workOrders.take();
 
                 // Fulfill workOrder
 
