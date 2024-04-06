@@ -23,7 +23,7 @@ public class WorkOrder implements Delayed {
     public NPC vendor;
     public int slotCount;
     public int itemCount;
-    public int itemBase;
+    public int templateID;
     public String itemName;
     public int prefixToken;
     public int suffixToken;
