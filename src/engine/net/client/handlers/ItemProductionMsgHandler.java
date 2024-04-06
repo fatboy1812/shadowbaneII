@@ -473,7 +473,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 junkItem(msg.getTemplateID(), vendorNPC, origin);
                 break;
             case ACTION_RECYCLE:
-                recycleItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
+                recycleItem(msg.getItems(), vendorNPC, origin);
                 msg.setActionType(7);
                 dispatch = Dispatch.borrow(player, msg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
@@ -497,7 +497,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 setItemPrice(msg.getItemType(), msg.getTemplateID(), msg.getItemPrice(), vendorNPC, origin);
                 break;
             case ACTION_TAKE:
-                takeItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
+                takeItem(msg.getItems(), vendorNPC, origin);
                 dispatch = Dispatch.borrow(player, msg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
