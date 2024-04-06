@@ -11,11 +11,7 @@ package engine.net.client.msg;
 
 
 import engine.exception.SerializationException;
-import engine.net.AbstractConnection;
-import engine.net.AbstractNetMsg;
-import engine.net.ByteBufferReader;
-import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.*;
 import engine.objects.Building;
 import engine.objects.PlayerCharacter;
 import engine.objects.Regions;

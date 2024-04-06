@@ -13,7 +13,7 @@ import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.net.client.msg.ClientNetMsg;
 
 public class DeleteCharacterMsg extends ClientNetMsg {

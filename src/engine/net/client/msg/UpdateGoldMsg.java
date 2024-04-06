@@ -9,12 +9,12 @@
 
 package engine.net.client.msg;
 
-import engine.mbEnums.GameObjectType;
 import engine.exception.SerializationException;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.objects.AbstractWorldObject;
 import engine.objects.CharacterItemManager;
 import engine.objects.Item;

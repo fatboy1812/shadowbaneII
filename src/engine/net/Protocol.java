@@ -1,11 +1,9 @@
-package engine.net.client;
+package engine.net;
 
 /* This class defines Magicbane's application network protocol.
 -->  Name / Opcode / Message / Handler
  */
 
-import engine.net.AbstractConnection;
-import engine.net.ByteBufferReader;
 import engine.net.client.handlers.*;
 import engine.net.client.msg.*;
 import engine.net.client.msg.chat.*;

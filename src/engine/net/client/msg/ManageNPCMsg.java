@@ -16,7 +16,7 @@ import engine.mbEnums.MinionType;
 import engine.mbEnums.ProtectionState;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.objects.*;
 import engine.powers.EffectsBase;
 import org.joda.time.DateTime;

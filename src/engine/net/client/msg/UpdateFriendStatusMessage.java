@@ -6,12 +6,12 @@ HashSet<Integer> playerFriendSet = PlayerFriendsMap.get(playerUID);
 package engine.net.client.msg;
 
 
-import engine.mbEnums.GameObjectType;
 import engine.gameManager.SessionManager;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.objects.PlayerCharacter;
 
 

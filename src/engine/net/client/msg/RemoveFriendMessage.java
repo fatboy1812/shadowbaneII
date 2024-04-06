@@ -10,7 +10,7 @@ import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 
 
 public class RemoveFriendMessage extends ClientNetMsg {
