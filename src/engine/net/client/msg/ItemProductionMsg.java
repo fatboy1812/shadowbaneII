@@ -23,7 +23,6 @@ import engine.objects.MobLoot;
 import engine.objects.NPC;
 import engine.powers.EffectsBase;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class ItemProductionMsg extends ClientNetMsg {
@@ -40,7 +39,6 @@ public class ItemProductionMsg extends ClientNetMsg {
     private static final int ACTION_CONFIRM_TAKE = 11;     // Unsure. Sent by client
     private static final int ACTION_CONFIRM_PRODUCE = 8;
 
-    private ArrayList<Long> ItemList;
     private int size;
     private int buildingUUID;
     private int unknown01;
@@ -456,19 +454,6 @@ public class ItemProductionMsg extends ClientNetMsg {
 
     public int getItemType() {
         return itemType;
-    }
-
-    // TODO fix ArrayList Accessability.
-    public ArrayList<Long> getItemList() {
-        return this.ItemList;
-    }
-
-    public void setItemList(ArrayList<Long> value) {
-        this.ItemList = value;
-    }
-
-    public void addItem(Long item) {
-        this.ItemList.add(item);
     }
 
     public int getUnknown01() {
