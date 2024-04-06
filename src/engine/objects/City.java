@@ -78,7 +78,6 @@ public class City extends AbstractWorldObject {
     private Vector3fImmutable location = Vector3fImmutable.ZERO;
     // Players who have entered the city (used for adding and removing affects)
     private Vector3fImmutable bindLoc;
-    private int warehouseBuildingID = 0;
     private boolean open = false;
     private String hash;
     public Warehouse warehouse;
@@ -1058,14 +1057,6 @@ public class City extends AbstractWorldObject {
         for (Integer removalUUID : toRemove) {
             this.cityOutlaws.remove(removalUUID);
         }
-    }
-
-    public int getWarehouseBuildingID() {
-        return warehouseBuildingID;
-    }
-
-    public void setWarehouseBuildingID(int warehouseBuildingID) {
-        this.warehouseBuildingID = warehouseBuildingID;
     }
 
     public final void destroy() {
