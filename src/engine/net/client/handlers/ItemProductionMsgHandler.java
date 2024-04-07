@@ -441,7 +441,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
         // Process Request
 
-        mbEnums.ProductionActionType actionType = mbEnums.ProductionActionType.values()[msg.getActionType()];
+        mbEnums.ProductionActionType actionType = mbEnums.ProductionActionType.values()[msg.actionType.ordinal()];
 
         switch (actionType) {
 
@@ -465,7 +465,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 break;
             case RECYCLE:
                 recycleItem(msg.getItems(), vendorNPC, origin);
-                msg.setActionType(7);
+                msg.actionType = mbEnums.ProductionActionType.TAKE;
                 dispatch = Dispatch.borrow(player, msg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                 break;
