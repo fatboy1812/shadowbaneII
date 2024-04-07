@@ -504,10 +504,6 @@ public class ItemProductionMsg extends ClientNetMsg {
         this.size = size;
     }
 
-    public final void setActionType(int actionType) {
-        this.actionType = mbEnums.ProductionActionType.values()[actionType];
-    }
-
     public int getNpcUUID() {
         return npcUUID;
     }
