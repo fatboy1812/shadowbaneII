@@ -102,6 +102,8 @@ public enum ForgeManager implements Runnable {
 
     public static boolean validate(PlayerCharacter playerCharacter, WorkOrder workOrder) {
 
+        // use Warehouse.caclulateOverdraft(workorder) method
+
         return true;
     }
 
