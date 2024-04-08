@@ -61,7 +61,7 @@ public enum ForgeManager implements Runnable {
                 workOrder.total_produced = workOrder.total_produced + 1;
                 workOrders.add(workOrder);
 
-                Logger.info("workorder:" + workOrder.workOrderID + " (" + workOrder.total_produced + "/" + workOrder.total_to_produce + ")");
+                Logger.info("workOrder cycled:" + workOrder.workOrderID + " (" + workOrder.total_produced + "/" + workOrder.total_to_produce + ")");
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
