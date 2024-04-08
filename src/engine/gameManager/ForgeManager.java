@@ -39,7 +39,6 @@ public enum ForgeManager implements Runnable {
 
                 if (workOrder.runCanceled || workOrder.runCompleted)
                     continue;
-                ;
 
                 // Fulfill workOrder
 
