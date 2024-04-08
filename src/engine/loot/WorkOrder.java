@@ -28,10 +28,11 @@ public class WorkOrder implements Delayed {
     public String itemName;
     public int prefixToken;
     public int suffixToken;
-    public boolean isRandom;
     public long rollingDuration;
     public long completionTime;
     public boolean runCompleted;
+    public boolean runCanceled;
+
     public ArrayList<Item> cooking = new ArrayList<>();
 
     public WorkOrder() {
