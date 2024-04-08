@@ -24,14 +24,15 @@ public class WorkOrder implements Delayed {
     public NPC vendor;
     public int slotCount;
     public int total_to_produce;
+    public int total_produced;
     public int templateID;
     public String itemName;
     public int prefixToken;
     public int suffixToken;
     public long rollingDuration;
     public long completionTime;
-    public boolean runCompleted;
-    public boolean runCanceled;
+    public boolean runCompleted = false;
+    public boolean runCanceled = false;
 
     public ArrayList<Item> cooking = new ArrayList<>();
 
