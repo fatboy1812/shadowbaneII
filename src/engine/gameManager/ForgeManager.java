@@ -61,7 +61,7 @@ public enum ForgeManager implements Runnable {
                 workOrder.total_produced = workOrder.total_produced - 1;
                 workOrders.add(workOrder);
 
-                Logger.info("Workorder has cycled: " + workOrder.workOrderID);
+                Logger.info("workorder:" + workOrder.workOrderID + " (" + workOrder.total_produced + "/" + workOrder.total_to_produce + ")");
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -83,7 +83,7 @@ public enum ForgeManager implements Runnable {
 
         // Single item rolls are total_to_produce of 0;
 
-        if (workOrder.slotCount > 1 && workOrder.total_to_produce == 0)
+        if (workOrder.slotCount > 0 && workOrder.total_to_produce == 0)
             workOrder.slotCount = 1;
 
         Logger.info(workOrder.toString());
