@@ -8,7 +8,6 @@
 
 package engine.loot;
 
-import engine.gameManager.ForgeManager;
 import engine.objects.NPC;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,7 +18,7 @@ import static java.lang.Math.toIntExact;
 
 public class WorkOrder implements Delayed {
 
-    public int workOrder;
+    public int workOrderID;
     public NPC vendor;
     public int slotCount;
     public int itemCount;
@@ -33,8 +32,6 @@ public class WorkOrder implements Delayed {
 
     public WorkOrder() {
 
-        this.workOrder = ForgeManager.wordOrderCounter.incrementAndGet();
-        this.completionTime = System.currentTimeMillis() + 10000;
     }
 
     @Override
