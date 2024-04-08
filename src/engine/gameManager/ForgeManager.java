@@ -9,6 +9,7 @@
 package engine.gameManager;
 
 import engine.loot.WorkOrder;
+import engine.objects.PlayerCharacter;
 
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.DelayQueue;
@@ -69,4 +70,9 @@ public enum ForgeManager implements Runnable {
         workOrders.add(workOrder);
     }
 
+    public static boolean validate(PlayerCharacter playerCharacter, WorkOrder workOrder) {
+
+
+        return true;
+    }
 }
