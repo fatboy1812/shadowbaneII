@@ -455,6 +455,9 @@ public class WorldServer {
         Logger.info("Starting Mob Respawn Thread");
         Respawner.start();
 
+        Logger.info("Starting ForgeManager thread");
+        ForgeManager.start();
+
         // Run maintenance
 
         MaintenanceManager.dailyMaintenance();
