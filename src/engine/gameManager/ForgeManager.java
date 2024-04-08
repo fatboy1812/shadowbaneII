@@ -52,7 +52,6 @@ public enum ForgeManager implements Runnable {
 
                     workOrder.runCompleted = true;
                     workOrder.vendor.workOrders.remove(workOrder);
-                    workOrder.vendor.workOrders.remove(workOrder);
                     continue;
                 }
 
@@ -92,7 +91,7 @@ public enum ForgeManager implements Runnable {
     }
 
     public static boolean validate(PlayerCharacter playerCharacter, WorkOrder workOrder) {
-        
+
         return true;
     }
 
