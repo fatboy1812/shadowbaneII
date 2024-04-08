@@ -8,9 +8,11 @@
 
 package engine.loot;
 
+import engine.objects.Item;
 import engine.objects.NPC;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.concurrent.Delayed;
 import java.util.concurrent.TimeUnit;
 
@@ -30,6 +32,7 @@ public class WorkOrder implements Delayed {
     public long rollingDuration;
     public long completionTime;
     public boolean runCompleted;
+    public ArrayList<Item> cooking = new ArrayList<>();
 
     public WorkOrder() {
 
