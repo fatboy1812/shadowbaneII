@@ -71,11 +71,11 @@ public enum ForgeManager implements Runnable {
 
     public static void start() {
 
-        Thread messageDispatcher;
-        messageDispatcher = new Thread(FORGE_MANAGER);
+        Thread forgeManager;
+        forgeManager = new Thread(FORGE_MANAGER);
 
-        messageDispatcher.setName("Forge Manager");
-        messageDispatcher.start();
+        forgeManager.setName("Forge Manager");
+        forgeManager.start();
     }
 
     public static void submit(WorkOrder workOrder) {
@@ -92,8 +92,7 @@ public enum ForgeManager implements Runnable {
     }
 
     public static boolean validate(PlayerCharacter playerCharacter, WorkOrder workOrder) {
-
-
+        
         return true;
     }
 
