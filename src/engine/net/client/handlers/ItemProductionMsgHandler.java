@@ -87,6 +87,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 workOrder.suffixToken = msg.sToken;
                 workOrder.itemName = msg.name;
                 workOrder.rollingDuration = ForgeManager.calcRollingDuration(workOrder);
+                workOrder.slotCount = ForgeManager.getAvailableSlots(workOrder);
 
                 // Validate vendor can roll this item
 
