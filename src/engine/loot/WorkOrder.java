@@ -27,6 +27,7 @@ public class WorkOrder implements Delayed {
     public int prefixToken;
     public int suffixToken;
     public boolean isRandom;
+    public long rollingDuration;
     public long completionTime;
     public boolean runCompleted;
 
