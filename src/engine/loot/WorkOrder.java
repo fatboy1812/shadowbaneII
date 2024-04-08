@@ -21,7 +21,7 @@ public class WorkOrder implements Delayed {
     public int workOrderID;
     public NPC vendor;
     public int slotCount;
-    public int itemCount;
+    public int total_to_produce;
     public int templateID;
     public String itemName;
     public int prefixToken;

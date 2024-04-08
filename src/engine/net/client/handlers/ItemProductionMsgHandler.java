@@ -80,7 +80,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 // Create new work order
 
                 WorkOrder workOrder = new WorkOrder();
-                workOrder.itemCount = msg.total_to_produce;
+                workOrder.total_to_produce = msg.total_to_produce;
                 workOrder.vendor = vendorNPC;
                 workOrder.templateID = msg.templateID;
                 workOrder.prefixToken = msg.pToken;
