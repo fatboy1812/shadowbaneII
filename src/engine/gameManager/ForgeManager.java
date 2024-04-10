@@ -52,9 +52,10 @@ public enum ForgeManager implements Runnable {
 
                     // if Prefix and suffix are null random roll item
                     // otherwise roll what was asked for
+
+                    workOrder.total_produced = workOrder.total_produced + 1;
                 }
 
-                workOrder.total_produced = workOrder.total_produced + 1;
                 Logger.info("item forged:" + workOrder.workOrderID + " (" + workOrder.total_produced + "/" + workOrder.total_to_produce + ")");
 
                 if (workOrder.total_produced >= workOrder.total_to_produce) {
@@ -65,6 +66,11 @@ public enum ForgeManager implements Runnable {
                     workOrder.vendor.workOrders.remove(workOrder);
                     continue;
                 }
+
+                // Persist current items that are cooking
+                // after removing the negative id item from all collections.
+
+                // Add new item to the vendors inventory
 
                 // Resubmit workOrder
 
@@ -114,6 +120,8 @@ public enum ForgeManager implements Runnable {
 
             // if Prefix and suffix are null random roll item
             // otherwise roll what was asked for
+
+            workOrder.total_produced = workOrder.total_produced + 1;
         }
 
         Logger.info(workOrder.toString());
