@@ -635,22 +635,4 @@ public class Warehouse {
         return warehouse.locked.contains(resourceType);
     }
 
-    public static HashMap<mbEnums.ResourceType, Integer> calcOverflow(Warehouse warehouse, HashMap<mbEnums.ResourceType, Integer> cost_map) {
-
-        // Method returns a map of resourceType that a transaction overdrafts.
-
-        HashMap<mbEnums.ResourceType, Integer> overflowMap = new HashMap<>();
-
-        for (mbEnums.ResourceType resourceType : cost_map.keySet()) {
-
-            int debit = warehouse.resources.get(resourceType) - cost_map.get(resourceType);
-
-            // Locked resources are always unavailable
-
-            if (debit < 0 || warehouse.locked.contains(resourceType))
-                overflowMap.put(resourceType, debit);
-        }
-
-        return overflowMap;
-    }
 }
