@@ -62,7 +62,7 @@ public enum ForgeManager implements Runnable {
 
                 if (workOrder.total_produced >= workOrder.total_to_produce) {
 
-                    Logger.info("Workorder has completed: " + workOrder.workOrderID);
+                    Logger.info("workOrder has completed: " + workOrder.workOrderID);
 
                     workOrder.runCompleted = true;
                     workOrder.vendor.workOrders.remove(workOrder);
