@@ -11,7 +11,6 @@ package engine.loot;
 import engine.mbEnums;
 import engine.objects.Item;
 import engine.objects.NPC;
-import org.jetbrains.annotations.NotNull;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -21,8 +20,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.concurrent.Delayed;
 import java.util.concurrent.TimeUnit;
-
-import static java.lang.Math.toIntExact;
 
 public class WorkOrder implements Delayed {
 
@@ -57,8 +54,8 @@ public class WorkOrder implements Delayed {
     }
 
     @Override
-    public int compareTo(@NotNull Delayed o) {
-        return toIntExact(this.completionTime - ((WorkOrder) o).completionTime);
+    public int compareTo(Delayed o) {
+        return Long.compare(this.completionTime, ((WorkOrder) o).completionTime);
     }
 
     public String toString() {
