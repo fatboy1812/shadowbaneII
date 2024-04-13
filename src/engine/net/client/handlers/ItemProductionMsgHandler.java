@@ -85,8 +85,8 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 workOrder.templateID = msg.templateID;
                 workOrder.prefixToken = msg.pToken;
                 workOrder.suffixToken = msg.sToken;
-                workOrder.itemName = msg.name;
-                workOrder.slotCount = 0;
+                workOrder.item_name_override = msg.name;
+                workOrder.slots_used = 0;
 
                 // Validate vendor can roll this item
 
