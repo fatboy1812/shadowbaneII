@@ -274,7 +274,7 @@ public enum ForgeManager implements Runnable {
             workOrder.cooking.add(forged_item);
 
             workOrder.total_produced = workOrder.total_produced + 1;
-            Logger.info("Forging item: " + forged_item.objectUUID + " of template " + forged_item.templateID);
+            Logger.info("Forging item: " + forged_item.objectUUID + " (" + forged_item.templateID + ") " + forged_item.template.item_base_name);
         }
     }
 }
