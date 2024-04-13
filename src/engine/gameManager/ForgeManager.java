@@ -254,9 +254,10 @@ public enum ForgeManager implements Runnable {
         forgedItem.ownerID = workOrder.vendor.getObjectUUID();
         forgedItem.setDateToUpgrade(workOrder.completionTime);
 
-        // Forged items are unidentified until completed
+        // Forged random rolled items are unidentified until completed
 
-        forgedItem.flags.remove(mbEnums.ItemFlags.Identified);
+        if (workOrder.prefixToken == 0 && workOrder.suffixToken == 0)
+            forgedItem.flags.remove(mbEnums.ItemFlags.Identified);
 
         return forgedItem;
     }
