@@ -39,9 +39,9 @@ public enum ForgeManager implements Runnable {
 
     public void run() {
 
-        while (true) {
+        WorkOrder workOrder = null;
 
-            WorkOrder workOrder = null;
+        while (true) {
 
             try {
                 workOrder = forge.take();
