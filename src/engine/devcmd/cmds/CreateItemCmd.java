@@ -11,7 +11,6 @@ package engine.devcmd.cmds;
 
 import engine.devcmd.AbstractDevCmd;
 import engine.objects.AbstractGameObject;
-import engine.objects.ItemFactory;
 import engine.objects.PlayerCharacter;
 
 /**
@@ -39,7 +38,7 @@ public class CreateItemCmd extends AbstractDevCmd {
         if (words.length == 2)
             size = Integer.parseInt(words[1]);
 
-        ItemFactory.fillInventory(pc, templateID, size);
+
     }
 
     @Override

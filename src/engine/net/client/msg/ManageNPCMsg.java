@@ -9,6 +9,7 @@
 
 package engine.net.client.msg;
 
+import engine.gameManager.ForgeManager;
 import engine.gameManager.NPCManager;
 import engine.gameManager.PowersManager;
 import engine.mbEnums.GameObjectType;
@@ -435,7 +436,7 @@ public class ManageNPCMsg extends ClientNetMsg {
                             writer.put((byte) template.modTable);//EffectItemType
                         }
 
-                        List<MobLoot> itemList = npc.getRolling();
+                        List<Item> itemList = ForgeManager.vendorItemLookup.get(npc);
                         itemList = itemList.stream().limit(npc.getRank()).collect(Collectors.toList());
 
                         writer.putInt(itemList.size());

@@ -26,7 +26,6 @@ import engine.mbEnums.SupportMsgType;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.mobileAI.Threads.Respawner;
 import engine.net.DispatchMessage;
-import engine.net.ItemProductionManager;
 import engine.net.Network;
 import engine.net.Protocol;
 import engine.net.client.ClientConnection;
@@ -267,9 +266,6 @@ public class WorldServer {
         Logger.info("Setting cross server session behavior");
         SessionManager.setCrossServerBehavior(1); // Sets cross server behavior
 
-        Logger.info("Starting Item Production thread");
-        ItemProductionManager.ITEMPRODUCTIONMANAGER.startMessagePump();
-
         Logger.info("Initializing Errant Guild");
         Guild.getErrantGuild();
 
@@ -426,8 +422,6 @@ public class WorldServer {
 
         //pick a startup Hotzone
         ZoneManager.generateAndSetRandomHotzone();
-
-        ItemProductionManager.ITEMPRODUCTIONMANAGER.initialize();
 
         Logger.info("Loading Player Heraldries");
         DbManager.PlayerCharacterQueries.LOAD_HERALDY();
