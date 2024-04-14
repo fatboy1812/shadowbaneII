@@ -465,6 +465,7 @@ public class Resists {
             cold += rb.getFloat(ModType.Resistance, SourceType.Cold);
             healing += rb.getFloat(ModType.Resistance, SourceType.Healing); // DamageType.Healing.name());
 
+
             //HHO
 
 //			String protectionString = rb.getString("protection");
@@ -497,6 +498,13 @@ public class Resists {
                 crush += phys[1];
                 pierce += phys[2];
 
+            }
+
+            if(((PlayerCharacter)ac).getRace().getName().contains("Vampire")){
+                healing -= 20;
+            }
+            if(((PlayerCharacter)ac).getRace().getName().contains("Elf")){
+                healing -= 15;
             }
         }
 
