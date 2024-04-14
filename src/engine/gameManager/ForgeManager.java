@@ -45,44 +45,45 @@ public enum ForgeManager implements Runnable {
                 Logger.error(e);
             }
 
-            if (workOrder == null) {
-                Logger.error("NULL workOrder in queue");
+            // Null workOrders should not exist.
+            // Perhaps log?
+
+            if (workOrder == null)
                 continue;
-            }
 
             // Completed or canceled work orders are not re-enqueued
 
-                if (workOrder.runCanceled || workOrder.runCompleted)
-                    continue;
+            if (workOrder.runCanceled || workOrder.runCompleted)
+                continue;
 
-                // Create in memory items to add to collections
-                forgeItems(workOrder);
+            // Create in memory items to add to collections
 
-                Logger.info("item forged:" + workOrder.workOrderID + " (" + workOrder.total_produced + "/" + workOrder.total_to_produce + ")");
+            forgeItems(workOrder);
 
-
-                if (workOrder.total_produced >= workOrder.total_to_produce) {
-
-                    Logger.info("workOrder has completed: " + workOrder.workOrderID);
-
-                    // Persist current items that are currently building for this
-                    // worker after first removing the negative id item from all
-                    // collections.
-
-                    // Add new item to the vendors inventory
-
-                    workOrder.runCompleted = true;
-                    workOrder.vendor.workOrders.remove(workOrder);
-                    continue;
-                }
+            Logger.info("item forged:" + workOrder.workOrderID + " (" + workOrder.total_produced + "/" + workOrder.total_to_produce + ")");
 
 
-                // enQueue this workOrder again; back into the oven
-                // until all items for this workOrder are completed.
+            if (workOrder.total_produced >= workOrder.total_to_produce) {
 
-                workOrder.completionTime = System.currentTimeMillis() + workOrder.rollingDuration;
-                forge.add(workOrder);
-                Logger.info(workOrder.toString());
+                Logger.info("workOrder has completed: " + workOrder.workOrderID);
+
+                // Persist current items that are currently building for this
+                // worker after first removing the negative id item from all
+                // collections.
+
+                // Add new item to the vendors inventory
+
+                workOrder.runCompleted = true;
+                workOrder.vendor.workOrders.remove(workOrder);
+                continue;
+            }
+
+            // enQueue this workOrder again; back into the oven
+            // until all items for this workOrder are completed.
+
+            workOrder.completionTime = System.currentTimeMillis() + workOrder.rollingDuration;
+            forge.add(workOrder);
+            Logger.info(workOrder.toString());
         }
     }
 
