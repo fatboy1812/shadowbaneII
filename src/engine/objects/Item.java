@@ -59,6 +59,8 @@ public class Item extends AbstractWorldObject {
     public int magicValue;
     public ItemTemplate template;
     public String name = "";
+    public int prefixToken; // Forge support
+    public int suffixToken; // Forge support
 
     /**
      * In Memory constructor
