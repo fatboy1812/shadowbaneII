@@ -3039,5 +3039,10 @@ public class mbEnums {
         CONFIRM_DEPOSIT,
         CONFIRM_TAKE;
     }
+
+    public enum ItemModType {
+        PREFIX,
+        SUFFIX;
+    }
 }
 

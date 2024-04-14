@@ -10,10 +10,7 @@ package engine.gameManager;
 
 import engine.loot.WorkOrder;
 import engine.mbEnums;
-import engine.objects.Item;
-import engine.objects.ItemTemplate;
-import engine.objects.MobLoot;
-import engine.objects.Warehouse;
+import engine.objects.*;
 import engine.powers.EffectsBase;
 import org.pmw.tinylog.Logger;
 
@@ -283,5 +280,16 @@ public enum ForgeManager implements Runnable {
             workOrder.total_produced = workOrder.total_produced + 1;
             Logger.info("Forging item: " + forged_item.objectUUID + " (" + forged_item.templateID + ") " + forged_item.template.item_base_name);
         }
+    }
+
+    public static void calsRandomModType(NPC vendor, mbEnums.ItemModType itemModType, Item item) {
+
+        int modifier;
+
+        if (itemModType.equals(mbEnums.ItemModType.PREFIX))
+            modifier = vendor.getModTypeTable().get(vendor.getItemModTable().indexOf(item.template.modTable));
+        else
+            modifier = vendor.getModTypeTable().get(vendor.getItemModTable().indexOf(item.template.modTable));
+
     }
 }

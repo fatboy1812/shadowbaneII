@@ -70,7 +70,7 @@ public class NPC extends AbstractCharacter {
     protected int vendorID;
     protected ArrayList<Integer> modTypeTable;
     protected ArrayList<Integer> modSuffixTable;
-    protected ArrayList<Byte> itemModTable;
+    protected ArrayList<Integer> itemModTable;
     protected int symbol;
     // Variables NOT to be stored in db
     protected boolean isStatic = false;
@@ -805,7 +805,7 @@ public class NPC extends AbstractCharacter {
         return modSuffixTable;
     }
 
-    public ArrayList<Byte> getItemModTable() {
+    public ArrayList<Integer> getItemModTable() {
         return itemModTable;
     }
 

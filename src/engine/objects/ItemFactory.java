@@ -663,7 +663,7 @@ public class ItemFactory {
             return null;
         }
 
-        for (byte temp : vendor.getItemModTable()) {
+        for (int temp : vendor.getItemModTable()) {
 
             if (itemModTable != temp)
                 continue;

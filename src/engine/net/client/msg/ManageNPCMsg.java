@@ -523,10 +523,10 @@ public class ManageNPCMsg extends ClientNetMsg {
                                 writer.putInt(2);
                                 writer.putInt(0);
                                 writer.putInt(1);
-                                writer.put(npc.getItemModTable().get(imt));
-                                writer.put(npc.getItemModTable().get(imt));
-                                writer.put(npc.getItemModTable().get(imt));
-                                writer.put(npc.getItemModTable().get(imt));//writer.putInt(-916801465); effectItemType
+                                writer.put(npc.getItemModTable().get(imt).byteValue());
+                                writer.put(npc.getItemModTable().get(imt).byteValue());
+                                writer.put(npc.getItemModTable().get(imt).byteValue());
+                                writer.put(npc.getItemModTable().get(imt).byteValue());//writer.putInt(-916801465); effectItemType
                                 writer.putInt(mtp); //prefix
                                 int mts = modPrefixList.indexOf(mtp);
                                 writer.putInt(npc.getModSuffixTable().get(mts)); //suffix
