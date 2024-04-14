@@ -287,10 +287,16 @@ public enum ForgeManager implements Runnable {
         for (int i = 0; i < workOrder.slots_used; ++i) {
 
             Item forged_item = forgeItem(workOrder);
+
+            // Add item to in-memory caches
+
             ForgeManager.inMemoryItemLookup.put(forged_item.objectUUID, forged_item);
 
-            workOrder.cooking.add(forged_item);
+            ForgeManager.vendorItemLookup.computeIfAbsent(workOrder.vendor, k -> new ArrayList<>());
+
+            ForgeManager.vendorItemLookup.get(workOrder.vendor).add(forged_item);
             vendorItemLookup.get(workOrder.vendor).add(forged_item);
+            ForgeManager.vendorWorkOrderLookup.get(workOrder.vendor).add(workOrder);
 
             Logger.info("Forging item: " + forged_item.objectUUID + " (" + forged_item.templateID + ") " + forged_item.template.item_base_name);
             workOrder.total_produced = workOrder.total_produced + 1;
