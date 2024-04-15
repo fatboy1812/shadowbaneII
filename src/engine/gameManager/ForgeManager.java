@@ -308,14 +308,14 @@ public enum ForgeManager implements Runnable {
 
         for (Item memoryItem : toRemove) {
 
-            workOrder.cooking.remove(memoryItem);
-            inMemoryItemLookup.remove(memoryItem.objectUUID);
-            vendorItemLookup.get(workOrder.vendor).remove(memoryItem);
-
             ItemProductionMsg outMsg = new ItemProductionMsg(workOrder.vendor.building, workOrder.vendor, memoryItem, mbEnums.ProductionActionType.CONFIRM_SETPRICE, true);
             DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
             ItemProductionMsg outMsg2 = new ItemProductionMsg(workOrder.vendor.building, workOrder.vendor, memoryItem, mbEnums.ProductionActionType.CONFIRM_DEPOSIT, true);
             DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg2, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
+
+            workOrder.cooking.remove(memoryItem);
+            inMemoryItemLookup.remove(memoryItem.objectUUID);
+            vendorItemLookup.get(workOrder.vendor).remove(memoryItem);
         }
 
     }
