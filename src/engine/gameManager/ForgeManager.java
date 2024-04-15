@@ -70,6 +70,7 @@ public enum ForgeManager implements Runnable {
                 }
 
                 Logger.info("workOrder has completed: " + workOrder.workOrderID);
+                ForgeManager.vendorWorkOrderLookup.get(workOrder.vendor).remove(workOrder);
                 workOrder.runCompleted = true;
             }
 
