@@ -314,7 +314,7 @@ public enum ForgeManager implements Runnable {
             DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg2, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
 
             workOrder.cooking.remove(memoryItem);
-            inMemoryItemLookup.remove(memoryItem.objectUUID);
+            //  inMemoryItemLookup.remove(memoryItem.objectUUID);
             vendorItemLookup.get(workOrder.vendor).remove(memoryItem);
         }
 
