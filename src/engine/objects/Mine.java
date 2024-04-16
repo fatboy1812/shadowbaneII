@@ -71,7 +71,8 @@ public class Mine extends AbstractGameObject {
     public Mine(ResultSet rs) throws SQLException, UnknownHostException {
         super(rs);
 
-        this.mineType = MineProduction.getByName(rs.getString("mine_type"));
+        //this.mineType = MineProduction.getByName(rs.getString("mine_type"));
+        this.mineType = MineProduction.ALL;
 
         int ownerUID = rs.getInt("mine_ownerUID");
         this.buildingID = rs.getInt("mine_buildingUID");
