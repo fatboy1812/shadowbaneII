@@ -569,7 +569,7 @@ public class ClientMessagePump implements NetMsgHandler {
         if (i.isCanDestroy()) {
             if (itemManager.delete(i) == true) {
                 int value = i.getItemBase().getBaseValue();
-                if(i.getItemBase().isStatRune())
+                if(i.getItemBase().isRune())
                     value = 500000;
                 sourcePlayer.getCharItemManager().addGoldToInventory(value,false);
                 sourcePlayer.getCharItemManager().updateInventory();
