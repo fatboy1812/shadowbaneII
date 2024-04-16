@@ -82,7 +82,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 workOrder.prefixToken = msg.pToken;
                 workOrder.suffixToken = msg.sToken;
                 workOrder.item_name_override = msg.name;
-                workOrder.multiple_slot_request = msg.size;
+                workOrder.multiple_slot_request = (msg.size != 0);
 
                 // Submit workOder to begin rolling items
 
