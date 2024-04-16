@@ -213,41 +213,45 @@ public class Mine extends AbstractGameObject {
                 Mine.towerMap.put(mine.buildingID, mine);
             }
 
-            ChinaMines.add(serverMines.get(0));
-            AmericaMines.add(serverMines.get(1));
-            EuroMines.add(serverMines.get(2));
-            ChinaMines.add(serverMines.get(3));
-            AmericaMines.add(serverMines.get(4));
-            EuroMines.add(serverMines.get(5));
-            ChinaMines.add(serverMines.get(6));
-            AmericaMines.add(serverMines.get(7));
-            EuroMines.add(serverMines.get(8));
-            ChinaMines.add(serverMines.get(9));
-            AmericaMines.add(serverMines.get(10));
-            EuroMines.add(serverMines.get(11));
-            ChinaMines.add(serverMines.get(12));
-            AmericaMines.add(serverMines.get(13));
-            EuroMines.add(serverMines.get(14));
-            ChinaMines.add(serverMines.get(15));
-            AmericaMines.add(serverMines.get(16));
-            EuroMines.add(serverMines.get(17));
-            ChinaMines.add(serverMines.get(18));
-            AmericaMines.add(serverMines.get(19));
-            EuroMines.add(serverMines.get(20));
-            ChinaMines.add(serverMines.get(21));
-            AmericaMines.add(serverMines.get(22));
-            ChinaMines.add(serverMines.get(23));
-            AmericaMines.add(serverMines.get(24));
-            ChinaMines.add(serverMines.get(25));
-            AmericaMines.add(serverMines.get(26));
-            ChinaMines.add(serverMines.get(27));
-            AmericaMines.add(serverMines.get(28));
-            ChinaMines.add(serverMines.get(29));
-            AmericaMines.add(serverMines.get(30));
-            ChinaMines.add(serverMines.get(31));
-            AmericaMines.add(serverMines.get(32));
-            ChinaMines.add(serverMines.get(33));
-            AmericaMines.add(serverMines.get(34));
+            try {
+                ChinaMines.add(serverMines.get(0));
+                AmericaMines.add(serverMines.get(1));
+                EuroMines.add(serverMines.get(2));
+                ChinaMines.add(serverMines.get(3));
+                AmericaMines.add(serverMines.get(4));
+                EuroMines.add(serverMines.get(5));
+                ChinaMines.add(serverMines.get(6));
+                AmericaMines.add(serverMines.get(7));
+                EuroMines.add(serverMines.get(8));
+                ChinaMines.add(serverMines.get(9));
+                AmericaMines.add(serverMines.get(10));
+                EuroMines.add(serverMines.get(11));
+                ChinaMines.add(serverMines.get(12));
+                AmericaMines.add(serverMines.get(13));
+                EuroMines.add(serverMines.get(14));
+                ChinaMines.add(serverMines.get(15));
+                AmericaMines.add(serverMines.get(16));
+                EuroMines.add(serverMines.get(17));
+                ChinaMines.add(serverMines.get(18));
+                AmericaMines.add(serverMines.get(19));
+                EuroMines.add(serverMines.get(20));
+                ChinaMines.add(serverMines.get(21));
+                AmericaMines.add(serverMines.get(22));
+                ChinaMines.add(serverMines.get(23));
+                AmericaMines.add(serverMines.get(24));
+                ChinaMines.add(serverMines.get(25));
+                AmericaMines.add(serverMines.get(26));
+                ChinaMines.add(serverMines.get(27));
+                AmericaMines.add(serverMines.get(28));
+                ChinaMines.add(serverMines.get(29));
+                AmericaMines.add(serverMines.get(30));
+                ChinaMines.add(serverMines.get(31));
+                AmericaMines.add(serverMines.get(32));
+                ChinaMines.add(serverMines.get(33));
+                AmericaMines.add(serverMines.get(34));
+            }catch(Exception e){
+
+            }
             SetTimes();
             for(Mine mine : EuroMines){
                 if(EuroMines.indexOf(mine) %2 == 0 ){
