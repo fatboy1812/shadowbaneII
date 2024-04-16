@@ -587,6 +587,9 @@ public enum PowersManager {
         if(pb.token == 430596127)
             time = 5000;
 
+        if(pb.name.equals("Summon") && playerCharacter.getRace().getName().contains("Vampire"))
+            time = 60000;
+
         // set player is casting for regens
 
 
