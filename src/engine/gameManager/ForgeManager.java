@@ -81,7 +81,7 @@ public enum ForgeManager implements Runnable {
 
             persistItems(workOrder);
 
-            // Create new set in memory items
+            // Create new set of in-memory virtual items
 
             forgeItems(workOrder);
 
