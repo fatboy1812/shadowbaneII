@@ -136,19 +136,18 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
         ItemProductionMsg outMsg = new ItemProductionMsg(vendor.building, vendor, virtualItem, mbEnums.ProductionActionType.SETPRICE, true);
         DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
-        ItemProductionMsg outMsg1 = new ItemProductionMsg(vendor.building, vendor, virtualItem, mbEnums.ProductionActionType.CONFIRM_DEPOSIT, true);
-        DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg1, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
 
         // Add to NPC inventory
 
         vendor.charItemManager.addItemToInventory(virtualItem);
 
         // Remove from collections
+
         WorkOrder workOrder = ForgeManager.itemWorkOrderLookup.get(virtualItem);
         workOrder.cooking.remove(virtualItem);
-
         ForgeManager.vendorItemLookup.get(vendor).remove(virtualItem);
         ForgeManager.itemWorkOrderLookup.remove(virtualItem);
+
 
     }
 
