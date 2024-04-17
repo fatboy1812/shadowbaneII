@@ -85,7 +85,6 @@ public enum ForgeManager implements Runnable {
             // enQueue this workOrder again; back into the oven
             // until all items for this workOrder are completed.
 
-            workOrder.completionTime = System.currentTimeMillis() + workOrder.rollingDuration;
             forge.add(workOrder);
 
             // Debugging
@@ -334,6 +333,10 @@ public enum ForgeManager implements Runnable {
     }
 
     public static void forgeWorkerOrderBatch(WorkOrder workOrder) {
+
+        // New completion time for this batch
+
+        workOrder.completionTime = System.currentTimeMillis() + workOrder.rollingDuration;
 
         for (int i = 0; i < workOrder.slots_used; ++i) {
 
