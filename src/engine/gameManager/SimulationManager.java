@@ -236,12 +236,6 @@ public enum SimulationManager {
             return;
         }
 
-        for (AbstractGameObject mineObject : mineList) {
-            mine = (Mine) mineObject;
-            if(mine.isActive)
-                mine.onEnterZerg();
-        }
-
         _minePulseTime = System.currentTimeMillis() + CITY_PULSE;
     }
 }
