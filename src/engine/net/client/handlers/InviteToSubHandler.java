@@ -25,6 +25,8 @@ import engine.objects.Guild;
 import engine.objects.GuildStatusController;
 import engine.objects.PlayerCharacter;
 
+import static engine.objects.Bane.getBaneByAttackerGuild;
+
 public class InviteToSubHandler extends AbstractClientMsgHandler {
 
     public InviteToSubHandler() {
@@ -109,6 +111,10 @@ public class InviteToSubHandler extends AbstractClientMsgHandler {
         if(targetGuild.getOwnedCity() != null)
             if(targetGuild.getOwnedCity().getBane() != null)
                 return true; // cannot be subbed if you have a bane placed on you
+
+
+        if(getBaneByAttackerGuild(targetGuild) != null)
+            return true; // cannot sub to a nation if you have a bane placed
 
         //target must be GL or IC
 
