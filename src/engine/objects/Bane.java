@@ -106,7 +106,11 @@ public final class Bane {
         if (this.liveDate == null)
             setDefaultTime();
 
-        this.capSize = ZergManager.getBaneCapSize(this.getCity().getGuild());
+        if(this.getCity().getTOL().getRank() == 8)
+            this.capSize = 40;
+        else
+            this.capSize = 20;
+
         this.getCity().setSiegesWithstood(this.capSize);
     }
 
@@ -268,7 +272,11 @@ public final class Bane {
         BaneRecord baneRecord = BaneRecord.borrow(bane, Enum.RecordEventType.PENDING);
         DataWarehouse.pushToWarehouse(baneRecord);
 
-        bane.capSize = ZergManager.getBaneCapSize(bane.getCity().getGuild());
+        if(bane.getCity().getTOL().getRank() == 8)
+            bane.capSize = 40;
+        else
+            bane.capSize = 20;
+
         bane.getCity().setSiegesWithstood(bane.capSize);
         return true;
     }
@@ -345,7 +353,12 @@ public final class Bane {
         }
 
         newBane = DbManager.BaneQueries.LOAD_BANE(city.getObjectUUID());
-        newBane.capSize = ZergManager.getBaneCapSize(newBane.getCity().getGuild());
+
+        if(newBane.getCity().getTOL().getRank() == 8)
+            newBane.capSize = 40;
+        else
+            newBane.capSize = 20;
+
         newBane.getCity().setSiegesWithstood(newBane.capSize);
         return newBane;
     }

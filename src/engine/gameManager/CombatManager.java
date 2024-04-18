@@ -845,7 +845,7 @@ public enum CombatManager {
                             mobTarget.handleDirectAggro(ac);
                         }
                         if(ac.getObjectType().equals(GameObjectType.PlayerCharacter) && tarAc.getObjectType().equals(GameObjectType.PlayerCharacter) && tarAc.equals(ac) == false){
-                             damage *= ZergManager.getReducedZergMultiplier(ac,tarAc);
+                             damage *= ((PlayerCharacter)ac).ZergMultiplier;
                         }
                         if (tarAc.getHealth() > 0)
                             d = tarAc.modifyHealth(-damage, ac, false);

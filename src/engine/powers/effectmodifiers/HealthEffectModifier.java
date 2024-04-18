@@ -318,8 +318,8 @@ public class HealthEffectModifier extends AbstractEffectModifier {
             AbstractCharacter ac = (AbstractCharacter) awo;
             if (ac.isSit())
                 damage *= 2.5f; // increase damage if sitting
-            if(ac.getObjectType().equals(GameObjectType.PlayerCharacter) && source.equals(ac) == false && ZergManager.getReducedZergMultiplier(source,ac) != 0.0f){
-                damage *=  ZergManager.getReducedZergMultiplier(source,ac);
+            if(ac.getObjectType().equals(GameObjectType.PlayerCharacter) && source.equals(ac) == false){
+                damage *=  ((PlayerCharacter)source).ZergMultiplier;
             }
         }
 
