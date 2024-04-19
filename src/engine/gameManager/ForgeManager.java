@@ -291,7 +291,7 @@ public enum ForgeManager implements Runnable {
         // Item gets a negative id; a virtual in-memory only item
         // which is not persisted or added to the game cache.
 
-        forgedItem.objectUUID = MobLoot.lastNegativeID.getAndDecrement();
+        forgedItem.objectUUID = ItemManager.lastNegativeID.getAndDecrement();
 
         forgedItem.containerType = mbEnums.ItemContainerType.FORGE;
         forgedItem.ownerID = workOrder.vendor.getObjectUUID();
