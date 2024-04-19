@@ -327,11 +327,11 @@ public enum ForgeManager implements Runnable {
 
             // Remove the virtual items from the forge window
 
-            workOrder.cooking.remove(workOrderItem);
-            itemWorkOrderLookup.remove(workOrderItem);
-
             ItemProductionMsg outMsg = new ItemProductionMsg(workOrder.vendor.building, workOrder.vendor, workOrderItem, mbEnums.ProductionActionType.CONFIRM_SETPRICE, true);
             DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
+
+            workOrder.cooking.remove(workOrderItem);
+            itemWorkOrderLookup.remove(workOrderItem);
 
             // Persist item
 
