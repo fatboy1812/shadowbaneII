@@ -66,7 +66,6 @@ public enum ForgeManager implements Runnable {
                     DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
                 }
 
-                ForgeManager.vendorWorkOrderLookup.get(workOrder.vendor).remove(workOrder);
                 workOrder.runCompleted = true;
             }
 
