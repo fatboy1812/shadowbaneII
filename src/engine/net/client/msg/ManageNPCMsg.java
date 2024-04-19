@@ -9,7 +9,6 @@
 
 package engine.net.client.msg;
 
-import engine.gameManager.ForgeManager;
 import engine.gameManager.NPCManager;
 import engine.gameManager.PowersManager;
 import engine.mbEnums.GameObjectType;
@@ -434,9 +433,10 @@ public class ManageNPCMsg extends ClientNetMsg {
                             writer.put((byte) template.modTable);//EffectItemType
                         }
 
-                        writer.putInt(ForgeManager.vendorItemLookup.get(npc).size());
+                        ArrayList<Item> cooking = NPCManager.getAllCookingForVendor(npc);
+                        writer.putInt(cooking.size());
 
-                        for (Item item : ForgeManager.vendorItemLookup.get(npc)) {
+                        for (Item item : cooking) {
 
                             writer.put((byte) 0); // ? Unknown45
                             writer.putInt(item.getObjectType().ordinal());
