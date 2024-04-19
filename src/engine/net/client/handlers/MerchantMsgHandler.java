@@ -173,10 +173,10 @@ public class MerchantMsgHandler extends AbstractClientMsgHandler {
 
         //already haz boon.
 
-        if (player.containsEffect(shrine.getShrineType().getPowerToken())) {
-            ErrorPopupMsg.sendErrorPopup(player, 199);
-            return;
-        }
+        //if (player.containsEffect(shrine.getShrineType().getPowerToken())) {
+        //    ErrorPopupMsg.sendErrorPopup(player, 199);
+        //    return;
+        //}
 
         if (!Shrine.canTakeFavor(player, shrine))
             return;
