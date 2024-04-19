@@ -278,13 +278,13 @@ public enum ForgeManager implements Runnable {
             forgedItem.suffixToken = workOrder.suffixToken;
 
         // Apple effects
-
+/*
         if (forgedItem.prefixToken != 0)
             ItemManager.applyPrefixOrSuffix(forgedItem, forgedItem.prefixToken);
 
         if (forgedItem.suffixToken != 0)
             ItemManager.applyPrefixOrSuffix(forgedItem, forgedItem.prefixToken);
-
+*/
         // Forged random rolled items are unidentified until completed
 
         if (workOrder.prefixToken == 0 && workOrder.suffixToken == 0)
