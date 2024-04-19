@@ -1420,8 +1420,12 @@ public class ClientMessagePump implements NetMsgHandler {
 
                             float profit = npc.getSellPercent(sourcePlayer) - bargain;
 
+                            if(me.getItemBase().getType().equals(ItemType.POTION))
+                                profit -= 1.0f;
+
                             if (profit < 1)
                                 profit = 1;
+
 
 
                             cost *= profit;
