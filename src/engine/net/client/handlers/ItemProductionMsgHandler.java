@@ -131,6 +131,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
         Item virtualItem = ForgeManager.inMemoryItemLookup.get(itemUUID);
         WorkOrder workOrder = ForgeManager.itemWorkOrderLookup.get(virtualItem);
 
+        // Remove from collections
+
+        workOrder.cooking.remove(virtualItem);
+        ForgeManager.itemWorkOrderLookup.remove(virtualItem);
+
         // Persist item and add to vendor inventory
 
         Item completedItem = DbManager.ItemQueries.PERSIST(virtualItem);
@@ -140,15 +145,6 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
         DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg1, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
         ItemProductionMsg outMsg2 = new ItemProductionMsg(vendor.building, vendor, completedItem, mbEnums.ProductionActionType.CONFIRM_DEPOSIT, true);
         DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg2, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
-
-        // Remove from collections
-
-        ItemProductionMsg outMsg = new ItemProductionMsg(vendor.building, vendor, virtualItem, mbEnums.ProductionActionType.CONFIRM_SETPRICE, true);
-        DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
-
-        workOrder.cooking.remove(virtualItem);
-        ForgeManager.itemWorkOrderLookup.remove(virtualItem);
-
 
     }
 
