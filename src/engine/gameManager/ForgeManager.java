@@ -423,4 +423,5 @@ public enum ForgeManager implements Runnable {
 
         return modifier;
     }
+
 }

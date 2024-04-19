@@ -9,6 +9,7 @@
 package engine.gameManager;
 
 import engine.InterestManagement.WorldGrid;
+import engine.loot.WorkOrder;
 import engine.math.Quaternion;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
@@ -515,5 +516,15 @@ public enum NPCManager {
         } else
             return true;
 
+    }
+
+    public static ArrayList<Item> getAllCookingForVendor(NPC npc) {
+
+        ArrayList<Item> itemList = new ArrayList<>();
+
+        for (WorkOrder workOrder : ForgeManager.vendorWorkOrderLookup.get(npc))
+            itemList.addAll(workOrder.cooking);
+
+        return itemList;
     }
 }
