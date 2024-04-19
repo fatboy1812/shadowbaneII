@@ -128,10 +128,10 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
     private static void completeItem(int itemUUID, NPC vendor) {
 
+        // Remove virtualItem from collections
+
         Item virtualItem = ForgeManager.inMemoryItemLookup.get(itemUUID);
         WorkOrder workOrder = ForgeManager.itemWorkOrderLookup.get(virtualItem);
-
-        // Remove from collections
 
         workOrder.cooking.remove(virtualItem);
         ForgeManager.itemWorkOrderLookup.remove(virtualItem);
