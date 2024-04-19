@@ -330,6 +330,9 @@ public enum ForgeManager implements Runnable {
             workOrder.cooking.remove(workOrderItem);
             itemWorkOrderLookup.remove(workOrderItem);
 
+            ItemProductionMsg outMsg = new ItemProductionMsg(workOrder.vendor.building, workOrder.vendor, workOrderItem, mbEnums.ProductionActionType.CONFIRM_SETPRICE, true);
+            DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
+
             // Persist item
 
             Item completedItem = DbManager.ItemQueries.PERSIST(workOrderItem);
