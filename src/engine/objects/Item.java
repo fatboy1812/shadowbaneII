@@ -51,7 +51,6 @@ public class Item extends AbstractWorldObject {
     public int chargesRemaining;
     public mbEnums.EquipSlotType equipSlot;
     private boolean canDestroy;
-    private boolean isRandom = false;
     public int value;
     public OwnerType ownerType;
     public int templateID;
@@ -1127,14 +1126,6 @@ public class Item extends AbstractWorldObject {
      */
     public void setValue(int value) {
         this.value = value;
-    }
-
-    public boolean isRandom() {
-        return isRandom;
-    }
-
-    public void setRandom(boolean isRandom) {
-        this.isRandom = isRandom;
     }
 
     public boolean isCustomValue() {
