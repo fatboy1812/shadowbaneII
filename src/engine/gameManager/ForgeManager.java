@@ -401,6 +401,8 @@ public enum ForgeManager implements Runnable {
 
         if (modifierRoll < 80)
             modifier = LootManager.TableRoll(vendor.getLevel(), false);
+        else
+            modifier = 0;
 
         return modifier;
     }
