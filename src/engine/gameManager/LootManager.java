@@ -111,6 +111,7 @@ public enum LootManager {
                     if(mob.firstSpawn) {
                         mob.killCharacter("first spawn");
                         mob.firstSpawn = false;
+                        mob.despawn();
                     }
                 }
             }
