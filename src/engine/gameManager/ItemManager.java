@@ -3,6 +3,7 @@ package engine.gameManager;
 import engine.loot.WorkOrder;
 import engine.mbEnums;
 import engine.objects.*;
+import engine.powers.EffectsBase;
 import engine.powers.poweractions.AbstractPowerAction;
 import org.pmw.tinylog.Logger;
 
@@ -259,5 +260,19 @@ public enum ItemManager {
                 return 193;     //193: Production denied: This building must be protected to gain access to warehouse
 
         return validation_result;
+    }
+
+    public static void applyItemEffects(Item forgedItem) {
+
+        if (forgedItem.prefixToken != 0) {
+            EffectsBase prefix = PowersManager.getEffectByToken(forgedItem.prefixToken);
+            forgedItem.addPermanentEnchantment(prefix.getIDString(), 0);
+        }
+
+        if (forgedItem.suffixToken != 0) {
+            EffectsBase suffix = PowersManager.getEffectByToken(forgedItem.suffixToken);
+            forgedItem.addPermanentEnchantment(suffix.getIDString(), 0);
+        }
+
     }
 }

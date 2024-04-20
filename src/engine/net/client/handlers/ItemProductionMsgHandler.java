@@ -13,6 +13,7 @@ import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.ForgeManager;
+import engine.gameManager.ItemManager;
 import engine.loot.WorkOrder;
 import engine.mbEnums;
 import engine.mbEnums.ItemType;
@@ -159,7 +160,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
         completedItem.prefixToken = virtualItem.prefixToken;
         completedItem.suffixToken = virtualItem.suffixToken;
 
-        ForgeManager.applyItemEffects(completedItem);
+        ItemManager.applyItemEffects(completedItem);
 
         vendor.charItemManager.addItemToInventory(completedItem);
 
