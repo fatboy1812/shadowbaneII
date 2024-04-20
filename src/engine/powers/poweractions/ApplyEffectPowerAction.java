@@ -46,13 +46,6 @@ public class ApplyEffectPowerAction extends AbstractPowerAction {
         this.effect = effects.get(this.effectID);
     }
 
-    public ApplyEffectPowerAction(ResultSet rs, EffectsBase effect) throws SQLException {
-        super(rs);
-
-        this.effectID = rs.getString("effectID");
-        this.effect = effect;
-    }
-
     private static boolean blockInvul(PowersBase pb, AbstractCharacter source, AbstractWorldObject awo) {
         if (awo == null || pb == null || source == null)
             return false;
@@ -64,7 +57,6 @@ public class ApplyEffectPowerAction extends AbstractPowerAction {
             return false;
 
         AbstractCharacter ac = (AbstractCharacter) awo;
-
 
         return false;
     }
