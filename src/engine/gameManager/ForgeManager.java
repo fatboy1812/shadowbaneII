@@ -296,7 +296,7 @@ public enum ForgeManager implements Runnable {
             forgedItem.addPermanentEnchantment(prefix.getIDString(), 0);
         }
 
-        if (forgedItem.prefixToken != 0) {
+        if (forgedItem.suffixToken != 0) {
             EffectsBase suffix = PowersManager.getEffectByToken(forgedItem.suffixToken);
             forgedItem.addPermanentEnchantment(suffix.getIDString(), 0);
         }
