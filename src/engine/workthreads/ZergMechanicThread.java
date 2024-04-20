@@ -14,6 +14,7 @@ import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.MineRecord;
 import engine.gameManager.*;
+import engine.mobileAI.Threads.MobAIThread;
 import engine.net.DispatchMessage;
 import engine.net.MessageDispatcher;
 import engine.net.client.msg.chat.ChatSystemMsg;
@@ -162,5 +163,19 @@ public Mine mine = null;
                 }
             }
         }
+    }
+
+    public static void startZergThreadMine(Mine mine) {
+        Thread zergMechanicThread;
+        zergMechanicThread = new Thread(new ZergMechanicThread(null, mine));
+        zergMechanicThread.setName(mine.getParentZone().getName() + "Mine");
+        zergMechanicThread.start();
+    }
+
+    public static void startZergThreadBane(Bane bane) {
+        Thread zergMechanicThread;
+        zergMechanicThread = new Thread(new ZergMechanicThread(bane, null));
+        zergMechanicThread.setName(bane.getCity().getGuild().getName() + "Bane");
+        zergMechanicThread.start();
     }
 }
