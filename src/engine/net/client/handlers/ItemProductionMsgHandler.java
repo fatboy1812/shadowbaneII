@@ -153,6 +153,14 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
         // Persist item and add to vendor inventory
 
         Item completedItem = DbManager.ItemQueries.PERSIST(virtualItem);
+
+        // Apply Item effects for Prefix and Suffix tokens
+
+        completedItem.prefixToken = virtualItem.prefixToken;
+        completedItem.suffixToken = virtualItem.suffixToken;
+
+        ForgeManager.applyItemEffects(completedItem);
+
         vendor.charItemManager.addItemToInventory(completedItem);
 
         ItemProductionMsg outMsg1 = new ItemProductionMsg(vendor.building, vendor, completedItem, mbEnums.ProductionActionType.DEPOSIT, true);
