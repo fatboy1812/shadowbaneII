@@ -298,10 +298,10 @@ public enum ForgeManager implements Runnable {
         EffectsBase suffix = PowersManager.getEffectByToken(forgedItem.suffixToken);
         EffectsBase suffixEffect = PowersManager.getEffectByIDString(suffix.getIDString() + 'A');
 
-        if (forgedItem.prefixToken != 0)
+        //       if (forgedItem.prefixToken != 0)
 //            ItemManager.applyPrefixOrSuffix(forgedItem, prefixEffect.ac);
 
-            if (forgedItem.suffixToken != 0)
+        //           if (forgedItem.suffixToken != 0)
         //          ItemManager.applyPrefixOrSuffix(forgedItem, suffixEffect);
     }
 
