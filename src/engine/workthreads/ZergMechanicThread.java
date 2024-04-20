@@ -77,6 +77,7 @@ public boolean isMine = false;
                 continue;
 
             mine._playerMemory.add(player.getObjectUUID());
+            ChatManager.chatSystemInfo(player,"TESTING ZERG MECHANIC");
         }
         boolean updated = false;
         try {
