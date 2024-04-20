@@ -150,6 +150,7 @@ public class Mine extends AbstractGameObject {
         AmericaMines.get(12).liveTime = 22;
         AmericaMines.get(13).liveTime = 22;
 
+
         int count = 1;
         for(Mine mine : EuroMines){
             switch(count){
