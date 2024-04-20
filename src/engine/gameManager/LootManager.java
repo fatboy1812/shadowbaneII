@@ -108,6 +108,10 @@ public enum LootManager {
                     mob.level = 60;
                     mob.healthMax = 7500;
                     mob.setHealth(7500);
+                    if(mob.firstSpawn) {
+                        mob.killCharacter("first spawn");
+                        mob.firstSpawn = false;
+                    }
                 }
             }
 
