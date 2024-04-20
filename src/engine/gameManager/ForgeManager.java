@@ -400,7 +400,7 @@ public enum ForgeManager implements Runnable {
 
         if (modRollEntry != null) {
             AbstractPowerAction abstractPowerAction = PowersManager.getPowerActionByIDString(modRollEntry.action);
-            modifier = abstractPowerAction.getEffectsBase().getToken();
+            modifier = abstractPowerAction.getParent().token;
         }
 
         return modifier;
