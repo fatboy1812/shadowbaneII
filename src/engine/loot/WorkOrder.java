@@ -45,6 +45,10 @@ public class WorkOrder implements Delayed {
 
     }
 
+    public WorkOrder(String json) {
+
+    }
+
     @Override
     public long getDelay(TimeUnit unit) {
 
