@@ -276,10 +276,6 @@ public enum ForgeManager implements Runnable {
         else
             forgedItem.suffixToken = workOrder.suffixToken;
 
-        // Apply Item effects for Prefix and Suffix tokens
-
-        applyItemEffects(forgedItem);
-
         // Forged random rolled items are unidentified until completed
 
         if (workOrder.prefixToken == 0 && workOrder.suffixToken == 0)
@@ -315,6 +311,10 @@ public enum ForgeManager implements Runnable {
             // Persist item
 
             Item completedItem = DbManager.ItemQueries.PERSIST(workOrderItem);
+
+            // Apply Item effects for Prefix and Suffix tokens
+
+            applyItemEffects(workOrderItem);
 
             // add to the vendor inventory
 
