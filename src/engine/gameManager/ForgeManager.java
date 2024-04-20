@@ -314,6 +314,9 @@ public enum ForgeManager implements Runnable {
 
             // Apply Item effects for Prefix and Suffix tokens
 
+            completedItem.prefixToken = workOrderItem.prefixToken;
+            completedItem.suffixToken = workOrderItem.suffixToken;
+
             applyItemEffects(completedItem);
 
             // add to the vendor inventory
