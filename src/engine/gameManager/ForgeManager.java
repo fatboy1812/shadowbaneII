@@ -378,6 +378,7 @@ public enum ForgeManager implements Runnable {
                 return false;
 
             workOrder.production_cost_total.forEach((key, value) -> warehouse.resources.compute(key, (k, v) -> warehouse.resources.get(key) - value));
+            DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
         }
         return true;
     }
