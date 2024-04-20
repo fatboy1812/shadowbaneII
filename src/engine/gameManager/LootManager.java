@@ -456,7 +456,7 @@ public enum LootManager {
             return;
 
         if((bse.itemBase == 3040 || bse.itemBase == 3021) && mob.level < 80){
-            mob.setSpawnTime(3600);
+            mob.discDelay = 1;
         }
 
         if(mob.parentZone.getSafeZone() == 1) {
