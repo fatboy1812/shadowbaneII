@@ -136,6 +136,7 @@ public enum ForgeManager implements Runnable {
 
         // Submit workOrder for next completion cycle
 
+            vendorWorkOrderLookup.get(workOrder.vendor).add(workOrder);
         forge.add(workOrder);
 
         } catch (Exception e) {
