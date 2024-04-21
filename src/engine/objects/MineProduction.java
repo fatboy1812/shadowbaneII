@@ -36,33 +36,11 @@ public enum MineProduction {
     public static void addResources() {
 
         if (MineProduction.LUMBER.resources.size() == 0) {
-        //    MineProduction.LUMBER.resources.put(7, Resource.GOLD);
-        //    MineProduction.LUMBER.resources.put(1580004, Resource.LUMBER);
-        //    MineProduction.LUMBER.resources.put(1580005, Resource.OAK);
-        //    MineProduction.LUMBER.resources.put(1580006, Resource.BRONZEWOOD);
-        //    MineProduction.LUMBER.resources.put(1580007, Resource.MANDRAKE);
             MineProduction.LUMBER.resources.put(7, Resource.GOLD);
             MineProduction.LUMBER.resources.put(1580004, Resource.LUMBER);
             MineProduction.LUMBER.resources.put(1580005, Resource.OAK);
             MineProduction.LUMBER.resources.put(1580006, Resource.BRONZEWOOD);
             MineProduction.LUMBER.resources.put(1580007, Resource.MANDRAKE);
-            MineProduction.LUMBER.resources.put(1580012, Resource.AZOTH);
-            MineProduction.LUMBER.resources.put(1580013, Resource.ORICHALK);
-            MineProduction.LUMBER.resources.put(1580014, Resource.ANTIMONY);
-            MineProduction.LUMBER.resources.put(1580015, Resource.SULFUR);
-            MineProduction.LUMBER.resources.put(1580016, Resource.QUICKSILVER);
-            MineProduction.LUMBER.resources.put(1580000, Resource.STONE);
-            MineProduction.LUMBER.resources.put(1580008, Resource.COAL);
-            MineProduction.LUMBER.resources.put(1580009, Resource.AGATE);
-            MineProduction.LUMBER.resources.put(1580010, Resource.DIAMOND);
-            MineProduction.LUMBER.resources.put(1580011, Resource.ONYX);
-            MineProduction.LUMBER.resources.put(1580001, Resource.TRUESTEEL);
-            MineProduction.LUMBER.resources.put(1580002, Resource.IRON);
-            MineProduction.LUMBER.resources.put(1580003, Resource.ADAMANT);
-            MineProduction.LUMBER.resources.put(1580018, Resource.WORMWOOD);
-            MineProduction.LUMBER.resources.put(1580020, Resource.BLOODSTONE);
-            MineProduction.LUMBER.resources.put(1580019, Resource.OBSIDIAN);
-            MineProduction.LUMBER.resources.put(1580017, Resource.GALVOR);
         }
         if (MineProduction.ORE.resources.size() == 0) {
             MineProduction.ORE.resources.put(7, Resource.GOLD);
