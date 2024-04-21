@@ -4,7 +4,6 @@ import engine.loot.WorkOrder;
 import engine.mbEnums;
 import engine.objects.*;
 import engine.powers.EffectsBase;
-import engine.powers.poweractions.AbstractPowerAction;
 import org.pmw.tinylog.Logger;
 
 import java.util.EnumSet;
@@ -225,17 +224,6 @@ public enum ItemManager {
         reciever.charItemManager.updateInventory();
 
         return true;
-    }
-
-    public static void applyPrefixOrSuffix(Item item, String powerAction) {
-
-        AbstractPowerAction abstractPowerAction = PowersManager.getPowerActionByIDString(powerAction);
-
-        if (abstractPowerAction == null)
-            return;
-
-        abstractPowerAction.applyEffectForItem(item, 0);
-        item.getEffectNames().add(powerAction);
     }
 
     public static int validate(WorkOrder workOrder) {
