@@ -1399,7 +1399,7 @@ public class CharacterItemManager {
         if (buildingCity != null) {
             buildingCity.transactionLock.writeLock().lock();
             try {
-                if (!vendorBuilding.transferGold(buildingDeposit, true)) {
+                if (!vendorBuilding.isOwnerIsNPC() && !vendorBuilding.transferGold(buildingDeposit, true)) {
                     return false;
                 }
             } catch (Exception e) {
@@ -1408,7 +1408,7 @@ public class CharacterItemManager {
             } finally {
                 buildingCity.transactionLock.writeLock().unlock();
             }
-        } else if (!vendorBuilding.transferGold(buildingDeposit, true)) {
+        } else if (!vendorBuilding.isOwnerIsNPC() && !vendorBuilding.transferGold(buildingDeposit, true)) {
             return false;
         }
         return true;
