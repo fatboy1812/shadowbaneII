@@ -187,19 +187,7 @@ public enum CombatManager {
                 }
             }
 
-            DeferredPowerJob dpj = null;
 
-            if (attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
-
-                dpj = ((PlayerCharacter) attacker).getWeaponPower();
-
-                if (dpj != null) {
-                    dpj.attack(target, attackRange);
-
-                    if (dpj.getPower() != null && (dpj.getPowerToken() == -1851459567 || dpj.getPowerToken() == -1851489518))
-                        ((PlayerCharacter) attacker).setWeaponPower(dpj);
-                }
-            }
 
             //check if Out of Stamina
             if (attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
@@ -415,6 +403,21 @@ public enum CombatManager {
                 DispatchMessage.sendToAllInRange(target, cmm);
             }
         }
+
+        DeferredPowerJob dpj = null;
+
+        if (attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
+
+            dpj = ((PlayerCharacter) attacker).getWeaponPower();
+
+            if (dpj != null) {
+                dpj.attack(target, attackRange);
+
+                if (dpj.getPower() != null && (dpj.getPowerToken() == -1851459567 || dpj.getPowerToken() == -1851489518))
+                    ((PlayerCharacter) attacker).setWeaponPower(dpj);
+            }
+        }
+
         //set auto attack job
         setAutoAttackJob(attacker, slot, delay);
 
@@ -486,11 +489,16 @@ public enum CombatManager {
             if (token == 563721004) //kick animation
                 return 79;
 
-            if (wb != null)
-                if (mainHand)
-                    return wb.weapon_attack_anim_right.get(ThreadLocalRandom.current().nextInt(wb.weapon_attack_anim_right.size()))[0];
-                else
-                    return wb.weapon_attack_anim_left.get(ThreadLocalRandom.current().nextInt(wb.weapon_attack_anim_left.size()))[0];
+            if (wb != null) {
+                if (mainHand) {
+                    int random = ThreadLocalRandom.current().nextInt(wb.weapon_attack_anim_right.size());
+                    int anim = wb.weapon_attack_anim_right.get(random)[0];
+                    return anim;
+                }else {
+                    int random = ThreadLocalRandom.current().nextInt(wb.weapon_attack_anim_left.size());
+                    return wb.weapon_attack_anim_left.get(random)[0];
+                }
+            }
         }
 
         if (wb == null)
