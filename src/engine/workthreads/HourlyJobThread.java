@@ -218,7 +218,7 @@ public class HourlyJobThread implements Runnable {
 
         //Logger.info("Hourly job is now running.");
 
-        processMineWindow();
+        //processMineWindow();
 
         // Reset time-gated access to WOO slider.
         // *** Do this after the mines open/close!

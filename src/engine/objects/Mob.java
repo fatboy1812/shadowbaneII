@@ -1145,7 +1145,7 @@ public class Mob extends AbstractIntelligenceAgent {
     public void calculateAtrDefenseDamage() {
 
         if (this.charItemManager == null || this.equip == null) {
-            Logger.error("Player " + currentID + " missing skills or equipment");
+            //Logger.error("Player " + currentID + " missing skills or equipment");
             defaultAtrAndDamage(true);
             defaultAtrAndDamage(false);
             this.defenseRating = 0;
