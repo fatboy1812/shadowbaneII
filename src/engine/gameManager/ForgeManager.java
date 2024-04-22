@@ -142,6 +142,9 @@ public enum ForgeManager implements Runnable {
             vendorWorkOrderLookup.get(workOrder.vendor).add(workOrder);
             forge.add(workOrder);
 
+            String jsonWorkOrder = workOrder.toString();
+            jsonWorkOrder = jsonWorkOrder.trim();
+
         } catch (Exception e) {
             Logger.error(e);
         } finally {
