@@ -146,14 +146,6 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             ForgeManager.itemWorkOrderLookup.remove(virtualItem);
             DbManager.removeFromCache(virtualItem);
 
-            // WorkOrder exists until all items are completed or junked
-            // this is to hold a reference to the virtual item for serialization (NPCMsgHandler)
-
-            workOrder.slots_used = workOrder.slots_used - 1;
-
-            if (workOrder.slots_used == 0)
-                ForgeManager.vendorWorkOrderLookup.get(workOrder.vendor).remove(workOrder);
-
             // Persist item and add to vendor inventory
 
             Item completedItem = DbManager.ItemQueries.PERSIST(virtualItem);
@@ -399,9 +391,6 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             // this is to hold a reference to the virtual item for serialization (NPCMsgHandler)
 
             workOrder.slots_used = workOrder.slots_used - 1;
-
-            if (workOrder.slots_used == 0)
-                ForgeManager.vendorWorkOrderLookup.get(workOrder.vendor).remove(workOrder);
 
             // Refresh vendor's inventory to client
 
