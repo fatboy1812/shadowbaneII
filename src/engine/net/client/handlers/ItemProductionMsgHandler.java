@@ -146,6 +146,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             ForgeManager.itemWorkOrderLookup.remove(virtualItem);
             DbManager.removeFromCache(virtualItem);
 
+            // If this is the last item then remove the workOrder from the game
+
+            if (workOrder.cooking.isEmpty())
+                ForgeManager.vendorWorkOrderLookup.get(vendor).remove(workOrder);
+
             // Persist item and add to vendor inventory
 
             Item completedItem = DbManager.ItemQueries.PERSIST(virtualItem);
@@ -387,6 +392,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             workOrder.cooking.remove(virtualItem);
             DbManager.removeFromCache(virtualItem);
             ForgeManager.itemWorkOrderLookup.remove(virtualItem);
+
+            // If this is the last item then remove the workOrder from the game
+
+            if (workOrder.cooking.isEmpty())
+                ForgeManager.vendorWorkOrderLookup.get(vendor).remove(workOrder);
 
             // Refresh vendor's inventory to client
 
