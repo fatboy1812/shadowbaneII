@@ -11,6 +11,7 @@ package engine.loot;
 import engine.mbEnums;
 import engine.objects.Item;
 import engine.objects.NPC;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.time.Duration;
@@ -78,6 +79,15 @@ public class WorkOrder implements Delayed {
             mbEnums.ResourceType resourceType = mbEnums.ResourceType.valueOf(key);
             int value = productionTotalCostMap.getInt(key);
             this.production_cost_total.put(resourceType, value);
+        }
+
+        // Reconstruct cooking items
+
+        JSONArray tokenList = jsonWorkOrder.getJSONArray("cookingTokens");
+
+        for (Object o : tokenList) {
+            int prefix = tokenList.getInt(0);
+            int suffix = tokenList.getInt(1);
         }
     }
 
