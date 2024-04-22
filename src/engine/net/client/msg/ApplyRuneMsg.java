@@ -77,12 +77,12 @@ public class ApplyRuneMsg extends ClientNetMsg {
         if (playerCharacter == null || origin == null || rb == null) {
             return false;
         }
-
+        int raceID = playerCharacter.getRaceID();
         //Check race is met
         ConcurrentHashMap<Integer, Boolean> races = rb.getRace();
         if(runeID != 3007 && runeID != 3014) {//bounty hunter and huntsman
             if (races.size() > 0) {
-                int raceID = playerCharacter.getRaceID();
+
                 boolean valid = false;
                 for (int validID : races.keySet()) {
                     if (validID == raceID) {
@@ -91,6 +91,12 @@ public class ApplyRuneMsg extends ClientNetMsg {
                     }
                 }
                 if(runeID == 3040)
+                    valid = true;
+
+                if(runeID == 3036 && raceID == 1999)
+                    valid = true;
+
+                if(runeID == 3033 && raceID == 1999)
                     valid = true;
 
                 if (!valid) {
@@ -111,6 +117,12 @@ public class ApplyRuneMsg extends ClientNetMsg {
                 }
 
                 if(runeID == 3040)
+                    valid = true;
+
+                if(runeID == 3036 && raceID == 1999)
+                    valid = true;
+
+                if(runeID == 3033 && raceID == 1999)
                     valid = true;
 
                 if (!valid) {
@@ -134,6 +146,12 @@ public class ApplyRuneMsg extends ClientNetMsg {
                     valid = true;
 
                 if(runeID == 3004 && (playerCharacter.getPromotionClassID() == 2505 || playerCharacter.getPromotionClassID() == 2510))
+                    valid = true;
+
+                if(runeID == 3036 && raceID == 1999)
+                    valid = true;
+
+                if(runeID == 3033 && raceID == 1999)
                     valid = true;
 
                 if (!valid) {
