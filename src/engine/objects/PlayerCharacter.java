@@ -907,6 +907,7 @@ public class PlayerCharacter extends AbstractCharacter {
                 switch(runeBase.getName()){
                     case "Tough Hide":
                     case "Fleet of Foot":
+                    case "Born in the Country":
                         bypassCheck = true;
                         break;
                 }
