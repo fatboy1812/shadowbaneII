@@ -27,7 +27,7 @@ public enum ForgeManager implements Runnable {
 
     FORGE_MANAGER;
 
-    private static final BlockingQueue<WorkOrder> forge = new DelayQueue<>();
+    public static final BlockingQueue<WorkOrder> forge = new DelayQueue<>();
     public static final AtomicInteger wordOrderCounter = new AtomicInteger(0);
     public static final ConcurrentHashMap<NPC, ConcurrentHashMap.KeySetView<WorkOrder, Boolean>> vendorWorkOrderLookup = new ConcurrentHashMap<>();
     public static final ConcurrentHashMap<Item, WorkOrder> itemWorkOrderLookup = new ConcurrentHashMap<>();
