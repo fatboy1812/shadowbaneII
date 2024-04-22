@@ -461,13 +461,9 @@ public class ManageNPCMsg extends ClientNetMsg {
                             else
                                 writer.putInt(-1497023830);
 
-                            if (!item.isComplete()) {
-                                writer.putInt(0);
-                                writer.putInt(0);
-                            } else {
-                                writer.putInt(item.prefixToken);
-                                writer.putInt(item.suffixToken);
-                            }
+                            writer.putInt(item.prefixToken);
+                            writer.putInt(item.suffixToken);
+
                             writer.putString(item.name);
                         }
 
