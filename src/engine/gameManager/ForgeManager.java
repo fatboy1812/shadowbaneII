@@ -144,8 +144,6 @@ public enum ForgeManager implements Runnable {
             forge.add(workOrder);
 
             JSONObject jsonWorkOrder = WorkOrder.toJson(workOrder);
-            String stringOrder = jsonWorkOrder.toString();
-            stringOrder = stringOrder.trim();
 
         } catch (Exception e) {
             Logger.error(e);

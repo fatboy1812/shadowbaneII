@@ -58,7 +58,7 @@ public class Warehouse {
 
         for (String key : resources.keySet()) {
             mbEnums.ResourceType resourceType = mbEnums.ResourceType.valueOf(key);
-            int value = ((Long) resources.get(key)).intValue();
+            int value = resources.getInt(key);
             this.resources.put(resourceType, value);
         }
 
@@ -68,22 +68,6 @@ public class Warehouse {
             for (Object o : lockedResources)
                 this.locked.add(mbEnums.ResourceType.valueOf((String) o));
 
-    }
-
-    public static HashMap<mbEnums.ResourceType, Integer>
-    calculateWarehouseOverdraft(Warehouse warehouse, HashMap<mbEnums.ResourceType, Integer> costMap) {
-
-        HashMap<mbEnums.ResourceType, Integer> overdraft = new HashMap<>();
-
-        for (mbEnums.ResourceType resourceType : costMap.keySet()) {
-
-            int cost = costMap.get(resourceType);
-
-            if (cost > warehouse.resources.get(resourceType))
-                overdraft.put(resourceType, cost - warehouse.resources.get(resourceType));
-        }
-
-        return overdraft;
     }
 
     public static void warehouseDeposit(MerchantMsg msg, PlayerCharacter player, NPC npc) {
