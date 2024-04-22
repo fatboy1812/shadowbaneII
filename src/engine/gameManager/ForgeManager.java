@@ -16,6 +16,7 @@ import engine.net.DispatchMessage;
 import engine.net.client.msg.ItemProductionMsg;
 import engine.objects.*;
 import engine.powers.EffectsBase;
+import org.json.simple.JSONObject;
 import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
@@ -142,8 +143,8 @@ public enum ForgeManager implements Runnable {
             vendorWorkOrderLookup.get(workOrder.vendor).add(workOrder);
             forge.add(workOrder);
 
-            String jsonWorkOrder = WorkOrder.toJson(workOrder);
-            jsonWorkOrder = jsonWorkOrder.trim();
+            JSONObject jsonWorkOrder = WorkOrder.toJson(workOrder);
+            String stringOrder = jsonWorkOrder.toString();
 
         } catch (Exception e) {
             Logger.error(e);
