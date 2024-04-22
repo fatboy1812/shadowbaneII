@@ -16,7 +16,7 @@ import engine.net.DispatchMessage;
 import engine.net.client.msg.ItemProductionMsg;
 import engine.objects.*;
 import engine.powers.EffectsBase;
-import org.json.simple.JSONObject;
+import org.json.JSONObject;
 import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;

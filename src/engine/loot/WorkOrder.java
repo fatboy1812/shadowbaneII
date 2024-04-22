@@ -11,7 +11,7 @@ package engine.loot;
 import engine.mbEnums;
 import engine.objects.Item;
 import engine.objects.NPC;
-import org.json.simple.JSONObject;
+import org.json.JSONObject;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -55,7 +55,7 @@ public class WorkOrder implements Delayed {
 
         JSONObject jsonWorkOrder = new JSONObject();
 
-        jsonWorkOrder.put("jsonWorkOrder", workOrder.workOrderID);
+        jsonWorkOrder.put("workOrderID", workOrder.workOrderID);
         jsonWorkOrder.put("vendor", workOrder.vendor.getObjectUUID());
         jsonWorkOrder.put("slots_used", workOrder.slots_used);
         jsonWorkOrder.put("total_to_produce", workOrder.total_to_produce);
