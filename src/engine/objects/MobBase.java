@@ -77,9 +77,9 @@ public class MobBase extends AbstractGameObject {
 
         this.fsm = mbEnums.MobBehaviourType.valueOf(rs.getString("fsm"));
 
-        this.flags = mbEnums.fromInt(rs.getInt("flags"), mbEnums.MobFlagType.class);
-        this.notEnemy = mbEnums.fromInt(rs.getInt("notEnemy"), mbEnums.MonsterType.class);
-        this.enemy = mbEnums.fromInt(rs.getInt("enemy"), mbEnums.MonsterType.class);
+        this.flags = mbEnums.fromLong(rs.getLong("flags"), mbEnums.MobFlagType.class);
+        this.notEnemy = mbEnums.fromLong(rs.getLong("notEnemy"), mbEnums.MonsterType.class);
+        this.enemy = mbEnums.fromLong(rs.getLong("enemy"), mbEnums.MonsterType.class);
 
         this.seeInvis = rs.getInt("seeInvis");
         this.scale = rs.getFloat("scale");
