@@ -452,6 +452,9 @@ public class WorldServer {
         Logger.info("Starting ForgeManager thread");
         ForgeManager.start();
 
+        Logger.info("Restoring NPC workOrders");
+        DbManager.WarehouseQueries.LOAD_WORKORDERS();
+
         // Run maintenance
 
         MaintenanceManager.dailyMaintenance();
