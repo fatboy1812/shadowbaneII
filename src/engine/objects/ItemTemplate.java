@@ -502,11 +502,11 @@ public class ItemTemplate {
 
                 int group_tactics_bitvector = jsonObject.getInt("rune_group_tactics");
 
-                rune_group_tactics.addAll(mbEnums.fromLong(group_tactics_bitvector, mbEnums.MobBehaviourType.class));
+                rune_group_tactics.addAll(mbEnums.fromInt(group_tactics_bitvector, mbEnums.MobBehaviourType.class));
 
                 int group_role_bitvector = jsonObject.getInt("rune_group_role_set");
 
-                rune_group_role_set.addAll(mbEnums.fromLong(group_role_bitvector, mbEnums.MobBehaviourType.class));
+                rune_group_role_set.addAll(mbEnums.fromInt(group_role_bitvector, mbEnums.MobBehaviourType.class));
 
                 JSONArray enemy_types_json = jsonObject.getJSONArray("rune_enemy_monster_types");
 
