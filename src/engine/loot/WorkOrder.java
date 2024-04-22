@@ -8,6 +8,7 @@
 
 package engine.loot;
 
+import engine.gameManager.ForgeManager;
 import engine.mbEnums;
 import engine.objects.Item;
 import engine.objects.NPC;
@@ -88,6 +89,9 @@ public class WorkOrder implements Delayed {
         for (Object o : tokenList) {
             int prefix = tokenList.getInt(0);
             int suffix = tokenList.getInt(1);
+            Item cookingItem = ForgeManager.forgeItem(this);
+            cookingItem.prefixToken = prefix;
+            cookingItem.suffixToken = suffix;
         }
     }
 
