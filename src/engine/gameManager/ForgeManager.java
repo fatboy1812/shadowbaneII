@@ -266,6 +266,8 @@ public enum ForgeManager implements Runnable {
 
         if (workOrder.prefixToken == 0 && workOrder.suffixToken == 0)
             forgedItem.flags.remove(mbEnums.ItemFlags.Identified);
+        else
+            forgedItem.flags.add(mbEnums.ItemFlags.Identified);
 
         // Add virtual item to in-memory caches
 
