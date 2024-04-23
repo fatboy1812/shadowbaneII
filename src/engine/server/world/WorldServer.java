@@ -257,23 +257,8 @@ public class WorldServer {
 
 			if (LocalDateTime.now().isAfter(nextDiscSpawn)) {
 				for(Mob dropper : Mob.disciplineDroppers) {
-					if(dropper.isAlive() == false){
-						if(dropper.discDelay == 1) {
-							if (Zone.respawnQue.contains(dropper) == false) {
-								Zone.respawnQue.add(dropper);
-							}
-						}
-					} else if(dropper.discDelay == 6){
-						switch(LocalDateTime.now().getHour()){
-							case 3:
-							case 9:
-							case 15:
-							case 21:
-								Zone.respawnQue.add(dropper);
-								break;
-						}
-					} else{
-						Logger.error(dropper.getName() + " Disc Delay Not Set As 1 or 6");
+					if(dropper.isAlive() == false) {
+						Zone.respawnQue.add(dropper);
 					}
 				}
 				nextDiscSpawn = LocalDateTime.now().plusHours(1).withMinute(0).withSecond(0);
