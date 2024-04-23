@@ -51,7 +51,7 @@ public class Item extends AbstractWorldObject {
     private short durabilityCurrent;
     private byte chargesRemaining;
     private byte equipSlot;
-    private boolean canDestroy;
+    public boolean canDestroy;
     private boolean rentable;
     private boolean isRandom = false;
     private int value;

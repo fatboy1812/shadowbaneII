@@ -39,7 +39,7 @@ public class ItemBase{
     private int uuid;
     private String name;
     private float durability;
-    private int value;
+    public int value;
     private short weight;
     private short color;
     private ItemType type;
