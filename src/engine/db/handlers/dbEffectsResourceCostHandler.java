@@ -43,7 +43,7 @@ public class dbEffectsResourceCostHandler extends dbHandlerBase {
         HashMap<mbEnums.ResourceType, Integer> costMap = new HashMap<>();
 
         try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT DISTINCT `IDString` FROM `static_power_effectcost` WHERE `IDString` = ?")) {
+             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `static_power_effectcost` WHERE `IDString` = ?")) {
 
             preparedStatement.setString(1, effectID);
             ResultSet rs = preparedStatement.executeQuery();
