@@ -139,7 +139,6 @@ public final class MobLoot extends Item {
 
         //remove from production list for npc in db
 
-        DbManager.NPCQueries.REMOVE_FROM_PRODUCTION_LIST(this.getObjectUUID(), vendor.getObjectUUID());
         this.removeFromCache();
         isDeleted = true;
     }
