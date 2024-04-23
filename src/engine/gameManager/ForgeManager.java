@@ -162,6 +162,7 @@ public enum ForgeManager implements Runnable {
         } finally {
             city.transactionLock.writeLock().unlock();
         }
+        Logger.info(workOrder.toString());
         return validation_result;
     }
 
