@@ -30,6 +30,12 @@ public class dbEffectsResourceCostHandler extends dbHandlerBase {
     }
 
     public void GENERATE_COST_DATA() {
+        ArrayList<String> effectList = GET_EFFECTS_WITH_COST();
+
+        for (String effectID : effectList) {
+            JSONObject costMap = GET_EFFECT_COSTMAP(effectID);
+            WRITE_COSTMAP(effectID, costMap);
+        }
 
     }
 
