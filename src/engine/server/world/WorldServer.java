@@ -455,10 +455,6 @@ public class WorldServer {
         Logger.info("Restoring NPC workOrders");
         DbManager.WarehouseQueries.LOAD_WORKORDERS();
 
-        Logger.info("Generating costmaps");
-        DbManager.EffectsResourceCostsQueries.GENERATE_COST_DATA();
-        ;
-
         // Run maintenance
 
         MaintenanceManager.dailyMaintenance();
