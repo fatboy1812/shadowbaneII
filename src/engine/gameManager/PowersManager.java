@@ -60,6 +60,19 @@ public enum PowersManager {
     public static String[] siegeBuffs = new String[]{"ART-004A","ARM-112A"};
     public static String[] siegeDeBuffs = new String[]{"ACM-003A","WRT-003A"};
 
+    public static ArrayList<PowerQueObject> static_power_que = new ArrayList<>();
+
+    public static class PowerQueObject{
+        public PowerQueObject(PerformActionMsg inmsg,ClientConnection inorigin,boolean insendCastToSelf){
+            this.msg = inmsg;
+            this.origin = inorigin;
+           this.sendCastToSelf = insendCastToSelf;
+        }
+        public PerformActionMsg msg;
+        public ClientConnection origin;
+        public boolean sendCastToSelf;
+    }
+
     private PowersManager() {
 
     }
