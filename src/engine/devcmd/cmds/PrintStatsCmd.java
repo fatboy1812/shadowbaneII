@@ -76,7 +76,7 @@ public class PrintStatsCmd extends AbstractDevCmd {
         out += "Health Regen: " + tar.getRegenModifier(Enum.ModType.HealthRecoverRate) + newline;
         out += "Stamina Regen: " + tar.getRegenModifier(Enum.ModType.StaminaRecoverRate) + newline;
         out += "Mana Regen: " + tar.getRegenModifier(Enum.ModType.ManaRecoverRate) + newline;
-
+        out += "Zerg Multiplier: " + tar.ZergMultiplier + newline;
 
         throwbackInfo(pc, out);
     }

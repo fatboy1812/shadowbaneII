@@ -45,7 +45,7 @@ public class MineThread  implements Runnable {
                     LocalDateTime closeTime = openTime.plusMinutes(30);
 
                     //current time is after start time and before close time, open mine window
-                    if (LocalDateTime.now().isAfter(openTime.minusMinutes(1)) && !mine.wasClaimed) {
+                    if (LocalDateTime.now().isAfter(openTime.minusMinutes(1)) && !mine.wasClaimed && !mine.wasOpened) {
                         mineWindowOpen(mine);
                         continue;
                     }
