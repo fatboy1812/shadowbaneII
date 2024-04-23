@@ -529,8 +529,13 @@ public class WorldServer {
 
 		Logger.info("Starting Mine Thread...");
 		Thread mineThread = new Thread(new MineThread());
-		mineThread.setName("hourlyJob");
+		mineThread.setName("mine thread");
 		mineThread.start();
+
+		Logger.info("Starting Power Thread...");
+		Thread powerThread = new Thread(new PowersThread());
+		powerThread.setName("power thread");
+		powerThread.start();
 
 		return true;
 	}
