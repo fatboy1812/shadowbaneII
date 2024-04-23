@@ -378,8 +378,6 @@ public enum ForgeManager implements Runnable {
 
         if (workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) > strongbox) {
 
-            // Deduct total cost from warehouse
-
             if (workOrder.vendor.building.getCity() == null)
                 return false;
 
@@ -387,6 +385,8 @@ public enum ForgeManager implements Runnable {
 
             if (warehouse == null)
                 return false;
+
+            // Deduct total cost from warehouse
 
             workOrder.production_cost_total.forEach((key, value) -> warehouse.resources.put(key, warehouse.resources.get(key) - value));
             DbManager.WarehouseQueries.UPDATE_WAREHOUSE(warehouse);
