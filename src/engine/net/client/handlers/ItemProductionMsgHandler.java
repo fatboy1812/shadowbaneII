@@ -158,6 +158,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
             // Persist item and add to vendor inventory
 
+            virtualItem.containerType = mbEnums.ItemContainerType.INVENTORY;
             Item completedItem = DbManager.ItemQueries.PERSIST(virtualItem);
 
             // Apply Item effects for Prefix and Suffix tokens
