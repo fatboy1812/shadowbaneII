@@ -858,6 +858,9 @@ public class Mob extends AbstractIntelligenceAgent {
 
     public void updateLocation() {
 
+        if(true)
+            return;
+
         if (!this.isMoving())
             return;
 

@@ -63,10 +63,8 @@ public class Corpse extends AbstractWorldObject {
             this.inBuilding = belongsTo.getInBuilding();
             this.inFloorID = belongsTo.getInFloorID();
             this.inBuildingID = belongsTo.getInBuildingID();
-            if(belongsTo.isMoving())
-                this.setLoc(belongsTo.getMovementLoc());
-            else
-                this.setLoc(belongsTo.getLoc());
+            belongsTo.stopMovement(belongsTo.getMovementLoc());
+            this.setLoc(belongsTo.getMovementLoc());
         } else {
             Logger.error("No player passed in for corpse");
             this.firstName = "";
