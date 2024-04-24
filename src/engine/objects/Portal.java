@@ -43,8 +43,8 @@ public class Portal {
     }
 
     public boolean isActive() {
-
-        return this.active;
+        return true;
+        //return this.active;
 
     }
 
