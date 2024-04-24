@@ -532,10 +532,10 @@ public class WorldServer {
 		mineThread.setName("mine thread");
 		mineThread.start();
 
-		Logger.info("Starting Power Thread...");
-		Thread powerThread = new Thread(new PowersThread());
-		powerThread.setName("power thread");
-		powerThread.start();
+		//Logger.info("Starting Power Thread...");
+		//Thread powerThread = new Thread(new PowersThread());
+		//powerThread.setName("power thread");
+		//powerThread.start();
 
 		return true;
 	}

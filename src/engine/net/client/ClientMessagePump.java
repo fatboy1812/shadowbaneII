@@ -1921,8 +1921,8 @@ public class ClientMessagePump implements NetMsgHandler {
                     }
                     break;
                 case POWER:
-                    //PowersManager.usePower((PerformActionMsg) msg, origin, false);
-                    PowersManager.static_power_que.add(new PowersManager.PowerQueObject((PerformActionMsg) msg, origin, false));
+                    PowersManager.usePower((PerformActionMsg) msg, origin, false);
+                    //PowersManager.static_power_que.add(new PowersManager.PowerQueObject((PerformActionMsg) msg, origin, false));
                     break;
                 case REQUESTMELEEATTACK:
                     CombatManager.setAttackTarget((AttackCmdMsg) msg, origin);
