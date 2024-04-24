@@ -247,13 +247,20 @@ public class WorldServer {
 				nextWareHousePushTime = LocalDateTime.now().plusMinutes(15);
 			}
 
-			if (LocalDateTime.now().isAfter(nextDiscSpawn)) {
-				for(Mob dropper : Mob.disciplineDroppers) {
-					if(!dropper.isAlive()) {
-						Zone.respawnQue.add(dropper);
+			switch(LocalDateTime.now().getHour()){
+				case 0:
+				case 4:
+				case 8:
+				case 12:
+				case 16:
+				case 20:
+					for(Mob dropper : Mob.disciplineDroppers) {
+						if (!dropper.isAlive()) {
+							Zone.respawnQue.add(dropper);
+						}
 					}
-				}
-				nextDiscSpawn = LocalDateTime.now().plusHours(1).withMinute(0).withSecond(0);
+					break;
+
 			}
 			ThreadUtils.sleep(50);
 		}
