@@ -172,7 +172,7 @@ public enum ForgeManager implements Runnable {
             vendorWorkOrderLookup.get(workOrder.vendor).add(workOrder);
             forge.add(workOrder);
 
-            // Save workOrder to disk
+            // PERSIST workOrder (dyn_workorders)
 
             DbManager.WarehouseQueries.UPDATE_WORKORDER(workOrder);
 
