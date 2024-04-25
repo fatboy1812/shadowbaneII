@@ -67,7 +67,7 @@ public enum ForgeManager implements Runnable {
 
                     workOrder.runCompleted = true;
 
-                    // Update workorder to disk
+                    // Update workOrder on disk
 
                     DbManager.WarehouseQueries.UPDATE_WORKORDER(workOrder);
                 }
@@ -88,9 +88,7 @@ public enum ForgeManager implements Runnable {
 
                 forge.add(workOrder);
 
-                // Debugging
-
-                Logger.info(workOrder.toString());
+                // Debugging: Logger.info(workOrder.toString());
 
             } catch (Exception e) {
                 Logger.error(e);
@@ -325,8 +323,6 @@ public enum ForgeManager implements Runnable {
 
             toRemove.add(virutalItem);
         }
-
-
 
         for (Item virtualItem : toRemove) {
 
