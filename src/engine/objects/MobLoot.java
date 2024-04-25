@@ -164,8 +164,6 @@ public final class MobLoot extends Item {
             item.addPermanentEnchantment(this.suffix, 0);
 
         this.junk();
-        if(item.getItemBase().isVorg())
-            Item.BakeVorgStats(item);
         return item;
     }
 
