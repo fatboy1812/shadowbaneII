@@ -396,7 +396,6 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
         if (city == null)
             return;
-        ;
 
         city.transactionLock.writeLock().lock();
 
