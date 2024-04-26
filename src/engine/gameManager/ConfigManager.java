@@ -23,12 +23,13 @@ import java.util.regex.Pattern;
 
 public enum ConfigManager {
 
-// Magicbane configuration is loaded from environment variables
-//
-// On boot the game first looks in /mb.conf for the file magicbane.conf.
-//
-// If not found, a default config is loaded from /mb.data to enable bootstrap.
-// This version should never be modified.
+    // MB Dev notes:
+    // Magicbane configuration is loaded from environment variables
+    //
+    // On boot the game first looks in /mb.conf for the file magicbane.conf.
+    //
+    // If not found, a default config is loaded from /mb.data to enable bootstrap.
+    // This version should never be modified.
 
     MB_BIND_ADDR,
     MB_EXTERNAL_ADDR,
