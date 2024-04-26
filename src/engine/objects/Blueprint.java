@@ -18,11 +18,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashMap;
 
-/*  @Summary - Blueprint class is used for determining
- characteristics of instanced player owned
- structures such as available slots, upgrade
- cost/time and the target window symbol icon.
- */
+// MB Dev Notes:
+// This class is the building equivalent of an itemTemplate;
+//
+// DB table static_building_blueprint contains all the data
+// required for ranking and planting player buildings from
+// a contract.
+
 public class Blueprint {
 
     public final static Vector2f IrikieForgeExtents = new Vector2f(32, 32);
