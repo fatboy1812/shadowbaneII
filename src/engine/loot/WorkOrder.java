@@ -33,7 +33,7 @@ public class WorkOrder implements Delayed {
 
     // MB Dev notes:
     // Class defines a Forge rolling request made through a
-    // vendor and then passed to the ForgeManager singleton
+    // vendor; then passed to the ForgeManager singleton
     // for completion.
     //
     // A workOrder once created will last until all items are
