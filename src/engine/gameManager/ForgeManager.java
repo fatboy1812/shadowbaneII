@@ -76,7 +76,7 @@ public enum ForgeManager implements Runnable {
 
                     // Update workOrder on disk
 
-                    DbManager.WarehouseQueries.UPDATE_WORKORDER(workOrder);
+                    DbManager.WarehouseQueries.WRITE_WORKORDER(workOrder);
                 }
 
                 if (workOrder.runCompleted)
@@ -175,7 +175,7 @@ public enum ForgeManager implements Runnable {
 
             // PERSIST workOrder (dyn_workorders)
 
-            DbManager.WarehouseQueries.UPDATE_WORKORDER(workOrder);
+            DbManager.WarehouseQueries.WRITE_WORKORDER(workOrder);
 
         } catch (Exception e) {
             Logger.error(e);
@@ -366,7 +366,7 @@ public enum ForgeManager implements Runnable {
 
         // Write updated workOrder to disk
 
-        DbManager.WarehouseQueries.UPDATE_WORKORDER(workOrder);
+        DbManager.WarehouseQueries.WRITE_WORKORDER(workOrder);
 
     }
 

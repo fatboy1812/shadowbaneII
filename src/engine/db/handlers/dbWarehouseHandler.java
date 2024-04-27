@@ -154,7 +154,7 @@ public class dbWarehouseHandler extends dbHandlerBase {
         }
     }
 
-    public boolean UPDATE_WORKORDER(WorkOrder workOrder) {
+    public boolean WRITE_WORKORDER(WorkOrder workOrder) {
 
         JSONObject warehouseJSON = WorkOrder.toJson(workOrder);
 
