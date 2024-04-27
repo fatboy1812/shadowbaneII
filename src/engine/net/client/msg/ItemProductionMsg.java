@@ -10,53 +10,34 @@
 package engine.net.client.msg;
 
 import engine.gameManager.BuildingManager;
-import engine.gameManager.PowersManager;
+import engine.gameManager.ForgeManager;
+import engine.loot.WorkOrder;
+import engine.mbEnums;
 import engine.mbEnums.GameObjectType;
-import engine.net.AbstractConnection;
-import engine.net.AbstractNetMsg;
-import engine.net.ByteBufferReader;
-import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.*;
 import engine.objects.Building;
 import engine.objects.Item;
-import engine.objects.MobLoot;
 import engine.objects.NPC;
-import engine.powers.EffectsBase;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class ItemProductionMsg extends ClientNetMsg {
 
-    private static final int ACTION_PRODUCE = 1;
-    private static final int ACTION_JUNK = 2;
-    private static final int ACTION_RECYCLE = 3;
-    private static final int ACTION_COMPLETE = 4;
-    private static final int ACTION_DEPOSIT = 6;
-    private static final int ACTION_SETPRICE = 5;
-    private static final int ACTION_TAKE = 7;
-    private static final int ACTION_CONFIRM_SETPRICE = 9;
-    private static final int ACTION_CONFIRM_DEPOSIT = 10;
-    private static final int ACTION_CONFIRM_TAKE = 11;     // Unsure. Sent by client
-    private static final int ACTION_CONFIRM_PRODUCE = 8;
-
-    private ArrayList<Long> ItemList;
-    private int size;
-    private int buildingUUID;
-    private int unknown01;
-    private int itemUUID;
-    private int itemType;
-    private int totalProduction;
-    private int unknown03;
-    private int pToken;
-    private int sToken;
-    private String name;
-    private int actionType;
-    private int npcUUID;
-    private boolean add;
-    private int itemPrice;
-    private boolean isMultiple;
-    private HashMap<Integer, Integer> itemIDtoTypeMap;
+    public int size;
+    public int buildingUUID;
+    public int unknown01;
+    public int itemUUID;
+    public int itemType;
+    public int total_to_produce;
+    public int unknown03;
+    public int pToken;
+    public int sToken;
+    public String name;
+    public mbEnums.ProductionActionType actionType;
+    public int npcUUID;
+    public boolean add;
+    public int itemPrice;
+    public HashMap<Integer, Integer> items;
 
     /**
      * This is the general purpose constructor.
@@ -64,12 +45,12 @@ public class ItemProductionMsg extends ClientNetMsg {
 
     public ItemProductionMsg() {
         super(Protocol.ITEMPRODUCTION);
-        this.actionType = 0;
+        this.actionType = mbEnums.ProductionActionType.NONE;
         this.size = 0;
         this.buildingUUID = 0;
         this.unknown01 = 0;
         this.itemUUID = 0;
-        this.totalProduction = 0;
+        this.total_to_produce = 0;
         this.unknown03 = 0;
         this.pToken = 0;
         this.sToken = 0;
@@ -79,9 +60,7 @@ public class ItemProductionMsg extends ClientNetMsg {
 
     }
 
-    ;
-
-    public ItemProductionMsg(Building building, NPC vendor, Item item, int actionType, boolean add) {
+    public ItemProductionMsg(Building building, NPC vendor, Item item, mbEnums.ProductionActionType actionType, boolean add) {
         super(Protocol.ITEMPRODUCTION);
         this.actionType = actionType;
         this.size = 0;
@@ -90,7 +69,7 @@ public class ItemProductionMsg extends ClientNetMsg {
         this.itemType = item.getObjectType().ordinal();
         this.itemUUID = item.getObjectUUID();
         this.unknown01 = 0;
-        this.totalProduction = 0;
+        this.total_to_produce = 0;
         this.unknown03 = 0;
         this.pToken = 0;
         this.sToken = 0;
@@ -130,7 +109,7 @@ public class ItemProductionMsg extends ClientNetMsg {
             return;
         // Common Header
 
-        writer.putInt(this.actionType);
+        writer.putInt(this.actionType.ordinal());
         writer.putInt(GameObjectType.Building.ordinal());
         writer.putInt(this.buildingUUID);
         writer.putInt(GameObjectType.NPC.ordinal());
@@ -138,7 +117,7 @@ public class ItemProductionMsg extends ClientNetMsg {
 
         switch (this.actionType) {
 
-            case ACTION_CONFIRM_DEPOSIT:
+            case CONFIRM_DEPOSIT:
                 writer.putInt(0); // Not item ordinal?
                 writer.putInt(0); // Not item uuid?
                 writer.putInt(1);
@@ -146,9 +125,13 @@ public class ItemProductionMsg extends ClientNetMsg {
 
                 if (!add) {
                     writer.put((byte) 1);
-                    Item item = Item.getFromCache(this.itemUUID);
+
+                    Item item;
+                    item = Item.getFromCache(this.itemUUID);  // Negative ID items not sent here.  Deposit virtual item?
+
                     if (item != null)
                         Item.serializeForClientMsgWithoutSlot(item, writer);
+
                     writer.putInt(building.getStrongboxValue());
                     writer.putInt(0);
                     writer.putInt(0);
@@ -159,19 +142,18 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 writer.putInt(0);
                 writer.put((byte) 1);
-                Item item;
-                if (this.itemType == GameObjectType.Item.ordinal())
-                    item = Item.getFromCache(this.itemUUID);
-                else
-                    item = MobLoot.getFromCache(this.itemUUID);
+
+                Item item = Item.getFromCache(this.itemUUID);
+
                 if (item != null)
                     Item.serializeForClientMsgWithoutSlot(item, writer);
+
                 writer.putInt(building.getStrongboxValue());
                 writer.putInt(0);
                 writer.putInt(0);
                 writer.put((byte) 0);
                 break;
-            case ACTION_CONFIRM_TAKE:
+            case CONFIRM_TAKE:
                 writer.putInt(this.itemType);
                 writer.putInt(this.itemUUID);
                 writer.putInt(1);
@@ -183,7 +165,7 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 writer.put((byte) 0);
                 break;
-            case ACTION_SETPRICE:
+            case SETPRICE:
                 writer.putInt(this.itemType);
                 writer.putInt(this.itemUUID);
                 writer.putInt(1);
@@ -196,7 +178,7 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 writer.put((byte) 0);
                 break;
-            case ACTION_CONFIRM_SETPRICE:
+            case CONFIRM_SETPRICE:
                 writer.putInt(this.itemType);
                 writer.putInt(this.itemUUID);
                 writer.putInt(1);
@@ -210,7 +192,7 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 //writer.put((byte) 0);
                 break;
-            case ACTION_DEPOSIT:
+            case DEPOSIT:
                 writer.putInt(this.itemType);
                 writer.putInt(this.itemUUID);
                 writer.putInt(1);
@@ -222,9 +204,8 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 writer.put((byte) 0);
                 break;
-            case ACTION_TAKE:
-            case ACTION_RECYCLE:
-
+            case TAKE:
+            case RECYCLE:
                 writer.putInt(0);
                 writer.putInt(0);
                 writer.putInt(1);
@@ -235,11 +216,11 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.put((byte) 1);
                 writer.putInt(building.getStrongboxValue());
 
-                if (this.itemIDtoTypeMap != null) {
-                    writer.putInt(this.itemIDtoTypeMap.size());
+                if (this.items != null) {
+                    writer.putInt(this.items.size());
 
-                    for (int itemID : this.itemIDtoTypeMap.keySet()) {
-                        writer.putInt(this.itemIDtoTypeMap.get(itemID));
+                    for (int itemID : this.items.keySet()) {
+                        writer.putInt(this.items.get(itemID));
                         writer.putInt(itemID);
                     }
 
@@ -249,28 +230,19 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
 
                 break;
-            case ACTION_CONFIRM_PRODUCE:
+            case CONFIRM_PRODUCE:
                 writer.putInt(0);
                 writer.putInt(0);
                 writer.putInt(1);
-                MobLoot toRoll = MobLoot.getFromCache(this.itemUUID);
+                Item toRoll = Item.getFromCache(this.itemUUID);
                 writer.putInt(-1497023830);
-                if (toRoll != null && toRoll.getPrefix() != null && !toRoll.getPrefix().isEmpty()) {
-                    EffectsBase eb = PowersManager.getEffectByIDString(toRoll.getPrefix());
-                    if (eb == null)
-                        this.pToken = 0;
-                    else
-                        this.pToken = eb.getToken();
-                }
 
-                if (toRoll != null && toRoll.getSuffix() != null && !toRoll.getSuffix().isEmpty()) {
-                    EffectsBase eb = PowersManager.getEffectByIDString(toRoll.getSuffix());
-                    if (eb == null)
-                        this.sToken = 0;
-                    else
-                        this.sToken = eb.getToken();
-                }
-                if (toRoll.isRandom() == false || (toRoll != null && toRoll.isComplete())) {
+                WorkOrder workOrder = ForgeManager.itemWorkOrderLookup.get(toRoll);
+
+                this.pToken = toRoll.prefixToken;
+                this.sToken = toRoll.suffixToken;
+
+                if (toRoll.isComplete() || (workOrder.prefixToken != 0 && workOrder.suffixToken != 0)) {
                     writer.putInt(this.pToken);
                     writer.putInt(this.sToken);
                 } else {
@@ -279,17 +251,12 @@ public class ItemProductionMsg extends ClientNetMsg {
                 }
 
                 writer.putString(toRoll.name);
-                writer.putInt(GameObjectType.MobLoot.ordinal());
+                writer.putInt(toRoll.getObjectType().ordinal());
                 writer.putInt(this.itemUUID);
                 writer.putInt(0); //items left to produce?
 
-                if (toRoll != null) {
-                    writer.putInt(toRoll.templateID);
-                    writer.putInt(toRoll.getValue());
-                } else {
-                    writer.putInt(0);
-                    writer.putInt(0);
-                }
+                writer.putInt(toRoll.templateID);
+                writer.putInt(toRoll.getValue());
 
                 NPC vendor = NPC.getFromCache(this.npcUUID);
                 if (vendor != null) {
@@ -327,10 +294,10 @@ public class ItemProductionMsg extends ClientNetMsg {
                 //writer.putInt(0); //error popup
 
                 break;
-            case ACTION_COMPLETE:
+            case COMPLETE:
                 writer.putInt(this.itemType);
                 writer.putInt(this.itemUUID);
-                writer.putInt(this.totalProduction);
+                writer.putInt(this.total_to_produce);
                 writer.putInt(this.unknown03);
                 writer.putInt(this.pToken);
                 writer.putInt(this.sToken);
@@ -339,10 +306,10 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 writer.put((byte) 0);
                 break;
-            case ACTION_JUNK:
+            case JUNK:
                 writer.putInt(this.itemType);
                 writer.putInt(this.itemUUID);
-                writer.putInt(this.totalProduction);
+                writer.putInt(this.total_to_produce);
                 writer.putInt(this.unknown03);
                 writer.putInt(this.pToken);
                 writer.putInt(this.sToken);
@@ -359,7 +326,6 @@ public class ItemProductionMsg extends ClientNetMsg {
                 writer.putInt(0);
                 break;
         }
-
     }
 
     /**
@@ -370,14 +336,14 @@ public class ItemProductionMsg extends ClientNetMsg {
 
         // Common header
 
-        this.actionType = reader.getInt();
+        this.actionType = mbEnums.ProductionActionType.values()[reader.getInt()];
         reader.getInt(); // Building type padding
         this.buildingUUID = reader.getInt();
         reader.getInt(); // NPC type padding
         this.npcUUID = reader.getInt();
 
         switch (this.actionType) {
-            case ACTION_SETPRICE:
+            case SETPRICE:
                 this.itemType = reader.getInt();
                 this.itemUUID = reader.getInt();
                 reader.getInt();
@@ -390,8 +356,8 @@ public class ItemProductionMsg extends ClientNetMsg {
                 reader.getInt();
                 reader.get();
                 break;
-            case ACTION_RECYCLE:
-            case ACTION_TAKE:
+            case RECYCLE:
+            case TAKE:
                 reader.getInt();
                 reader.getInt();
                 reader.getInt();
@@ -408,9 +374,9 @@ public class ItemProductionMsg extends ClientNetMsg {
                     tempIDs.put(this.itemUUID, type);
                 }
                 reader.getInt();
-                this.itemIDtoTypeMap = tempIDs;
+                this.items = tempIDs;
                 break;
-            case ACTION_DEPOSIT:
+            case DEPOSIT:
                 this.itemType = reader.getInt();
                 this.itemUUID = reader.getInt();
                 reader.getInt();
@@ -422,10 +388,10 @@ public class ItemProductionMsg extends ClientNetMsg {
                 reader.getInt();
                 reader.get();
                 break;
-            case ACTION_JUNK:
+            case JUNK:
                 this.itemType = reader.getInt();
                 this.itemUUID = reader.getInt();
-                this.totalProduction = reader.getInt();
+                this.total_to_produce = reader.getInt();
                 this.unknown03 = reader.getInt();
                 this.pToken = reader.getInt();
                 this.sToken = reader.getInt();
@@ -437,132 +403,20 @@ public class ItemProductionMsg extends ClientNetMsg {
             default:
                 this.itemType = reader.getInt();
                 this.itemUUID = reader.getInt();
-                this.totalProduction = reader.getInt();
+                this.total_to_produce = reader.getInt();
                 this.unknown03 = reader.getInt();
                 this.pToken = reader.getInt();
                 this.sToken = reader.getInt();
                 this.name = reader.getString();
-                this.isMultiple = reader.getInt() != 0 ? true : false;
+                this.size = reader.getInt();
                 reader.getInt();
 
-                if (this.actionType == ACTION_COMPLETE || this.actionType == ACTION_JUNK)
+                if (this.actionType == mbEnums.ProductionActionType.COMPLETE || this.actionType == mbEnums.ProductionActionType.JUNK)
                     reader.get();
                 else
                     reader.getShort();
                 break;
-
         }
     }
 
-    public int getItemType() {
-        return itemType;
-    }
-
-    // TODO fix ArrayList Accessability.
-    public ArrayList<Long> getItemList() {
-        return this.ItemList;
-    }
-
-    public void setItemList(ArrayList<Long> value) {
-        this.ItemList = value;
-    }
-
-    public void addItem(Long item) {
-        this.ItemList.add(item);
-    }
-
-    public int getUnknown01() {
-        return unknown01;
-    }
-
-    public void setUnknown01(int unknown01) {
-        this.unknown01 = unknown01;
-    }
-
-    public int getTotalProduction() {
-        return totalProduction;
-    }
-
-    public void setTotalProduction(int unknown02) {
-        this.totalProduction = unknown02;
-    }
-
-    public int getUnknown03() {
-        return unknown03;
-    }
-
-    public void setUnknown03(int unknown03) {
-        this.unknown03 = unknown03;
-    }
-
-    public int getItemUUID() {
-        return itemUUID;
-    }
-
-    public void setItemUUID(int itemUUID) {
-        this.itemUUID = itemUUID;
-    }
-
-    public int getpToken() {
-        return pToken;
-    }
-
-    public void setpToken(int pToken) {
-        this.pToken = pToken;
-    }
-
-    public int getsToken() {
-        return sToken;
-    }
-
-    public void setsToken(int sToken) {
-        this.sToken = sToken;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getSize() {
-        return size;
-    }
-
-    public void setSize(int size) {
-        this.size = size;
-    }
-
-    public int getActionType() {
-        return actionType;
-    }
-
-    public final void setActionType(int actionType) {
-        this.actionType = actionType;
-    }
-
-    public int getNpcUUID() {
-        return npcUUID;
-    }
-
-    public HashMap<Integer, Integer> getItemIDtoTypeMap() {
-        return itemIDtoTypeMap;
-    }
-
-    /**
-     * @return the itemPrice
-     */
-    public int getItemPrice() {
-        return itemPrice;
-    }
-
-    public boolean isMultiple() {
-        return isMultiple;
-    }
-
-    public void setMultiple(boolean isMultiple) {
-        this.isMultiple = isMultiple;
-    }
 }

@@ -26,11 +26,10 @@ import engine.mbEnums.SupportMsgType;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.mobileAI.Threads.Respawner;
 import engine.net.DispatchMessage;
-import engine.net.ItemProductionManager;
 import engine.net.Network;
+import engine.net.Protocol;
 import engine.net.client.ClientConnection;
 import engine.net.client.ClientConnectionManager;
-import engine.net.client.Protocol;
 import engine.net.client.msg.UpdateStateMsg;
 import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.objects.*;
@@ -267,9 +266,6 @@ public class WorldServer {
         Logger.info("Setting cross server session behavior");
         SessionManager.setCrossServerBehavior(1); // Sets cross server behavior
 
-        Logger.info("Starting Item Production thread");
-        ItemProductionManager.ITEMPRODUCTIONMANAGER.startMessagePump();
-
         Logger.info("Initializing Errant Guild");
         Guild.getErrantGuild();
 
@@ -427,8 +423,6 @@ public class WorldServer {
         //pick a startup Hotzone
         ZoneManager.generateAndSetRandomHotzone();
 
-        ItemProductionManager.ITEMPRODUCTIONMANAGER.initialize();
-
         Logger.info("Loading Player Heraldries");
         DbManager.PlayerCharacterQueries.LOAD_HERALDY();
 
@@ -454,6 +448,15 @@ public class WorldServer {
         //intiate mob respawn thread
         Logger.info("Starting Mob Respawn Thread");
         Respawner.start();
+
+        Logger.info("Loading effect cost maps");
+        DbManager.EffectsResourceCostsQueries.LOAD_ALL_COSTMAPS();
+
+        Logger.info("Starting ForgeManager thread");
+        ForgeManager.start();
+
+        Logger.info("Restoring NPC workOrders");
+        DbManager.WarehouseQueries.LOAD_WORKORDERS();
 
         // Run maintenance
 

@@ -9,12 +9,13 @@
 
 package engine.net.client.handlers;
 
-
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
+import engine.gameManager.ForgeManager;
+import engine.gameManager.ItemManager;
+import engine.loot.WorkOrder;
 import engine.mbEnums;
-import engine.mbEnums.GameObjectType;
 import engine.mbEnums.ItemType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -32,24 +33,158 @@ import java.util.HashMap;
  * @Summary: Processes application protocol message which modifies
  * hireling inventory through rolling, junking or depositing.
  */
-public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
-    private static final int ACTION_PRODUCE = 1;
-    private static final int ACTION_JUNK = 2;
-    private static final int ACTION_RECYCLE = 3;
-    private static final int ACTION_COMPLETE = 4;
-    private static final int ACTION_DEPOSIT = 6;
-    private static final int ACTION_SETPRICE = 5;
-    private static final int ACTION_TAKE = 7;
-    private static final int ACTION_CONFIRM_SETPRICE = 9;  // Unsure. Sent by client
-    private static final int ACTION_CONFIRM_DEPOSIT = 10;  // Unsure. Sent by client
-    private static final int ACTION_CONFIRM_TAKE = 11;     // Unsure. Sent by client
+public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
     public ItemProductionMsgHandler() {
         super(ItemProductionMsg.class);
     }
 
-    private static void setItemPrice(int itemType, int itemUUID, int itemPrice, NPC vendor, ClientConnection origin) {
+    @Override
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+
+        // Member variable declaration
+
+        PlayerCharacter player;
+        NPC vendor;
+        ItemProductionMsg msg;
+        Dispatch dispatch;
+
+        // Member variable assignment
+
+        msg = (ItemProductionMsg) baseMsg;
+        player = origin.getPlayerCharacter();
+
+        if (player == null)
+            return true;
+
+        // Grab reference to vendor we are interacting with
+
+        vendor = (NPC) DbManager.getObject(mbEnums.GameObjectType.NPC, msg.npcUUID);
+
+        // Oops?
+
+        if (vendor == null)
+            return true;
+
+        // Process Request
+
+        switch (msg.actionType) {
+
+            case PRODUCE:
+
+                // Create new work order
+
+                WorkOrder workOrder = new WorkOrder();
+                workOrder.total_to_produce = msg.total_to_produce;
+                workOrder.vendor = vendor;
+                workOrder.templateID = msg.itemUUID;
+                workOrder.prefixToken = msg.pToken;
+                workOrder.suffixToken = msg.sToken;
+                workOrder.item_name_override = msg.name;
+                workOrder.multiple_slot_request = (msg.size != 0);
+
+                // Submit workOder to begin rolling items
+
+                int validation_result = ForgeManager.submit(workOrder);
+
+                // workOrder could not be completed
+                // Report back to the user the reason why
+
+                if (validation_result != 0) {
+                    ErrorPopupMsg.sendErrorPopup(player, validation_result);
+                    return true;
+                }
+
+                break;
+            case JUNK:
+                junkItem(msg.itemUUID, vendor, origin);
+                break;
+            case RECYCLE:
+                recycleItem(msg.items, vendor, origin);
+                msg.actionType = mbEnums.ProductionActionType.TAKE;
+                dispatch = Dispatch.borrow(player, msg);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+                break;
+            case COMPLETE:
+                completeItem(msg.itemUUID, vendor);
+                break;
+            case DEPOSIT:
+                depositItem(msg.itemUUID, vendor, origin);
+                break;
+            case SETPRICE:
+                setItemPrice(msg.itemUUID, msg.itemPrice, vendor, origin);
+                break;
+            case TAKE:
+                takeItem(msg.items, vendor, origin);
+                dispatch = Dispatch.borrow(player, msg);
+                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+                break;
+        }
+        return true;
+    }
+
+    private static void completeItem(int itemUUID, NPC vendor) {
+
+        Item virtualItem = Item.getFromCache(itemUUID);
+        WorkOrder workOrder = ForgeManager.itemWorkOrderLookup.get(virtualItem);
+
+        City city = workOrder.vendor.building.getCity();
+        city.transactionLock.writeLock().lock();
+
+        try {
+
+            // Remove virtual item from the vendor rolling window
+            // (Add / Completed / Remove)
+
+            ItemProductionMsg outMsg = new ItemProductionMsg(workOrder.vendor.building, workOrder.vendor, virtualItem, mbEnums.ProductionActionType.CONFIRM_SETPRICE, true);
+            DispatchMessage.dispatchMsgToInterestArea(workOrder.vendor, outMsg, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
+
+            // Remove virtualItem from collections
+
+            workOrder.cooking.remove(virtualItem);
+            ForgeManager.itemWorkOrderLookup.remove(virtualItem);
+            DbManager.removeFromCache(virtualItem);
+
+            workOrder.slots_used = workOrder.slots_used - 1;
+
+            // Update workOrder on disk
+
+            if (workOrder.cooking.isEmpty()) {
+                ForgeManager.vendorWorkOrderLookup.get(vendor).remove(workOrder);
+                DbManager.WarehouseQueries.DELETE_WORKORDER(workOrder);
+            } else
+                DbManager.WarehouseQueries.WRITE_WORKORDER(workOrder);
+
+            // Persist item and add to vendor inventory
+
+            virtualItem.containerType = mbEnums.ItemContainerType.INVENTORY;
+            Item completedItem = DbManager.ItemQueries.PERSIST(virtualItem);
+
+            // Apply Item effects for Prefix and Suffix tokens
+
+            completedItem.prefixToken = virtualItem.prefixToken;
+            completedItem.suffixToken = virtualItem.suffixToken;
+
+            ItemManager.applyItemEffects(completedItem);
+
+            vendor.charItemManager.addItemToInventory(completedItem);
+
+            // Add persisted items to the vendor inventory window
+
+            ItemProductionMsg outMsg1 = new ItemProductionMsg(vendor.building, vendor, completedItem, mbEnums.ProductionActionType.DEPOSIT, true);
+            DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg1, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
+            ItemProductionMsg outMsg2 = new ItemProductionMsg(vendor.building, vendor, completedItem, mbEnums.ProductionActionType.CONFIRM_DEPOSIT, true);
+            DispatchMessage.dispatchMsgToInterestArea(vendor, outMsg2, mbEnums.DispatchChannel.SECONDARY, 700, false, false);
+
+        } catch (Exception e) {
+            Logger.error(e);
+        } finally {
+            city.transactionLock.writeLock().unlock();
+        }
+    }
+
+    private static void setItemPrice(int itemUUID, int itemPrice, NPC vendor, ClientConnection origin) {
 
         Item targetItem;
         ItemProductionMsg outMsg;
@@ -60,48 +195,24 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
         if (player == null)
             return;
 
-        if (itemType == GameObjectType.Item.ordinal())
-            targetItem = Item.getFromCache(itemUUID);
-        else if (itemType == GameObjectType.MobLoot.ordinal())
-            targetItem = MobLoot.getFromCache(itemUUID);
-        else
-            targetItem = null;
-
+        targetItem = Item.getFromCache(itemUUID);
 
         if (targetItem == null)
             return;
 
-        if (targetItem.getObjectType() == GameObjectType.Item) {
-            if (!DbManager.ItemQueries.UPDATE_VALUE(targetItem, itemPrice)) {
-                ChatManager.chatInfoError(origin.getPlayerCharacter(), "Failed to set price! Contact CCR For help.");
-                return;
-            }
-            targetItem.setValue(itemPrice);
-            outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_DEPOSIT, true);
-            dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-
-            outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_SETPRICE, true);
-            dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-        } else if (targetItem.getObjectType() == GameObjectType.MobLoot) {
-            MobLoot mobLoot = (MobLoot) targetItem;
-            if (!DbManager.NPCQueries.UPDATE_ITEM_PRICE(mobLoot.getObjectUUID(), vendor.getObjectUUID(), itemPrice)) {
-                ChatManager.chatInfoError(origin.getPlayerCharacter(), "Failed to set price! Contact CCR For help.");
-                return;
-            }
-            targetItem.setValue(itemPrice);
-            outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_DEPOSIT, true);
-            dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-
-            outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_SETPRICE, true);
-            dispatch = Dispatch.borrow(player, outMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        if (!DbManager.ItemQueries.UPDATE_VALUE(targetItem, itemPrice)) {
+            ChatManager.chatInfoError(origin.getPlayerCharacter(), "Failed to set price! Contact CCR For help.");
+            return;
         }
 
-        // Set item's price
+        targetItem.setValue(itemPrice);
+        outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, mbEnums.ProductionActionType.DEPOSIT, true);
+        dispatch = Dispatch.borrow(player, outMsg);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
+        outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, mbEnums.ProductionActionType.SETPRICE, true);
+        dispatch = Dispatch.borrow(player, outMsg);
+        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
     }
 
@@ -130,7 +241,6 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     return;
 
                 if (!vendor.charItemManager.hasRoomInventory(targetItem.template.item_wt)) {
-
                     ErrorPopupMsg.sendErrorPopup(player, 21);
                     return;
                 }
@@ -157,12 +267,11 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                     return;
                 }
 
-
-                outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_DEPOSIT, true);
+                outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, mbEnums.ProductionActionType.DEPOSIT, true);
                 dispatch = Dispatch.borrow(player, outMsg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
-                outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_CONFIRM_DEPOSIT, true);
+                outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, mbEnums.ProductionActionType.CONFIRM_DEPOSIT, true);
                 dispatch = Dispatch.borrow(player, outMsg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
@@ -172,59 +281,8 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             } finally {
                 origin.sellLock.unlock();
             }
-
         }
 
-
-    }
-
-    // Method adds an item from the players inventory to the vendor.
-
-    private static void completeItem(int itemUUID, NPC vendor, ClientConnection origin, ItemProductionMsg msg) {
-
-        Item targetItem;
-        ManageNPCMsg outMsg;
-        Dispatch dispatch;
-
-        PlayerCharacter player = origin.getPlayerCharacter();
-
-        if (player == null)
-            return;
-
-        if (origin.buyLock.tryLock()) {
-            try {
-                targetItem = Item.getFromCache(itemUUID);
-
-                if (targetItem == null)
-                    return;
-
-
-                if (!vendor.charItemManager.forgeContains(targetItem, vendor))
-                    return;
-
-                boolean worked = DbManager.ItemQueries.UPDATE_FORGE_TO_INVENTORY(targetItem);
-                if (!worked) {
-                    Guild guild = vendor.getGuild();
-                    if (guild == null)
-                        return;
-                    //ChatManager.chatGuildInfo(guild, "Failed to complete Item " + targetItem.getName());
-                    return;
-                }
-
-                targetItem.containerType = mbEnums.ItemContainerType.INVENTORY;
-                targetItem.setOwner(vendor);
-                vendor.charItemManager.addItemToInventory(targetItem);
-
-                vendor.removeItemFromForge(targetItem);
-
-                outMsg = new ManageNPCMsg(vendor);
-                outMsg.setMessageType(ACTION_PRODUCE);
-                dispatch = Dispatch.borrow(player, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-            } finally {
-                origin.buyLock.unlock();
-            }
-        }
     }
 
     // Method completes an item that has been previously rolled
@@ -235,7 +293,6 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
         Item targetItem;
         ItemProductionMsg outMsg;
         int totalValue = 0;
-        int currentStrongbox;
         Dispatch dispatch;
 
         if (vendor.getBuilding() == null)
@@ -256,12 +313,7 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                 for (int itemUUID : itemList.keySet()) {
                     int itemValue = 0;
 
-                    int type = itemList.get(itemUUID);
-
-                    if (type == GameObjectType.Item.ordinal())
-                        targetItem = Item.getFromCache(itemUUID);
-                    else
-                        targetItem = MobLoot.getFromCache(itemUUID);
+                    targetItem = Item.getFromCache(itemUUID);
 
                     if (targetItem == null)
                         continue;
@@ -271,7 +323,8 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
                     if (!vendor.charItemManager.doesCharOwnThisItem(targetItem.getObjectUUID()))
                         continue;
-                    if (vendor.charItemManager.inventoryContains(targetItem) == false)
+
+                    if (!vendor.charItemManager.inventoryContains(targetItem))
                         continue;
 
                     itemValue = targetItem.template.item_value;
@@ -288,18 +341,13 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
                         case REALMCHARTER:
                         case SCROLL:
                         case POTION:
-                            itemValue = 0;
                             continue;
                     }
+
                     totalValue += itemValue;
-                    long start = System.currentTimeMillis();
                     vendor.charItemManager.recycle(targetItem);
-                    long end = System.currentTimeMillis();
-                    long timetook = end - start;
 
-                    //					ChatManager.chatSystemInfo(player, "Took " + timetook + " ms to finish");
-
-                    outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, ACTION_TAKE, true);
+                    outMsg = new ItemProductionMsg(vendor.getBuilding(), vendor, targetItem, mbEnums.ProductionActionType.TAKE, true);
 
                     dispatch = Dispatch.borrow(origin.getPlayerCharacter(), outMsg);
                     DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
@@ -307,205 +355,129 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
                 // Refund a portion of the gold
 
-                if (!vendor.getBuilding().transferGold(totalValue, false))
-                    return;
-
+                vendor.getBuilding().transferGold(totalValue, false);
 
             } catch (Exception e) {
                 Logger.error(e);
             } finally {
-
                 origin.sellLock.unlock();
             }
-
         }
-
-        // Refresh vendor's inventory to client
-
     }
 
     // Method handles recycling of an item
 
     private static void junkItem(int itemUUID, NPC vendor, ClientConnection origin) {
 
-        MobLoot targetItem;
+        Item virtualItem;
         ManageNPCMsg outMsg;
         Dispatch dispatch;
-
-        if (origin.sellLock.tryLock()) {
-            try {
-                targetItem = MobLoot.getFromCache(itemUUID);
-
-                PlayerCharacter player = origin.getPlayerCharacter();
-
-                if (player == null)
-                    return;
-
-                // Can't junk nothing!
-
-                if (targetItem == null)
-                    return;
-
-
-                if (!vendor.charItemManager.forgeContains(targetItem, vendor))
-                    return;
-
-                // Cannot junk items without a forge!
-
-                if (vendor.getBuilding() == null)
-                    return;
-
-                // Delete the item and cancel any pending rolling timer jobs
-
-                targetItem.recycle(vendor);
-                vendor.removeItemFromForge(targetItem);
-
-                // Refresh vendor's inventory to client
-
-                outMsg = new ManageNPCMsg(vendor);
-                outMsg.setMessageType(1);
-                dispatch = Dispatch.borrow(player, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-                ;
-            } finally {
-                origin.sellLock.unlock();
-            }
-        }
-
-    }
-
-    // Method junks an item that has been rolled but not completed
-
-    private static void takeItem(HashMap<Integer, Integer> itemList, NPC vendor, ClientConnection origin) {
-
-        Item targetItem;
-
 
         PlayerCharacter player = origin.getPlayerCharacter();
 
         if (player == null)
             return;
 
+        // Cannot junk items without a forge!
+
+        if (vendor.getBuilding() == null)
+            return;
+
+        //  junk nothing?
+
+        virtualItem = Item.getFromCache(itemUUID);
+
+        if (virtualItem == null)
+            return;
+
+        WorkOrder workOrder = ForgeManager.itemWorkOrderLookup.get(virtualItem);
+
+        // If this virtual item was already processed then
+        // it will have been removed from the workOrder.
+
+        if (workOrder == null)
+            return;
+
+        if (workOrder.cooking.contains(virtualItem) == false)
+            return;
+        ;
+
+        City city = workOrder.vendor.building.getCity();
+
+        if (city == null)
+            return;
+
+        city.transactionLock.writeLock().lock();
+
+        try {
+
+            workOrder.cooking.remove(virtualItem);
+            DbManager.removeFromCache(virtualItem);
+            ForgeManager.itemWorkOrderLookup.remove(virtualItem);
+
+            // Update total_to_produce accounting for the slot being
+            // removed while workOrder is not completed.
+
+            if (workOrder.runCompleted == false) {
+                int itemsPerSlot = workOrder.total_to_produce / workOrder.slots_used;
+                workOrder.total_to_produce = workOrder.total_to_produce - itemsPerSlot;
+            }
+
+            // Slot is no longer allocated to this workOrder.
+
+            workOrder.slots_used = workOrder.slots_used - 1;
+
+            // Update workOrder on disk
+
+            if (workOrder.cooking.isEmpty()) {
+                ForgeManager.vendorWorkOrderLookup.get(vendor).remove(workOrder);
+                DbManager.WarehouseQueries.DELETE_WORKORDER(workOrder);
+            } else
+                DbManager.WarehouseQueries.WRITE_WORKORDER(workOrder);
+
+            // Refresh vendor's inventory to client
+
+            outMsg = new ManageNPCMsg(vendor);
+            outMsg.setMessageType(1);
+            dispatch = Dispatch.borrow(player, outMsg);
+            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        } catch (Exception e) {
+            Logger.error(e);
+        } finally {
+            city.transactionLock.writeLock().unlock();
+        }
+
+    }
+
+    private static void takeItem(HashMap<Integer, Integer> itemList, NPC vendor, ClientConnection origin) {
+
+        Item targetItem;
+        PlayerCharacter player = origin.getPlayerCharacter();
+
+        if (player == null)
+            return;
 
         for (int itemUUID : itemList.keySet()) {
 
-            int type = itemList.get(itemUUID);
-            if (type == GameObjectType.Item.ordinal()) {
-                targetItem = Item.getFromCache(itemUUID);
-
-            } else {
-                targetItem = MobLoot.getFromCache(itemUUID);
-
-            }
+            targetItem = Item.getFromCache(itemUUID);
 
             if (targetItem == null)
                 return;
 
-
             if (targetItem.template.item_type.equals(ItemType.GOLD))
                 return;
-            if (vendor.charItemManager.inventoryContains(targetItem) == false)
+
+            if (!vendor.charItemManager.inventoryContains(targetItem))
                 return;
 
-            if (player.charItemManager.hasRoomInventory(targetItem.template.item_wt) == false)
+            if (!player.charItemManager.hasRoomInventory(targetItem.template.item_wt))
                 return;
 
             player.charItemManager.buyFromNPC(targetItem, vendor);
-
         }
 
         player.charItemManager.updateInventory();
 
-        // Update NPC inventory to client
-
-
     }
-
-    // Method removes item from an NPC's inventory and transferes it to a player
-
-    @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
-
-        // Member variable declaration
-
-        PlayerCharacter player;
-        NPC vendorNPC;
-        ItemProductionMsg msg;
-        Dispatch dispatch;
-
-        // Member variable assignment
-
-        msg = (ItemProductionMsg) baseMsg;
-        player = origin.getPlayerCharacter();
-
-        if (player == null)
-            return true;
-
-        // Grab reference to vendor we are interacting with
-
-        vendorNPC = (NPC) DbManager.getObject(mbEnums.GameObjectType.NPC, msg.getNpcUUID());
-
-        // Oops?
-
-        if (vendorNPC == null)
-            return true;
-
-        // Process Request
-
-        switch (msg.getActionType()) {
-
-            case ACTION_PRODUCE:
-                boolean isRandom = false;
-                if (msg.getUnknown03() != 0 && msg.getpToken() == 0 && msg.getsToken() == 0)
-                    isRandom = true;
-                //Create Multiple Item Function.. Fill all empty slots
-                if (msg.isMultiple()) {
-                    int emptySlots = vendorNPC.getRank() - vendorNPC.getRolling().size();
-                    if (emptySlots > 0) {
-                        for (int i = 0; i < emptySlots; i++) {
-                            vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getItemUUID());
-                        }
-                    }
-                } else
-                    vendorNPC.produceItem(player.getObjectUUID(), msg.getTotalProduction(), isRandom, msg.getpToken(), msg.getsToken(), msg.getName(), msg.getItemUUID());
-                break;
-            case ACTION_JUNK:
-                junkItem(msg.getItemUUID(), vendorNPC, origin);
-                break;
-            case ACTION_RECYCLE:
-                recycleItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
-                msg.setActionType(7);
-                dispatch = Dispatch.borrow(player, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-                break;
-            case ACTION_COMPLETE:
-
-                vendorNPC.completeItem(msg.getItemUUID());
-
-                //			ManageNPCMsg outMsg = new ManageNPCMsg(vendorNPC);
-                //			outMsg.setMessageType(1);
-                //
-                //			dispatch = Dispatch.borrow(player, outMsg);
-                //			DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
-
-
-                break;
-            case ACTION_DEPOSIT:
-                depositItem(msg.getItemUUID(), vendorNPC, origin);
-                break;
-            case ACTION_SETPRICE:
-                setItemPrice(msg.getItemType(), msg.getItemUUID(), msg.getItemPrice(), vendorNPC, origin);
-                break;
-            case ACTION_TAKE:
-                takeItem(msg.getItemIDtoTypeMap(), vendorNPC, origin);
-                dispatch = Dispatch.borrow(player, msg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-                break;
-
-        }
-        return true;
-    }
-
-    // Method handles rolling item requests from the client
 
 }

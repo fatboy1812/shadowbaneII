@@ -10,6 +10,7 @@
 package engine.objects;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.ItemManager;
 import engine.gameManager.PowersManager;
 import engine.mbEnums;
 import engine.mbEnums.ItemType;
@@ -17,16 +18,12 @@ import engine.mbEnums.OwnerType;
 import engine.powers.poweractions.AbstractPowerAction;
 import org.pmw.tinylog.Logger;
 
-import java.util.concurrent.atomic.AtomicInteger;
-
 /**
  * An immutable, non-persistant implementation of Item
  *
  * @author Burfo
  */
 public final class MobLoot extends Item {
-
-    public static final AtomicInteger lastNegativeID = new AtomicInteger(0);
 
     private boolean isDeleted = false;
     private boolean noSteal;
@@ -77,7 +74,7 @@ public final class MobLoot extends Item {
      * @return Id number
      */
     private static int generateId() {
-        int id = lastNegativeID.decrementAndGet();
+        int id = ItemManager.lastNegativeID.decrementAndGet();
 
         //TODO Add a way to reclaim disposed IDs if this becomes a problem
         if (id == (-10000))
@@ -142,7 +139,6 @@ public final class MobLoot extends Item {
 
         //remove from production list for npc in db
 
-        DbManager.NPCQueries.REMOVE_FROM_PRODUCTION_LIST(this.getObjectUUID(), vendor.getObjectUUID());
         this.removeFromCache();
         isDeleted = true;
     }

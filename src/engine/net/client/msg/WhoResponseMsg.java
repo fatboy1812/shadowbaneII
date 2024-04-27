@@ -9,11 +9,10 @@
 
 package engine.net.client.msg;
 
-import engine.mbEnums;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.*;
 import engine.net.client.ClientConnection;
-import engine.net.client.Protocol;
 import engine.objects.Guild;
 import engine.objects.GuildStatusController;
 import engine.objects.PlayerCharacter;

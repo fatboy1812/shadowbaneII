@@ -11,6 +11,7 @@ package engine.objects;
 
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
+import engine.loot.WorkOrder;
 import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -18,8 +19,8 @@ import engine.net.client.ClientConnection;
 import engine.net.client.msg.*;
 import engine.server.MBServerStatics;
 import org.joda.time.DateTime;
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.pmw.tinylog.Logger;
 
 import java.sql.SQLException;
@@ -55,9 +56,9 @@ public class Warehouse {
 
         JSONObject resources = (JSONObject) warehouse.get("resources");
 
-        for (Object key : resources.keySet()) {
-            mbEnums.ResourceType resourceType = mbEnums.ResourceType.valueOf((String) key);
-            int value = ((Long) resources.get(key)).intValue();
+        for (String key : resources.keySet()) {
+            mbEnums.ResourceType resourceType = mbEnums.ResourceType.valueOf(key);
+            int value = resources.getInt(key);
             this.resources.put(resourceType, value);
         }
 
@@ -67,22 +68,6 @@ public class Warehouse {
             for (Object o : lockedResources)
                 this.locked.add(mbEnums.ResourceType.valueOf((String) o));
 
-    }
-
-    public static HashMap<mbEnums.ResourceType, Integer>
-    calculateWarehouseOverdraft(Warehouse warehouse, HashMap<mbEnums.ResourceType, Integer> costMap) {
-
-        HashMap<mbEnums.ResourceType, Integer> overdraft = new HashMap<>();
-
-        for (mbEnums.ResourceType resourceType : costMap.keySet()) {
-
-            int cost = costMap.get(resourceType);
-
-            if (cost > warehouse.resources.get(resourceType))
-                overdraft.put(resourceType, cost - warehouse.resources.get(resourceType));
-        }
-
-        return overdraft;
     }
 
     public static void warehouseDeposit(MerchantMsg msg, PlayerCharacter player, NPC npc) {
@@ -616,12 +601,7 @@ public class Warehouse {
         return true;
     }
 
-    public static void loadAllTransactions(Warehouse warehouse) {
-        warehouse.transactions = DbManager.WarehouseQueries.GET_TRANSACTIONS_FOR_WAREHOUSE(warehouse.building.getObjectUUID());
-    }
-
     public static void AddTransactionToWarehouse(Warehouse warehouse, mbEnums.GameObjectType targetType, int targetUUID, mbEnums.TransactionType transactionType, mbEnums.ResourceType resource, int amount) {
-
 
         if (!DbManager.WarehouseQueries.CREATE_TRANSACTION(warehouse.building.getObjectUUID(), targetType, targetUUID, transactionType, resource, amount, DateTime.now()))
             return;
@@ -640,4 +620,39 @@ public class Warehouse {
         return warehouse.locked.contains(resourceType);
     }
 
+    public static HashMap<mbEnums.ResourceType, Integer> calcCostOverrun(WorkOrder workOrder) {
+
+        HashMap<mbEnums.ResourceType, Integer> costMap = new HashMap<>();
+        Warehouse warehouse;
+
+        // See if we can meet gold only requirements and early exit
+
+        if (workOrder.production_cost_total.size() == 1) {
+            if (workOrder.vendor.building.getStrongboxValue() > workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD))
+                return costMap;
+        }
+
+        // Gold deficit exists so a warehouse is required
+
+        warehouse = workOrder.vendor.building.getCity() == null ? null : workOrder.vendor.building.getCity().warehouse;
+
+        if (warehouse == null)
+            return workOrder.production_cost_total;
+
+        // Method returns a map of resourceType that a transaction overdrafts.
+
+        HashMap<mbEnums.ResourceType, Integer> overflowMap = new HashMap<>();
+
+        for (mbEnums.ResourceType resourceType : workOrder.production_cost_total.keySet()) {
+
+            int debit = warehouse.resources.get(resourceType) - workOrder.production_cost_total.get(resourceType);
+
+            // Locked resources are always unavailable
+
+            if (debit < 0 || warehouse.locked.contains(resourceType))
+                overflowMap.put(resourceType, debit);
+        }
+
+        return overflowMap;
+    }
 }

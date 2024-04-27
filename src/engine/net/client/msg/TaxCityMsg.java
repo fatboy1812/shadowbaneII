@@ -9,13 +9,13 @@
 
 package engine.net.client.msg;
 
-import engine.mbEnums.GameObjectType;
 import engine.exception.SerializationException;
 import engine.gameManager.BuildingManager;
+import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.objects.Building;
 import engine.objects.GuildTag;
 

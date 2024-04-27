@@ -13,7 +13,6 @@ import engine.math.Vector3fImmutable;
 import engine.mbEnums;
 import engine.net.*;
 import engine.net.client.ClientConnection;
-import engine.net.client.Protocol;
 import engine.objects.Zone;
 import org.pmw.tinylog.Logger;
 

@@ -9,10 +9,6 @@
 
 package engine.powers;
 
-import engine.mbEnums;
-import engine.mbEnums.EffectSourceType;
-import engine.mbEnums.GameObjectType;
-import engine.mbEnums.PowerFailCondition;
 import engine.gameManager.DbManager;
 import engine.gameManager.PowersManager;
 import engine.job.JobContainer;
@@ -20,11 +16,18 @@ import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.jobs.FinishSpireEffectJob;
 import engine.jobs.NoTimeJob;
+import engine.mbEnums;
+import engine.mbEnums.EffectSourceType;
+import engine.mbEnums.GameObjectType;
+import engine.mbEnums.PowerFailCondition;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyEffectMsg;
-import engine.objects.*;
+import engine.objects.AbstractCharacter;
+import engine.objects.AbstractWorldObject;
+import engine.objects.Effect;
+import engine.objects.PlayerCharacter;
 import engine.powers.effectmodifiers.AbstractEffectModifier;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
@@ -717,16 +720,5 @@ public class EffectsBase {
     public void setValue(float Value) {
         this.value = Value;
     }
-
-    public ConcurrentHashMap<mbEnums.ResourceType, Integer> getResourcesForEffect() {
-        if (this.resourceCosts.isEmpty()) {
-            ArrayList<EffectsResourceCosts> effectsCostList = DbManager.EffectsResourceCostsQueries.GET_ALL_EFFECT_RESOURCES(this.IDString);
-            for (EffectsResourceCosts erc : effectsCostList) {
-                this.resourceCosts.put(mbEnums.ResourceType.resourceLookup.get(erc.getResourceID()), erc.getAmount());
-            }
-        }
-        return this.resourceCosts;
-    }
-
 
 }

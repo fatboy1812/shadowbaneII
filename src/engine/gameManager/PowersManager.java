@@ -57,6 +57,7 @@ public enum PowersManager {
     public static HashMap<String, Integer> AnimationOverrides = new HashMap<>();
     public static HashMap<Integer, ArrayList<RunePowerEntry>> _allRunePowers;
     public static HashMap<Integer, ArrayList<RuneSkillAdjustEntry>> _allRuneSkillAdjusts;
+    public static HashMap<String, HashMap<ResourceType, Integer>> _effect_costMaps = new HashMap<>();
     private static JobScheduler js;
 
     public static void initPowersManager(boolean fullPowersLoad) {

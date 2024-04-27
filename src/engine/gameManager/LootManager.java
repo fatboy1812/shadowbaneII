@@ -80,17 +80,10 @@ public enum LootManager {
             RunBootySet(_bootySetMap.get(mob.bootySet), mob, inHotzone);
 
         //lastly, check mobs inventory for godly or disc runes to send a server announcement
-        for (Item it : mob.getInventory()) {
+        for (Item item : mob.getInventory()) {
 
-            ItemTemplate ib = it.template;
-
-            if (ib == null)
-                break;
-
-            ItemTemplate template = ItemTemplate.templates.get(it.templateID);
-
-            if ((it.templateID > 2499 && it.templateID <= 3050) || template.item_base_name.toLowerCase().contains("of the gods")) {
-                ChatSystemMsg chatMsg = new ChatSystemMsg(null, mob.getName() + " in " + mob.getParentZone().zoneName + " has found the " + template.item_base_name + ". Are you tough enough to take it?");
+            if ((item.templateID > 2499 && item.templateID <= 3050) || item.template.item_base_name.toLowerCase().contains("of the gods")) {
+                ChatSystemMsg chatMsg = new ChatSystemMsg(null, mob.getName() + " in " + mob.getParentZone().zoneName + " has found the " + item.template.item_base_name + ". Are you tough enough to take it?");
                 chatMsg.setMessageType(10);
                 chatMsg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
                 DispatchMessage.dispatchMsgToAll(chatMsg);
@@ -219,7 +212,7 @@ public enum LootManager {
 
         int prefixTableRoll = 0;
 
-        if (mob.getObjectType().ordinal() == 52)
+        if (mob.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter))
             prefixTableRoll = ThreadLocalRandom.current().nextInt(1, 320 + 1);
         else
             prefixTableRoll = TableRoll(mob.level, inHotzone);
@@ -229,7 +222,7 @@ public enum LootManager {
         if (prefixMod == null)
             return inItem;
 
-        if (prefixMod.action.length() > 0) {
+        if (prefixMod.action.isEmpty() == false) {
             inItem.setPrefix(prefixMod.action);
             inItem.addPermanentEnchantment(prefixMod.action, 0, prefixMod.level, true);
         }
@@ -253,7 +246,7 @@ public enum LootManager {
 
         int suffixTableRoll;
 
-        if (mob.getObjectType().ordinal() == 52)
+        if (mob.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter))
             suffixTableRoll = ThreadLocalRandom.current().nextInt(1, 320 + 1);
         else
             suffixTableRoll = TableRoll(mob.level, inHotzone);
@@ -263,7 +256,7 @@ public enum LootManager {
         if (suffixMod == null)
             return inItem;
 
-        if (suffixMod.action.length() > 0) {
+        if (suffixMod.action.isEmpty() == false) {
             inItem.setSuffix(suffixMod.action);
             inItem.addPermanentEnchantment(suffixMod.action, 0, suffixMod.level, false);
         }
@@ -277,14 +270,10 @@ public enum LootManager {
             mobLevel = 65;
 
         int max = (int) (4.882 * mobLevel + 127.0);
-
-        if (max > 319)
-            max = 319;
-
         int min = (int) (4.469 * mobLevel - 3.469);
 
-        if (min < 70)
-            min = 70;
+        min = Math.max(min, 70);
+        max = Math.min(max, 319);
 
         if (inHotzone)
             min += mobLevel;

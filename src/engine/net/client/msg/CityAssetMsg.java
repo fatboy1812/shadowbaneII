@@ -17,7 +17,7 @@ import engine.mbEnums.ProtectionState;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.objects.Building;
 import engine.objects.City;
 import engine.objects.Zone;

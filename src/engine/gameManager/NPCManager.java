@@ -9,6 +9,7 @@
 package engine.gameManager;
 
 import engine.InterestManagement.WorldGrid;
+import engine.loot.WorkOrder;
 import engine.math.Quaternion;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
@@ -26,6 +27,7 @@ import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static engine.math.FastMath.acos;
@@ -515,5 +517,17 @@ public enum NPCManager {
         } else
             return true;
 
+    }
+
+    public static ArrayList<Item> getAllCookingForVendor(NPC npc) {
+
+        ArrayList<Item> itemList = new ArrayList<>();
+
+        ConcurrentHashMap.KeySetView<WorkOrder, Boolean> vendorWorkOrders = ForgeManager.vendorWorkOrderLookup.get(npc);
+
+        for (WorkOrder workOrder : vendorWorkOrders)
+            itemList.addAll(workOrder.cooking);
+
+        return itemList;
     }
 }

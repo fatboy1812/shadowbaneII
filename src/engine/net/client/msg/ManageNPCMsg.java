@@ -10,15 +10,13 @@
 package engine.net.client.msg;
 
 import engine.gameManager.NPCManager;
-import engine.gameManager.PowersManager;
 import engine.mbEnums.GameObjectType;
 import engine.mbEnums.MinionType;
 import engine.mbEnums.ProtectionState;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 import engine.objects.*;
-import engine.powers.EffectsBase;
 import org.joda.time.DateTime;
 import org.joda.time.Period;
 import org.joda.time.Seconds;
@@ -26,8 +24,6 @@ import org.pmw.tinylog.Logger;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Order NPC
@@ -435,12 +431,10 @@ public class ManageNPCMsg extends ClientNetMsg {
                             writer.put((byte) template.modTable);//EffectItemType
                         }
 
-                        List<MobLoot> itemList = npc.getRolling();
-                        itemList = itemList.stream().limit(npc.getRank()).collect(Collectors.toList());
+                        ArrayList<Item> cooking = NPCManager.getAllCookingForVendor(npc);
+                        writer.putInt(cooking.size());
 
-                        writer.putInt(itemList.size());
-
-                        for (Item item : itemList) {
+                        for (Item item : cooking) {
 
                             writer.put((byte) 0); // ? Unknown45
                             writer.putInt(item.getObjectType().ordinal());
@@ -462,33 +456,13 @@ public class ManageNPCMsg extends ClientNetMsg {
                             else
                                 writer.put((byte) 0);
 
-                            ArrayList<String> effectsList = item.getEffectNames();
-                            EffectsBase prefix = null;
-                            EffectsBase suffix = null;
-
-                            for (String effectName : effectsList) {
-
-                                if (effectName.contains("PRE"))
-                                    prefix = PowersManager.getEffectByIDString(effectName);
-
-                                if (effectName.contains("SUF"))
-                                    suffix = PowersManager.getEffectByIDString(effectName);
-                            }
-
-                            if ((prefix == null && suffix == null))
+                            if ((item.prefixToken == 0 && item.suffixToken == 0))
                                 writer.putInt(0);
                             else
                                 writer.putInt(-1497023830);
 
-                            if ((prefix != null && !item.isRandom()) || (prefix != null && item.isComplete()))
-                                writer.putInt(prefix.getToken());
-                            else
-                                writer.putInt(0);
-
-                            if ((suffix != null && !item.isRandom()) || (suffix != null && item.isComplete()))
-                                writer.putInt(suffix.getToken());
-                            else
-                                writer.putInt(0);
+                            writer.putInt(item.prefixToken);
+                            writer.putInt(item.suffixToken);
 
                             writer.putString(item.name);
                         }
@@ -523,10 +497,10 @@ public class ManageNPCMsg extends ClientNetMsg {
                                 writer.putInt(2);
                                 writer.putInt(0);
                                 writer.putInt(1);
-                                writer.put(npc.getItemModTable().get(imt));
-                                writer.put(npc.getItemModTable().get(imt));
-                                writer.put(npc.getItemModTable().get(imt));
-                                writer.put(npc.getItemModTable().get(imt));//writer.putInt(-916801465); effectItemType
+                                writer.put(npc.getItemModTable().get(imt).byteValue());
+                                writer.put(npc.getItemModTable().get(imt).byteValue());
+                                writer.put(npc.getItemModTable().get(imt).byteValue());
+                                writer.put(npc.getItemModTable().get(imt).byteValue());//writer.putInt(-916801465); effectItemType
                                 writer.putInt(mtp); //prefix
                                 int mts = modPrefixList.indexOf(mtp);
                                 writer.putInt(npc.getModSuffixTable().get(mts)); //suffix

@@ -11,7 +11,6 @@ package engine.net.client.msg;
 
 import engine.mbEnums;
 import engine.net.*;
-import engine.net.client.Protocol;
 import engine.objects.PlayerCharacter;
 
 public class ErrorPopupMsg extends ClientNetMsg {

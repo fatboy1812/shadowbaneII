@@ -10,11 +10,7 @@
 package engine.net.client.msg;
 
 
-import engine.net.AbstractConnection;
-import engine.net.AbstractNetMsg;
-import engine.net.ByteBufferReader;
-import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.*;
 import engine.objects.PlayerCharacter;
 
 

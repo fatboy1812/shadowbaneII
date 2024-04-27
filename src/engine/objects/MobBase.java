@@ -10,6 +10,7 @@
 package engine.objects;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.ItemManager;
 import engine.gameManager.LootManager;
 import engine.loot.BootySetEntry;
 import engine.mbEnums;
@@ -126,7 +127,7 @@ public class MobBase extends AbstractGameObject {
         for (BootySetEntry equipmentSetEntry : equipList) {
 
             Item item = new Item(equipmentSetEntry.templateID);
-            item.objectUUID = MobLoot.lastNegativeID.decrementAndGet();
+            item.objectUUID = ItemManager.lastNegativeID.decrementAndGet();
             item.drop_chance = equipmentSetEntry.dropChance;
             item.equipSlot = item.template.item_eq_slots_or.iterator().next();
             equip.put(item.equipSlot, item);

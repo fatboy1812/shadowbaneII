@@ -13,7 +13,7 @@ package engine.net.client.msg;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
-import engine.net.client.Protocol;
+import engine.net.Protocol;
 
 public class WhoRequestMsg extends ClientNetMsg {
 

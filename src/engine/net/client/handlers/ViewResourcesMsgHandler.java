@@ -8,9 +8,8 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
-import engine.gameManager.BuildingManager;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -46,13 +45,16 @@ public class ViewResourcesMsgHandler extends AbstractClientMsgHandler {
         if (city == null)
             return true;
 
-        Building warehouse = BuildingManager.getBuilding(city.getWarehouseBuildingID());
+        if (city.warehouse == null)
+            return true;
 
-        if (warehouse == null)
+        Building warehouseBuilding = city.warehouse.building;
+
+        if (warehouseBuilding == null)
             return true;
 
         ViewResourcesMsg vrm = new ViewResourcesMsg(playerCharacter);
-        vrm.setWarehouseBuilding(warehouse);
+        vrm.setWarehouseBuilding(warehouseBuilding);
         vrm.setGuild(playerCharacter.getGuild());
         vrm.configure();
 

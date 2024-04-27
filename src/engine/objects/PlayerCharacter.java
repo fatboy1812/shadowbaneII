@@ -2193,7 +2193,7 @@ public class PlayerCharacter extends AbstractCharacter {
     public boolean setPromotionClass(int value) {
 
         PromotionClass promotionClass = PromotionClass.GetPromtionClassFromCache(value);
-
+        this.absPromotionClass = mbEnums.ClassType.valueOf(promotionClass.getName());
         if (promotionClass == null)
             return false;
 

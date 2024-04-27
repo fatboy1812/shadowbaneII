@@ -9,14 +9,10 @@
 
 package engine.net.client.msg;
 
-import engine.mbEnums.ItemType;
 import engine.exception.SerializationException;
-import engine.net.AbstractConnection;
-import engine.net.AbstractNetMsg;
-import engine.net.ByteBufferReader;
-import engine.net.ByteBufferWriter;
+import engine.mbEnums.ItemType;
+import engine.net.*;
 import engine.net.client.ClientConnection;
-import engine.net.client.Protocol;
 import engine.objects.*;
 
 import java.util.ArrayList;
