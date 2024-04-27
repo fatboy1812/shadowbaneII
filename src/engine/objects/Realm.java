@@ -160,7 +160,7 @@ public class Realm {
         Realm serverRealm;
         CharterType charterType;
 
-        serverRealm = city.getRealm();
+        serverRealm = city.realm;
         charterType = CharterType.getCharterTypeByID(serverRealm.charterType);
 
         return charterType.getMeshID();
