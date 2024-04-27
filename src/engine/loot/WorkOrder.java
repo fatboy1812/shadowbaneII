@@ -32,13 +32,11 @@ import java.util.concurrent.TimeUnit;
 public class WorkOrder implements Delayed {
 
     // MB Dev notes:
-    // Class defines a Forge rolling request made through a
-    // vendor; then passed to the ForgeManager singleton
-    // for completion.
+    // Class defines a Forge rolling request made through a vendor
+    // interaction; submitted to the ForgeManager singleton for completion.
     //
-    // A workOrder once created will last until all items are
-    // either completed or junked.  They are persisted in the
-    // table dyn_workorders.
+    // A workOrder once created will last until all items are either
+    // completed or junked.  They are persisted in the table dyn_workorders.
 
     public int workOrderID;
     public NPC vendor;
