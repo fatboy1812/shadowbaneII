@@ -288,6 +288,9 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                         DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                         player.cancelOnSpell();
                         break;
+                    case RUNE:
+                        ApplyRuneMsg.applyRune(uuid,origin,player);
+                        break;
                     default: //shouldn't be here, consume item
                         dispatch = Dispatch.borrow(player, msg);
                         DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
