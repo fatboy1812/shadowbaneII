@@ -1242,6 +1242,40 @@ public class Item extends AbstractWorldObject {
                     apa.applyBakedInStatsForItem(this, this.getItemBase().getBakedInStats().get(token));
 
                 }
+
+        switch(this.itemBaseID) {
+            case 27550://bow
+            case 27560://dagger
+            case 27570://hammer
+            case 27580://axe
+            case 27590://sword
+            case 27600://staff
+            case 188500://HA chest
+            case 188510://HA arms
+            case 188520://HA legs
+            case 188530://HA gloves
+            case 188550://HA helm
+            case 188720://CC hood
+            case 188900://MA chest
+            case 188910://MA Sleeves
+            case 188920://MA Legs
+            case 188930://MA gloves
+            case 188950://MA helm
+            case 189100://la chest
+            case 189110://la arms
+            case 189120://la legs
+            case 189130://la gloves
+            case 189150://la helm
+            case 189550://CC gloves
+            case 188540://HA boots
+            case 188940://MA boots
+            case 189140://LA boots
+            case 189560://CC boots
+            case 188700://CC robe
+            case 189500://MA shield
+            case 189510://HA shield
+                this.customName = this.getItemBase().getName();
+        }
     }
 
     public final void loadEnchantments() {
