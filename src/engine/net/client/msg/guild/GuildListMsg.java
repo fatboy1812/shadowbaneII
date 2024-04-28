@@ -125,7 +125,7 @@ class GuildListMessageType1 extends GuildListMessageType {
 
     @Override
     void _serialize(ByteBufferWriter writer) {
-        mbEnums.GuildCharterType gt = mbEnums.GuildCharterType.getGuildTypeFromInt(g.getCharter());
+        mbEnums.GuildCharterType gt = g.charter;
 
         writer.putInt(1);
         writer.putInt(gt.ordinal());    //Charter Type
@@ -209,7 +209,7 @@ class GuildListMessageType2 extends GuildListMessageType {
 
         writer.putInt(2);    //PAD
         writer.putInt(pc.getLevel());
-        writer.putInt(g.getCharter());
+        writer.putInt(g.charter.ordinal());
 
         //TODO Get Guild History from the DB
         //ArrayList<GuildHistory> history = DbManager.GuildQueries.GET_GUILD_HISTORY_OF_PLAYER((int)pc.getPlayerUUID());

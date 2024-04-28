@@ -289,7 +289,7 @@ class GuildInfoMessageType4 extends GuildInfoMessageType {
         writer.putString(nation.getName());
         writer.putInt(GuildStatusController.getRank(pc.getGuildStatus()));
         writer.putInt(GuildStatusController.getTitle(pc.getGuildStatus()));
-        writer.putInt(g.getCharter());
+        writer.putInt(g.charter.ordinal());
         writer.putString(cityName); //Shows City Name FUCK
         AbstractCharacter guildLeader;
         String guildLeaderName = "";
@@ -392,7 +392,7 @@ class GuildInfoMessageType5 extends GuildInfoMessageType {
 
             writer.putInt(GuildStatusController.getRank(pc.getGuildStatus()));    //Rank
             writer.putInt(GuildStatusController.getTitle(pc.getGuildStatus()));    //Title
-            writer.putInt(g.getCharter());
+            writer.putInt(g.charter.ordinal());
 
             if (g.getNation().equals(Guild.getErrantNation()))
                 writer.putString("Errant");

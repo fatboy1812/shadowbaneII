@@ -67,17 +67,12 @@ public class ChangeGuildLeaderHandler extends AbstractClientMsgHandler {
         if (!Guild.sameGuild(sourcePlayer.getGuild(), targetPlayer.getGuild()))
             return false;
 
-
         //updateSource will generate a new promote/demote screen for sourcePlayer
         //updateTarget will sync guild info for the target and all players in range
-
 
         String targetName = null;
         boolean isMale = true;
         boolean updateTarget;
-
-        mbEnums.GuildCharterType t = mbEnums.GuildCharterType.getGuildTypeFromInt(sourcePlayer.getGuild().getCharter());
-
 
         if (!DbManager.GuildQueries.SET_GUILD_LEADER(targetPlayer.getObjectUUID(), glGuild.getObjectUUID())) {
             ChatManager.chatGuildError(sourcePlayer, "Failed to change guild leader!");

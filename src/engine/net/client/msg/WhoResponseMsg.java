@@ -243,7 +243,7 @@ public class WhoResponseMsg extends ClientNetMsg {
                 writer.put((byte) 1); // Send Guild Info
                 writer.put((byte) 1); // SkipPartTwo
                 writer.putString(guild.getName());
-                writer.putInt(guild.getCharter()); // Charter Type
+                writer.putInt(guild.charter.ordinal()); // Charter Type
                 writer.putInt(GuildStatusController.getTitle(pc.getGuildStatus()));
                 writer.putString("what"); // City?, Skip if SkipPartTwo = 0x00
             } else {

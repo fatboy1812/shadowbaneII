@@ -21,6 +21,7 @@ import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.guild.ChangeRankMsg;
 import engine.net.client.msg.guild.GuildInfoMsg;
 import engine.net.client.msg.guild.GuildListMsg;
+import engine.objects.Guild;
 import engine.objects.GuildStatusController;
 import engine.objects.PlayerCharacter;
 
@@ -60,7 +61,8 @@ public class ChangeRankHandler extends AbstractClientMsgHandler {
         boolean isMale;
 
         if (msg.getPreviousRank() != msg.getNewRank()) {
-            mbEnums.GuildCharterType t = mbEnums.GuildCharterType.getGuildTypeFromInt(sourcePlayer.getGuild().getCharter());
+            Guild guild = sourcePlayer.getGuild();
+            mbEnums.GuildCharterType t = mbEnums.GuildCharterType.getGuildTypeFromInt(guild.charter.ordinal());
 
             if (targetPlayer != null) {
                 targetPlayer.setGuildTitle(msg.getNewRank());

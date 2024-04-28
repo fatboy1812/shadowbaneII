@@ -96,7 +96,7 @@ public class GuildCreationFinalizeHandler extends AbstractClientMsgHandler {
 
         int leadershipType = ((msg.getICVoteFlag() << 1) | msg.getMemberVoteFlag());
 
-        newGuild = new Guild(msg.getName(), null, charterType.ordinal(),
+        newGuild = new Guild(msg.getName(), null, charterType,
                 charterType.getLeadershipType(leadershipType), msg.getGuildTag(),
                 StringUtils.truncate(msg.getMotto(), 120));
 
