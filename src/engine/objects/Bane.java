@@ -106,12 +106,7 @@ public final class Bane {
         if (this.liveDate == null)
             setDefaultTime();
 
-        if(this.getCity().getTOL().getRank() == 8)
-            this.capSize = 40;
-        else
-            this.capSize = 20;
-
-        this.getCity().setSiegesWithstood(this.capSize);
+        this.capSize = ZergManager.getBaneCap(this.getCity().getGuild());
     }
 
     public static boolean summonBanestone(PlayerCharacter player, ClientConnection origin, int rank) {

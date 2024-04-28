@@ -321,16 +321,7 @@ public class City extends AbstractWorldObject {
         writer.putFloat(city.location.x);
         writer.putFloat(city.location.y);
         writer.putFloat(city.location.z);
-
-        //writer.putInt(city.siegesWithstood);
-        if(city.getBane() != null) {
-            writer.putInt(city.siegesWithstood);
-        } else{
-            if(city.getTOL().getRank() == 8)
-                writer.putInt(40);
-            else
-                writer.putInt(20);
-        }
+        writer.putInt(ZergManager.getBaneCap(city.getGuild()));
         writer.put((byte) 1);
         writer.put((byte) 0);
         writer.putInt(0x64);
