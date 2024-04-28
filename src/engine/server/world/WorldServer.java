@@ -376,6 +376,9 @@ public class WorldServer {
         Logger.info("Loading Minion Bases.");
         MinionType.InitializeMinions();
 
+        Logger.info("Loading Charter Types.");
+        mbEnums.GuildCharterType.init();
+
         Logger.info("Loading Pirate Names.");
         NPCManager.loadAllPirateNames();
 
