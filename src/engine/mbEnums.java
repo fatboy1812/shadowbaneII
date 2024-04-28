@@ -2535,10 +2535,10 @@ public class mbEnums {
         public final EnumSet<ClassType> requiredClasses;
         public final EnumSet<MonsterType> requiredRaces;
         public final EnumSet<SexType> sexRequired;
-        private final String name;
+        public final String name;
         private final String[][] ranks;    //Stored Rank#->Gender(M,F)
         private final String[] leadershipTypes;
-        private final int templateID;
+        public final int templateID;
 
         GuildCharterType(String name, String[][] ranks, String[] leadershipTypes, EnumSet<ClassType> requiredClasses,
                          EnumSet<MonsterType> requiredRaces, EnumSet<SexType> sexRequired, int templateID) {
@@ -2629,10 +2629,6 @@ public class mbEnums {
 
         public static GuildCharterType getGuildTypeFromInt(int i) {
             return GuildCharterType.values()[i];
-        }
-
-        public String getCharterName() {
-            return this.name;
         }
 
         public int getNumberOfRanks() {
