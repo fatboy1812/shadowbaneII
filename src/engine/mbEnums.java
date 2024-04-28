@@ -14,7 +14,10 @@ import engine.gameManager.ZoneManager;
 import engine.math.Vector2f;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
-import engine.objects.*;
+import engine.objects.AbstractCharacter;
+import engine.objects.ItemTemplate;
+import engine.objects.Shrine;
+import engine.objects.Zone;
 import engine.powers.EffectsBase;
 import org.pmw.tinylog.Logger;
 
@@ -2567,13 +2570,13 @@ public class mbEnums {
         }
 
         public String getRankForGender(int rank, boolean male) {
-            if (ranks.length < rank) {
-                return "";
-            }
 
-            if (ranks[rank].length != 1 && !male) {
+            if (ranks.length < rank)
+                return "";
+
+            if (ranks[rank].length != 1 && !male)
                 return ranks[rank][1];
-            }
+
             return ranks[rank][0];
         }
 
