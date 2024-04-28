@@ -2587,7 +2587,7 @@ public class mbEnums {
         public boolean canJoin(AbstractCharacter character) {
             if(this.requiredRaces.contains(character.absRace) == false)
                 return false;
-            if(this.requiredClasses.contains(character.absPromotionClass) == false)
+            if(this.requiredClasses.contains(character.absBaseClass) == false && this.requiredClasses.contains(character.absPromotionClass) == false)
                 return false;
             if(this.sexRequired.contains(character.absGender) == false)
                 return false;
