@@ -143,7 +143,6 @@ public class VendorDialogMsg extends ClientNetMsg {
                     currentBoxes.add(pc);
             }
             playerCharacter.isBoxed = false;
-            playerCharacter.clearEffects();
             playerCharacter.removeEffectBySource(Enum.EffectSourceType.DeathShroud,50,true);
             for(PlayerCharacter box : currentBoxes)
                 box.isBoxed = true;
