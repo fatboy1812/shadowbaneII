@@ -322,7 +322,7 @@ public class Mine extends AbstractGameObject {
                 ChinaMines.add(serverMines.get(31));
                 AmericaMines.add(serverMines.get(32));
                 ChinaMines.add(serverMines.get(33));
-                AmericaMines.add(serverMines.get(34));
+                //AmericaMines.add(serverMines.get(34));
             }catch(Exception e){
 
             }
