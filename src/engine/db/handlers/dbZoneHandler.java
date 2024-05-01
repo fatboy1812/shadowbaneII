@@ -84,13 +84,6 @@ public class dbZoneHandler extends dbHandlerBase {
             ResultSet rs = preparedStatement.executeQuery();
             zoneList = getObjectsFromRs(rs, 2000);
 
-
-            zoneList.clear();
-            while(rs.next()){
-                if(rs.getInt("canLoad") == 1)
-                    zoneList.add(new Zone(rs));
-
-            }
         } catch (SQLException e) {
             Logger.error(e);
         }
