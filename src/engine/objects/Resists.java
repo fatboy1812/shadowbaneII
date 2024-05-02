@@ -441,6 +441,11 @@ public class Resists {
     }
 
     public void calculateResists(AbstractCharacter ac, boolean val) {
+
+        if(ac.getObjectType().equals(Enum.GameObjectType.Mob) && ((Mob)ac).dropper){
+            this.setDropperResists();
+            return;
+        }
         this.immuneTo.clear();
 
         // get resists for runes

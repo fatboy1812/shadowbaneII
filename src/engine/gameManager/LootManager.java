@@ -450,10 +450,10 @@ public enum LootManager {
             if(!Mob.disciplineDroppers.contains(mob))
                 Mob.disciplineDroppers.add(mob);
 
-            mob.level = 65;
-            mob.healthMax = 7500;
-            mob.setHealth(7500);
-            mob.setResists(new Resists("Dropper"));
+            //mob.level = 65;
+            //mob.healthMax = 7500;
+            //mob.setHealth(7500);
+            //mob.setResists(new Resists("Dropper"));
             ChatSystemMsg chatMsg = new ChatSystemMsg(null, mob.getName() + " in " + mob.getParentZone().getName() + " has found the " + ItemBase.getItemBase(bse.itemBase).getName() + ". Are you tough enough to take it?");
             chatMsg.setMessageType(10);
             chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
