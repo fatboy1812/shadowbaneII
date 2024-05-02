@@ -2310,8 +2310,8 @@ public class Enum {
     public enum CityBoundsType {
 
         GRID(640),
-        ZONE(775),
-        PLACEMENT(776);
+        ZONE(680),
+        PLACEMENT(681);
 
         public final float extents;
 
