@@ -566,6 +566,9 @@ public class VendorDialogMsg extends ClientNetMsg {
         Race race = pc.getRace();
         if(race.getRaceRuneID() == 1999 && (promoID == 2512 || promoID == 2511)) {
 
+        } else if(promo.getName().equals("Ranger")&& race.getName().equals("Saetor"))
+        {
+
         }else {
             if (race == null || !promo.isAllowedRune(race.getToken())) {
                 // TODO send client promotion error
