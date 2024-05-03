@@ -86,8 +86,14 @@ public class dbRuneBaseHandler extends dbHandlerBase {
                             case 3046:
                             case 3047:
                             case 3048:
+                            case 2514:
                                 rb.getRace().put(1999, true);
                                 break;
+                            case 3035:
+                                rb.getBaseClass().put(2501,true);
+                                break;
+                            case 3049:
+                                rb.getRace().clear();
                         }
 
             }

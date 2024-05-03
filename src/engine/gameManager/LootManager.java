@@ -443,9 +443,6 @@ public enum LootManager {
 
     public static void GenerateInventoryDrop(Mob mob, BootySetEntry bse) {
 
-        if(bse.itemBase == 3049)//disable clanwarden
-            return;
-
         if(ItemBase.getItemBase(bse.itemBase).isDiscRune()) {
             if(!Mob.disciplineDroppers.contains(mob))
                 Mob.disciplineDroppers.add(mob);
