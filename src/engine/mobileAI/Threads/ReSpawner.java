@@ -15,7 +15,7 @@ import org.pmw.tinylog.Logger;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.DelayQueue;
 
-public enum Respawner implements Runnable {
+public enum ReSpawner implements Runnable {
 
     // MB Dev Notes:
     //
@@ -25,7 +25,7 @@ public enum Respawner implements Runnable {
 
     RESPAWNER;
 
-    public static BlockingQueue<Mob> respawnQueue = new DelayQueue();
+    public static final BlockingQueue<Mob> respawnQueue = new DelayQueue<>();
 
     @Override
     public void run() {

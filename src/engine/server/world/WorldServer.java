@@ -24,7 +24,7 @@ import engine.mbEnums.DispatchChannel;
 import engine.mbEnums.MinionType;
 import engine.mbEnums.SupportMsgType;
 import engine.mobileAI.Threads.MobAIThread;
-import engine.mobileAI.Threads.Respawner;
+import engine.mobileAI.Threads.ReSpawner;
 import engine.net.DispatchMessage;
 import engine.net.Network;
 import engine.net.Protocol;
@@ -455,7 +455,7 @@ public class WorldServer {
 
         //intiate mob respawn thread
         Logger.info("Starting Mob Respawn Thread");
-        Respawner.start();
+        ReSpawner.start();
 
         Logger.info("Loading effect cost maps");
         DbManager.EffectsResourceCostsQueries.LOAD_ALL_COSTMAPS();
