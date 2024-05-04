@@ -131,38 +131,38 @@ public class Mine extends AbstractGameObject {
 
         }
         try{
-            ChinaMines.get(0).liveTime = 10;
-            ChinaMines.get(1).liveTime = 10;
-            ChinaMines.get(2).liveTime = 10;
-            ChinaMines.get(3).liveTime = 11;
-            ChinaMines.get(4).liveTime = 11;
-            ChinaMines.get(5).liveTime = 11;
-            ChinaMines.get(6).liveTime = 11;
-            ChinaMines.get(7).liveTime = 11;
-            ChinaMines.get(8).liveTime = 11;
-            ChinaMines.get(9).liveTime = 11;
-            ChinaMines.get(10).liveTime = 12;
-            ChinaMines.get(11).liveTime = 12;
-            ChinaMines.get(12).liveTime = 12;
-            ChinaMines.get(13).liveTime = 12;
+            ChinaMines.get(0).liveTime = 11;
+            ChinaMines.get(1).liveTime = 11;
+            ChinaMines.get(2).liveTime = 11;
+            ChinaMines.get(3).liveTime = 12;
+            ChinaMines.get(4).liveTime = 12;
+            ChinaMines.get(5).liveTime = 12;
+            ChinaMines.get(6).liveTime = 12;
+            ChinaMines.get(7).liveTime = 12;
+            ChinaMines.get(8).liveTime = 12;
+            ChinaMines.get(9).liveTime = 12;
+            ChinaMines.get(10).liveTime = 13;
+            ChinaMines.get(11).liveTime = 13;
+            ChinaMines.get(12).liveTime = 13;
+            ChinaMines.get(13).liveTime = 13;
         }catch(Exception e){
 
         }
         try{
-            AmericaMines.get(0).liveTime = 23;
-            AmericaMines.get(1).liveTime = 23;
-            AmericaMines.get(2).liveTime = 23;
-            AmericaMines.get(3).liveTime = 0;
-            AmericaMines.get(4).liveTime = 0;
-            AmericaMines.get(5).liveTime = 0;
-            AmericaMines.get(6).liveTime = 0;
-            AmericaMines.get(7).liveTime = 0;
-            AmericaMines.get(8).liveTime = 0;
-            AmericaMines.get(9).liveTime = 0;
-            AmericaMines.get(10).liveTime = 1;
-            AmericaMines.get(11).liveTime = 1;
-            AmericaMines.get(12).liveTime = 1;
-            AmericaMines.get(13).liveTime = 1;
+            AmericaMines.get(0).liveTime = 1;
+            AmericaMines.get(1).liveTime = 1;
+            AmericaMines.get(2).liveTime = 1;
+            AmericaMines.get(3).liveTime = 2;
+            AmericaMines.get(4).liveTime = 2;
+            AmericaMines.get(5).liveTime = 2;
+            AmericaMines.get(6).liveTime = 2;
+            AmericaMines.get(7).liveTime = 2;
+            AmericaMines.get(8).liveTime = 2;
+            AmericaMines.get(9).liveTime = 2;
+            AmericaMines.get(10).liveTime = 3;
+            AmericaMines.get(11).liveTime = 3;
+            AmericaMines.get(12).liveTime = 3;
+            AmericaMines.get(13).liveTime = 3;
         }catch(Exception e){
 
         }
