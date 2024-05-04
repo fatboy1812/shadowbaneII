@@ -86,11 +86,12 @@ public enum ForgeManager implements Runnable {
                 if (workOrder.runCompleted)
                     continue;
 
-                // Move current cooking batch to vendor inventory
+                // PERSIST current cooking batch and move
+                // our new items to vendor inventory
 
                 completeWorkOrderBatch(workOrder);
 
-                // Create new set of in-memory only virtual items
+                // Create a new set of in-memory only virtual items
 
                 forgeWorkOrderBatch(workOrder);
 
