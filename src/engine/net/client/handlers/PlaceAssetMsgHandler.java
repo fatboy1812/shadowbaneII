@@ -749,7 +749,6 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
                 treeInfo.getLoc().z);
 
         cityObjects = DbManager.CityQueries.CREATE_CITY(playerCharacter.getObjectUUID(), serverZone.getObjectUUID(),
-                serverRealm.getRealmID(),
                 plantLoc.x - serverZone.absX, plantLoc.y,
                 plantLoc.z - serverZone.absZ, treeInfo.getRot().y, treeInfo.getW(), playerCharacter.getGuild().getName(), LocalDateTime.now());
 
