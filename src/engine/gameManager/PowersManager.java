@@ -220,12 +220,6 @@ public enum PowersManager {
 
         boolean skipCheck = false;
 
-        if(msg.getPowerUsedID() == 429495514 && playerCharacter.getRace().getName().contains("Shade")){
-            msg.setPowerUsedID(429397210);//intercept shade using hide and cast sneak instead
-            skipCheck = true;
-        }
-
-
         boolean CSRCast = false;
 
 
@@ -292,14 +286,6 @@ public enum PowersManager {
         // get power
         PowersBase pb = PowersManager.powersBaseByToken.get(msg.getPowerUsedID());
 
-        if(pb.isHarmful){
-            //manually break stealth for offensive casts
-            if(playerCharacter.getHidden() > 0) {
-                playerCharacter.setHidden(0);
-                playerCharacter.removeEffectBySource(EffectSourceType.Invisibility,40, true);
-            }
-        }
-
         if(pb.description.equals("Personal Movement Buff") && playerCharacter.isFlying()) {
             ChatManager.chatSystemInfo(playerCharacter, "You cannot use movement speed buffs while flying");
             earlyExit = true;
@@ -357,6 +343,14 @@ public enum PowersManager {
                 }
             } else
                 CSRCast = true;
+
+        if(pb.isHarmful){
+            //manually break stealth for offensive casts
+            if(playerCharacter.getHidden() > 0) {
+                playerCharacter.setHidden(0);
+                playerCharacter.removeEffectBySource(EffectSourceType.Invisibility,40, true);
+            }
+        }
 
         // get numTrains for power
         int trains = msg.getNumTrains();
@@ -643,6 +637,10 @@ public enum PowersManager {
 
 
         playerCharacter.setLastMovementState(playerCharacter.getMovementState());
+
+        if(msg.getPowerUsedID() == 429495514 && playerCharacter.getRace().getName().contains("Shade")){
+            copyMsg.setPowerUsedID(429397210);//intercept shade using hide and cast sneak instead
+        }
 
         // run timer job to end cast
         if (time < 1) // run immediately
