@@ -150,29 +150,24 @@ public class WorkOrder implements Delayed {
 
         int strongbox = workOrder.vendor.building.getStrongboxValue();
 
-        // Strongbox can cover total gold cost;
+        // Early exit if strongbox can cover gold only roll.
 
-        if (workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) <= strongbox) {
-
+        if (workOrder.production_cost_total.size() == 1 && workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) <= strongbox) {
             workOrder.vendor.building.setStrongboxValue(strongbox - workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD));
             workOrder.production_cost_total.put(mbEnums.ResourceType.GOLD, 0);
-
-            // Early exit for Strongbox covering gold only rolls
-
-            if (workOrder.production_cost_total.size() == 1)
-                return true;
-        } else {
-            int remainingAmount = workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) - strongbox;
-            workOrder.vendor.building.setStrongboxValue(0);
-            workOrder.production_cost_total.put(mbEnums.ResourceType.GOLD, workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) - remainingAmount);
+            return true;
         }
 
-        // There is an overflow at this point and a warehouse is required
+        // Warehouse is required after this point
 
         Warehouse warehouse = workOrder.vendor.building.getCity().warehouse;
 
         if (warehouse == null)
             return false;
+
+        int remainingAmount = workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) - strongbox;
+        workOrder.vendor.building.setStrongboxValue(0);
+        workOrder.production_cost_total.put(mbEnums.ResourceType.GOLD, workOrder.production_cost_total.get(mbEnums.ResourceType.GOLD) - remainingAmount);
 
         // Deduct total production cost from warehouse
 
