@@ -1741,7 +1741,7 @@ public class Mob extends AbstractIntelligenceAgent {
         }
 
         for(MobEquipment equipped: this.equip.values()){
-            if(equipped.getItemBase().isVorg() && this.getMobBaseID() != 14062){
+            if(equipped.getItemBase().isVorg() && this.getMobBaseID() != 14062 && this.getMobBaseID() != 14163){
                 this.dropper = true;
             }
         }
