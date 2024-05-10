@@ -1746,11 +1746,13 @@ public class Mob extends AbstractIntelligenceAgent {
                 //this.setHealth(this.healthMax);
                 //this.level = 65;
                 this.dropper = true;
+                this.recalculateStats();
             }
         }
         for(Item item : this.charItemManager.getInventory()){
             if(item.getItemBase().isDiscRune() && this.level < 75){
                 this.dropper = true;
+                this.recalculateStats();
             }
         }
 
