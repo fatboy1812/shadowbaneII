@@ -212,6 +212,7 @@ public class dbWarehouseHandler extends dbHandlerBase {
         for (WorkOrder workOrder : submitList) {
             workOrder.workOrderID = ForgeManager.workOrderCounter.incrementAndGet();
             ForgeManager.vendorWorkOrderLookup.get(workOrder.vendor).add(workOrder);
+            DbManager.WarehouseQueries.WRITE_WORKORDER(workOrder);
             ForgeManager.forge.add(workOrder);
         }
 
