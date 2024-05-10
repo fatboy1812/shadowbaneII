@@ -95,7 +95,7 @@ public class RefinerScreenMsg extends ClientNetMsg {
         return this.unknown02;
     }
 
-    public void setUnknown02(int value) {
+    public void setUnknown02(float value) {
         this.unknown02 = value;
     }
 
