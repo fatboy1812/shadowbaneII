@@ -144,35 +144,35 @@ public enum LootManager {
         }
         MobLoot specialDrop = null;
         switch(mob.getObjectUUID()) {
-            case 5996://elf 1
+            case 22595://elf 1
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252134),true);
                 mob.setFirstName("Melandrach The Blood-Mage");
                 break;
-            case 8139: //elf 2
+            case 22432: //elf 2
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252135),true);
                 mob.setFirstName("Kyrtaar The Blood-Mage");
                 break;
-            case 2332: //elf 3
+            case 22537: //elf 3
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252136),true);
                 mob.setFirstName("Vamir The Blood-Mage");
                 break;
-            case 34071: //human 4
+            case 16387: //human 4 DONE
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252129),true);
                 mob.setFirstName("Alatar The Blood-Mage");
                 break;
-            case 32724:// human 5
+            case 32724:// human 5 GOOD
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252130),true);
                 mob.setFirstName("Elphaba The Blood-Mage");
                 break;
-            case 23379: //human 1
+            case 23379: //human 1 GOOD
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252131),true);
                 mob.setFirstName("Bavmorda The Blood-Mage");
                 break;
-            case 16910: //human 2
+            case 10826: //human 2 REDO
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252132),true);
                 mob.setFirstName("Draco The Blood-Mage");
                 break;
-            case 15929: //human 3
+            case 15929: //human 3 GOOD
                 specialDrop = new MobLoot(mob,ItemBase.getItemBase(252133),true);
                 mob.setFirstName("Atlantes The Blood-Mage");
                 break;
