@@ -4869,10 +4869,13 @@ public class PlayerCharacter extends AbstractCharacter {
                     continue;
                 if (pc.equals(player))
                     continue;
-                if (pc.isBoxed == false)
+                if (pc.isBoxed == false) {
+                    player.title = CharacterTitle.BOX;
                     return true;
+                }
 
             }
+            player.title = CharacterTitle.NONE;
             return false;
         }catch(Exception e){
             return false;
