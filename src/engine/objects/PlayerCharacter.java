@@ -156,7 +156,7 @@ public class PlayerCharacter extends AbstractCharacter {
     private NPC lastNPCDialog;
     private Mob pet;
     //Used for skill/Power calculation optimization
-    private CharacterTitle title = CharacterTitle.NONE;
+    public CharacterTitle title = CharacterTitle.NONE;
     private boolean asciiLastName = true;
     private int spamCount = 0;
     private boolean initialized = false;
