@@ -574,6 +574,9 @@ public class ClientMessagePump implements NetMsgHandler {
         if(i.getItemBase().isDiscRune())
             return;
 
+        if(i.getItemBaseID() == 980066)
+            return;
+
         if (i.canDestroy) {
             if (itemManager.delete(i) == true) {
                 int value = i.getItemBase().value;
