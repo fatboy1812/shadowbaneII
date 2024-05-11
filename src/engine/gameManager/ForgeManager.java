@@ -62,8 +62,8 @@ public enum ForgeManager implements Runnable {
             try {
                 workOrder = forge.take();
 
-                // For workOrders loaded from disk
-                // or vendors who were re-deeded
+                // Early exit for completed workOrders loaded from disk
+                // or vendors who were re-deeded with items cooking.
 
                 if (workOrder.vendor == null && workOrder.runCompleted)
                     continue;
