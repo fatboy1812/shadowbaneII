@@ -48,6 +48,8 @@ public class Resists {
                 break;
             case "Dropper":
                 setDropperResists();
+            case "HamletGuard":
+                setDropperResists();
             default:
                 setGenericResists();
                 break;
