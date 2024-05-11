@@ -684,7 +684,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
             return new Resists("Dropper");
         }
         if(this.getObjectType().equals(GameObjectType.Mob) && ((Mob)this).behaviourType.equals(MobBehaviourType.HamletGuard))
-        return new Resists("HamletGuard");
+            return new Resists("HamletGuard");
 
         return this.resists;
     }

@@ -71,7 +71,19 @@ public class Resists {
         this.resists.put(DamageType.Fire, 75f);
         this.resists.put(DamageType.Cold, 75f);
         this.resists.put(DamageType.Healing, 75f);
-        this.immuneTo.put(DamageType.Siege, true);
+        this.immuneTo.put(DamageType.Slash, false);
+        this.immuneTo.put(DamageType.Crush, false);
+        this.immuneTo.put(DamageType.Pierce, false);
+        this.immuneTo.put(DamageType.Magic, false);
+        this.immuneTo.put(DamageType.Bleed, false);
+        this.immuneTo.put(DamageType.Poison, false);
+        this.immuneTo.put(DamageType.Mental, false);
+        this.immuneTo.put(DamageType.Holy, false);
+        this.immuneTo.put(DamageType.Unholy, false);
+        this.immuneTo.put(DamageType.Lightning, false);
+        this.immuneTo.put(DamageType.Fire, false);
+        this.immuneTo.put(DamageType.Cold, false);
+        this.immuneTo.put(DamageType.Siege, false);
     }
 
     public Resists(Resists r) {
