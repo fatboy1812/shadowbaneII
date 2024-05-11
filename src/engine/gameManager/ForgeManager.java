@@ -63,8 +63,9 @@ public enum ForgeManager implements Runnable {
                 workOrder = forge.take();
 
                 // For workOrders loaded from disk
+                // or vendors who were re-deeded
 
-                if (workOrder.runCompleted)
+                if (workOrder.vendor == null && workOrder.runCompleted)
                     continue;
 
                 // This workOrder has completed production.
