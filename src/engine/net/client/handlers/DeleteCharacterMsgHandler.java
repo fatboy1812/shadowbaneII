@@ -23,7 +23,7 @@ import org.pmw.tinylog.Logger;
 public class DeleteCharacterMsgHandler extends AbstractClientMsgHandler {
 
     public DeleteCharacterMsgHandler() {
-        super(DeleteCharacterMsg.class);
+        super();
     }
 
     @Override

@@ -34,7 +34,7 @@ import engine.util.StringUtils;
 public class GuildCreationFinalizeHandler extends AbstractClientMsgHandler {
 
     public GuildCreationFinalizeHandler() {
-        super(GuildCreationFinalizeMsg.class);
+        super();
     }
 
     @Override

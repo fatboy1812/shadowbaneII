@@ -8,14 +8,14 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.GuildManager;
 import engine.gameManager.SessionManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -28,7 +28,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class VendorDialogMsgHandler extends AbstractClientMsgHandler {
 
     public VendorDialogMsgHandler() {
-        super(VendorDialogMsg.class);
+        super();
     }
 
     // Handles special case menu selections, such as promote, train, ect.

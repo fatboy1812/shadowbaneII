@@ -25,7 +25,7 @@ import org.pmw.tinylog.Logger;
 public class ChangeAltitudeHandler extends AbstractClientMsgHandler {
 
     public ChangeAltitudeHandler() {
-        super(ChangeAltitudeMsg.class);
+        super();
     }
 
     @Override

@@ -50,7 +50,7 @@ public class PlaceAssetMsgHandler extends AbstractClientMsgHandler {
 
     public PlaceAssetMsgHandler() {
 
-        super(PlaceAssetMsg.class);
+        super();
 
     }
 

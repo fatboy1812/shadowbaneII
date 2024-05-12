@@ -26,7 +26,7 @@ import org.joda.time.DateTime;
 public class ManageCityAssetMsgHandler extends AbstractClientMsgHandler {
 
     public ManageCityAssetMsgHandler() {
-        super(ManageCityAssetsMsg.class);
+        super();
     }
 
     public static boolean playerCanManageNotFriends(PlayerCharacter player, Building building) {

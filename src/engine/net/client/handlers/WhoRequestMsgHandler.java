@@ -19,7 +19,7 @@ import engine.objects.PlayerCharacter;
 public class WhoRequestMsgHandler extends AbstractClientMsgHandler {
 
     public WhoRequestMsgHandler() {
-        super(WhoRequestMsg.class);
+        super();
     }
 
     @Override

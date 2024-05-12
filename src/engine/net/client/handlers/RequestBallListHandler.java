@@ -18,7 +18,7 @@ import engine.objects.PlayerCharacter;
 public class RequestBallListHandler extends AbstractClientMsgHandler {
 
     public RequestBallListHandler() {
-        super(RequestBallListMessage.class);
+        super();
     }
 
     public static void HandleRequestBallList(PlayerCharacter player, RequestBallListMessage msg) {

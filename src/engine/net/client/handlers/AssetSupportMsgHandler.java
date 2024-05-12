@@ -22,7 +22,7 @@ import org.pmw.tinylog.Logger;
 public class AssetSupportMsgHandler extends AbstractClientMsgHandler {
 
     public AssetSupportMsgHandler() {
-        super(AssetSupportMsg.class);
+        super();
     }
 
     private static void protectAsset(AssetSupportMsg msg, Building targetBuilding, NPC vendor, ClientConnection origin) {

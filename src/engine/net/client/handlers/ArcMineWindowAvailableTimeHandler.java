@@ -23,7 +23,7 @@ import engine.objects.PlayerCharacter;
 public class ArcMineWindowAvailableTimeHandler extends AbstractClientMsgHandler {
 
     public ArcMineWindowAvailableTimeHandler() {
-        super(ArcMineWindowAvailableTimeMsg.class);
+        super();
     }
 
     @Override

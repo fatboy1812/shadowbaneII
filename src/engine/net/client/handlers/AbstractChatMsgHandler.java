@@ -22,7 +22,7 @@ import static engine.gameManager.ChatManager.FLOOD_TIME_THRESHOLD;
 public class AbstractChatMsgHandler extends AbstractClientMsgHandler {
 
     public AbstractChatMsgHandler() {
-        super(AbstractChatMsg.class);
+        super();
     }
 
     @Override

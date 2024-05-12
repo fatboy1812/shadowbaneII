@@ -8,8 +8,8 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
+import engine.mbEnums.DispatchChannel;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
@@ -20,7 +20,7 @@ import engine.server.MBServerStatics;
 public class SocialMsgHandler extends AbstractClientMsgHandler {
 
     public SocialMsgHandler() {
-        super(SocialMsg.class);
+        super();
     }
 
     @Override

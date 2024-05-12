@@ -8,9 +8,9 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.TargetObjectMsg;
@@ -19,7 +19,7 @@ import engine.objects.PlayerCharacter;
 public class TargetObjectMsgHandler extends AbstractClientMsgHandler {
 
     public TargetObjectMsgHandler() {
-        super(TargetObjectMsg.class);
+        super();
     }
 
     @Override

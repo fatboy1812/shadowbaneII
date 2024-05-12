@@ -20,7 +20,7 @@ import engine.objects.PlayerCharacter;
 public class IgnoreMsgHandler extends AbstractClientMsgHandler {
 
     public IgnoreMsgHandler() {
-        super(IgnoreMsg.class);
+        super();
     }
 
     @Override

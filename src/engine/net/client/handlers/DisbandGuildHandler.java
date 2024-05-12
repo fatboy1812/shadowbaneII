@@ -9,8 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.GuildHistoryType;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.GuildRecord;
@@ -18,12 +16,13 @@ import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.GuildHistoryType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
-import engine.net.client.msg.guild.DisbandGuildMsg;
 import engine.net.client.msg.guild.LeaveGuildMsg;
 import engine.objects.Bane;
 import engine.objects.Guild;
@@ -33,7 +32,7 @@ import engine.objects.PlayerCharacter;
 public class DisbandGuildHandler extends AbstractClientMsgHandler {
 
     public DisbandGuildHandler() {
-        super(DisbandGuildMsg.class);
+        super();
     }
 
     @Override

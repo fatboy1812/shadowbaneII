@@ -1,10 +1,10 @@
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -27,7 +27,7 @@ import org.pmw.tinylog.Logger;
 public class TransferGoldToFromBuildingMsgHandler extends AbstractClientMsgHandler {
 
     public TransferGoldToFromBuildingMsgHandler() {
-        super(TransferGoldToFromBuildingMsg.class);
+        super();
     }
 
     @Override

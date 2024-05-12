@@ -17,7 +17,7 @@ import engine.net.client.msg.PerformActionMsg;
 public class PerformActionMsgHandler extends AbstractClientMsgHandler {
 
     public PerformActionMsgHandler() {
-        super(PerformActionMsg.class);
+        super();
     }
 
     @Override

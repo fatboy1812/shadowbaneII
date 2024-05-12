@@ -27,7 +27,7 @@ import java.util.ArrayList;
 public class OpenFriendsCondemnListMsgHandler extends AbstractClientMsgHandler {
 
     public OpenFriendsCondemnListMsgHandler() {
-        super(OpenFriendsCondemnListMsg.class);
+        super();
     }
 
     @Override

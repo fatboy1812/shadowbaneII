@@ -8,7 +8,6 @@ import engine.gameManager.ZoneManager;
 import engine.mbEnums.BuildingGroup;
 import engine.mbEnums.GuildState;
 import engine.net.client.ClientConnection;
-import engine.net.client.msg.ChatFilterMsg;
 import engine.net.client.msg.ClientNetMsg;
 import engine.objects.*;
 import org.pmw.tinylog.Logger;
@@ -23,7 +22,7 @@ public class ChannelMuteMsgHandler extends AbstractClientMsgHandler {
     // Instance variables
 
     public ChannelMuteMsgHandler() {
-        super(ChatFilterMsg.class);
+        super();
 
     }
 

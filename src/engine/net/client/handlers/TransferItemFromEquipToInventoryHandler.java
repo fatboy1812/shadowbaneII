@@ -8,9 +8,9 @@
 
 package engine.net.client.handlers;
 
+import engine.exception.MsgSendException;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
-import engine.exception.MsgSendException;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyEffectMsg;
@@ -25,7 +25,7 @@ import engine.server.MBServerStatics;
 public class TransferItemFromEquipToInventoryHandler extends AbstractClientMsgHandler {
 
     public TransferItemFromEquipToInventoryHandler() {
-        super(TransferItemFromEquipToInventoryMsg.class);
+        super();
     }
 
     @Override

@@ -19,7 +19,7 @@ import engine.objects.PlayerCharacter;
 public class AllyEnemyListMsgHandler extends AbstractClientMsgHandler {
 
     public AllyEnemyListMsgHandler() {
-        super(AllyEnemyListMsg.class);
+        super();
     }
 
     private static void showAllyEnemyList(Guild fromGuild, Guild toGuild, AllyEnemyListMsg msg, ClientConnection origin) {

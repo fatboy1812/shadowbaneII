@@ -20,7 +20,7 @@ import engine.objects.*;
 public class DestroyBuildingHandler extends AbstractClientMsgHandler {
 
     public DestroyBuildingHandler() {
-        super(DestroyBuildingMsg.class);
+        super();
     }
 
     @Override

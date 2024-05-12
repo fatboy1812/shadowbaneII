@@ -20,7 +20,7 @@ import engine.objects.PlayerCharacter;
 public class InvalidTradeRequestMsgHandler extends AbstractClientMsgHandler {
 
     public InvalidTradeRequestMsgHandler() {
-        super(InvalidTradeRequestMsg.class);
+        super();
     }
 
     @Override

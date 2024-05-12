@@ -23,7 +23,7 @@ import static engine.math.FastMath.sqr;
 public class PromptRecallMsgHandler extends AbstractClientMsgHandler {
 
     public PromptRecallMsgHandler() {
-        super(PromptRecallMsg.class);
+        super();
     }
 
     @Override

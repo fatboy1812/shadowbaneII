@@ -22,7 +22,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class RandomMsgHandler extends AbstractClientMsgHandler {
 
     public RandomMsgHandler() {
-        super(RandomMsg.class);
+        super();
     }
 
     @Override

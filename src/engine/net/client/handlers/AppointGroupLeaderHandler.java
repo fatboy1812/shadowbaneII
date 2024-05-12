@@ -26,7 +26,7 @@ import engine.objects.PlayerCharacter;
 public class AppointGroupLeaderHandler extends AbstractClientMsgHandler {
 
     public AppointGroupLeaderHandler() {
-        super(AppointGroupLeaderMsg.class);
+        super();
     }
 
     @Override

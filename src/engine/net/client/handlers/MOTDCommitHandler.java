@@ -25,7 +25,7 @@ import engine.objects.PlayerCharacter;
 public class MOTDCommitHandler extends AbstractClientMsgHandler {
 
     public MOTDCommitHandler() {
-        super(MOTDCommitMsg.class);
+        super();
     }
 
     @Override

@@ -1,11 +1,11 @@
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -28,7 +28,7 @@ public class UpgradeAssetMsgHandler extends AbstractClientMsgHandler {
     // Constructor
     public UpgradeAssetMsgHandler() {
 
-        super(UpgradeAssetMessage.class);
+        super();
     }
 
     @Override

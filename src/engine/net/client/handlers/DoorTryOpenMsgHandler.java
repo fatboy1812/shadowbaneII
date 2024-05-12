@@ -1,10 +1,10 @@
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.DoorState;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
+import engine.mbEnums;
+import engine.mbEnums.DoorState;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -28,7 +28,7 @@ import java.util.HashSet;
 public class DoorTryOpenMsgHandler extends AbstractClientMsgHandler {
 
     public DoorTryOpenMsgHandler() {
-        super(DoorTryOpenMsg.class);
+        super();
     }
 
     @Override

@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class CloseTradeWindowMsgHandler extends AbstractClientMsgHandler {
 
     public CloseTradeWindowMsgHandler() {
-        super(CloseTradeWindowMsg.class);
+        super();
     }
 
     @Override

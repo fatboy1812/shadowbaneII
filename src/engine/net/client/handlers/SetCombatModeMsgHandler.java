@@ -8,8 +8,8 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
+import engine.mbEnums;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
@@ -21,7 +21,7 @@ import engine.server.MBServerStatics;
 public class SetCombatModeMsgHandler extends AbstractClientMsgHandler {
 
     public SetCombatModeMsgHandler() {
-        super(SetCombatModeMsg.class);
+        super();
     }
 
     @Override

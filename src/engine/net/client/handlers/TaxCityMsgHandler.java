@@ -21,7 +21,7 @@ import engine.objects.*;
 public class TaxCityMsgHandler extends AbstractClientMsgHandler {
 
     public TaxCityMsgHandler() {
-        super(TaxCityMsg.class);
+        super();
     }
 
     private static boolean ViewTaxes(TaxCityMsg msg, PlayerCharacter player) {

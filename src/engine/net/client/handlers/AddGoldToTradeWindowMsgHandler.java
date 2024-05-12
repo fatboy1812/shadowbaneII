@@ -27,7 +27,7 @@ import static engine.objects.CharacterItemManager.canTrade;
 public class AddGoldToTradeWindowMsgHandler extends AbstractClientMsgHandler {
 
     public AddGoldToTradeWindowMsgHandler() {
-        super(AddGoldToTradeWindowMsg.class);
+        super();
     }
 
     @Override

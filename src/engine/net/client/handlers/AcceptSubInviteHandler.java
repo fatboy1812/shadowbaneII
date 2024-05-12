@@ -31,7 +31,7 @@ import java.util.ArrayList;
 public class AcceptSubInviteHandler extends AbstractClientMsgHandler {
 
     public AcceptSubInviteHandler() {
-        super(AcceptSubInviteMsg.class);
+        super();
     }
 
     @Override

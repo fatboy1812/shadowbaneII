@@ -28,7 +28,7 @@ import java.util.Set;
 public class RemoveFromGroupHandler extends AbstractClientMsgHandler {
 
     public RemoveFromGroupHandler() {
-        super(RemoveFromGroupMsg.class);
+        super();
     }
 
     @Override

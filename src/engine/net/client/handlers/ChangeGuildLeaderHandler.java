@@ -29,7 +29,7 @@ import engine.objects.PlayerCharacter;
 public class ChangeGuildLeaderHandler extends AbstractClientMsgHandler {
 
     public ChangeGuildLeaderHandler() {
-        super(ChangeGuildLeaderMsg.class);
+        super();
     }
 
     @Override

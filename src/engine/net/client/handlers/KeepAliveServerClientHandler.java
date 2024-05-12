@@ -20,7 +20,7 @@ import engine.objects.PlayerCharacter;
 public class KeepAliveServerClientHandler extends AbstractClientMsgHandler {
 
     public KeepAliveServerClientHandler() {
-        super(KeepAliveServerClientMsg.class);
+        super();
     }
 
     @Override

@@ -18,7 +18,7 @@ import engine.server.MBServerStatics;
 public class ModifyStatMsgHandler extends AbstractClientMsgHandler {
 
     public ModifyStatMsgHandler() {
-        super(ModifyStatMsg.class);
+        super();
     }
 
     @Override

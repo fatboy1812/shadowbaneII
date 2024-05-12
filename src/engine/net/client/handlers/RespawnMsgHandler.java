@@ -8,11 +8,11 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.MovementManager;
 import engine.job.JobScheduler;
 import engine.jobs.RefreshGroupJob;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -26,7 +26,7 @@ import org.pmw.tinylog.Logger;
 public class RespawnMsgHandler extends AbstractClientMsgHandler {
 
     public RespawnMsgHandler() {
-        super(RespawnMsg.class);
+        super();
     }
 
     @Override

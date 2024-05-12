@@ -37,7 +37,7 @@ import java.util.HashMap;
 public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
 
     public ItemProductionMsgHandler() {
-        super(ItemProductionMsg.class);
+        super();
     }
 
     @Override

@@ -26,7 +26,7 @@ import org.pmw.tinylog.Logger;
 public class ClientLoginInfoMsgHandler extends AbstractClientMsgHandler {
 
     public ClientLoginInfoMsgHandler() {
-        super(ClientLoginInfoMsg.class);
+        super();
     }
 
     @Override

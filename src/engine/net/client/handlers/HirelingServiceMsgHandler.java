@@ -27,7 +27,7 @@ import engine.objects.PlayerCharacter;
 public class HirelingServiceMsgHandler extends AbstractClientMsgHandler {
 
     public HirelingServiceMsgHandler() {
-        super(HirelingServiceMsg.class);
+        super();
     }
 
     @Override

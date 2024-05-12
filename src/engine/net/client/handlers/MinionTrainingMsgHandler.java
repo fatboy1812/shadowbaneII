@@ -24,7 +24,7 @@ import org.pmw.tinylog.Logger;
 public class MinionTrainingMsgHandler extends AbstractClientMsgHandler {
 
     public MinionTrainingMsgHandler() {
-        super(MinionTrainingMessage.class);
+        super();
     }
 
     @Override

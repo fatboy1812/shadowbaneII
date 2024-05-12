@@ -52,24 +52,9 @@ public class AbandonAssetMsg extends ClientNetMsg {
         writer.putInt(this.objectUUID);
     }
 
-    public int getObjectType() {
-        return objectType;
-    }
-
-    public void setObjectType(int value) {
-        this.objectType = value;
-    }
-
     public int getUUID() {
         return objectUUID;
 
     }
 
-    public int getPad() {
-        return pad;
-    }
-
-    public void setPad(int value) {
-        this.pad = value;
-    }
 }

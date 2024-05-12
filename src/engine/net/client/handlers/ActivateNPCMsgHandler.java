@@ -23,7 +23,7 @@ import java.util.ArrayList;
 public class ActivateNPCMsgHandler extends AbstractClientMsgHandler {
 
     public ActivateNPCMsgHandler() {
-        super(ActivateNPCMessage.class);
+        super();
     }
 
     @Override

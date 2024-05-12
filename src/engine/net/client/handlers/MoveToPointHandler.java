@@ -19,7 +19,7 @@ import engine.objects.PlayerCharacter;
 public class MoveToPointHandler extends AbstractClientMsgHandler {
 
     public MoveToPointHandler() {
-        super(MoveToPointMsg.class);
+        super();
     }
 
     @Override

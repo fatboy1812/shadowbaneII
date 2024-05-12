@@ -8,7 +8,6 @@ import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
-import engine.net.client.msg.ArcLoginNotifyMsg;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.HotzoneChangeMsg;
 import engine.net.client.msg.PetMsg;
@@ -23,7 +22,7 @@ import org.pmw.tinylog.Logger;
 public class ArcLoginNotifyMsgHandler extends AbstractClientMsgHandler {
 
     public ArcLoginNotifyMsgHandler() {
-        super(ArcLoginNotifyMsg.class);
+        super();
     }
 
     @Override

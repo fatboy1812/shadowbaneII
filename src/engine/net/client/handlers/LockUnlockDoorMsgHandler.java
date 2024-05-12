@@ -25,7 +25,7 @@ import org.pmw.tinylog.Logger;
 public class LockUnlockDoorMsgHandler extends AbstractClientMsgHandler {
 
     public LockUnlockDoorMsgHandler() {
-        super(LockUnlockDoorMsg.class);
+        super();
     }
 
     @Override

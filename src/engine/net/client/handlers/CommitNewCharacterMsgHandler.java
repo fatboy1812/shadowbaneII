@@ -21,7 +21,7 @@ import org.pmw.tinylog.Logger;
 public class CommitNewCharacterMsgHandler extends AbstractClientMsgHandler {
 
     public CommitNewCharacterMsgHandler() {
-        super(CommitNewCharacterMsg.class);
+        super();
     }
 
     @Override

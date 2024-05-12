@@ -1,7 +1,5 @@
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.DispatchChannel;
 import engine.InterestManagement.InterestManager;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.CharacterRecord;
@@ -10,6 +8,8 @@ import engine.db.archive.PvpRecord;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -30,7 +30,7 @@ import org.pmw.tinylog.Logger;
 public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
 
     public RequestEnterWorldHandler() {
-        super(RequestEnterWorldMsg.class);
+        super();
     }
 
     @Override

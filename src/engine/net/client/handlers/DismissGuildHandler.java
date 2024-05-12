@@ -9,13 +9,13 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.GuildManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -32,7 +32,7 @@ import java.util.ArrayList;
 public class DismissGuildHandler extends AbstractClientMsgHandler {
 
     public DismissGuildHandler() {
-        super(DismissGuildMsg.class);
+        super();
     }
 
     @Override

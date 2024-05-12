@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class RefineMsgHandler extends AbstractClientMsgHandler {
 
     public RefineMsgHandler() {
-        super(RefineMsg.class);
+        super();
     }
 
     @Override

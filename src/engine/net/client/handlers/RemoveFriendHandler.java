@@ -23,7 +23,7 @@ import engine.objects.PlayerFriends;
 public class RemoveFriendHandler extends AbstractClientMsgHandler {
 
     public RemoveFriendHandler() {
-        super(RemoveFriendMessage.class);
+        super();
     }
 
     public static void HandleRemoveFriend(PlayerCharacter player, RemoveFriendMessage msg) {

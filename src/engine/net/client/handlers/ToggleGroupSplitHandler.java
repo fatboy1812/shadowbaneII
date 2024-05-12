@@ -16,14 +16,13 @@ import engine.gameManager.SessionManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.group.GroupUpdateMsg;
-import engine.net.client.msg.group.ToggleGroupSplitMsg;
 import engine.objects.Group;
 import engine.objects.PlayerCharacter;
 
 public class ToggleGroupSplitHandler extends AbstractClientMsgHandler {
 
     public ToggleGroupSplitHandler() {
-        super(ToggleGroupSplitMsg.class);
+        super();
     }
 
     @Override

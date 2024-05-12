@@ -33,7 +33,7 @@ public class OrderNPCMsgHandler extends AbstractClientMsgHandler {
     private static final int SVR_CLOSE_WINDOW = 4;
 
     public OrderNPCMsgHandler() {
-        super(OrderNPCMsg.class);
+        super();
     }
 
     public static void processRedeedHireling(AbstractCharacter hireling, Building building, ClientConnection origin) {

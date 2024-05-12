@@ -9,10 +9,10 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -26,7 +26,7 @@ import engine.objects.PlayerFriends;
 public class FriendAcceptHandler extends AbstractClientMsgHandler {
 
     public FriendAcceptHandler() {
-        super(AcceptFriendMsg.class);
+        super();
     }
 
     //change to Request

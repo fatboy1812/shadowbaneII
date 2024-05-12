@@ -14,7 +14,6 @@ import engine.gameManager.GroupManager;
 import engine.gameManager.SessionManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
-import engine.net.client.msg.group.DisbandGroupMsg;
 import engine.net.client.msg.group.GroupUpdateMsg;
 import engine.objects.Group;
 import engine.objects.PlayerCharacter;
@@ -22,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class DisbandGroupHandler extends AbstractClientMsgHandler {
 
     public DisbandGroupHandler() {
-        super(DisbandGroupMsg.class);
+        super();
     }
 
     @Override

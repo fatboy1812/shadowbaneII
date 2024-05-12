@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class RefinerScreenMsgHandler extends AbstractClientMsgHandler {
 
     public RefinerScreenMsgHandler() {
-        super(RefinerScreenMsg.class);
+        super();
     }
 
     @Override

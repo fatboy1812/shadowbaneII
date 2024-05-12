@@ -30,7 +30,7 @@ import engine.objects.PlayerCharacter;
 public class InviteToGuildHandler extends AbstractClientMsgHandler {
 
     public InviteToGuildHandler() {
-        super(InviteToGuildMsg.class);
+        super();
     }
 
     @Override

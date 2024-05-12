@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class RecvSummonsMsgHandler extends AbstractClientMsgHandler {
 
     public RecvSummonsMsgHandler() {
-        super(RecvSummonsMsg.class);
+        super();
     }
 
     @Override

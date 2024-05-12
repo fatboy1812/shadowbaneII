@@ -26,7 +26,7 @@ import engine.server.MBServerStatics;
 public class RepairMsgHandler extends AbstractClientMsgHandler {
 
     public RepairMsgHandler() {
-        super(RepairMsg.class);
+        super();
     }
 
     @Override

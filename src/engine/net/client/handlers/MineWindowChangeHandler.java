@@ -35,7 +35,7 @@ import java.time.LocalDateTime;
 public class MineWindowChangeHandler extends AbstractClientMsgHandler {
 
     public MineWindowChangeHandler() {
-        super(ArcMineWindowChangeMsg.class);
+        super();
     }
 
     @Override

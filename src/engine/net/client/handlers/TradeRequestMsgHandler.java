@@ -8,9 +8,9 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -22,7 +22,7 @@ import engine.objects.PlayerCharacter;
 public class TradeRequestMsgHandler extends AbstractClientMsgHandler {
 
     public TradeRequestMsgHandler() {
-        super(TradeRequestMsg.class);
+        super();
     }
 
     @Override

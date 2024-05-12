@@ -9,12 +9,12 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.GameObjectType;
 import engine.exception.MsgSendException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.GroupManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.GameObjectType;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -28,7 +28,7 @@ import engine.objects.PlayerCharacter;
 public class GroupInviteHandler extends AbstractClientMsgHandler {
 
     public GroupInviteHandler() {
-        super(GroupInviteMsg.class);
+        super();
     }
 
     private static Group createGroup(PlayerCharacter pc, ClientConnection origin) {

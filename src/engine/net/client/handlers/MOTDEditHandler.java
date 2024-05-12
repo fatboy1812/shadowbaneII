@@ -26,7 +26,7 @@ import engine.objects.PlayerCharacter;
 public class MOTDEditHandler extends AbstractClientMsgHandler {
 
     public MOTDEditHandler() {
-        super(MOTDMsg.class);
+        super();
     }
 
     @Override

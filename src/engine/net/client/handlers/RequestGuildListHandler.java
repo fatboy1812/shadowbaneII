@@ -10,15 +10,14 @@
 package engine.net.client.handlers;
 
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
-import engine.net.client.msg.guild.ReqGuildListMsg;
 import engine.net.client.msg.guild.SendGuildEntryMsg;
 import engine.objects.GuildStatusController;
 import engine.objects.PlayerCharacter;
@@ -27,7 +26,7 @@ import engine.objects.PlayerCharacter;
 public class RequestGuildListHandler extends AbstractClientMsgHandler {
 
     public RequestGuildListHandler() {
-        super(ReqGuildListMsg.class);
+        super();
     }
 
     @Override

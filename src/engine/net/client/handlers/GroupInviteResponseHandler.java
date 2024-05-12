@@ -9,10 +9,10 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.GroupManager;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -29,7 +29,7 @@ import static engine.util.KeyCloneAudit.KEYCLONEAUDIT;
 public class GroupInviteResponseHandler extends AbstractClientMsgHandler {
 
     public GroupInviteResponseHandler() {
-        super(GroupInviteResponseMsg.class);
+        super();
     }
 
     @Override

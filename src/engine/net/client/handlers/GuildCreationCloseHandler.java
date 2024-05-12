@@ -12,12 +12,11 @@ package engine.net.client.handlers;
 import engine.exception.MsgSendException;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
-import engine.net.client.msg.guild.GuildCreationCloseMsg;
 
 public class GuildCreationCloseHandler extends AbstractClientMsgHandler {
 
     public GuildCreationCloseHandler() {
-        super(GuildCreationCloseMsg.class);
+        super();
     }
 
     @Override

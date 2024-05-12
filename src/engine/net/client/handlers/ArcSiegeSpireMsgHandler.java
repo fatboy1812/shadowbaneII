@@ -22,7 +22,7 @@ import org.pmw.tinylog.Logger;
 public class ArcSiegeSpireMsgHandler extends AbstractClientMsgHandler {
 
     public ArcSiegeSpireMsgHandler() {
-        super(ArcSiegeSpireMsg.class);
+        super();
     }
 
     @Override

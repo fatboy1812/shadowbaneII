@@ -23,7 +23,7 @@ import engine.objects.PlayerCharacter;
 public class GuildInfoHandler extends AbstractClientMsgHandler {
 
     public GuildInfoHandler() {
-        super(GuildInfoMsg.class);
+        super();
     }
 
     @Override

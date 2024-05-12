@@ -19,7 +19,7 @@ import engine.server.login.LoginServer;
 public class VersionInfoMsgHandler extends AbstractClientMsgHandler {
 
     public VersionInfoMsgHandler() {
-        super(VersionInfoMsg.class);
+        super();
     }
 
     @Override

@@ -23,7 +23,7 @@ import engine.objects.PlayerCharacter;
 public class CityChoiceMsgHandler extends AbstractClientMsgHandler {
 
     public CityChoiceMsgHandler() {
-        super(CityChoiceMsg.class);
+        super();
     }
 
     @Override

@@ -8,9 +8,9 @@
 
 package engine.net.client.handlers;
 
+import engine.exception.MsgSendException;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
-import engine.exception.MsgSendException;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -24,7 +24,7 @@ import engine.objects.PlayerCharacter;
 public class ShowMsgHandler extends AbstractClientMsgHandler {
 
     public ShowMsgHandler() {
-        super(ShowMsg.class);
+        super();
     }
 
     @Override

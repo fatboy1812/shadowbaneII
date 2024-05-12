@@ -18,7 +18,7 @@ import engine.objects.PlayerCharacter;
 public class SendBallEntryHandler extends AbstractClientMsgHandler {
 
     public SendBallEntryHandler() {
-        super(SendBallEntryMessage.class);
+        super();
     }
 
     public static void HandleAddBall(PlayerCharacter player, SendBallEntryMessage msg) {

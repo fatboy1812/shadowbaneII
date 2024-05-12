@@ -27,7 +27,7 @@ import java.util.ArrayList;
 public class MerchantMsgHandler extends AbstractClientMsgHandler {
 
     public MerchantMsgHandler() {
-        super(MerchantMsg.class);
+        super();
     }
 
     private static void requestSwearAsSubGuild(MerchantMsg msg, ClientConnection origin, PlayerCharacter player, NPC npc) {

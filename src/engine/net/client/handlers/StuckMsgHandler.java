@@ -22,7 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class StuckMsgHandler extends AbstractClientMsgHandler {
 
     public StuckMsgHandler() {
-        super(StuckMsg.class);
+        super();
     }
 
     @Override

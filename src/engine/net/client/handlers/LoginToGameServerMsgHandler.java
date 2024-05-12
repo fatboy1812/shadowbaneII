@@ -26,7 +26,7 @@ import org.pmw.tinylog.Logger;
 public class LoginToGameServerMsgHandler extends AbstractClientMsgHandler {
 
     public LoginToGameServerMsgHandler() {
-        super(LoginToGameServerMsg.class);
+        super();
     }
 
     @Override

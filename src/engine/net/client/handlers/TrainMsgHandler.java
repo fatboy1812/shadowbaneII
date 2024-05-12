@@ -8,12 +8,12 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.PowersManager;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class TrainMsgHandler extends AbstractClientMsgHandler {
 
     public TrainMsgHandler() {
-        super(TrainMsg.class);
+        super();
     }
 
     @Override

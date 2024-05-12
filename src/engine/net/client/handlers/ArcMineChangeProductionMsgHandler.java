@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class ArcMineChangeProductionMsgHandler extends AbstractClientMsgHandler {
 
     public ArcMineChangeProductionMsgHandler() {
-        super(ArcMineChangeProductionMsg.class);
+        super();
     }
 
     @Override

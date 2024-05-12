@@ -40,7 +40,7 @@ public class ClaimGuildTreeMsgHandler extends AbstractClientMsgHandler {
     private final ReentrantReadWriteLock claimLock = new ReentrantReadWriteLock();
 
     public ClaimGuildTreeMsgHandler() {
-        super(ClaimGuildTreeMsg.class);
+        super();
     }
 
     @Override

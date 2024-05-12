@@ -22,7 +22,7 @@ public class AbandonAssetMsgHandler extends AbstractClientMsgHandler {
     // Instance variables
 
     public AbandonAssetMsgHandler() {
-        super(AbandonAssetMsg.class);
+        super();
 
     }
 

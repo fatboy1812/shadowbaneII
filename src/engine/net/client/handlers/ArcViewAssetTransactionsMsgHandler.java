@@ -23,7 +23,7 @@ import engine.objects.Warehouse;
 public class ArcViewAssetTransactionsMsgHandler extends AbstractClientMsgHandler {
 
     public ArcViewAssetTransactionsMsgHandler() {
-        super(ArcViewAssetTransactionsMsg.class);
+        super();
     }
 
     @Override

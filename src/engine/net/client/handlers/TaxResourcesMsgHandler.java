@@ -18,7 +18,7 @@ import engine.objects.PlayerCharacter;
 public class TaxResourcesMsgHandler extends AbstractClientMsgHandler {
 
     public TaxResourcesMsgHandler() {
-        super(TaxResourcesMsg.class);
+        super();
     }
 
     private static boolean TaxWarehouse(TaxResourcesMsg msg, PlayerCharacter player) {

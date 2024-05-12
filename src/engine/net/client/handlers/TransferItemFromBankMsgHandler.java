@@ -8,10 +8,10 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.NPCManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -25,7 +25,7 @@ import engine.objects.PlayerCharacter;
 public class TransferItemFromBankMsgHandler extends AbstractClientMsgHandler {
 
     public TransferItemFromBankMsgHandler() {
-        super(TransferItemFromBankMsg.class);
+        super();
     }
 
     @Override

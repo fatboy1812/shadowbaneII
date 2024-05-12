@@ -31,7 +31,7 @@ import org.joda.time.DateTime;
 public class BanishUnbanishHandler extends AbstractClientMsgHandler {
 
     public BanishUnbanishHandler() {
-        super(BanishUnbanishMsg.class);
+        super();
     }
 
     @Override

@@ -12,12 +12,11 @@ package engine.net.client.handlers;
 import engine.exception.MsgSendException;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
-import engine.net.client.msg.group.GroupUpdateMsg;
 
 public class GroupUpdateHandler extends AbstractClientMsgHandler {
 
     public GroupUpdateHandler() {
-        super(GroupUpdateMsg.class);
+        super();
     }
 
     @Override

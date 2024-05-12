@@ -23,7 +23,7 @@ import engine.objects.PlayerCharacter;
 public class GuildTreeStatusMsgHandler extends AbstractClientMsgHandler {
 
     public GuildTreeStatusMsgHandler() {
-        super(GuildTreeStatusMsg.class);
+        super();
     }
 
     @Override

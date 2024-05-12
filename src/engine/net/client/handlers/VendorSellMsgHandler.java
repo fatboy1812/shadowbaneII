@@ -8,10 +8,10 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
+import engine.mbEnums;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -26,7 +26,7 @@ import java.util.ArrayList;
 public class VendorSellMsgHandler extends AbstractClientMsgHandler {
 
     public VendorSellMsgHandler() {
-        super(VendorSellMsg.class);
+        super();
     }
 
     @Override

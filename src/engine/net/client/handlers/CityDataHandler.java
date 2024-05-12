@@ -25,7 +25,7 @@ import engine.session.Session;
 public class CityDataHandler extends AbstractClientMsgHandler {
 
     public CityDataHandler() {
-        super(CityDataMsg.class);
+        super();
     }
 
     @Override

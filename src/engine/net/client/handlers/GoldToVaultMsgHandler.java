@@ -18,7 +18,7 @@ import engine.objects.PlayerCharacter;
 public class GoldToVaultMsgHandler extends AbstractClientMsgHandler {
 
     public GoldToVaultMsgHandler() {
-        super(GoldToVaultMsg.class);
+        super();
     }
 
     @Override

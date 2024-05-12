@@ -8,8 +8,8 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums.DispatchChannel;
 import engine.exception.MsgSendException;
+import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -19,7 +19,7 @@ import engine.net.client.msg.UseCharterMsg;
 public class UseCharterMsgHandler extends AbstractClientMsgHandler {
 
     public UseCharterMsgHandler() {
-        super(UseCharterMsg.class);
+        super();
     }
 
     @Override

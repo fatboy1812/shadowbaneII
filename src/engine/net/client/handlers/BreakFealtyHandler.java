@@ -32,7 +32,7 @@ import java.util.ArrayList;
 public class BreakFealtyHandler extends AbstractClientMsgHandler {
 
     public BreakFealtyHandler() {
-        super(BreakFealtyMsg.class);
+        super();
     }
 
     @Override

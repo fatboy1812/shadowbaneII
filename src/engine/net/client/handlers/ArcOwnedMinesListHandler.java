@@ -20,7 +20,7 @@ import engine.objects.PlayerCharacter;
 public class ArcOwnedMinesListHandler extends AbstractClientMsgHandler {
 
     public ArcOwnedMinesListHandler() {
-        super(ArcOwnedMinesListMsg.class);
+        super();
     }
 
     @Override

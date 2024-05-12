@@ -23,7 +23,7 @@ import engine.objects.PlayerCharacter;
 public class ViewResourcesMsgHandler extends AbstractClientMsgHandler {
 
     public ViewResourcesMsgHandler() {
-        super(ViewResourcesMsg.class);
+        super();
     }
 
     @Override

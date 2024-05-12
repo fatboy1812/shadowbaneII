@@ -24,7 +24,7 @@ import static engine.gameManager.PowersManager.*;
 public class SendSummonsMsgHandler extends AbstractClientMsgHandler {
 
     public SendSummonsMsgHandler() {
-        super(SendSummonsMsg.class);
+        super();
     }
 
     @Override

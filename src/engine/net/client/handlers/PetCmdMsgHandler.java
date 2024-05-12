@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class PetCmdMsgHandler extends AbstractClientMsgHandler {
 
     public PetCmdMsgHandler() {
-        super(PetCmdMsg.class);
+        super();
     }
 
     @Override

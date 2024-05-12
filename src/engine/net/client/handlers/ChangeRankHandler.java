@@ -28,7 +28,7 @@ import engine.objects.PlayerCharacter;
 public class ChangeRankHandler extends AbstractClientMsgHandler {
 
     public ChangeRankHandler() {
-        super(ChangeRankMsg.class);
+        super();
     }
 
     @Override

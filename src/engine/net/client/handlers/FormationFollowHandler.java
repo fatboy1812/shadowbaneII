@@ -23,7 +23,7 @@ import engine.objects.PlayerCharacter;
 public class FormationFollowHandler extends AbstractClientMsgHandler {
 
     public FormationFollowHandler() {
-        super(FormationFollowMsg.class);
+        super();
     }
 
     @Override

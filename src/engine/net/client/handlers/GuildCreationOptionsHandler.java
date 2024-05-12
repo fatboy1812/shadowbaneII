@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class GuildCreationOptionsHandler extends AbstractClientMsgHandler {
 
     public GuildCreationOptionsHandler() {
-        super(GuildCreationOptionsMsg.class);
+        super();
     }
 
     @Override

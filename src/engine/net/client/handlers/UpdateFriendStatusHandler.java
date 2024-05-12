@@ -9,10 +9,10 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums.DispatchChannel;
-import engine.mbEnums.FriendStatus;
 import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
+import engine.mbEnums.DispatchChannel;
+import engine.mbEnums.FriendStatus;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -27,7 +27,7 @@ import java.util.HashSet;
 public class UpdateFriendStatusHandler extends AbstractClientMsgHandler {
 
     public UpdateFriendStatusHandler() {
-        super(UpdateFriendStatusMessage.class);
+        super();
     }
 
     //change to Request

@@ -1,9 +1,9 @@
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.ChatManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class TransferAssetMsgHandler extends AbstractClientMsgHandler {
 
     public TransferAssetMsgHandler() {
-        super(TransferAssetMsg.class);
+        super();
     }
 
     @Override

@@ -22,7 +22,7 @@ import engine.objects.*;
 public class RepairBuildingMsgHandler extends AbstractClientMsgHandler {
 
     public RepairBuildingMsgHandler() {
-        super(RepairBuildingMsg.class);
+        super();
     }
 
     private static void RepairBuilding(Building targetBuilding, ClientConnection origin, RepairBuildingMsg msg) {

@@ -21,7 +21,7 @@ import static engine.objects.CharacterItemManager.canTrade;
 public class CommitToTradeMsgHandler extends AbstractClientMsgHandler {
 
     public CommitToTradeMsgHandler() {
-        super(CommitToTradeMsg.class);
+        super();
     }
 
     @Override

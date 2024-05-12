@@ -8,8 +8,8 @@
 
 package engine.net.client.handlers;
 
-import engine.mbEnums;
 import engine.exception.MsgSendException;
+import engine.mbEnums;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
@@ -21,7 +21,7 @@ import engine.objects.PlayerCharacter;
 public class TrainerInfoMsgHandler extends AbstractClientMsgHandler {
 
     public TrainerInfoMsgHandler() {
-        super(TrainerInfoMsg.class);
+        super();
     }
 
     @Override

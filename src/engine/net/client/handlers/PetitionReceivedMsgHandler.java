@@ -18,7 +18,7 @@ public class PetitionReceivedMsgHandler extends AbstractClientMsgHandler {
     public static final int PETITION_CLOSE = 4;
 
     public PetitionReceivedMsgHandler() {
-        super(PetitionReceivedMsg.class);
+        super();
     }
 
     @Override

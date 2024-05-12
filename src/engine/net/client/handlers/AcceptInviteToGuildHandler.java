@@ -32,7 +32,7 @@ import org.joda.time.DateTime;
 public class AcceptInviteToGuildHandler extends AbstractClientMsgHandler {
 
     public AcceptInviteToGuildHandler() {
-        super(AcceptInviteToGuildMsg.class);
+        super();
     }
 
     @Override

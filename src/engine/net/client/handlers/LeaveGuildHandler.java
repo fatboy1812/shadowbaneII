@@ -29,7 +29,7 @@ import engine.objects.PlayerCharacter;
 public class LeaveGuildHandler extends AbstractClientMsgHandler {
 
     public LeaveGuildHandler() {
-        super(LeaveGuildMsg.class);
+        super();
     }
 
     @Override

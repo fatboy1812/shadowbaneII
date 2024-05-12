@@ -20,7 +20,7 @@ import org.pmw.tinylog.Logger;
 public class ServerInfoMsgHandler extends AbstractClientMsgHandler {
 
     public ServerInfoMsgHandler() {
-        super(ServerInfoMsg.class);
+        super();
     }
 
     @Override

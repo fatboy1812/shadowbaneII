@@ -12,12 +12,11 @@ package engine.net.client.handlers;
 import engine.exception.MsgSendException;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
-import engine.net.client.msg.guild.GuildListMsg;
 
 public class GuildListHandler extends AbstractClientMsgHandler {
 
     public GuildListHandler() {
-        super(GuildListMsg.class);
+        super();
     }
 
     @Override
