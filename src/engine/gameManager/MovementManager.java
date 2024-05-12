@@ -18,7 +18,6 @@ import engine.mbEnums.DispatchChannel;
 import engine.mbEnums.GameObjectType;
 import engine.mbEnums.ModType;
 import engine.mbEnums.SourceType;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.MoveToPointMsg;
 import engine.net.client.msg.TeleportToPointMsg;
@@ -50,9 +49,9 @@ public enum MovementManager {
         UpdateStateMsg rssm = new UpdateStateMsg();
         rssm.setPlayer(ac);
         if (ac.getObjectType() == GameObjectType.PlayerCharacter)
-            DispatchMessage.dispatchMsgToInterestArea(ac, rssm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+            DispatchManager.dispatchMsgToInterestArea(ac, rssm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
         else
-            DispatchMessage.sendToAllInRange(ac, rssm);
+            DispatchManager.sendToAllInRange(ac, rssm);
     }
 
     /*
@@ -241,7 +240,7 @@ public enum MovementManager {
         // If it's not a player moving just send the message
 
         if ((toMove.getObjectType() == GameObjectType.PlayerCharacter) == false) {
-            DispatchMessage.sendToAllInRange(toMove, msg);
+            DispatchManager.sendToAllInRange(toMove, msg);
             return;
         }
 
@@ -253,9 +252,9 @@ public enum MovementManager {
         player.setTimeStamp("lastMoveGate", System.currentTimeMillis());
 
         if (collide)
-            DispatchMessage.dispatchMsgToInterestArea(player, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+            DispatchManager.dispatchMsgToInterestArea(player, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
         else
-            DispatchMessage.dispatchMsgToInterestArea(player, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
+            DispatchManager.dispatchMsgToInterestArea(player, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
 
 
         // Handle formation movement if needed
@@ -443,7 +442,7 @@ public enum MovementManager {
             groupMsg.setStartCoord(member.getLoc());
             groupMsg.setEndCoord(destination);
             groupMsg.clearTarget();
-            DispatchMessage.sendToAllInRange(member, groupMsg);
+            DispatchManager.sendToAllInRange(member, groupMsg);
 
             // update group member
             member.setFaceDir(destination.subtract2D(member.getLoc()).normalize());
@@ -463,7 +462,7 @@ public enum MovementManager {
             InterestManager.INTERESTMANAGER.HandleLoadForTeleport((PlayerCharacter) teleporter);
 
         TeleportToPointMsg msg = new TeleportToPointMsg(teleporter, teleporter.loc.getX(), teleporter.loc.getY(), teleporter.loc.getZ(), 0, -1, -1);
-        DispatchMessage.dispatchMsgToInterestArea(oldLoc, teleporter, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+        DispatchManager.dispatchMsgToInterestArea(oldLoc, teleporter, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
 
     }
 

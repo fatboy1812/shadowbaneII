@@ -11,11 +11,11 @@ package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.GroupManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.group.AppointGroupLeaderMsg;
@@ -52,7 +52,7 @@ public class AppointGroupLeaderHandler extends AbstractClientMsgHandler {
             AppointGroupLeaderMsg reply = new AppointGroupLeaderMsg();
             reply.setResponse(1);
             Dispatch dispatch = Dispatch.borrow(origin.getPlayerCharacter(), reply);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             return false;
         }
 

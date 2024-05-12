@@ -10,7 +10,7 @@ package engine.net.client.handlers;
 
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
-import engine.net.DispatchMessage;
+import engine.gameManager.DispatchManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.PetCmdMsg;
@@ -75,7 +75,7 @@ public class PetCmdMsgHandler extends AbstractClientMsgHandler {
 
             UpdateStateMsg rwss = new UpdateStateMsg();
             rwss.setPlayer(pet);
-            DispatchMessage.sendToAllInRange(pet, rwss);
+            DispatchManager.sendToAllInRange(pet, rwss);
         }
 
         return true;

@@ -9,9 +9,9 @@
 
 package engine.jobs;
 
-import engine.mbEnums.DoorState;
+import engine.gameManager.DispatchManager;
 import engine.job.AbstractScheduleJob;
-import engine.net.DispatchMessage;
+import engine.mbEnums.DoorState;
 import engine.net.client.msg.DoorTryOpenMsg;
 import engine.objects.Blueprint;
 import engine.objects.Building;
@@ -40,7 +40,7 @@ public class DoorCloseJob extends AbstractScheduleJob {
         this.building.setDoorState(doorNumber, DoorState.CLOSED);
 
         DoorTryOpenMsg msg = new DoorTryOpenMsg(door, this.building.getObjectUUID(), 0, (byte) 0);
-        DispatchMessage.sendToAllInRange(building, msg);
+        DispatchManager.sendToAllInRange(building, msg);
 
     }
 

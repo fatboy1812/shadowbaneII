@@ -6,7 +6,6 @@ import engine.math.Bounds;
 import engine.math.Vector3fImmutable;
 import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.*;
 import engine.objects.*;
@@ -104,7 +103,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                         pam.addPlacementInfo(item.template.deed_structure_id);
 
                         dispatch = Dispatch.borrow(player, pam);
-                        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+                        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
                         //itemMan.consume(item); //temporary fix for dupe.. TODO Make Item Unusable after This message is sent.
                         break;
@@ -248,7 +247,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
 
                                 VisualUpdateMessage vum = new VisualUpdateMessage(player, 16323);
                                 vum.configure();
-                                DispatchMessage.sendToAllInRange(player, vum);
+                                DispatchManager.sendToAllInRange(player, vum);
                             }
 
                             if (waterbucketBypass == false) {
@@ -262,7 +261,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                             itemMan.consume(item);
 
                         dispatch = Dispatch.borrow(player, msg);
-                        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+                        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                         player.cancelOnSpell();
                         break;
                     case RUNE:
@@ -271,7 +270,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                         break;
                     default: //shouldn't be here, consume item
                         dispatch = Dispatch.borrow(player, msg);
-                        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+                        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
                         // itemMan.consume(item);
                 }
             } else {

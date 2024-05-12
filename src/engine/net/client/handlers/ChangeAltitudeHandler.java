@@ -10,8 +10,8 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
+import engine.gameManager.DispatchManager;
 import engine.mbEnums.DispatchChannel;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ChangeAltitudeMsg;
 import engine.net.client.msg.ClientNetMsg;
@@ -171,7 +171,7 @@ public class ChangeAltitudeHandler extends AbstractClientMsgHandler {
         // Add flight timer job to check stam and ground you when you run out
         //MovementManager.addFlightTimer(pc, msg, MBServerStatics.FLY_FREQUENCY_MS);
         //Send change altitude to all in range
-        DispatchMessage.dispatchMsgToInterestArea(pc, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+        DispatchManager.dispatchMsgToInterestArea(pc, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
 
 
         return true;

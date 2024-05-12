@@ -10,9 +10,9 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
+import engine.gameManager.DispatchManager;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.RemoveFriendMessage;
@@ -33,12 +33,12 @@ public class RemoveFriendHandler extends AbstractClientMsgHandler {
         PlayerFriends.RemoveFromFriends(msg.friendID, player.getObjectUUID());
 
         Dispatch dispatch = Dispatch.borrow(player, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         msg = new RemoveFriendMessage(msg.friendID);
 
         dispatch = Dispatch.borrow(player, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
     }
 
     @Override

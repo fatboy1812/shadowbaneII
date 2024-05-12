@@ -9,16 +9,12 @@
 
 package engine.objects;
 
-import engine.gameManager.BuildingManager;
-import engine.gameManager.ConfigManager;
-import engine.gameManager.DbManager;
-import engine.gameManager.ItemManager;
+import engine.gameManager.*;
 import engine.math.Vector3fImmutable;
 import engine.mbEnums;
 import engine.mbEnums.GameObjectType;
 import engine.mbEnums.ItemType;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.*;
 import engine.server.MBServerStatics;
@@ -364,7 +360,7 @@ public class CharacterItemManager {
         ugm.configure();
 
         Dispatch dispatch = Dispatch.borrow(player, ugm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         return success;
     }
@@ -395,7 +391,7 @@ public class CharacterItemManager {
             mca.setTargetType(mbEnums.GameObjectType.Building.ordinal());
             mca.setTargetID(playerA.lastBuildingAccessed);
             Dispatch dispatch = Dispatch.borrow(playerA, mca);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             playerA.lastBuildingAccessed = 0;
         }
 
@@ -421,10 +417,10 @@ public class CharacterItemManager {
                 man2.getTradeCommitted());
 
         dispatch = Dispatch.borrow((PlayerCharacter) this.getOwner(), modify);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         dispatch = Dispatch.borrow((PlayerCharacter) man2.getOwner(), modify);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         return true;
 
@@ -447,7 +443,7 @@ public class CharacterItemManager {
         CloseTradeWindowMsg closeMsg = new CloseTradeWindowMsg(source, tradeID);
 
         dispatch = Dispatch.borrow(source, closeMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         if (!sourceTrade) {
             sourceItemMan.endTrade();
@@ -1748,7 +1744,7 @@ public class CharacterItemManager {
 
         UpdateInventoryMsg updateInventoryMsg = new UpdateInventoryMsg(inventory, this.getBank(), this.getGoldInventory(), add);
         Dispatch dispatch = Dispatch.borrow(pc, updateInventoryMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
     }
 
@@ -1773,7 +1769,7 @@ public class CharacterItemManager {
 
         if (initialized) {
             TransferItemFromEquipToInventoryMsg back = new TransferItemFromEquipToInventoryMsg(player, slot);
-            DispatchMessage.dispatchMsgToInterestArea(player, back, mbEnums.DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+            DispatchManager.dispatchMsgToInterestArea(player, back, mbEnums.DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
         }
 
     }
@@ -1965,7 +1961,7 @@ public class CharacterItemManager {
 
         ItemHealthUpdateMsg itemHealthUpdateMsg = new ItemHealthUpdateMsg(slot.ordinal(), (float) dur);
         Dispatch dispatch = Dispatch.borrow(pc, itemHealthUpdateMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
     }
 

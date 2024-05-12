@@ -10,6 +10,7 @@
 package engine.powers;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.PowersManager;
 import engine.job.JobContainer;
 import engine.jobs.AbstractEffectJob;
@@ -21,7 +22,6 @@ import engine.mbEnums.EffectSourceType;
 import engine.mbEnums.GameObjectType;
 import engine.mbEnums.PowerFailCondition;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyEffectMsg;
 import engine.objects.AbstractCharacter;
@@ -441,7 +441,7 @@ public class EffectsBase {
                     //					pum.setDuration((pb.isChant()) ? (int)pb.getChantDuration() : ab.getDurationInSeconds(trains));
                     pum.setPowerUsedID(pb.getToken());
                     pum.setPowerUsedName(pb.getName());
-                    DispatchMessage.sendToAllInRange(awo, pum);
+                    DispatchManager.sendToAllInRange(awo, pum);
                 }
 
                 if (awo.getObjectType().equals(GameObjectType.Item)) {
@@ -497,7 +497,7 @@ public class EffectsBase {
             pum.setDuration(-1);
             pum.setPowerUsedID(pb.getToken());
             pum.setPowerUsedName(pb.getName());
-            DispatchMessage.sendToAllInRange(awo, pum);
+            DispatchManager.sendToAllInRange(awo, pum);
 
         }
     }
@@ -528,7 +528,7 @@ public class EffectsBase {
 
             if (source.getObjectType() == GameObjectType.PlayerCharacter) {
                 Dispatch dispatch = Dispatch.borrow((PlayerCharacter) source, pum);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
+                DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
             }
         }
     }
@@ -582,7 +582,7 @@ public class EffectsBase {
                 pum.setPowerUsedName(pb.getName());
 
                 Dispatch dispatch = Dispatch.borrow(conn.getPlayerCharacter(), pum);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
+                DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
 
             }
         }
@@ -634,7 +634,7 @@ public class EffectsBase {
             pum.setPowerUsedName(this.name);
 
             Dispatch dispatch = Dispatch.borrow(conn.getPlayerCharacter(), pum);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
 
         }
     }

@@ -11,11 +11,11 @@ package engine.net.client.handlers;
 import engine.InterestManagement.WorldGrid;
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.PowersManager;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.TrackWindowMsg;
@@ -176,7 +176,7 @@ public class TrackWindowMsgHandler extends AbstractClientMsgHandler {
         trackWindowMsg.setCharacters(trackChars);
 
         Dispatch dispatch = Dispatch.borrow(playerCharacter, trackWindowMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         return true;
     }

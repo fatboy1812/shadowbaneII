@@ -27,7 +27,6 @@ import engine.mbEnums;
 import engine.mbEnums.*;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyRuneMsg;
 import engine.net.client.msg.UpdateStateMsg;
@@ -579,7 +578,7 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
         //update client with removed rune.
         ApplyRuneMsg arm = new ApplyRuneMsg(playerCharacter.getObjectType().ordinal(), playerCharacter.getObjectUUID(), runeID);
         Dispatch dispatch = Dispatch.borrow(playerCharacter, arm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
     }
 
     public static void removeAllBlessings(PlayerCharacter playerCharacter) {
@@ -1677,14 +1676,14 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
                     this.setCombat(false);
                     UpdateStateMsg rwss = new UpdateStateMsg();
                     rwss.setPlayer(this);
-                    DispatchMessage.sendToAllInRange(this, rwss);
+                    DispatchManager.sendToAllInRange(this, rwss);
                 }
             } else {
                 if (!this.isCombat()) {
                     this.setCombat(true);
                     UpdateStateMsg rwss = new UpdateStateMsg();
                     rwss.setPlayer(this);
-                    DispatchMessage.sendToAllInRange(this, rwss);
+                    DispatchManager.sendToAllInRange(this, rwss);
                 }
             }
         }

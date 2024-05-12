@@ -11,7 +11,7 @@ import engine.math.Vector3fImmutable;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
+import engine.gameManager.DispatchManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.*;
 import engine.objects.Account;
@@ -70,7 +70,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
         if (player.getLevel() == 1 && player.getBindBuildingID() == -1) {
             SelectCityMsg scm = new SelectCityMsg(player, true);
             dispatch = Dispatch.borrow(player, scm);
-            DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
             return true;
         }
 
@@ -81,7 +81,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
         try {
             WorldDataMsg wdm = new WorldDataMsg();
             dispatch = Dispatch.borrow(player, wdm);
-            DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
         } catch (Exception e) {
             // TODO Auto-generated catch block
             Logger.error("WORLDDATAMESSAGE" + e.getMessage());
@@ -92,7 +92,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
         try {
             WorldRealmMsg wrm = new WorldRealmMsg();
             dispatch = Dispatch.borrow(player, wrm);
-            DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
         } catch (Exception e) {
             // TODO Auto-generated catch block
             Logger.error("REALMMESSAGE" + e.getMessage());
@@ -101,7 +101,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
         // Object Data
         CityDataMsg wom = new CityDataMsg(session, true);
         dispatch = Dispatch.borrow(player, wom);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
         player.getTimestamps().put("EnterWorld", System.currentTimeMillis());
 
@@ -153,7 +153,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
 
         SendOwnPlayerMsg sopm = new SendOwnPlayerMsg(SessionManager.getSession(origin));
         dispatch = Dispatch.borrow(player, sopm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
         return true;
     }

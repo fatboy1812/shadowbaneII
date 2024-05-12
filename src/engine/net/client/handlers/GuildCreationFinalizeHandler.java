@@ -10,17 +10,13 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
-import engine.gameManager.ChatManager;
-import engine.gameManager.DbManager;
-import engine.gameManager.GuildManager;
-import engine.gameManager.SessionManager;
+import engine.gameManager.*;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
 import engine.mbEnums.GuildHistoryType;
 import engine.mbEnums.ItemType;
 import engine.mbEnums.OwnerType;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
@@ -122,7 +118,7 @@ public class GuildCreationFinalizeHandler extends AbstractClientMsgHandler {
         }
 
         dispatch = Dispatch.borrow(player, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         GuildManager.joinGuild(player, newGuild, GuildHistoryType.CREATE);
 
@@ -135,7 +131,7 @@ public class GuildCreationFinalizeHandler extends AbstractClientMsgHandler {
         player.charItemManager.updateInventory();
         player.incVer();
 
-        DispatchMessage.sendToAllInRange(player, new GuildInfoMsg(player, newGuild, 2));
+        DispatchManager.sendToAllInRange(player, new GuildInfoMsg(player, newGuild, 2));
 
         ChatManager.chatSystemInfo(player, msg.getName() + " has arrived on Grief server!");
 

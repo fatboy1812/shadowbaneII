@@ -10,10 +10,10 @@
 package engine.powers.poweractions;
 
 import engine.gameManager.ChatManager;
+import engine.gameManager.DispatchManager;
 import engine.math.Vector3fImmutable;
 import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.LootWindowResponseMsg;
 import engine.objects.*;
 import engine.powers.ActionsBase;
@@ -120,7 +120,7 @@ public class PeekPowerAction extends AbstractPowerAction {
             return;
 
         Dispatch dispatch = Dispatch.borrow(pc, lwrm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
     }
 
     @Override

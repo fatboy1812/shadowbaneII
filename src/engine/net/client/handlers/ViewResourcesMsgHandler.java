@@ -9,9 +9,9 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
+import engine.gameManager.DispatchManager;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ViewResourcesMsg;
@@ -59,7 +59,7 @@ public class ViewResourcesMsgHandler extends AbstractClientMsgHandler {
         vrm.configure();
 
         Dispatch dispatch = Dispatch.borrow(playerCharacter, vrm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         return true;
     }

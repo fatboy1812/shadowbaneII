@@ -10,6 +10,7 @@
 package engine.objects;
 
 import engine.InterestManagement.WorldGrid;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
 import engine.mbEnums;
@@ -18,7 +19,6 @@ import engine.mbEnums.ModType;
 import engine.mbEnums.SourceType;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.PetMsg;
 import engine.server.MBServerStatics;
 
@@ -179,7 +179,7 @@ public abstract class AbstractIntelligenceAgent extends AbstractCharacter {
 
                 PetMsg petMsg = new PetMsg(5, null);
                 Dispatch dispatch = Dispatch.borrow(owner, petMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+                DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
                 if (pet != null && pet.getObjectUUID() == this.getObjectUUID())
                     owner.setPet(null);

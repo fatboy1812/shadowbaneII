@@ -14,7 +14,6 @@ import engine.db.archive.DataWarehouse;
 import engine.db.archive.MineRecord;
 import engine.gameManager.*;
 import engine.mbEnums;
-import engine.net.DispatchMessage;
 import engine.net.MessageDispatcher;
 import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.objects.*;
@@ -169,7 +168,7 @@ public class HourlyJobThread implements Runnable {
         ChatSystemMsg chatMsg = new ChatSystemMsg(null, mine.lastClaimer.getName() + " has claimed the mine in " + mine.getParentZone().parent.zoneName + " for " + mine.getOwningGuild().getName() + ". The mine is no longer active.");
         chatMsg.setMessageType(10);
         chatMsg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
-        DispatchMessage.dispatchMsgToAll(chatMsg);
+        DispatchManager.dispatchMsgToAll(chatMsg);
 
         // Warehouse this claim event
 

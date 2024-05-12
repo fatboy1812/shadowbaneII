@@ -10,10 +10,10 @@
 package engine.objects;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.UpdateFriendStatusMessage;
 
 import java.sql.ResultSet;
@@ -109,7 +109,7 @@ public class PlayerFriends {
                 UpdateFriendStatusMessage outMsg = new UpdateFriendStatusMessage(player);
                 outMsg.online = online;
                 Dispatch dispatch = Dispatch.borrow(friend, outMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+                DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
             }
         }
 

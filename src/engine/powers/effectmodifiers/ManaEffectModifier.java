@@ -9,12 +9,12 @@
 
 package engine.powers.effectmodifiers;
 
+import engine.gameManager.DispatchManager;
 import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.mbEnums;
 import engine.mbEnums.ModType;
 import engine.mbEnums.SourceType;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.ModifyHealthMsg;
 import engine.objects.*;
 import engine.powers.ActionsBase;
@@ -145,7 +145,7 @@ public class ManaEffectModifier extends AbstractEffectModifier {
                 if (!skipImmune && bonus.getFloat(ModType.BlackMantle, SourceType.Heal) >= trains) {
                     ModifyHealthMsg mhm = new ModifyHealthMsg(source, ac, 0f, 0f, 0f, powerID, powerName, trains, effectID);
                     mhm.setUnknown03(5); //set target is immune
-                    DispatchMessage.sendToAllInRange(ac, mhm);
+                    DispatchManager.sendToAllInRange(ac, mhm);
                     return;
                 }
             }
@@ -156,7 +156,7 @@ public class ManaEffectModifier extends AbstractEffectModifier {
                     effectID);
             if (effect instanceof DamageOverTimeJob)
                 mhm.setOmitFromChat(1);
-            DispatchMessage.sendToAllInRange(ac, mhm);
+            DispatchManager.sendToAllInRange(ac, mhm);
         }
     }
 

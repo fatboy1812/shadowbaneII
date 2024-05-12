@@ -9,11 +9,11 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
@@ -172,7 +172,7 @@ public class VendorSellMsgHandler extends AbstractClientMsgHandler {
                 ugm.configure();
 
                 dispatch = Dispatch.borrow(player, ugm);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+                DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
                 //send the sell message back to update player
                 vendorSellMsg.setItemType(sell.getObjectType().ordinal());
@@ -180,7 +180,7 @@ public class VendorSellMsgHandler extends AbstractClientMsgHandler {
                 vendorSellMsg.setUnknown01(cost); //not sure if this is correct
 
                 dispatch = Dispatch.borrow(player, vendorSellMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+                DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
             } finally {
                 origin.sellLock.unlock();
@@ -192,7 +192,7 @@ public class VendorSellMsgHandler extends AbstractClientMsgHandler {
         // Send ping to client
 
         dispatch = Dispatch.borrow(pc, vendorSellMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
         return true;
     }

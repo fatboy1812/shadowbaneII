@@ -11,10 +11,10 @@ package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.AcceptFriendMsg;
 import engine.net.client.msg.AddFriendMessage;
@@ -45,11 +45,11 @@ public class FriendAcceptHandler extends AbstractClientMsgHandler {
         AddFriendMessage outMsg = new AddFriendMessage(player);
 
         Dispatch dispatch = Dispatch.borrow(sourceFriend, outMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         outMsg = new AddFriendMessage(sourceFriend);
         dispatch = Dispatch.borrow(player, outMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         ChatManager.chatSystemInfo(sourceFriend, player.getFirstName() + " has agreed to be your friend.");
 

@@ -9,6 +9,7 @@
 
 package engine.powers.effectmodifiers;
 
+import engine.gameManager.DispatchManager;
 import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.mbEnums;
@@ -16,7 +17,6 @@ import engine.mbEnums.GameObjectType;
 import engine.mbEnums.ModType;
 import engine.mbEnums.SourceType;
 import engine.net.AbstractNetMsg;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.ModifyHealthKillMsg;
 import engine.net.client.msg.ModifyHealthMsg;
 import engine.objects.*;
@@ -196,7 +196,7 @@ public class HealthEffectModifier extends AbstractEffectModifier {
                 if (!skipImmune && bonus.getFloat(ModType.BlackMantle, SourceType.Heal) >= trains) {
                     ModifyHealthMsg mhm = new ModifyHealthMsg(source, ac, 0f, 0f, 0f, powerID, powerName, trains, effectID);
                     mhm.setUnknown03(5); //set target is immune
-                    DispatchMessage.sendToAllInRange(ac, mhm);
+                    DispatchManager.sendToAllInRange(ac, mhm);
                     return;
                 }
             }
@@ -224,7 +224,7 @@ public class HealthEffectModifier extends AbstractEffectModifier {
 
             //send the damage
 
-            DispatchMessage.sendToAllInRange(ac, mhm);
+            DispatchManager.sendToAllInRange(ac, mhm);
 
             //			//send corpse if this kills a mob
             //			//TODO fix the someone misses blurb.
@@ -264,7 +264,7 @@ public class HealthEffectModifier extends AbstractEffectModifier {
 
             //send the damage
 
-            DispatchMessage.sendToAllInRange(b, mhm);
+            DispatchManager.sendToAllInRange(b, mhm);
 
         }
     }

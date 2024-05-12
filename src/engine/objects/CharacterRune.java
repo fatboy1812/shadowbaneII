@@ -10,9 +10,9 @@
 package engine.objects;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.DispatchManager;
 import engine.mbEnums.DispatchChannel;
 import engine.net.ByteBufferWriter;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.ApplyRuneMsg;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
@@ -143,7 +143,7 @@ public class CharacterRune extends AbstractGameObject {
             //worked, send ApplyRuneMsg
             if (worked) {
                 ApplyRuneMsg arm = new ApplyRuneMsg(pc.getObjectType().ordinal(), pc.getObjectUUID(), runeID, rune.getObjectType().ordinal(), rune.getObjectUUID(), true);
-                DispatchMessage.dispatchMsgToInterestArea(pc, arm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+                DispatchManager.dispatchMsgToInterestArea(pc, arm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
                 CharacterSkill.calculateSkills(pc);
                 pc.applyBonuses();
                 return true;

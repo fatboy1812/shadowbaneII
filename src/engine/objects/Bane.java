@@ -12,10 +12,7 @@ package engine.objects;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.BaneRecord;
 import engine.db.archive.DataWarehouse;
-import engine.gameManager.BuildingManager;
-import engine.gameManager.ChatManager;
-import engine.gameManager.DbManager;
-import engine.gameManager.ZoneManager;
+import engine.gameManager.*;
 import engine.job.JobScheduler;
 import engine.jobs.ActivateBaneJob;
 import engine.jobs.BaneDefaultTimeJob;
@@ -24,7 +21,6 @@ import engine.mbEnums;
 import engine.mbEnums.ProtectionState;
 import engine.mbEnums.SiegePhase;
 import engine.mbEnums.SiegeResult;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.PlaceAssetMsg;
 import engine.net.client.msg.chat.ChatSystemMsg;
@@ -258,7 +254,7 @@ public final class Bane {
         chatMsg.setMessageType(4);
         chatMsg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
 
-        DispatchMessage.dispatchMsgToAll(chatMsg);
+        DispatchManager.dispatchMsgToAll(chatMsg);
 
         // Push this event to the DataWarehouse
 
@@ -554,7 +550,7 @@ public final class Bane {
                     msg.setMessageType(4);
                     msg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
 
-                    DispatchMessage.dispatchMsgToAll(msg);
+                    DispatchManager.dispatchMsgToAll(msg);
 
                 }
 
@@ -573,7 +569,7 @@ public final class Bane {
                     msg.setMessageType(4);
                     msg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
 
-                    DispatchMessage.dispatchMsgToAll(msg);
+                    DispatchManager.dispatchMsgToAll(msg);
                 }
                 break;
             case DESTROY:
@@ -590,7 +586,7 @@ public final class Bane {
                     msg.setMessageType(4);
                     msg.setChannel(mbEnums.ChatChannelType.SYSTEM.getChannelID());
 
-                    DispatchMessage.dispatchMsgToAll(msg);
+                    DispatchManager.dispatchMsgToAll(msg);
                 }
                 break;
         }

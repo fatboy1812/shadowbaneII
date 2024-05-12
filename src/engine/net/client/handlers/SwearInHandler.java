@@ -11,10 +11,10 @@ package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.ErrorPopupMsg;
@@ -69,8 +69,8 @@ public class SwearInHandler extends AbstractClientMsgHandler {
         ChatManager.chatGuildInfo(source, target.getFirstName() + " has been sworn in as a full member!");
 
         dispatch = Dispatch.borrow(source, new GuildListMsg(source.getGuild()));
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-        DispatchMessage.sendToAllInRange(target, new GuildInfoMsg(target, target.getGuild(), 2));
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.sendToAllInRange(target, new GuildInfoMsg(target, target.getGuild(), 2));
 
         return true;
     }

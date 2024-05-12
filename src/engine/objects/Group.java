@@ -9,12 +9,12 @@
 
 package engine.objects;
 
+import engine.gameManager.DispatchManager;
 import engine.gameManager.GroupManager;
 import engine.job.JobScheduler;
 import engine.jobs.UpdateGroupJob;
 import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.group.GroupUpdateMsg;
 import engine.server.MBServerStatics;
 
@@ -133,7 +133,7 @@ public class Group extends AbstractWorldObject {
 
         for (PlayerCharacter pc : this.members) {
             Dispatch dispatch = Dispatch.borrow(pc, msg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
         }
     }
 

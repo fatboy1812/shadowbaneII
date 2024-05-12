@@ -15,7 +15,6 @@ import engine.jobs.CSessionCleanupJob;
 import engine.jobs.DisconnectJob;
 import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.Network;
 import engine.net.Protocol;
 import engine.net.client.ClientConnection;
@@ -192,7 +191,7 @@ public class LoginServer {
             origin.sendMsg(msg);
         } else {
             Dispatch dispatch = Dispatch.borrow(player, msg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.PRIMARY);
         }
 
 

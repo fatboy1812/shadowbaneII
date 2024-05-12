@@ -10,11 +10,11 @@ package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.GroupManager;
 import engine.mbEnums;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.*;
 import engine.objects.*;
@@ -125,11 +125,11 @@ public class LootMsgHandler extends AbstractClientMsgHandler {
                                     for (Item equip : mobTarget.charItemManager.equipped.values()) {
 
                                         TransferItemFromEquipToInventoryMsg back = new TransferItemFromEquipToInventoryMsg(mobTarget, equip.equipSlot);
-                                        DispatchMessage.dispatchMsgToInterestArea(mobTarget, back, DispatchChannel.SECONDARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
+                                        DispatchManager.dispatchMsgToInterestArea(mobTarget, back, DispatchChannel.SECONDARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
 
                                         LootMsg lootMsg = new LootMsg(0, 0, tar.getObjectType().ordinal(), tar.getObjectUUID(), equip);
                                         Dispatch dispatch = Dispatch.borrow(player, lootMsg);
-                                        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+                                        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
                                         break;
                                     }
                                 }
@@ -172,17 +172,17 @@ public class LootMsgHandler extends AbstractClientMsgHandler {
                                 updateTargetGold = new UpdateGoldMsg(corpse);
 
                             updateTargetGold.configure();
-                            DispatchMessage.dispatchMsgToInterestArea(corpse, updateTargetGold, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
+                            DispatchManager.dispatchMsgToInterestArea(corpse, updateTargetGold, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
 
                             UpdateGoldMsg ugm = new UpdateGoldMsg(player);
                             ugm.configure();
                             Dispatch dispatch = Dispatch.borrow(player, ugm);
-                            DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+                            DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
                             // respond back loot message. Try sending to everyone.
 
                         } else
-                            DispatchMessage.dispatchMsgToInterestArea(corpse, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, true);
+                            DispatchManager.dispatchMsgToInterestArea(corpse, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, true);
 
 
                         //TODO send group loot message if player is grouped and visible
@@ -215,12 +215,12 @@ public class LootMsgHandler extends AbstractClientMsgHandler {
                         updateTargetGold = new UpdateGoldMsg(corpse);
 
                     updateTargetGold.configure();
-                    DispatchMessage.dispatchMsgToInterestArea(tar, updateTargetGold, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
+                    DispatchManager.dispatchMsgToInterestArea(tar, updateTargetGold, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
 
                     UpdateGoldMsg ugm = new UpdateGoldMsg(player);
                     ugm.configure();
                     Dispatch dispatch = Dispatch.borrow(player, ugm);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+                    DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
                     // respond back loot message. Try sending to everyone.
 
@@ -231,10 +231,10 @@ public class LootMsgHandler extends AbstractClientMsgHandler {
                     msg.setSourceID2(0);
                     Dispatch dispatch = Dispatch.borrow(player, msg);
                     //DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
-                    DispatchMessage.dispatchMsgToInterestArea(tar, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, true);
+                    DispatchManager.dispatchMsgToInterestArea(tar, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, true);
                     LootMsg newItemMsg = new LootMsg(mbEnums.GameObjectType.PlayerCharacter.ordinal(), player.getObjectUUID(), 0, 0, itemRet);
                     dispatch = Dispatch.borrow(player, newItemMsg);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+                    DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
                     //player.getCharItemManager().updateInventory();
                 }

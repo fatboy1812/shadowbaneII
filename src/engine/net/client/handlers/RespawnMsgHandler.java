@@ -14,7 +14,7 @@ import engine.job.JobScheduler;
 import engine.jobs.RefreshGroupJob;
 import engine.mbEnums.DispatchChannel;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
+import engine.gameManager.DispatchManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.MoveToPointMsg;
@@ -72,7 +72,7 @@ public class RespawnMsgHandler extends AbstractClientMsgHandler {
         // TODO calculate any experience loss before this point
         msg.setPlayerExp(playerCharacter.getExp() + playerCharacter.getOverFlowEXP());
         Dispatch dispatch = Dispatch.borrow(playerCharacter, msg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
         MoveToPointMsg moveMsg = new MoveToPointMsg();
         moveMsg.setPlayer(playerCharacter);
@@ -82,7 +82,7 @@ public class RespawnMsgHandler extends AbstractClientMsgHandler {
         moveMsg.setInBuildingFloor(-1);
 
         dispatch = Dispatch.borrow(playerCharacter, moveMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
         MovementManager.sendRWSSMsg(playerCharacter);
 

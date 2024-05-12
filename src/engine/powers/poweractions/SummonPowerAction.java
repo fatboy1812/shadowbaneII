@@ -9,12 +9,12 @@
 
 package engine.powers.poweractions;
 
-import engine.mbEnums;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.RecvSummonsMsg;
 import engine.objects.AbstractCharacter;
@@ -61,7 +61,7 @@ public class SummonPowerAction extends AbstractPowerAction {
                 location, false);
 
         Dispatch dispatch = Dispatch.borrow(target, rsrm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
     }
 

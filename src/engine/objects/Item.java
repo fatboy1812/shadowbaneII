@@ -12,13 +12,13 @@ package engine.objects;
 import engine.exception.SerializationException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
+import engine.gameManager.DispatchManager;
 import engine.gameManager.PowersManager;
 import engine.mbEnums;
 import engine.mbEnums.*;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.DeleteItemMsg;
 import engine.powers.EffectsBase;
@@ -1069,7 +1069,7 @@ public class Item extends AbstractWorldObject {
             DeleteItemMsg deleteItemMsg = new DeleteItemMsg(this.getObjectType().ordinal(), this.getObjectUUID());
             charItemMan.cleanupDupe(this);
             Dispatch dispatch = Dispatch.borrow(pc, deleteItemMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
             return false;
         }
@@ -1092,7 +1092,7 @@ public class Item extends AbstractWorldObject {
             DeleteItemMsg deleteItemMsg = new DeleteItemMsg(this.getObjectType().ordinal(), this.getObjectUUID());
             charItemMan.cleanupDupe(this);
             Dispatch dispatch = Dispatch.borrow(pc, deleteItemMsg);
-            DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+            DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
             return false;
         }
         return true;

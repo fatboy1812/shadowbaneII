@@ -9,13 +9,13 @@
 
 package engine.powers.poweractions;
 
-import engine.mbEnums;
-import engine.mbEnums.ItemType;
 import engine.gameManager.ChatManager;
 import engine.gameManager.CombatManager;
+import engine.gameManager.DispatchManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
+import engine.mbEnums.ItemType;
 import engine.net.Dispatch;
-import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.LootMsg;
 import engine.objects.*;
@@ -172,7 +172,7 @@ public class StealPowerAction extends AbstractPowerAction {
         //send loot message to person stealing.
         LootMsg lm = new LootMsg(source.getObjectType().ordinal(), source.getObjectUUID(), owner.getObjectType().ordinal(), owner.getObjectUUID(), tar);
         Dispatch dispatch = Dispatch.borrow(sourcePlayer, lm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
+        DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
         //update thief's inventory
         if (sourcePlayer.charItemManager != null)

@@ -10,10 +10,10 @@
 package engine.jobs;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.DispatchManager;
 import engine.job.AbstractScheduleJob;
 import engine.mbEnums;
 import engine.mbEnums.ChatChannelType;
-import engine.net.DispatchMessage;
 import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.objects.City;
 import org.pmw.tinylog.Logger;
@@ -66,7 +66,7 @@ public class ActivateBaneJob extends AbstractScheduleJob {
         msg.setMessageType(4); // Error message
         msg.setChannel(ChatChannelType.SYSTEM.getChannelID());
 
-        DispatchMessage.dispatchMsgToAll(msg);
+        DispatchManager.dispatchMsgToAll(msg);
     }
 
     @Override
