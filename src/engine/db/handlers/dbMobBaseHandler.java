@@ -115,7 +115,7 @@ public class dbMobBaseHandler extends dbHandlerBase {
     public void LOAD_ALL_MOBBASE_RACES() {
 
         try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `static_npc_mobbase_race`")) {
+             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM `static_npc_mobbase_race`;")) {
 
             ResultSet rs = preparedStatement.executeQuery();
 

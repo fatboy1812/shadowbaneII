@@ -382,6 +382,9 @@ public class WorldServer {
 		Logger.info("Loading MobBases.");
 		DbManager.MobBaseQueries.GET_ALL_MOBBASES();
 
+		Logger.info("Loading MobBases.");
+		DbManager.MobBaseQueries.LOAD_ALL_MOBBASE_RACES();
+
 		Logger.info("Loading Mob Powers");
 		PowersManager.AllMobPowers = dbPowerHandler.LOAD_MOB_POWERS();
 
