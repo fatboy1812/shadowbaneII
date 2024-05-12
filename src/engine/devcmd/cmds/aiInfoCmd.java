@@ -93,6 +93,7 @@ public class aiInfoCmd extends AbstractDevCmd {
         for (int token : mob.mobPowers.keySet())
             output += PowersManager.getPowerByToken(token).getName() + newline;
 
+        output += "Race type: " + mob.mobBase.raceType;
         throwbackInfo(playerCharacter, output);
     }
 
