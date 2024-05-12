@@ -158,7 +158,7 @@ public enum ForgeManager implements Runnable {
 
             workOrder.total_produced = 0;
 
-            // Single item configuration
+            // Single item configuration from protocol message (ItemProductionMsg)
 
             if (workOrder.multiple_slot_request == false && workOrder.total_to_produce == 0)
                 workOrder.total_to_produce = 1;
