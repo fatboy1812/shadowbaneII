@@ -214,7 +214,113 @@ public class Mob extends AbstractIntelligenceAgent {
             if(mob.getNameOverride().length() > 1){
                 mob.resists = Resists.getResists(3);
             }
+            switch(mob.mobBase.raceType){
+                case "Aelfborn":
 
+                    break;
+                case "All":
+
+                    break;
+                case "Animal":
+
+                    break;
+                case "Aracoix":
+
+                    break;
+                case "Celestial":
+
+                    break;
+                case "Centaur":
+
+                    break;
+                case "Construct":
+
+                    break;
+                case "CSR":
+
+                    break;
+                case "Dragon":
+
+                    break;
+                case "Dwarf":
+
+                    break;
+                case "Elf":
+
+                    break;
+                case "Giant":
+
+                    break;
+                case "Goblin":
+
+                    break;
+                case "Grave":
+
+                    break;
+                case "HalfGiant":
+
+                    break;
+                case "Human":
+
+                    break;
+                case "Infernal":
+
+                    break;
+                case "Insect":
+
+                    break;
+                case "Irekei":
+
+                    break;
+                case "Minotaur":
+
+                    break;
+                case "Monster":
+
+                    break;
+                case "NecroPet":
+
+                    break;
+                case "NPC":
+
+                    break;
+                case "Pet":
+
+                    break;
+                case "Plant":
+
+                    break;
+                case "Rat":
+
+                    break;
+                case "Reptile":
+
+                    break;
+                case "Shade":
+
+                    break;
+                case "Siege":
+
+                    break;
+                case "Summoned":
+
+                    break;
+                case "Troll":
+
+                    break;
+                case "Undead":
+
+                    break;
+                case "Nephilim":
+
+                    break;
+                case "Vampire":
+
+                    break;
+                case "SiegeEngineer":
+
+                    break;
+            }
         }
     }
 
