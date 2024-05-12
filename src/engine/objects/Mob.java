@@ -215,9 +215,6 @@ public class Mob extends AbstractIntelligenceAgent {
                     break;
             }
         }
-        //if(mob.getNameOverride().length() > 1){
-        //    mob.getResists().addResists(Resists.getResists(3));
-        //}
         switch(mob.mobBase.raceType){
             case "Aelfborn":
                 mob.getResists().addResists(Resists.getResists(0));
