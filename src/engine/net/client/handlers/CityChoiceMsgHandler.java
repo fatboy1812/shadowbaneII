@@ -1,6 +1,5 @@
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.GuildManager;
 import engine.mbEnums;
@@ -27,7 +26,7 @@ public class CityChoiceMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         PlayerCharacter player = origin.getPlayerCharacter();
         Dispatch dispatch;

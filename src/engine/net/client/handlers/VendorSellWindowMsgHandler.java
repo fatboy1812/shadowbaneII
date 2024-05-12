@@ -8,7 +8,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums.DispatchChannel;
@@ -29,7 +28,7 @@ public class VendorSellWindowMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         PlayerCharacter playerCharacter = SessionManager.getPlayerCharacter(origin);
         Dispatch dispatch;

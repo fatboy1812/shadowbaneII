@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.RequestBallListMessage;
@@ -28,7 +27,7 @@ public class RequestBallListHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
 
         PlayerCharacter player = origin.getPlayerCharacter();
 

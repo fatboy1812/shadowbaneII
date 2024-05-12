@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.GroupManager;
 import engine.gameManager.SessionManager;
@@ -27,8 +26,7 @@ public class FormationFollowHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin)
-            throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
         FormationFollowMsg msg = (FormationFollowMsg) baseMsg;
 
         PlayerCharacter source = SessionManager.getPlayerCharacter(origin);

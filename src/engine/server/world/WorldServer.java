@@ -14,7 +14,6 @@ import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
 import engine.db.handlers.dbNPCHandler;
 import engine.db.handlers.dbRuneBaseHandler;
-import engine.exception.MsgSendException;
 import engine.gameManager.*;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
@@ -613,7 +612,7 @@ public class WorldServer {
         try {
             if (group != null)
                 GroupManager.LeaveGroup(player);
-        } catch (MsgSendException e) {
+        } catch (Exception e) {
             Logger.error(e.toString());
         }
 

@@ -232,7 +232,7 @@ public class HealthEffectModifier extends AbstractEffectModifier {
             //				CombatMessageMsg cmm = new CombatMessageMsg(null, 0, awo, 15);
             //				try {
             //					DispatchMessage.sendToAllInRange(ac, cmm);
-            //				} catch (MsgSendException e) {
+            //				} catch (Exception e) {
             //					Logger.error("MobCorpseSendError", e);
             //				}
             //			}

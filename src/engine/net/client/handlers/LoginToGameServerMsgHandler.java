@@ -1,7 +1,6 @@
 package engine.net.client.handlers;
 
 import engine.InterestManagement.WorldGrid;
-import engine.exception.MsgSendException;
 import engine.gameManager.DbManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums;
@@ -30,7 +29,7 @@ public class LoginToGameServerMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         LoginToGameServerMsg msg = (LoginToGameServerMsg) baseMsg;
 

@@ -10,7 +10,6 @@
 package engine.net.client.handlers;
 
 
-import engine.exception.MsgSendException;
 import engine.gameManager.*;
 import engine.mbEnums;
 import engine.mbEnums.GameObjectType;
@@ -30,7 +29,7 @@ public class InviteToGuildHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
         InviteToGuildMsg msg;
         PlayerCharacter sourcePlayer;
         PlayerCharacter targetPlayer;

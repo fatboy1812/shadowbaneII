@@ -8,7 +8,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.*;
 import engine.mbEnums;
 import engine.net.Dispatch;
@@ -31,7 +30,7 @@ public class TrainMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         TrainMsg msg = (TrainMsg) baseMsg;
         origin.getPlayerCharacter().recalculate();

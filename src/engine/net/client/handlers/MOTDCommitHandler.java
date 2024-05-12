@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
@@ -29,7 +28,7 @@ public class MOTDCommitHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
         MOTDCommitMsg msg = (MOTDCommitMsg) baseMsg;
         Dispatch dispatch;
 

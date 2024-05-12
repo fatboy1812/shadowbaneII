@@ -8,7 +8,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.SessionManager;
 import engine.mbEnums;
 import engine.net.client.ClientConnection;
@@ -23,7 +22,7 @@ public class TargetObjectMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         TargetObjectMsg msg = (TargetObjectMsg) baseMsg;
 

@@ -9,7 +9,6 @@
 package engine.net.client.handlers;
 
 import engine.InterestManagement.WorldGrid;
-import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.PowersManager;
@@ -39,7 +38,7 @@ public class TrackWindowMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         PlayerCharacter playerCharacter = origin.getPlayerCharacter();
 

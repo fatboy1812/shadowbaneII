@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
@@ -31,7 +30,7 @@ public class SwearInHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
         SwearInMsg msg = (SwearInMsg) baseMsg;
         Dispatch dispatch;
 

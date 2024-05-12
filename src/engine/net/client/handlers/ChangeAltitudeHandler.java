@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.DispatchManager;
 import engine.mbEnums.DispatchChannel;
 import engine.net.client.ClientConnection;
@@ -30,7 +29,7 @@ public class ChangeAltitudeHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
 
         ChangeAltitudeMsg msg = (ChangeAltitudeMsg) baseMsg;
 

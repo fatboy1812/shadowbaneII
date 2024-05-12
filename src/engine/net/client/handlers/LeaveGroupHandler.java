@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.GroupManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
@@ -22,7 +21,7 @@ public class LeaveGroupHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
         GroupManager.LeaveGroup(origin);
         return true;
     }

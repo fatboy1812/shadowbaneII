@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.MovementManager;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
@@ -24,7 +23,7 @@ public class MoveToPointHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
         MoveToPointMsg msg = (MoveToPointMsg) baseMsg;
         PlayerCharacter pc = origin.getPlayerCharacter();
         if (pc == null)

@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.ChatManager;
 import engine.gameManager.GroupManager;
 import engine.gameManager.SessionManager;
@@ -27,7 +26,7 @@ public class ToggleGroupSplitHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
 
         // Member variable declaration
 

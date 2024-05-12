@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums.DispatchChannel;
@@ -42,7 +41,7 @@ public class FriendDeclineHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
 
         PlayerCharacter player = origin.getPlayerCharacter();
 

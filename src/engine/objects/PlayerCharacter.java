@@ -16,7 +16,6 @@ import engine.InterestManagement.WorldGrid;
 import engine.db.archive.CharacterRecord;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.PvpRecord;
-import engine.exception.MsgSendException;
 import engine.gameManager.*;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
@@ -4851,7 +4850,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         try {
             MovementManager.movement(moveToMsg, this);
-        } catch (MsgSendException e) {
+        } catch (Exception e) {
             // TODO Auto-generated catch block
             Logger.error("Player.MoveTo", this.getName() + " tripped error " + e.getMessage());
         }

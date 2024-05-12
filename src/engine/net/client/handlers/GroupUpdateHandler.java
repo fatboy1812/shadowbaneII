@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 
@@ -21,7 +20,7 @@ public class GroupUpdateHandler extends AbstractClientMsgHandler {
 
     @Override
     protected boolean _handleNetMsg(ClientNetMsg baseMsg,
-                                    ClientConnection origin) throws MsgSendException {
+                                    ClientConnection origin) {
 
         //GroupUpdateMsg msg = (GroupUpdateMsg) baseMsg;
         // not sure what to do with these as we spend our time sending them

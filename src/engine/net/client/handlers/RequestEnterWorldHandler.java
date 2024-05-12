@@ -5,7 +5,6 @@ import engine.InterestManagement.WorldGrid;
 import engine.db.archive.CharacterRecord;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.PvpRecord;
-import engine.exception.MsgSendException;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.math.Vector3fImmutable;
@@ -34,7 +33,7 @@ public class RequestEnterWorldHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         RequestEnterWorldMsg msg;
 

@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.exception.MsgSendException;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
 import engine.mbEnums;
@@ -31,7 +30,7 @@ public class GuildControlHandler extends AbstractClientMsgHandler {
     // TODO Don't think this protocolMsg (0x3235E5EA) is actually player history. so
     // take further look at it.
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
         GuildControlMsg msg = (GuildControlMsg) baseMsg;
         Dispatch dispatch;
 

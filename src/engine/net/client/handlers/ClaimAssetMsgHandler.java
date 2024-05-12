@@ -11,7 +11,6 @@ package engine.net.client.handlers;
 
 import engine.db.archive.CityRecord;
 import engine.db.archive.DataWarehouse;
-import engine.exception.MsgSendException;
 import engine.gameManager.BuildingManager;
 import engine.mbEnums;
 import engine.mbEnums.BuildingGroup;
@@ -44,7 +43,7 @@ public class ClaimAssetMsgHandler extends AbstractClientMsgHandler {
     }
 
     @Override
-    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) throws MsgSendException {
+    protected boolean _handleNetMsg(ClientNetMsg baseMsg, ClientConnection origin) {
 
         // Member variable declaration
         this.claimLock.writeLock().lock();
