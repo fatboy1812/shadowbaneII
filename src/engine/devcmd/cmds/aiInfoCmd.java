@@ -14,6 +14,7 @@ import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.PowersManager;
 import engine.objects.AbstractGameObject;
 import engine.objects.Mob;
+import engine.objects.MobBase;
 import engine.objects.PlayerCharacter;
 
 import java.util.Map;
@@ -93,7 +94,7 @@ public class aiInfoCmd extends AbstractDevCmd {
         for (int token : mob.mobPowers.keySet())
             output += PowersManager.getPowerByToken(token).getName() + newline;
 
-        output += "Race type: " + mob.mobBase.raceType;
+        output += "Race type: " + MobBase.mobbase_race_types.get(mob.getMobBaseID());
         throwbackInfo(playerCharacter, output);
     }
 
