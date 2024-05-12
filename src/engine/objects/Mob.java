@@ -196,7 +196,7 @@ public class Mob extends AbstractIntelligenceAgent {
                 case "Thollok Marsh":
                 case "The Black Bog":
                 case "Sevaath Mere":
-                    mob.resists = Resists.getResists(10);
+                    mob.resists = Resists.getResists(8);
                     break;
                 //Oblivion Generics
                 case "Plain of Ashes":
@@ -216,109 +216,109 @@ public class Mob extends AbstractIntelligenceAgent {
             }
             switch(mob.mobBase.raceType){
                 case "Aelfborn":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "All":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Animal":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Aracoix":
-
+                    mob.resists.addResists(Resists.getResists(22));
                     break;
                 case "Celestial":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Centaur":
-
+                    mob.resists.addResists(Resists.getResists(24));
                     break;
                 case "Construct":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "CSR":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Dragon":
-
+                    mob.resists.addResists(Resists.getResists(10));
                     break;
                 case "Dwarf":
-
+                    mob.resists.addResists(Resists.getResists(25));
                     break;
                 case "Elf":
-
+                    mob.resists.addResists(Resists.getResists(5));
                     break;
                 case "Giant":
-
+                    mob.resists.addResists(Resists.getResists(34));
                     break;
                 case "Goblin":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Grave":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "HalfGiant":
-
+                    mob.resists.addResists(Resists.getResists(6));
                     break;
                 case "Human":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Infernal":
-
+                    mob.resists.addResists(Resists.getResists(18));
                     break;
                 case "Insect":
-
+                    mob.resists.addResists(Resists.getResists(19));
                     break;
                 case "Irekei":
-
+                    mob.resists.addResists(Resists.getResists(12));
                     break;
                 case "Minotaur":
-
+                    mob.resists.addResists(Resists.getResists(13));
                     break;
                 case "Monster":
-
+                    mob.resists.addResists(Resists.getResists(35));
                     break;
                 case "NecroPet":
-
+                    mob.resists.addResists(Resists.getResists(23));
                     break;
                 case "NPC":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Pet":
-
+                    mob.resists.addResists(Resists.getResists(19));
                     break;
                 case "Plant":
-
+                    mob.resists.addResists(Resists.getResists(36));
                     break;
                 case "Rat":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Reptile":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
                 case "Shade":
-
+                    mob.resists.addResists(Resists.getResists(26));
                     break;
                 case "Siege":
-
+                    mob.resists.addResists(Resists.getResists(38));
                     break;
                 case "Summoned":
-
+                    mob.resists.addResists(Resists.getResists(19));
                     break;
                 case "Troll":
-
+                    mob.resists.addResists(Resists.getResists(33));
                     break;
                 case "Undead":
-
+                    mob.resists.addResists(Resists.getResists(27));
                     break;
                 case "Nephilim":
-
+                    mob.resists.addResists(Resists.getResists(7));
                     break;
                 case "Vampire":
-
+                    mob.resists.addResists(Resists.getResists(11));
                     break;
                 case "SiegeEngineer":
-
+                    mob.resists.addResists(Resists.getResists(0));
                     break;
             }
         }
