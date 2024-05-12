@@ -41,7 +41,7 @@ public enum ForgeManager implements Runnable {
     //
     // Replaces garbage code that looked as if written by a mental patient.
     //
-    // @TODO Reuse same set of virtual items for all workOrder cycles.
+    // @TODO Reuse same set of virtual items for the life of a workOrder.
 
     FORGE_MANAGER;
 
