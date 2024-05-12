@@ -327,7 +327,8 @@ public enum ForgeManager implements Runnable {
             completedItem.prefixToken = virutalItem.prefixToken;
             completedItem.suffixToken = virutalItem.suffixToken;
 
-            // Add effects to these tokens.  Writes to disk.
+            // Add effects for the tokens.  Writes to disk using
+            // table dyn_item_enchantment
 
             ItemManager.applyItemEffects(completedItem);
 
