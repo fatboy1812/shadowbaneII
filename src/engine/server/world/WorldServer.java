@@ -376,7 +376,7 @@ public class WorldServer {
 		Race.loadAllRaces();
 		RuneBaseEffect.LoadRuneBaseEffects();
 
-		Logger.info("Loading MobBases.");
+		Logger.info("Loading MobBase Resists.");
 		DbManager.ResistQueries.LOAD_RESISTS_FOR_MOBS();
 
 		Logger.info("Loading MobBases.");
