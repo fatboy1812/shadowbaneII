@@ -217,7 +217,7 @@ public class Resists {
         }
 
         //failed, may want to debug this
-        return null;
+        return new Resists("Generic");
     }
 
     /**

@@ -681,6 +681,10 @@ public abstract class AbstractCharacter extends AbstractWorldObject {
         if (this.resists == null && !this.getObjectType().equals(GameObjectType.Mob))
             return Resists.getResists(0);
 
+        if(this.getObjectType().equals(GameObjectType.Mob)){
+            return ((Mob)this).mobResists;
+        }
+
         return this.resists;
     }
 
