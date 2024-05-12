@@ -97,6 +97,8 @@ public class aiInfoCmd extends AbstractDevCmd {
         output += "Race type: " + MobBase.mobbase_race_types.get(mob.getMobBaseID());
         throwbackInfo(playerCharacter, output);
 
+        throwbackInfo(playerCharacter, "Race Types: " + MobBase.mobbase_race_types.size());
+
         for(String raceType : MobBase.mobbase_race_types.values())
             throwbackInfo(playerCharacter, raceType);
     }
