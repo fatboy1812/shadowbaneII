@@ -9,11 +9,11 @@
 
 package engine.jobs;
 
-import engine.mbEnums.ModType;
-import engine.mbEnums.SourceType;
 import engine.gameManager.PowersManager;
 import engine.job.AbstractScheduleJob;
 import engine.job.JobContainer;
+import engine.mbEnums.ModType;
+import engine.mbEnums.SourceType;
 import engine.net.client.msg.ErrorPopupMsg;
 import engine.objects.PlayerCharacter;
 

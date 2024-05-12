@@ -9,7 +9,6 @@
 
 package engine.net.client.msg;
 
-import engine.exception.SerializationException;
 import engine.gameManager.BuildingManager;
 import engine.mbEnums;
 import engine.mbEnums.GameObjectType;
@@ -141,7 +140,7 @@ public class CityAssetMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied NetMsgWriter.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer) throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
 
         String buildingName;
 

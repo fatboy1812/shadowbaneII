@@ -9,9 +9,9 @@
 
 package engine.db.handlers;
 
-import engine.mbEnums;
 import engine.gameManager.DbManager;
 import engine.gameManager.PowersManager;
+import engine.mbEnums;
 import engine.objects.Mob;
 import engine.powers.EffectsBase;
 import org.pmw.tinylog.Logger;

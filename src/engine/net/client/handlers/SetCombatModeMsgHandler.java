@@ -9,8 +9,8 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
-import engine.mbEnums;
 import engine.gameManager.DispatchManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.SetCombatModeMsg;

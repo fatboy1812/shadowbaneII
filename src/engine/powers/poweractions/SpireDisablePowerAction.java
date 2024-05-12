@@ -9,10 +9,10 @@
 
 package engine.powers.poweractions;
 
-import engine.mbEnums.BuildingGroup;
-import engine.mbEnums.GameObjectType;
 import engine.gameManager.ChatManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums.BuildingGroup;
+import engine.mbEnums.GameObjectType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Building;

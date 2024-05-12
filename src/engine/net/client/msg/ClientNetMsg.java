@@ -10,7 +10,6 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.net.*;
 
 public abstract class ClientNetMsg extends AbstractNetMsg {
@@ -49,7 +48,7 @@ public abstract class ClientNetMsg extends AbstractNetMsg {
      */
     @Override
     protected abstract void _serialize(ByteBufferWriter writer)
-            throws SerializationException;
+    ;
 
     /*
      * return the header size of 4 for ClientMsgs

@@ -9,7 +9,6 @@
 
 package engine.net.client.msg;
 
-import engine.exception.SerializationException;
 import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
@@ -91,8 +90,7 @@ public class UpdateGoldMsg extends ClientNetMsg {
      * Serializes the subclass specific items from the supplied NetMsgReader.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer)
-            throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
 
         if (looter == null) {
             writer.putInt(0);

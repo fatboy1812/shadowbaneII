@@ -10,7 +10,6 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.net.*;
 import engine.objects.Building;
 import engine.objects.PlayerCharacter;
@@ -87,7 +86,7 @@ public class SendOwnPlayerMsg extends ClientNetMsg {
         writer.putVector3f(ch.getLoc());
         try {
             PlayerCharacter.serializeForClientMsgFull(this.ch, writer);
-        } catch (SerializationException e) {
+        } catch (Exception e) {
             Logger.error(e);
         }
     }

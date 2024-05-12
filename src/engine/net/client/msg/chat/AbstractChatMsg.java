@@ -10,7 +10,6 @@
 package engine.net.client.msg.chat;
 
 
-import engine.exception.SerializationException;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -79,7 +78,7 @@ public abstract class AbstractChatMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied ByteBufferWriter.
      */
     @Override
-    protected abstract void _serialize(ByteBufferWriter writer) throws SerializationException;
+    protected abstract void _serialize(ByteBufferWriter writer);
 
     /**
      * @return the unknown01

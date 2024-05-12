@@ -265,7 +265,7 @@ public class ObjectActionMsgHandler extends AbstractClientMsgHandler {
                         player.cancelOnSpell();
                         break;
                     case RUNE:
-                        ApplyRuneMsg.applyRune(uuid,origin,player);
+                        ApplyRuneMsg.applyRune(uuid, origin, player);
                         itemMan.consume(item);
                         break;
                     default: //shouldn't be here, consume item

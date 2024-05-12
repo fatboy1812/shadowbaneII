@@ -9,10 +9,10 @@
 
 package engine.devcmd.cmds;
 
-import engine.mbEnums;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.DbManager;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.objects.*;
 
 public class GotoObj extends AbstractDevCmd {

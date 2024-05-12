@@ -10,7 +10,6 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -55,7 +54,7 @@ public class DeleteItemMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied NetMsgWriter.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer) throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
         writer.putInt(this.type);
         writer.putInt(this.objectUUID);
         writer.putInt(this.unknown1);

@@ -10,7 +10,6 @@
 package engine.net.client.msg.login;
 
 
-import engine.exception.SerializationException;
 import engine.net.*;
 import engine.net.client.msg.ClientNetMsg;
 import engine.objects.Account;
@@ -161,7 +160,7 @@ public class CharSelectScreenMsg extends ClientNetMsg {
                     PlayerCharacter.serializeForClientMsgLogin(this.chars.get(i), writer);
                 else
                     PlayerCharacter.serializeForClientMsgCommit(this.chars.get(i), writer);
-            } catch (SerializationException e) {
+            } catch (Exception e) {
                 Logger.error("failed to serialize character " + this.chars.get(i).getObjectUUID());
                 // Handled already.
             }

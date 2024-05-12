@@ -9,7 +9,6 @@
 
 package engine.objects;
 
-import engine.exception.SerializationException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.DispatchManager;
@@ -174,8 +173,7 @@ public class Item extends AbstractWorldObject {
 
     }
 
-    public static void _serializeForClientMsg(Item item, ByteBufferWriter writer)
-            throws SerializationException {
+    public static void _serializeForClientMsg(Item item, ByteBufferWriter writer) {
         Item._serializeForClientMsg(item, writer, true);
     }
 
@@ -482,7 +480,7 @@ public class Item extends AbstractWorldObject {
 
                     Item.serializeForClientMsgForVendor(item, writer, vendor.getSellPercent());
 
-            } catch (SerializationException se) {
+            } catch (Exception se) {
                 continue;
             }
             ++serialized;
@@ -516,7 +514,7 @@ public class Item extends AbstractWorldObject {
 
                     Item.serializeForClientMsgForVendor(item, writer, vendor.getSellPercent());
 
-            } catch (SerializationException se) {
+            } catch (Exception se) {
                 continue;
             }
             ++serialized;

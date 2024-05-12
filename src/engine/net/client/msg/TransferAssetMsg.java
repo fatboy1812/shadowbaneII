@@ -10,7 +10,6 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
@@ -51,7 +50,7 @@ public class TransferAssetMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied NetMsgWriter.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer) throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
         writer.putInt(this.pad);
         writer.putInt(this.objectType);
         writer.putInt(this.objectID);

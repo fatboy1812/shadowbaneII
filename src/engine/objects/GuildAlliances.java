@@ -9,8 +9,8 @@
 
 package engine.objects;
 
-import engine.mbEnums.AllianceType;
 import engine.gameManager.DbManager;
+import engine.mbEnums.AllianceType;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

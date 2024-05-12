@@ -9,8 +9,8 @@
 
 package engine.db.handlers;
 
-import engine.mbEnums;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
 import engine.objects.VendorDialog;
 import org.pmw.tinylog.Logger;
 

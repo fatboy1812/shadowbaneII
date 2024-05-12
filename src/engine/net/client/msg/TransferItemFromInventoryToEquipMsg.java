@@ -10,7 +10,6 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.mbEnums;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
@@ -77,7 +76,7 @@ public class TransferItemFromInventoryToEquipMsg extends ClientNetMsg {
      * Deserializes the subclass specific items from the supplied NetMsgReader.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer) throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
         writer.putInt(this.sourceType);
         writer.putInt(this.sourceID);
         writer.putInt(pad1);

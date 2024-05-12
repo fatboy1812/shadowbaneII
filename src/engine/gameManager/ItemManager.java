@@ -192,7 +192,7 @@ public enum ItemManager {
         if (!ValidRace(item, abstractCharacter.absRace))
             return false;
 
-        if (!ValidClass(item, abstractCharacter.absBaseClass,abstractCharacter.absPromotionClass))
+        if (!ValidClass(item, abstractCharacter.absBaseClass, abstractCharacter.absPromotionClass))
             return false;
 
         //players can't wear 0 value items.

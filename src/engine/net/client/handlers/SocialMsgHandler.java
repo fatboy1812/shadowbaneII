@@ -9,8 +9,8 @@
 package engine.net.client.handlers;
 
 import engine.exception.MsgSendException;
-import engine.mbEnums.DispatchChannel;
 import engine.gameManager.DispatchManager;
+import engine.mbEnums.DispatchChannel;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ClientNetMsg;
 import engine.net.client.msg.SocialMsg;

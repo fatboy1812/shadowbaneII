@@ -9,8 +9,8 @@
 
 package engine.objects;
 
-import engine.mbEnums.GameObjectType;
 import engine.gameManager.DbManager;
+import engine.mbEnums.GameObjectType;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

@@ -9,7 +9,6 @@
 
 package engine.net.client.msg;
 
-import engine.exception.SerializationException;
 import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
 import engine.net.ByteBufferReader;
@@ -67,7 +66,7 @@ public class AllyEnemyListMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied NetMsgWriter.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer) throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
 
         writer.putInt(GameObjectType.Guild.ordinal());
         writer.putInt(this.guildID);

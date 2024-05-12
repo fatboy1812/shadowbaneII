@@ -309,6 +309,7 @@ public class dbNPCHandler extends dbHandlerBase {
             return false;
         }
     }
+
     public boolean UPDATE_RACE(NPC npc, int value) {
 
         try (Connection connection = DbManager.getConnection();
@@ -324,6 +325,7 @@ public class dbNPCHandler extends dbHandlerBase {
             return false;
         }
     }
+
     public void LOAD_PIRATE_NAMES() {
 
         String pirateName;

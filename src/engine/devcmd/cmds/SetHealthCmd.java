@@ -9,9 +9,9 @@
 
 package engine.devcmd.cmds;
 
-import engine.mbEnums.DispatchChannel;
 import engine.devcmd.AbstractDevCmd;
 import engine.gameManager.DispatchManager;
+import engine.mbEnums.DispatchChannel;
 import engine.net.client.msg.TargetedActionMsg;
 import engine.objects.AbstractGameObject;
 import engine.objects.PlayerCharacter;

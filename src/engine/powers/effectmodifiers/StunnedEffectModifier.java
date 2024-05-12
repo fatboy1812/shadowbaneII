@@ -9,8 +9,8 @@
 
 package engine.powers.effectmodifiers;
 
-import engine.mbEnums.GameObjectType;
 import engine.jobs.AbstractEffectJob;
+import engine.mbEnums.GameObjectType;
 import engine.objects.*;
 
 import java.sql.ResultSet;

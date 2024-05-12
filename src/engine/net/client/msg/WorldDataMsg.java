@@ -10,7 +10,6 @@
 package engine.net.client.msg;
 
 
-import engine.exception.SerializationException;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.ZoneManager;
@@ -60,8 +59,7 @@ public class WorldDataMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied NetMsgWriter.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer)
-            throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
 
 
         // TODO replace this return with SerializationException

@@ -9,7 +9,6 @@
 
 package engine.net.client.msg;
 
-import engine.exception.SerializationException;
 import engine.math.Vector3fImmutable;
 import engine.mbEnums.GameObjectType;
 import engine.net.AbstractConnection;
@@ -89,7 +88,7 @@ public class FurnitureMsg extends ClientNetMsg {
      * Serializes the subclass specific items to the supplied NetMsgWriter.
      */
     @Override
-    protected void _serialize(ByteBufferWriter writer) throws SerializationException {
+    protected void _serialize(ByteBufferWriter writer) {
         if (this.type == 3 || this.type == 4) {
             writer.putInt(this.type);
             writer.putInt(GameObjectType.Building.ordinal());

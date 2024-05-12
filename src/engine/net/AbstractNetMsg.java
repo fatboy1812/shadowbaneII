@@ -9,7 +9,6 @@
 
 package engine.net;
 
-import engine.exception.SerializationException;
 import engine.server.MBServerStatics;
 import engine.util.StringUtils;
 import org.pmw.tinylog.Logger;
@@ -95,7 +94,7 @@ public abstract class AbstractNetMsg {
      * @throws Exception
      */
     protected abstract void _serialize(ByteBufferWriter writer)
-            throws SerializationException;
+    ;
 
     /**
      * Attempts to serialize this NetMsg into a ByteBuffer. ByteBuffer is

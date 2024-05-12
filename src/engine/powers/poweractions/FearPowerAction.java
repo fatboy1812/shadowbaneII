@@ -9,10 +9,10 @@
 
 package engine.powers.poweractions;
 
-import engine.mbEnums;
 import engine.job.JobScheduler;
 import engine.jobs.EndFearJob;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;

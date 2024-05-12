@@ -9,8 +9,6 @@
 
 package engine.objects;
 
-import engine.mbEnums;
-import engine.mbEnums.EffectSourceType;
 import engine.gameManager.PowersManager;
 import engine.job.AbstractJob;
 import engine.job.AbstractScheduleJob;
@@ -19,6 +17,8 @@ import engine.jobs.AbstractEffectJob;
 import engine.jobs.DamageOverTimeJob;
 import engine.jobs.NoTimeJob;
 import engine.jobs.PersistentAoeJob;
+import engine.mbEnums;
+import engine.mbEnums.EffectSourceType;
 import engine.net.ByteBufferWriter;
 import engine.net.client.ClientConnection;
 import engine.powers.ActionsBase;

@@ -113,7 +113,7 @@ public enum CombatManager {
 
     public static void processAttack(AbstractCharacter attacker, AbstractWorldObject target, mbEnums.EquipSlotType slot) {
 
-        if(attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
+        if (attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
             if (!attacker.isCombat())
                 return;
 
@@ -205,7 +205,6 @@ public enum CombatManager {
                         combatCycle((AbstractCharacter) target, attacker);
                 }
             }
-
 
 
             //check if Out of Stamina
@@ -411,10 +410,10 @@ public enum CombatManager {
 
                 int attackAnim = getSwingAnimation(null, null, slot.equals(mbEnums.EquipSlotType.RHELD));
                 if (attacker.charItemManager.getEquipped().get(slot) != null) {
-                    if(attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
+                    if (attacker.getObjectType().equals(mbEnums.GameObjectType.PlayerCharacter)) {
                         DeferredPowerJob weaponPower = ((PlayerCharacter) attacker).getWeaponPower();
                         attackAnim = getSwingAnimation(attacker.charItemManager.getEquipped().get(slot).template, weaponPower, slot.equals(mbEnums.EquipSlotType.RHELD));
-                    }else {
+                    } else {
                         attackAnim = getSwingAnimation(attacker.charItemManager.getEquipped().get(slot).template, null, slot.equals(mbEnums.EquipSlotType.RHELD));
                     }
                 }
@@ -513,7 +512,7 @@ public enum CombatManager {
                     int random = ThreadLocalRandom.current().nextInt(wb.weapon_attack_anim_right.size());
                     int anim = wb.weapon_attack_anim_right.get(random)[0];
                     return anim;
-                }else {
+                } else {
                     int random = ThreadLocalRandom.current().nextInt(wb.weapon_attack_anim_left.size());
                     return wb.weapon_attack_anim_left.get(random)[0];
                 }

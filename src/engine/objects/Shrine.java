@@ -9,11 +9,11 @@
 
 package engine.objects;
 
+import engine.gameManager.ChatManager;
+import engine.gameManager.DbManager;
 import engine.mbEnums;
 import engine.mbEnums.BuildingGroup;
 import engine.mbEnums.ShrineType;
-import engine.gameManager.ChatManager;
-import engine.gameManager.DbManager;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;

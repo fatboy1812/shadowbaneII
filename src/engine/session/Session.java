@@ -9,8 +9,8 @@
 
 package engine.session;
 
-import engine.mbEnums;
 import engine.gameManager.DbManager;
+import engine.mbEnums;
 import engine.net.client.ClientConnection;
 import engine.objects.Account;
 import engine.objects.PlayerCharacter;

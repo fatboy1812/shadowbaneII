@@ -10,7 +10,6 @@
 package engine.objects;
 
 import engine.InterestManagement.WorldGrid;
-import engine.exception.SerializationException;
 import engine.gameManager.*;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
@@ -179,13 +178,11 @@ public class NPC extends AbstractCharacter {
 
     }
 
-    public static void serializeNpcForClientMsgOtherPlayer(NPC npc, ByteBufferWriter writer, boolean hideAsciiLastName)
-            throws SerializationException {
+    public static void serializeNpcForClientMsgOtherPlayer(NPC npc, ByteBufferWriter writer, boolean hideAsciiLastName) {
         serializeForClientMsgOtherPlayer(npc, writer);
     }
 
-    public static void serializeForClientMsgOtherPlayer(NPC npc, ByteBufferWriter writer)
-            throws SerializationException {
+    public static void serializeForClientMsgOtherPlayer(NPC npc, ByteBufferWriter writer) {
 
         writer.putInt(0);
         writer.putInt(0);
@@ -914,13 +911,13 @@ public class NPC extends AbstractCharacter {
 
         this.charItemManager.equipped = loadEquipmentSet(this.equipmentSetID);
 
-            // Create NPC bounds object
-            Bounds npcBounds = Bounds.borrow();
-            npcBounds.setBounds(this.getLoc());
+        // Create NPC bounds object
+        Bounds npcBounds = Bounds.borrow();
+        npcBounds.setBounds(this.getLoc());
 
-            //apply NPC rune effects
-            NPCManager.applyRunesForNPC(this);
-            this.resists.setImmuneToAll(true);
+        //apply NPC rune effects
+        NPCManager.applyRunesForNPC(this);
+        this.resists.setImmuneToAll(true);
 
     }
 
