@@ -123,7 +123,11 @@ public class dbMobBaseHandler extends dbHandlerBase {
                 int id = rs.getInt("loadID");
                 MobBase mobbase = MobBase.getMobBase(id);
                 if(mobbase != null){
-                    mobbase.raceType = rs.getString("raceType");
+                    try {
+                        mobbase.raceType = rs.getString("raceType");
+                    }catch(Exception e){
+
+                    }
                 }
             }
 
