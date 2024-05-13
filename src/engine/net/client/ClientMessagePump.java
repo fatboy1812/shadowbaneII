@@ -445,8 +445,6 @@ public class ClientMessagePump implements NetMsgHandler {
 
         dispatch = Dispatch.borrow(player, msg);
         DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-        itemManager.StackResources();
     }
 
     private static void transferItemFromVaultToInventory(TransferItemFromVaultToInventoryMsg msg, ClientConnection origin) {
@@ -460,8 +458,6 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player.getAccount() == null)
             return;
         player.getAccount().transferItemFromVaultToInventory(msg, origin);
-
-        player.getCharItemManager().StackResources();
     }
 
     //call this if the transfer fails server side to kick the item back to inventory from vault
@@ -992,10 +988,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     String name = item.getName();
                     String text = player.getFirstName() + " has looted " + name + '.';
                     ChatManager.chatGroupInfoCanSee(player, text);
-                }
-
-                if(item.getItemBase().getType().equals(ItemType.RESOURCE)){
-                    player.getCharItemManager().StackResources();
                 }
 
             } catch (Exception e) {
@@ -1613,9 +1605,6 @@ public class ClientMessagePump implements NetMsgHandler {
                     Dispatch dispatch = Dispatch.borrow(sourcePlayer, msg);
                     DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
                     itemMan.updateInventory();
-                }
-                if(buy.getItemBase().getType().equals(ItemType.RESOURCE)){
-                    itemMan.StackResources();
                 }
             } finally {
                 origin.buyLock.unlock();

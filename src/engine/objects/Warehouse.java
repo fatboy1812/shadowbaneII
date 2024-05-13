@@ -217,8 +217,6 @@ public class Warehouse extends AbstractWorldObject {
         vrm.configure();
         dispatch = Dispatch.borrow(player, vrm);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
-
-        player.getCharItemManager().StackResources();
     }
 
     public static void warehouseLock(MerchantMsg msg, PlayerCharacter player, NPC npc, ClientConnection origin) {
