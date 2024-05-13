@@ -207,7 +207,7 @@ public class Mine extends AbstractGameObject {
                     mine.capSize = 10;
                     break;
                 case 4:
-                    mine.capSize = 20;
+                    mine.capSize = 3;
                     break;
             }
             count ++;
@@ -235,7 +235,7 @@ public class Mine extends AbstractGameObject {
                     mine.capSize = 10;
                     break;
                 case 4:
-                    mine.capSize = 20;
+                    mine.capSize = 3;
                     break;
             }
             count ++;
