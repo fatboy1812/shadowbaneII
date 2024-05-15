@@ -326,11 +326,11 @@ public class City extends AbstractWorldObject {
                             cities.add(city);//this nation is allowed for the reverse KOS
                             continue;
                         }
-                        if (city.getGuild().getNation().equals(pc.guild.getNation())) {
-                            cities.add(city);//can always teleport inside your own nation
-                            continue;
-                        }
                     }
+                if (city.getGuild().getNation().equals(pc.guild.getNation())) {
+                    cities.add(city);//can always teleport inside your own nation
+                    continue;
+                }
             }
         } else {
 
