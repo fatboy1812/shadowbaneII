@@ -326,6 +326,10 @@ public class City extends AbstractWorldObject {
                             cities.add(city);//this nation is allowed for the reverse KOS
                             continue;
                         }
+                        if (city.getGuild().getNation().equals(pc.guild.getNation())) {
+                            cities.add(city);//can always teleport inside your own nation
+                            continue;
+                        }
                     }
             }
         } else {
@@ -408,10 +412,7 @@ public class City extends AbstractWorldObject {
                 } else if (city.isNoobIsle == 1 && playerCharacter.level <= 20) {
                     cities.add(city); // everyone can go to noob island if they are under level 20
                     continue;
-                } else if (city.cityName.equals("Khan'Ov Srekel")) {
-                    cities.add(city); //everyone anytime can teleport to khan
-                    continue;
-                } else if (city.isOpen() && city.getTOL().rank > 4 && city.getGuild().charter.equals(playerCharacter.guild.charter))
+                }else if (city.isOpen() && city.getTOL().rank > 4 && city.getGuild().charter.equals(playerCharacter.guild.charter))
                     if (!city.getTOL().reverseKOS) {
                         cities.add(city);//can teleport to any open ToL that shares  charter
                         continue;
@@ -426,6 +427,10 @@ public class City extends AbstractWorldObject {
                         }
                         if (city.getTOL().getCondemned().contains(playerCharacter.guild.getNation().getObjectUUID()) && city.getTOL().getCondemned().get(playerCharacter.guild.getNation().getObjectUUID()).active) {
                             cities.add(city);//this nation is allowed for the reverse KOS
+                            continue;
+                        }
+                        if (city.getGuild().getNation().equals(playerCharacter.guild.getNation())) {
+                            cities.add(city);//can always repledge inside your own nation
                             continue;
                         }
                     }
