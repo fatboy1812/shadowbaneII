@@ -171,15 +171,20 @@ public class HealthEffectModifier extends AbstractEffectModifier {
         }
         if (modAmount == 0f)
             return;
+        if(source.getObjectType().equals(GameObjectType.PlayerCharacter)){
+            modAmount *= ((PlayerCharacter)source).ZergMultiplier;
+        }
+        if(source.getObjectType().equals(GameObjectType.Mob)){
+            Mob mob = (Mob)source;
+            if(mob.isPet() && mob.guardCaptain.getObjectType().equals(GameObjectType.PlayerCharacter)){
+                modAmount *= ((PlayerCharacter)mob.guardCaptain).ZergMultiplier;
+            }
+        }
         if (AbstractWorldObject.IsAbstractCharacter(awo)) {
             AbstractCharacter ac = (AbstractCharacter) awo;
 
             if (!ac.isAlive())
                 return;
-
-            //if(ac.getObjectType().equals(GameObjectType.PlayerCharacter) && ac.combatTarget.getObjectType().equals(GameObjectType.PlayerCharacter)){
-            //    modAmount *= ZergManager.getReducedZergMultiplier((PlayerCharacter)ac,(PlayerCharacter)ac.combatTarget);
-            //}
 
             int powerID = 0, effectID = 0;
             String powerName = "";
@@ -199,15 +204,6 @@ public class HealthEffectModifier extends AbstractEffectModifier {
             //see if target is immune to heals
             if (modAmount > 0f) {
                 boolean skipImmune = false;
-                // first tick of HoT going thru SM was removed in a later patch
-				/*if (effect.getAction().getPowerAction() instanceof DirectDamagePowerAction) {
-					ArrayList<ActionsBase> actions = effect.getPower().getActions();
-					for (ActionsBase ab : actions) {
-						AbstractPowerAction apa = ab.getPowerAction();
-						if (apa instanceof DamageOverTimePowerAction)
-							skipImmune = true;
-					}
-				}*/
 
                 PlayerBonuses bonus = ac.getBonuses();
                 if (!skipImmune && bonus.getFloat(ModType.BlackMantle, SourceType.Heal) >= trains) {
@@ -318,15 +314,6 @@ public class HealthEffectModifier extends AbstractEffectModifier {
             AbstractCharacter ac = (AbstractCharacter) awo;
             if (ac.isSit())
                 damage *= 2.5f; // increase damage if sitting
-            if(source.getObjectType().equals(GameObjectType.PlayerCharacter)){
-                damage *=  ((PlayerCharacter)source).ZergMultiplier;
-            }
-            if(source.getObjectType().equals(GameObjectType.Mob) && ((Mob)source).isPet()){
-                AbstractCharacter owner = ((Mob)source).guardCaptain;
-                if(owner.getObjectType().equals(GameObjectType.PlayerCharacter)){
-                    damage *=  ((PlayerCharacter)owner).ZergMultiplier;
-                }
-            }
         }
 
         return damage;

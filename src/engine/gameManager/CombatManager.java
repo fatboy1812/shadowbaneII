@@ -812,10 +812,6 @@ public enum CombatManager {
                 float damage;
 
                 damage = calculateDamage(ac, tarAc, minDamage, maxDamage, damageType, resists);
-
-                //if(ac.getObjectType().equals(GameObjectType.PlayerCharacter) && target.getObjectType().equals(GameObjectType.PlayerCharacter)){
-                //    damage *= ZergManager.getReducedZergMultiplier((PlayerCharacter)ac,(PlayerCharacter)target);
-                //}
                 float d = 0f;
 
                 errorTrack = 12;
@@ -843,9 +839,6 @@ public enum CombatManager {
                                 subTrack = 4;
                             }
                             mobTarget.handleDirectAggro(ac);
-                        }
-                        if(ac.getObjectType().equals(GameObjectType.PlayerCharacter) && tarAc.getObjectType().equals(GameObjectType.PlayerCharacter) && tarAc.equals(ac) == false){
-                             damage *= ((PlayerCharacter)ac).ZergMultiplier;
                         }
                         if (tarAc.getHealth() > 0)
                             d = tarAc.modifyHealth(-damage, ac, false);
@@ -1041,7 +1034,9 @@ public enum CombatManager {
         damage += minDamage;
 
         //calculate resists in if any
-
+        if(source.getObjectType().equals(GameObjectType.PlayerCharacter)){
+            damage *= ((PlayerCharacter)source).ZergMultiplier;
+        }
         if (resists != null)
             return resists.getResistedDamage(source, target, damageType, damage, 0);
         else
