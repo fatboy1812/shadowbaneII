@@ -129,11 +129,12 @@ public class Warehouse extends AbstractWorldObject {
 
     public static void warehouseDeposit(MerchantMsg msg, PlayerCharacter player, NPC npc, ClientConnection origin) {
 
-        if(player.lastAction + 5000 > System.currentTimeMillis()){
+        long nextAllowedAction = player.lastAction + 5000;
+        if(nextAllowedAction > System.currentTimeMillis()){
             ChatManager.chatSystemInfo(player, "You Must Wait To Do This");
             return;
         }
-
+        player.lastAction = System.currentTimeMillis();
 
         Building warehouseBuilding;
         Warehouse warehouse;
@@ -181,6 +182,13 @@ public class Warehouse extends AbstractWorldObject {
     }
 
     public static void warehouseWithdraw(MerchantMsg msg, PlayerCharacter player, NPC npc, ClientConnection origin) {
+
+        long nextAllowedAction = player.lastAction + 5000;
+        if(nextAllowedAction > System.currentTimeMillis()){
+            ChatManager.chatSystemInfo(player, "You Must Wait To Do This");
+            return;
+        }
+        player.lastAction = System.currentTimeMillis();
 
         int withdrawAmount;
         Building warehouseBuilding;
