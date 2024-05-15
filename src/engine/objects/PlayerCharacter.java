@@ -908,6 +908,8 @@ public class PlayerCharacter extends AbstractCharacter {
                     case "Tough Hide":
                     case "Fleet of Foot":
                     case "Born in the Country":
+                    case "Raised by Thieves' Guild":
+                    case "Raised in the Woods":
                         bypassCheck = true;
                         break;
                 }
