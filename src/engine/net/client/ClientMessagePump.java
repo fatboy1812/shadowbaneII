@@ -486,6 +486,7 @@ public class ClientMessagePump implements NetMsgHandler {
 
         if (player.getAccount() == null)
             return;
+        player.getAccount().transferItemFromInventoryToVault(msg, origin);
 
     }
 
