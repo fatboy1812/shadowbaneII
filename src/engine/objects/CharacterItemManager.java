@@ -103,7 +103,7 @@ public class CharacterItemManager {
             return;
         if (take != null) {
             itemMan.buyFromNPC(take, npc);
-            itemMan.updateInventory();
+            itemMan.StackResources();
         }
     }
 
@@ -690,7 +690,7 @@ public class CharacterItemManager {
         this.addGoldToTrade(amt);
 
         // BONUS CODE BELOW:  Thanks some unknown retard!
-        //		sourceItemMan.updateInventory(sourceItemMan.getInventory(), true);
+        //		sourceItemMan.StackResources(sourceItemMan.getInventory(), true);
 
         UpdateGoldMsg ugm = new UpdateGoldMsg(source);
         ugm.configure();
@@ -936,13 +936,13 @@ public class CharacterItemManager {
         return junk(i, true);
     }
 
-    private synchronized boolean junk(Item i, boolean updateInventory) {
+    private synchronized boolean junk(Item i, boolean StackResources) {
         if (i.getItemBase().getType().equals(ItemType.GOLD)) {
             if (this.getGoldInventory().getObjectUUID() == i.getObjectUUID())
                 if (DbManager.ItemQueries.UPDATE_GOLD(i, 0)) {
                     this.getGoldInventory().setNumOfItems(0);
-                    if (updateInventory)
-                        updateInventory();
+                    if (StackResources)
+                        StackResources();
                     return true;
                 } else {
                     return false;
@@ -970,9 +970,9 @@ public class CharacterItemManager {
 
         calculateWeights();
 
-        if (updateInventory)
+        if (StackResources)
             // Send the new inventory
-            //updateInventory(i, false); this line was causing entire inventory to disappear
+            //StackResources(i, false); this line was causing entire inventory to disappear
             updateInventory(this.getInventory(), true);
 
         return true;
@@ -1247,7 +1247,7 @@ public class CharacterItemManager {
             } else {
                 int amt = i.getNumOfItems();
                 if (DbManager.ItemQueries.UPDATE_GOLD(this.goldInventory, this.goldInventory.getNumOfItems() + amt)) {
-                    updateInventory();
+                    StackResources();
                     return true;
                 }
                 return false;
@@ -1475,7 +1475,7 @@ public class CharacterItemManager {
 
                 if (sdrMerchant) {
                     this.delete(itemToSell);
-                    this.updateInventory();
+                    this.StackResources();
 
                 } else if (!itemToSell.moveItemToInventory(npc))
                     return false;
@@ -2276,8 +2276,8 @@ public class CharacterItemManager {
             return;
         PlayerCharacter pc = (PlayerCharacter) this.absCharacter;
 
-        UpdateInventoryMsg updateInventoryMsg = new UpdateInventoryMsg(inventory, this.getBank(), this.getGoldInventory(), add);
-        Dispatch dispatch = Dispatch.borrow(pc, updateInventoryMsg);
+        UpdateInventoryMsg StackResourcesMsg = new UpdateInventoryMsg(inventory, this.getBank(), this.getGoldInventory(), add);
+        Dispatch dispatch = Dispatch.borrow(pc, StackResourcesMsg);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
 
     }
