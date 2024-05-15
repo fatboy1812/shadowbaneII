@@ -996,7 +996,7 @@ public class ClientMessagePump implements NetMsgHandler {
                 item.lootLock.unlock();
             }
         }
-
+        player.getCharItemManager().StackResources();
 
     }
 
