@@ -120,13 +120,13 @@ public class Mine extends AbstractGameObject {
 
     public static void SetTimes(){
         try {
-            EuroMines.get(0).liveTime = 16;
-            EuroMines.get(1).liveTime = 16;
-            EuroMines.get(2).liveTime = 16;
-            EuroMines.get(3).liveTime = 16;
-            EuroMines.get(4).liveTime = 16;
-            EuroMines.get(5).liveTime = 16;
-            EuroMines.get(6).liveTime = 16;
+            EuroMines.get(0).liveTime = 20;
+            EuroMines.get(1).liveTime = 20;
+            EuroMines.get(2).liveTime = 20;
+            EuroMines.get(3).liveTime = 20;
+            EuroMines.get(4).liveTime = 20;
+            EuroMines.get(5).liveTime = 20;
+            EuroMines.get(6).liveTime = 20;
         }catch(Exception e){
 
         }
