@@ -340,6 +340,11 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player == null)
             return;
 
+        if(msg.getNumItems() < 1) {
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+            return;//catch gold dupe for negative numbers
+        }
+
         if (!NPCVaultBankRangeCheck(player, origin, "bank"))
             return;
 
@@ -396,6 +401,11 @@ public class ClientMessagePump implements NetMsgHandler {
 
         if (player == null)
             return;
+
+        if(msg.getNumItems() < 1) {
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+            return;//catch gold dupe for negative numbers
+        }
 
         if (!NPCVaultBankRangeCheck(player, origin, "bank"))
             return;
@@ -515,6 +525,11 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player == null)
             return;
 
+        if(msg.getAmount() < 1) {
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+            return;//catch gold dupe for negative numbers
+        }
+
         Account account = player.getAccount();
 
         if (account == null)
@@ -530,6 +545,11 @@ public class ClientMessagePump implements NetMsgHandler {
 
         if (player == null)
             return;
+
+        if(msg.getAmount() < 1) {
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+            return;//catch gold dupe for negative numbers
+        }
 
         Account account = player.getAccount();
 
@@ -1871,6 +1891,9 @@ public class ClientMessagePump implements NetMsgHandler {
             s = SessionManager.getSession(origin);
 
             protocolMsg = msg.getProtocolMsg();
+            PlayerCharacter player = ((ClientConnection) msg.getOrigin()).getPlayerCharacter();
+            if(player != null)
+                player.lastAction = System.currentTimeMillis();
 
             switch (protocolMsg) {
                 case SETSELECTEDOBECT:

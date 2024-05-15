@@ -129,6 +129,12 @@ public class Warehouse extends AbstractWorldObject {
 
     public static void warehouseDeposit(MerchantMsg msg, PlayerCharacter player, NPC npc, ClientConnection origin) {
 
+        if(player.lastAction + 5000 > System.currentTimeMillis()){
+            ChatManager.chatSystemInfo(player, "You Must Wait To Do This");
+            return;
+        }
+
+
         Building warehouseBuilding;
         Warehouse warehouse;
         int depositAmount;
@@ -140,6 +146,9 @@ public class Warehouse extends AbstractWorldObject {
             return;
 
         depositAmount = msg.getAmount();
+        if(depositAmount < 1){
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+        }
         CharacterItemManager itemMan = player.getCharItemManager();
 
         if (itemMan.doesCharOwnThisItem(resource.getObjectUUID()) == false)

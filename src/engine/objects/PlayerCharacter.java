@@ -177,6 +177,8 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public float ZergMultiplier = 1.0f;
     public int mineAppliedID = 0;
+
+    public long lastAction = 0;
     /**
      * No Id Constructor
      */
