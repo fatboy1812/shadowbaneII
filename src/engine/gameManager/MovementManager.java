@@ -71,7 +71,6 @@ public enum MovementManager {
                 ((PlayerCharacter) toMove).update();
         }
 
-
         toMove.setIsCasting(false);
         toMove.setItemCasting(false);
 
