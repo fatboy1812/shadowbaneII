@@ -213,7 +213,7 @@ public class Contract extends AbstractGameObject {
         if(this.getObjectUUID() == 900){
             for(MobEquipment me : this.sellInventory){
                 if(me.getItemBase().getName().equals("Prospector")){
-                    me.magicValue = 500;
+                    me.magicValue = 50;
                 } else{
                     me.magicValue = 1000;
                 }

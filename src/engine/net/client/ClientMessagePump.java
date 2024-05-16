@@ -1422,6 +1422,8 @@ public class ClientMessagePump implements NetMsgHandler {
                                 return;
                             }
                             int cost = me.magicValue;
+                            if(npc.getContractID() == 1201 && me.getItemBase().getName().equals("Prospector"))
+                                cost = 50;
                             int resourceCost = Warehouse.getCostForResource(me.getItemBase().getUUID());
                             if (resourceCost != 0)
                                 cost = resourceCost;
