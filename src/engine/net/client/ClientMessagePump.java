@@ -340,15 +340,17 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player == null)
             return;
 
-        if(msg.getNumItems() < 1) {
-            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
-            return;//catch gold dupe for negative numbers
-        }
+
 
         if (!NPCVaultBankRangeCheck(player, origin, "bank"))
             return;
 
         CharacterItemManager itemManager = player.getCharItemManager();
+
+        if(msg.getNumItems() < 1 && itemManager.getItemByUUID(msg.getUUID()).getItemBaseID() == 7) {
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+            return;//catch gold dupe for negative numbers
+        }
 
         if (itemManager == null)
             return;
@@ -402,15 +404,16 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player == null)
             return;
 
-        if(msg.getNumItems() < 1) {
-            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
-            return;//catch gold dupe for negative numbers
-        }
 
         if (!NPCVaultBankRangeCheck(player, origin, "bank"))
             return;
 
         CharacterItemManager itemManager = player.getCharItemManager();
+
+        if(msg.getNumItems() < 1 && itemManager.getItemByUUID(msg.getUUID()).getItemBaseID() == 7) {
+            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
+            return;//catch gold dupe for negative numbers
+        }
 
         if (itemManager == null)
             return;
