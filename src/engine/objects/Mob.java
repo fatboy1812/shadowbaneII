@@ -1017,7 +1017,7 @@ public class Mob extends AbstractIntelligenceAgent {
             //Next upda
         }
 
-        setLoc(newLoc);
+        this.setLoc(newLoc);
         this.region = AbstractWorldObject.GetRegionByWorldObject(this);
         //Next update will be end Loc, lets stop him here.
 
