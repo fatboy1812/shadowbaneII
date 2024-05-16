@@ -112,8 +112,13 @@ public class MobEquipment extends AbstractGameObject {
             writer.putInt((int)(mobEquipment.itemBase.getBaseValue() * 0.5f));
             writer.putInt((int)(mobEquipment.itemBase.getBaseValue() * 0.5f));
         }else {
-            writer.putInt(mobEquipment.magicValue);
-            writer.putInt(mobEquipment.magicValue);
+            if(mobEquipment.itemBase.getName().equals("Prospector")){
+                writer.putInt(50);
+                writer.putInt(50);
+            }else {
+                writer.putInt(mobEquipment.magicValue);
+                writer.putInt(mobEquipment.magicValue);
+            }
         }
     }
 
