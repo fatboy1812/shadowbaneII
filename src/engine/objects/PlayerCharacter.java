@@ -4863,6 +4863,7 @@ public class PlayerCharacter extends AbstractCharacter {
                             ItemFactory.fillInventory(this, 980066, 1);
                         }
                     }
+                    checkIfBoxed(this);
                     if(this.isBoxed) {
                         if(!this.title.equals(CharacterTitle.BOX)) {
                             this.title = CharacterTitle.BOX;
