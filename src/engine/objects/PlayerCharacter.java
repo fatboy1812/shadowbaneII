@@ -4897,7 +4897,7 @@ public class PlayerCharacter extends AbstractCharacter {
     }
 
     public static void checkIfBoxed(PlayerCharacter player){
-        if(System.currentTimeMillis() > player.nextBoxCheck)
+        if(System.currentTimeMillis() < player.nextBoxCheck)
             return;
 
         player.nextBoxCheck = System.currentTimeMillis() + 10000;
