@@ -1905,9 +1905,9 @@ public class Mob extends AbstractIntelligenceAgent {
                     this.minDamageHandOne *= 2;
                     this.minDamageHandTwo *= 2;
                     this.mobResists = new Resists("Dropper");
-                } else {
-                    setResistsForMob(this);
-                }
+                }// else {
+                    //setResistsForMob(this);
+                //}
         }
     }
 
