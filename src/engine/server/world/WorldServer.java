@@ -23,7 +23,6 @@ import engine.gameManager.*;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
 import engine.jobs.LogoutCharacterJob;
-import engine.math.Vector3fImmutable;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.mobileAI.Threads.MobRespawnThread;
 import engine.net.Dispatch;
@@ -834,9 +833,9 @@ public class WorldServer {
 			loadedMob.playerAgroMap.remove(player.getObjectUUID());
 		}
 		player.getTimestamps().put("logout", System.currentTimeMillis());
-		player.setEnteredWorld(false);
+        player.enteredWorld = false;
 
-		// remove from simulation and zero current loc
+        // remove from simulation and zero current loc
 
 		WorldGrid.RemoveWorldObject(player);
 
