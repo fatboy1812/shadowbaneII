@@ -530,7 +530,7 @@ public enum InterestManager implements Runnable {
         player.setDirtyLoad(true);
         updateStaticList(player, origin);
         updateMobileList(player, origin);
-        player.isBoxed = PlayerCharacter.checkIfBoxed(player);
+        PlayerCharacter.checkIfBoxed(player);
 
     }
 
