@@ -128,42 +128,44 @@ public class Warehouse extends AbstractWorldObject {
     }
 
     public static void warehouseDeposit(MerchantMsg msg, PlayerCharacter player, NPC npc, ClientConnection origin) {
-        Item resource = Item.getFromCache(msg.getItemID());
-
-        if (resource == null) {
-            return;
-        }
-
-        int depositAmount = msg.getAmount();
-        CharacterItemManager itemMan = player.getCharItemManager();
-
-        if (!itemMan.doesCharOwnThisItem(resource.getObjectUUID())) {
-            return;
-        }
 
         Building warehouseBuilding = npc.getBuilding();
         if (warehouseBuilding == null) {
             return;
         }
 
-        Warehouse warehouse = warehouseByBuildingUUID.get(warehouseBuilding.getObjectUUID());
-        if (warehouse == null) {
-            return;
-        }
+        player.getTimestamps().put("lastDepositWarehouse", System.currentTimeMillis());
+        player.depositingWarehouse = true;
+        player.warehouseBuilding = warehouseBuilding;
+        player.getCharItemManager().updateLock = true;
+            Item resource = Item.getFromCache(msg.getItemID());
 
-        if (!warehouse.deposit(player, resource, depositAmount, true, true)) {
-            // Optional: Uncomment these lines for debugging/logging purposes.
-            // ChatManager.chatGuildError(player, "Failed to deposit " + resource.getItemBase().getName() + ".");
-            // Logger.debug("OpenWindow", player.getName() + " Failed to deposit Item with ID " + resource.getObjectUUID() + " from Warehouse With ID = " + warehouseBuilding.getObjectUUID());
-            return;
-        }
+            if (resource == null) {
+                return;
+            }
 
-        ViewResourcesMessage vrm = new ViewResourcesMessage(player);
-        vrm.setGuild(player.getGuild());
-        vrm.setWarehouseBuilding(warehouseBuilding);
-        vrm.configure();
-        Dispatch dispatch = Dispatch.borrow(player, vrm);
-        DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+            int depositAmount = msg.getAmount();
+            CharacterItemManager itemMan = player.getCharItemManager();
+
+            if (!itemMan.doesCharOwnThisItem(resource.getObjectUUID())) {
+                return;
+            }
+
+            Warehouse warehouse = warehouseByBuildingUUID.get(warehouseBuilding.getObjectUUID());
+            if (warehouse == null) {
+                return;
+            }
+
+            if (!warehouse.deposit(player, resource, depositAmount, true, true)) {
+                return;
+            }
+
+                //ViewResourcesMessage vrm = new ViewResourcesMessage(player);
+                //vrm.setGuild(player.getGuild());
+                //vrm.setWarehouseBuilding(warehouseBuilding);
+                //vrm.configure();
+                //Dispatch dispatch = Dispatch.borrow(player, vrm);
+                //DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
     }
 
     public static void warehouseWithdraw(MerchantMsg msg, PlayerCharacter player, NPC npc, ClientConnection origin) {
