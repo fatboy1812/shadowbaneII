@@ -4,117 +4,51 @@ import engine.objects.Guild;
 
 public class ZergManager {
 
-    public static int getBaneCap(Guild guild){
-        if(guild.getOwnedCity().getTOL().getRank() == 8)
-            return 20;
-
-        if(guild.getNation().getSubGuildList().size() + 1 <= 4)
-            return 10;
-
-        return 20;
+    public static int getBaneCap(Guild guild) {
+        int cityRank = guild.getOwnedCity().getTOL().getRank();
+        return (cityRank == 8) ? 20 : ((guild.getNation().getSubGuildList().size() + 1 <= 4) ? 10 : 20);
     }
 
-    public static float getMultiplier3Man(int count){
-        float multiplier = 1.0f;
-
-        if(count <= 3)
-            return 1.0f;
-
-        if(count > 6)
-            return 0.0f;
-
-        switch(count){
-            case 4:
-                multiplier -= 0.37f;
-                break;
+    public static float getCurrentMultiplier(int count, int maxCount){
+        switch(maxCount) {
+            case 3:
+                return getMultiplier3Man(count);
             case 5:
-                multiplier -= 0.60f;
-                break;
-            case 6:
-                multiplier -= 0.75f;
-                break;
-        }
-        return multiplier;
-    }
-
-    public static float getMultiplier5Man(int count){
-        float multiplier = 1.0f;
-
-        if(count <= 5)
-            return 1.0f;
-
-        if(count > 10)
-            return 0.0f;
-
-        switch(count){
-            case 6:
-                multiplier -= 0.25f;
-                break;
-            case 7:
-                multiplier -= 0.43f;
-                break;
-            case 8:
-                multiplier -= 0.56f;
-                break;
-            case 9:
-                multiplier -= 0.67f;
-                break;
+                return getMultiplier5Man(count);
             case 10:
-                multiplier -= 0.75f;
-                break;
-        }
-        return multiplier;
-    }
-
-    public static float getMultiplier10Man(int count){
-        float multiplier = 1.0f;
-
-        if(count <= 10)
-            return 1.0f;
-
-        if(count > 20)
-            return 0.0f;
-
-        switch(count){
-            case 11:
-                multiplier -= 0.14f;
-                break;
-            case 12:
-                multiplier -= 0.25f;
-                break;
-            case 13:
-                multiplier -= 0.35f;
-                break;
-            case 14:
-                multiplier -= 0.43f;
-                break;
-            case 15:
-                multiplier -= 0.50f;
-                break;
-            case 16:
-                multiplier -= 0.56f;
-                break;
-            case 17:
-                multiplier -= 0.62f;
-                break;
-            case 18:
-                multiplier -= 0.67f;
-                break;
-            case 19:
-                multiplier -= 0.71f;
-                break;
+                return getMultiplier10Man(count);
             case 20:
-                multiplier -= 0.75f;
-                break;
+                return getMultiplier20Man(count);
+            default:
+                return getMultiplier40Man(count);
         }
-        return multiplier;
+    }
+    public static float getMultiplier(int count, int maxCount, float[] thresholds) {
+        if (count <= maxCount) return 1.0f;
+        if (count > thresholds.length) return 0.0f;
+        return 1.0f - thresholds[count - maxCount - 1];
     }
 
-    public static float getMultiplier20Man(int count){
-        return getMultiplier10Man(((int)(count * 0.5f)));
+    public static float getMultiplier3Man(int count) {
+        float[] thresholds = {0.37f, 0.60f, 0.75f};
+        return getMultiplier(count, 3, thresholds);
     }
 
-    public static float getMultiplier40Man(int count){
-        return getMultiplier10Man(((int)(count * 0.25f)));
+    public static float getMultiplier5Man(int count) {
+        float[] thresholds = {0.25f, 0.43f, 0.56f, 0.67f, 0.75f};
+        return getMultiplier(count, 5, thresholds);
+    }
+
+    public static float getMultiplier10Man(int count) {
+        float[] thresholds = {0.14f, 0.25f, 0.35f, 0.43f, 0.50f, 0.56f, 0.62f, 0.67f, 0.71f, 0.75f};
+        return getMultiplier(count, 10, thresholds);
+    }
+
+    public static float getMultiplier20Man(int count) {
+        return getMultiplier10Man(count * 2);
+    }
+
+    public static float getMultiplier40Man(int count) {
+        return getMultiplier10Man(count * 4);
     }
 }
