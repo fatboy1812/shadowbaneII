@@ -120,13 +120,13 @@ public class Mine extends AbstractGameObject {
 
     public static void SetTimes(){
         try {
-            EuroMines.get(0).liveTime = 20;
-            EuroMines.get(1).liveTime = 20;
+            EuroMines.get(0).liveTime = 19;
+            EuroMines.get(1).liveTime = 19;
             EuroMines.get(2).liveTime = 20;
             EuroMines.get(3).liveTime = 20;
-            EuroMines.get(4).liveTime = 20;
-            EuroMines.get(5).liveTime = 20;
-            EuroMines.get(6).liveTime = 20;
+            EuroMines.get(4).liveTime = 21;
+            EuroMines.get(5).liveTime = 21;
+            EuroMines.get(6).liveTime = 22;
         }catch(Exception e){
 
         }
@@ -150,19 +150,19 @@ public class Mine extends AbstractGameObject {
         }
         try{
             AmericaMines.get(0).liveTime = 1;
-            AmericaMines.get(1).liveTime = 1;
-            AmericaMines.get(2).liveTime = 1;
-            AmericaMines.get(3).liveTime = 2;
-            AmericaMines.get(4).liveTime = 2;
-            AmericaMines.get(5).liveTime = 2;
-            AmericaMines.get(6).liveTime = 2;
-            AmericaMines.get(7).liveTime = 2;
-            AmericaMines.get(8).liveTime = 2;
-            AmericaMines.get(9).liveTime = 2;
-            AmericaMines.get(10).liveTime = 3;
-            AmericaMines.get(11).liveTime = 3;
-            AmericaMines.get(12).liveTime = 3;
-            AmericaMines.get(13).liveTime = 3;
+            AmericaMines.get(1).liveTime = 2;
+            AmericaMines.get(2).liveTime = 2;
+            AmericaMines.get(3).liveTime = 3;
+            AmericaMines.get(4).liveTime = 3;
+            AmericaMines.get(5).liveTime = 3;
+            AmericaMines.get(6).liveTime = 3;
+            AmericaMines.get(7).liveTime = 3;
+            AmericaMines.get(8).liveTime = 3;
+            AmericaMines.get(9).liveTime = 3;
+            AmericaMines.get(10).liveTime = 4;
+            AmericaMines.get(11).liveTime = 4;
+            AmericaMines.get(12).liveTime = 4;
+            AmericaMines.get(13).liveTime = 5;
         }catch(Exception e){
 
         }
@@ -174,10 +174,10 @@ public class Mine extends AbstractGameObject {
                     mine.capSize = 3;
                     break;
                 case 2:
-                    mine.capSize = 5;
+                    mine.capSize = 3;
                     break;
                 case 3:
-                    mine.capSize = 10;
+                    mine.capSize = 3;
                     break;
                 case 4:
                     mine.capSize = 3;
@@ -204,7 +204,7 @@ public class Mine extends AbstractGameObject {
                     mine.capSize = 5;
                     break;
                 case 3:
-                    mine.capSize = 10;
+                    mine.capSize = 5;
                     break;
                 case 4:
                     mine.capSize = 3;
@@ -232,7 +232,7 @@ public class Mine extends AbstractGameObject {
                     mine.capSize = 5;
                     break;
                 case 3:
-                    mine.capSize = 10;
+                    mine.capSize = 5;
                     break;
                 case 4:
                     mine.capSize = 3;
