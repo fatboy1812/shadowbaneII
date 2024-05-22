@@ -2916,7 +2916,11 @@ public class PlayerCharacter extends AbstractCharacter {
         return endSpeed;
     }
 
-    public synchronized void grantXP(int xp) {
+    public synchronized void grantXP(int xp, boolean fromPVP) {
+
+        if(this.level > 75 && !fromPVP){
+            return;
+        }
 
         if(GroupManager.getGroup(this) == null)
             xp *= 2;
@@ -4636,7 +4640,7 @@ public class PlayerCharacter extends AbstractCharacter {
         tmpLevel = (short) Math.min(tmpLevel, MBServerStatics.LEVELCAP);
 
         while (this.level < tmpLevel) {
-            grantXP(Experience.getBaseExperience(tmpLevel) - this.exp);
+            grantXP(Experience.getBaseExperience(tmpLevel) - this.exp, false);
         }
 
     }
