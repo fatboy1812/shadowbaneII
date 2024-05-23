@@ -340,6 +340,8 @@ public final class Bane {
         return newBane;
     }
 
+    public static boolean isStarted = false;
+
     //Call this to prematurely end a bane
 
     public SiegePhase getSiegePhase() {
@@ -637,6 +639,23 @@ public final class Bane {
      */
     public int getCityUUID() {
         return cityUUID;
+    }
+
+    public void startBane(){
+        City city = this.getCity();
+        if(city == null)
+            return;
+
+        this.isStarted = true; //flag the bane as started
+
+        for(AbstractWorldObject awo : WorldGrid.getObjectsInRangePartial(city.loc,mbEnums.CityBoundsType.ZONE.halfExtents + 64,MBServerStatics.MASK_BUILDING)){
+            Building building = (Building)awo;
+            if(building == null)
+                continue;
+            if(building.protectionState.equals(ProtectionState.UNDERSIEGE) == false)
+                building.protectionState = ProtectionState.UNDERSIEGE;
+        }
+
     }
 
 }
