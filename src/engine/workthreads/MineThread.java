@@ -110,7 +110,7 @@ public class MineThread  implements Runnable {
             Building tower = BuildingManager.getBuildingFromCache(mine.getBuildingID());
             if(tower == null)
                 continue;
-            LocalDateTime liveTime = LocalDateTime.now().withHour(mine.liveHour).withMinute(mine.liveMinute).minusMinutes(1).plusHours(5);
+            LocalDateTime liveTime = LocalDateTime.now().withHour(mine.liveHour).withMinute(mine.liveMinute).minusMinutes(1);
             if(!mine.isActive && !mine.wasOpened) {
                 if (LocalDateTime.now().isAfter(liveTime)) {
                     mineWindowOpen(mine);
