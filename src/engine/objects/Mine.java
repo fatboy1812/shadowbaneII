@@ -218,7 +218,7 @@ public class Mine extends AbstractGameObject {
         writer.putInt(mine.getObjectUUID());
         writer.putInt(mine.getObjectUUID()); //actually a hash of mine
         writer.putString(mine.mineType.name);
-        writer.putString(Mine.getMineNationality(mine.liveHour) + " {" + mine.capSize + " Man}");
+        writer.putString(Mine.getMineNationality(mine.liveHour) + " " + mine.capSize + " Man ");
         writer.putInt(mine.production.hash);
         writer.putInt(mine.getModifiedProductionAmount());
         writer.putInt(mine.getModifiedProductionAmount()); //TODO calculate range penalty here
