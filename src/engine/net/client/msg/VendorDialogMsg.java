@@ -137,16 +137,20 @@ public class VendorDialogMsg extends ClientNetMsg {
         }
 
         if(contract.getObjectUUID() == 1502040){
+            if(!playerCharacter.getTimestamps().containsKey("lastBoxChange"))
+                playerCharacter.getTimestamps().put("lastBoxChange",System.currentTimeMillis() - 1000);
+
+            if(playerCharacter.getTimeStamp("lastBoxChange") + 30000L > System.currentTimeMillis()) {
+                return;
+            }
+
             if(playerCharacter.isBoxed == false) {
                 ChatManager.chatSystemInfo(playerCharacter, "You Are Already The Active Character.");
                 return;
             }
 
-            if(playerCharacter.getTimestamps().containsKey("BoxChange") && playerCharacter.getTimeStamp("BoxChange") + 5000 > System.currentTimeMillis()) {
-                ChatManager.chatSystemInfo(playerCharacter, "You Are Enrolling Too Often.");
-                return;
-            }
-            playerCharacter.getTimestamps().put("BoxChange",System.currentTimeMillis());
+            playerCharacter.getTimestamps().put("lastBoxChange",System.currentTimeMillis());
+
             playerCharacter.isBoxed = false;
             playerCharacter.removeEffectBySource(Enum.EffectSourceType.DeathShroud,50,true);
             ChatManager.chatSystemInfo(playerCharacter, "Promoting To Active Duty");
@@ -157,12 +161,12 @@ public class VendorDialogMsg extends ClientNetMsg {
             }
             playerCharacter.isBoxed = false;
             playerCharacter.title = CharacterTitle.NONE;
-            InterestManager.reloadCharacter(playerCharacter);
+            InterestManager.setObjectDirty(playerCharacter);
             playerCharacter.removeEffectBySource(Enum.EffectSourceType.DeathShroud,50,true);
             for(PlayerCharacter box : currentBoxes) {
                 box.isBoxed = true;
                 box.title = CharacterTitle.BOX;
-                InterestManager.reloadCharacter(box);
+                InterestManager.setObjectDirty(box);
             }
         }
         Dispatch dispatch = Dispatch.borrow(playerCharacter, msg);

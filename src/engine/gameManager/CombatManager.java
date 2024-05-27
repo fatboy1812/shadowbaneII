@@ -1277,6 +1277,9 @@ public enum CombatManager {
 
         if(ac.getObjectType().equals(GameObjectType.PlayerCharacter)){
             range += ((PlayerCharacter)ac).getCharacterHeight() * 0.5f;
+            if(ac.isMoving()){
+                range += ((PlayerCharacter) ac).getCharacterHeight();
+            }
         }
 
         float magnitudeSquared = tl.distanceSquared(sl);

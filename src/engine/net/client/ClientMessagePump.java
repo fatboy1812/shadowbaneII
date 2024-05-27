@@ -148,6 +148,12 @@ public class ClientMessagePump implements NetMsgHandler {
             pc.setActive(true);
 
         pc.setLastTarget(GameObjectType.values()[msg.getTargetType()], msg.getTargetID());
+
+        if(!pc.getTimestamps().containsKey("lastTab"))
+            pc.getTimestamps().put("lastTab",System.currentTimeMillis());
+
+        if(System.currentTimeMillis() - pc.getTimestamps().get("lastTab") < 100)
+            Logger.error("USE OF /TAR SUSPECTED BY PLAYER: " + pc.getName());
     }
 
     private static void social(SocialMsg msg, ClientConnection origin) throws MsgSendException {
@@ -340,17 +346,10 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player == null)
             return;
 
-
-
         if (!NPCVaultBankRangeCheck(player, origin, "bank"))
             return;
 
         CharacterItemManager itemManager = player.getCharItemManager();
-
-        if(msg.getNumItems() < 1 && itemManager.getItemByUUID(msg.getUUID()).getItemBaseID() == 7) {
-            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
-            return;//catch gold dupe for negative numbers
-        }
 
         if (itemManager == null)
             return;
@@ -404,16 +403,10 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player == null)
             return;
 
-
         if (!NPCVaultBankRangeCheck(player, origin, "bank"))
             return;
 
         CharacterItemManager itemManager = player.getCharItemManager();
-
-        if(msg.getNumItems() < 1 && itemManager.getItemByUUID(msg.getUUID()).getItemBaseID() == 7) {
-            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
-            return;//catch gold dupe for negative numbers
-        }
 
         if (itemManager == null)
             return;
@@ -458,6 +451,7 @@ public class ClientMessagePump implements NetMsgHandler {
 
         dispatch = Dispatch.borrow(player, msg);
         DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
+
     }
 
     private static void transferItemFromVaultToInventory(TransferItemFromVaultToInventoryMsg msg, ClientConnection origin) {
@@ -471,6 +465,8 @@ public class ClientMessagePump implements NetMsgHandler {
         if (player.getAccount() == null)
             return;
         player.getAccount().transferItemFromVaultToInventory(msg, origin);
+
+
     }
 
     //call this if the transfer fails server side to kick the item back to inventory from vault
@@ -517,7 +513,6 @@ public class ClientMessagePump implements NetMsgHandler {
         DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
 
         ChatManager.chatInfoError(player, "Can't transfer to vault: " + reason);
-        player.getAccount().transferItemFromInventoryToVault(msg, origin);
     }
 
     private static void transferGoldFromVaultToInventory(TransferGoldFromVaultToInventoryMsg msg, ClientConnection origin) {
@@ -527,11 +522,6 @@ public class ClientMessagePump implements NetMsgHandler {
 
         if (player == null)
             return;
-
-        if(msg.getAmount() < 1) {
-            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
-            return;//catch gold dupe for negative numbers
-        }
 
         Account account = player.getAccount();
 
@@ -548,11 +538,6 @@ public class ClientMessagePump implements NetMsgHandler {
 
         if (player == null)
             return;
-
-        if(msg.getAmount() < 1) {
-            ChatManager.chatSystemInfo(player, "You Have Attempted To Dupe. Please Don't");
-            return;//catch gold dupe for negative numbers
-        }
 
         Account account = player.getAccount();
 
@@ -603,7 +588,7 @@ public class ClientMessagePump implements NetMsgHandler {
             }
             if (itemManager.delete(i) == true) {
                 sourcePlayer.getCharItemManager().addGoldToInventory(value,false);
-                sourcePlayer.getCharItemManager().StackResources();
+                sourcePlayer.getCharItemManager().updateInventory();
                 Dispatch dispatch = Dispatch.borrow(sourcePlayer, msg);
                 DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
             }
@@ -945,7 +930,7 @@ public class ClientMessagePump implements NetMsgHandler {
                             DispatchMessage.dispatchMsgToInterestArea(corpse, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, true);
 
 
-                            //player.getCharItemManager().StackResources();
+                            //player.getCharItemManager().updateInventory();
                         }
 
                         //TODO send group loot message if player is grouped and visible
@@ -968,9 +953,6 @@ public class ClientMessagePump implements NetMsgHandler {
                 if (itemRet == null) {
                     return;
                 }
-
-                if(item.getItemBase().getType().equals(ItemType.RESOURCE))
-                    player.getCharItemManager().StackResources();
 
                 if (item.getItemBase().getType().equals(engine.Enum.ItemType.GOLD)) {
                     // this is done to prevent the temporary goldItem item
@@ -1005,7 +987,7 @@ public class ClientMessagePump implements NetMsgHandler {
                     dispatch = Dispatch.borrow(player, newItemMsg);
                     DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
 
-                    //player.getCharItemManager().StackResources();
+                    //player.getCharItemManager().updateInventory();
                 }
 
                 //TODO send group loot message if player is grouped and visible
@@ -1016,13 +998,13 @@ public class ClientMessagePump implements NetMsgHandler {
                     String text = player.getFirstName() + " has looted " + name + '.';
                     ChatManager.chatGroupInfoCanSee(player, text);
                 }
-
             } catch (Exception e) {
                 Logger.info(e.getMessage());
             } finally {
                 item.lootLock.unlock();
             }
         }
+
 
     }
 
@@ -1488,11 +1470,39 @@ public class ClientMessagePump implements NetMsgHandler {
                                 ChatManager.chatSystemError(sourcePlayer, "Failed To Buy Item");
                                 return;
                             }
-                            buy = Item.createItemForPlayer(sourcePlayer, ib);
-                            if (buy != null) {
-                                me.transferEnchants(buy);
-                                itemMan.addItemToInventory(buy);
-                                //itemMan.StackResources();
+                            if(me.getItemBase().getType().equals(ItemType.RESOURCE) && npc.getContractID() == 900){
+                                boolean stacked = false;
+                                for(Item item : itemMan.getInventory()){
+                                    int itemID = item.getItemBaseID();
+                                    int meID = me.getItemBase().getUUID();
+                                    if(itemID == meID){
+                                        if(Warehouse.maxResources.isEmpty())
+                                            Warehouse.getMaxResources();
+                                        int maxStack = Warehouse.maxResources.get(itemID);
+                                        if(maxStack > item.getNumOfItems() + 1){
+                                            item.setNumOfItems(item.getNumOfItems() + 1);
+                                            stacked = true;
+                                            itemMan.updateInventory();
+                                            DbManager.ItemQueries.UPDATE_NUM_ITEMS(item,item.getNumOfItems(),0);
+                                            break;
+                                        }
+                                    }
+                                }
+                                if(!stacked){
+                                    buy = Item.createItemForPlayer(sourcePlayer, ib);
+                                    if (buy != null) {
+                                        me.transferEnchants(buy);
+                                        itemMan.addItemToInventory(buy);
+                                        //itemMan.updateInventory();
+                                    }
+                                }
+                            }else {
+                                buy = Item.createItemForPlayer(sourcePlayer, ib);
+                                if (buy != null) {
+                                    me.transferEnchants(buy);
+                                    itemMan.addItemToInventory(buy);
+                                    //itemMan.updateInventory();
+                                }
                             }
                         }
                     }
@@ -1632,8 +1642,9 @@ public class ClientMessagePump implements NetMsgHandler {
                     //					msg.setItemID(buy.getObjectUUID());
                     Dispatch dispatch = Dispatch.borrow(sourcePlayer, msg);
                     DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-                    itemMan.StackResources();
+                    itemMan.updateInventory();
                 }
+
             } finally {
                 origin.buyLock.unlock();
             }
@@ -1898,9 +1909,6 @@ public class ClientMessagePump implements NetMsgHandler {
             s = SessionManager.getSession(origin);
 
             protocolMsg = msg.getProtocolMsg();
-            PlayerCharacter player = ((ClientConnection) msg.getOrigin()).getPlayerCharacter();
-            if(player != null)
-                player.lastAction = System.currentTimeMillis();
 
             switch (protocolMsg) {
                 case SETSELECTEDOBECT:

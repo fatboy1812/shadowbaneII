@@ -160,7 +160,7 @@ public class PlayerCharacter extends AbstractCharacter {
     private boolean asciiLastName = true;
     private int spamCount = 0;
     private boolean initialized = false;
-    public boolean enteredWorld = false;
+    private boolean enteredWorld = false;
     private boolean canBreathe = true;
     private String hash;
     private ArrayList<GuildHistory> guildHistory = new ArrayList<>();
@@ -178,9 +178,11 @@ public class PlayerCharacter extends AbstractCharacter {
     public float ZergMultiplier = 1.0f;
     public int mineAppliedID = 0;
 
-    public long lastAction = 0;
+    public boolean depositingWarehouse = false;
+    public Building warehouseBuilding;
 
-    public long nextBoxCheck = System.currentTimeMillis();
+    public ArrayList<PlayerCharacter> killedCharacters = new ArrayList<>();
+
     /**
      * No Id Constructor
      */
@@ -1827,20 +1829,18 @@ public class PlayerCharacter extends AbstractCharacter {
         //see if we shold grant xp to attacker
         boolean doPVPEXP = false;
         long lastKill = att.getLastKillOfTarget(this.getObjectUUID());
-        if ((System.currentTimeMillis() - lastKill) > MBServerStatics.PLAYER_KILL_XP_TIMER)
-            if (attacker.getLevel() > 39 && this.getLevel() > 39) {
-                Guild aN = null;
-                Guild tN = null;
-                if (attacker.getGuild() != null)
-                    aN = attacker.getGuild().getNation();
-                if (this.getGuild() != null)
-                    tN = this.getGuild().getNation();
-                if (aN == null || tN == null || aN.isEmptyGuild() || Guild.sameGuild(aN, tN) || this.isDeathShroud()) {
-                    //skip giving xp if same guild or attacker is errant, or target is in death shroud.
-                } else {
-                    doPVPEXP = true;
-                }
-            }
+
+        Guild aN = null;
+        Guild tN = null;
+        if (attacker.getGuild() != null)
+            aN = attacker.getGuild().getNation();
+        if (this.getGuild() != null)
+            tN = this.getGuild().getNation();
+
+        if (aN != null || tN != null || !aN.equals(tN) || !this.isDeathShroud()) {
+            doPVPEXP = true;
+        }
+
         //apply death shroud to non safeholds.
         Zone zone = ZoneManager.findSmallestZone(this.getLoc());
 
@@ -2916,14 +2916,21 @@ public class PlayerCharacter extends AbstractCharacter {
         return endSpeed;
     }
 
-    public synchronized void grantXP(int xp) {
+    public synchronized void grantXP(int xp, boolean fromPVP) {
+
+        if(this.level > 75 && !fromPVP){
+            return;
+        } else{
+            xp *= 2;
+        }
 
         if(GroupManager.getGroup(this) == null)
-            xp *= 2;
+            xp *= 1.9f;
 
         // Stop players from getting experience past the cap
-        if (this.exp + xp >= Experience.getBaseExperience(MBServerStatics.LEVELCAP))
-            xp = Experience.getBaseExperience(MBServerStatics.LEVELCAP) - this.exp + 1;
+        int levelCap = MBServerStatics.LEVELCAP;
+        if (this.exp + xp >= Experience.getBaseExperience(levelCap))
+            xp = Experience.getBaseExperience(levelCap) - this.exp + 1;
 
         if (xp == 0)
             xp = 1;
@@ -4633,10 +4640,10 @@ public class PlayerCharacter extends AbstractCharacter {
 
         tmpLevel = targetLevel;
 
-        tmpLevel = (short) Math.min(tmpLevel, 75);
+        tmpLevel = (short) Math.min(tmpLevel, MBServerStatics.LEVELCAP);
 
         while (this.level < tmpLevel) {
-            grantXP(Experience.getBaseExperience(tmpLevel) - this.exp);
+            grantXP(Experience.getBaseExperience(tmpLevel) - this.exp, false);
         }
 
     }
@@ -4852,7 +4859,7 @@ public class PlayerCharacter extends AbstractCharacter {
                 //if(this.isBoxed && this.containsEffect(429611355) == false) {//pathfinding
                 //    PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 429611355, 40, false);
                 //}
-                if(enteredWorld && this.isActive() && this.isAlive()){
+                if(this.isEnteredWorld() && this.isActive()){
                     if( this.getLevel() < 10) {
                         this.setLevel((short) 10);
                         boolean hasConc = false;
@@ -4865,25 +4872,19 @@ public class PlayerCharacter extends AbstractCharacter {
                             ItemFactory.fillInventory(this, 980066, 1);
                         }
                     }
-                    if(!this.isBoxed && System.currentTimeMillis() < this.nextBoxCheck) {
-                        checkIfBoxed(this);
-                    }
-                    if(this.isBoxed) {
-                        if(!this.title.equals(CharacterTitle.BOX)) {
-                            this.title = CharacterTitle.BOX;
-                            //InterestManager.reloadCharacter(this);
-                        }
 
-                        if (!this.containsEffect(1672601862)) {//Deathshroud
+                    if(this.isBoxed) {
+                        if(this.title.equals(CharacterTitle.BOX) == false) {
+                            this.title = CharacterTitle.BOX;
+                            InterestManager.reloadCharacter(this);
+                        }
+                        if (this.containsEffect(1672601862) == false) {//Deathshroud
                             PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
-                            if(!this.getEffects().containsKey("MoveBuff")){
-                                PowersManager.applyPower(this, this, this.loc, 1514898036, 40, false);
-                            }
                         }
                     }else{
-                        if(!this.title.equals(CharacterTitle.NONE)) {
+                        if(this.title.equals(CharacterTitle.NONE) == false) {
                             this.title = CharacterTitle.NONE;
-                            //InterestManager.reloadCharacter(this);
+                            InterestManager.reloadCharacter(this);
                         }
                     }
                 }
@@ -4894,11 +4895,23 @@ public class PlayerCharacter extends AbstractCharacter {
                 this.updateLock.writeLock().unlock();
             }
         }
+        if(this.depositingWarehouse){
+            long sinceLast = System.currentTimeMillis() - this.getTimestamps().get("lastDepositWarehouse");
+            if(sinceLast > 1000) {
+                this.depositingWarehouse = false;
+                ViewResourcesMessage vrm = new ViewResourcesMessage(this);
+                vrm.setGuild(this.getGuild());
+                vrm.setWarehouseBuilding(this.warehouseBuilding);
+                vrm.configure();
+                Dispatch dispatch = Dispatch.borrow(this, vrm);
+                DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
+                this.charItemManager.updateLock = false;
+                this.charItemManager.updateInventory();
+            }
+        }
     }
 
-    public static void checkIfBoxed(PlayerCharacter player){
-
-        player.nextBoxCheck = System.currentTimeMillis() + 10000;
+    public static boolean checkIfBoxed(PlayerCharacter player){
         try {
             for (PlayerCharacter pc : SessionManager.getAllActivePlayers()) {
                 if(pc.getClientConnection().machineID.equals(player.getClientConnection().machineID) == false)
@@ -4910,17 +4923,15 @@ public class PlayerCharacter extends AbstractCharacter {
                 if (pc.equals(player))
                     continue;
                 if (pc.isBoxed == false) {
-                    player.isBoxed = true;
-                    InterestManager.setObjectDirty(player);
-                    return;
+                    player.title = CharacterTitle.BOX;
+                    return true;
                 }
 
             }
-            player.isBoxed = false;
-            InterestManager.setObjectDirty(player);
+            player.title = CharacterTitle.NONE;
+            return false;
         }catch(Exception e){
-            player.isBoxed = false;
-            InterestManager.setObjectDirty(player);
+            return false;
         }
     }
 
@@ -5552,6 +5563,14 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public void setCenterHeight(float centerHeight) {
         this.centerHeight = centerHeight;
+    }
+
+    public boolean isEnteredWorld() {
+        return enteredWorld;
+    }
+
+    public void setEnteredWorld(boolean enteredWorld) {
+        this.enteredWorld = enteredWorld;
     }
 
     public long getChannelMute() {

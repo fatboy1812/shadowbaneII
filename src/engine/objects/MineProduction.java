@@ -13,7 +13,7 @@ import java.util.HashMap;
 
 public enum MineProduction {
 
-    LUMBER("Universal Mine", new HashMap<>(), Resource.WORMWOOD, 1618637196, 1663491950),
+    LUMBER("Lumber Mine", new HashMap<>(), Resource.WORMWOOD, 1618637196, 1663491950),
     ORE("Ore Mine", new HashMap<>(), Resource.OBSIDIAN, 518103023, -788976428),
     GOLD("Gold Mine", new HashMap<>(), Resource.GALVOR, -662193002, -1227205358),
     MAGIC("Magic Mine", new HashMap<>(), Resource.BLOODSTONE, 504746863, -1753567069),

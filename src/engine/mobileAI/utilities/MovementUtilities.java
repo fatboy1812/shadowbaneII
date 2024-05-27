@@ -135,7 +135,6 @@ public class MovementUtilities {
 
 
     public static boolean canMove(Mob agent) {
-
         if (agent.getMobBase() != null && Enum.MobFlagType.SENTINEL.elementOf(agent.getMobBase().getFlags()))
             return false;
 
@@ -143,16 +142,6 @@ public class MovementUtilities {
     }
 
     public static void aiMove(Mob agent, Vector3fImmutable vect, boolean isWalking) {
-
-        agent.updateLocation();
-        //update our walk/run state.
-        if (isWalking && !agent.isWalk()) {
-            agent.setWalkMode(true);
-            MovementManager.sendRWSSMsg(agent);
-        } else if (!isWalking && agent.isWalk()) {
-            agent.setWalkMode(false);
-            MovementManager.sendRWSSMsg(agent);
-        }
 
         MoveToPointMsg msg = new MoveToPointMsg();
 

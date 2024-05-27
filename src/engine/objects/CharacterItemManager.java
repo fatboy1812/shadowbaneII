@@ -12,7 +12,6 @@ package engine.objects;
 import engine.Enum;
 import engine.Enum.GameObjectType;
 import engine.Enum.ItemType;
-import engine.devcmd.cmds.MakeItemCmd;
 import engine.gameManager.*;
 import engine.math.Vector3fImmutable;
 import engine.net.Dispatch;
@@ -24,7 +23,10 @@ import engine.powers.poweractions.AbstractPowerAction;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -68,6 +70,8 @@ public class CharacterItemManager {
      */
     private byte equipVer = (byte) 0;
 
+    public boolean updateLock = false;
+
     public CharacterItemManager(AbstractCharacter ac) {
         super();
         this.absCharacter = ac;
@@ -103,7 +107,7 @@ public class CharacterItemManager {
             return;
         if (take != null) {
             itemMan.buyFromNPC(take, npc);
-            itemMan.StackResources();
+            itemMan.updateInventory();
         }
     }
 
@@ -690,7 +694,7 @@ public class CharacterItemManager {
         this.addGoldToTrade(amt);
 
         // BONUS CODE BELOW:  Thanks some unknown retard!
-        //		sourceItemMan.StackResources(sourceItemMan.getInventory(), true);
+        //		sourceItemMan.updateInventory(sourceItemMan.getInventory(), true);
 
         UpdateGoldMsg ugm = new UpdateGoldMsg(source);
         ugm.configure();
@@ -776,8 +780,6 @@ public class CharacterItemManager {
             this.commitTrade();
             this.closeTradeWindow(ctwm1, false);
             other.getCharItemManager().closeTradeWindow(ctwm2, false);
-            this.StackResources();
-            other.getCharItemManager().StackResources();
         }
         return true;
     }
@@ -938,13 +940,13 @@ public class CharacterItemManager {
         return junk(i, true);
     }
 
-    private synchronized boolean junk(Item i, boolean StackResources) {
+    private synchronized boolean junk(Item i, boolean updateInventory) {
         if (i.getItemBase().getType().equals(ItemType.GOLD)) {
             if (this.getGoldInventory().getObjectUUID() == i.getObjectUUID())
                 if (DbManager.ItemQueries.UPDATE_GOLD(i, 0)) {
                     this.getGoldInventory().setNumOfItems(0);
-                    if (StackResources)
-                        StackResources();
+                    if (updateInventory)
+                        updateInventory();
                     return true;
                 } else {
                     return false;
@@ -972,9 +974,9 @@ public class CharacterItemManager {
 
         calculateWeights();
 
-        if (StackResources)
+        if (updateInventory)
             // Send the new inventory
-            //StackResources(i, false); this line was causing entire inventory to disappear
+            //updateInventory(i, false); this line was causing entire inventory to disappear
             updateInventory(this.getInventory(), true);
 
         return true;
@@ -1249,12 +1251,21 @@ public class CharacterItemManager {
             } else {
                 int amt = i.getNumOfItems();
                 if (DbManager.ItemQueries.UPDATE_GOLD(this.goldInventory, this.goldInventory.getNumOfItems() + amt)) {
-                    StackResources();
+                    updateInventory();
                     return true;
                 }
                 return false;
             }
-        }
+        } //else if (i.getItemBase().getType().equals(ItemType.RESOURCE)) {
+          //  if(this.inventoryContainsResource(i)){
+          //      Item resource = getResource(i);
+           //     if(resource != null){
+           //         resource.setNumOfItems(resource.getNumOfItems() + i.getNumOfItems());
+           //         return true;
+            //    }
+            //}
+       // }
+
         this.inventory.add(i);
         this.itemIDtoType.put(i.getObjectUUID(), i.getObjectType().ordinal());
         return true;
@@ -1477,7 +1488,7 @@ public class CharacterItemManager {
 
                 if (sdrMerchant) {
                     this.delete(itemToSell);
-                    this.StackResources();
+                    this.updateInventory();
 
                 } else if (!itemToSell.moveItemToInventory(npc))
                     return false;
@@ -2276,10 +2287,13 @@ public class CharacterItemManager {
 
         if (this.absCharacter.getObjectType().equals(GameObjectType.PlayerCharacter) == false)
             return;
+
+        if(this.updateLock)
+            return;
         PlayerCharacter pc = (PlayerCharacter) this.absCharacter;
 
-        UpdateInventoryMsg StackResourcesMsg = new UpdateInventoryMsg(inventory, this.getBank(), this.getGoldInventory(), add);
-        Dispatch dispatch = Dispatch.borrow(pc, StackResourcesMsg);
+        UpdateInventoryMsg updateInventoryMsg = new UpdateInventoryMsg(inventory, this.getBank(), this.getGoldInventory(), add);
+        Dispatch dispatch = Dispatch.borrow(pc, updateInventoryMsg);
         DispatchMessage.dispatchMsgDispatch(dispatch, Enum.DispatchChannel.SECONDARY);
 
     }
@@ -2614,45 +2628,6 @@ public class CharacterItemManager {
             this.closeTradeWindow(new CloseTradeWindowMsg(this.getOwner(), this.getTradeID()), true);
         return true;
 
-    }
-
-    public void StackResources(){
-        if(!this.getOwner().getObjectType().equals(GameObjectType.PlayerCharacter))
-            return;
-        ArrayList<Item> resources = new ArrayList<>();
-        HashMap<Integer,Integer> newStacks = new HashMap<>();
-        for(Item item : this.getInventory()){
-            if(item.getItemBase().getType().equals(ItemType.RESOURCE)){
-                resources.add(item);
-                if(newStacks.containsKey(item.getItemBaseID())){
-                    newStacks.put(item.getItemBaseID(),newStacks.get(item.getItemBaseID()) + item.getNumOfItems());
-                }else{
-                    newStacks.put(item.getItemBaseID(),item.getNumOfItems());
-                }
-            }
-        }
-        //do stacking here
-        PlayerCharacter pc = PlayerCharacter.getFromCache(this.getOwner().getObjectUUID());
-        for(Integer id : newStacks.keySet()){
-            ItemBase ib = ItemBase.getItemBase(id);
-            Item item = new Item(ib, pc.getObjectUUID(),
-                    Enum.OwnerType.PlayerCharacter, (byte) 0, (byte) 0, (short) ib.getDurability(), (short) ib.getDurability(),
-                    true, false, Enum.ItemContainerType.INVENTORY, (byte) 0,
-                    new ArrayList<>(), "");
-
-            item.setNumOfItems(newStacks.get(id));
-            try{
-                item = DbManager.ItemQueries.ADD_ITEM(item);
-                this.addItemToInventory(item);
-            }catch(Exception e){
-                ChatManager.chatSystemError(pc, "Failed To Stack Resources");
-            }
-
-        }
-        for(Item item : resources)
-            this.delete(item);
-
-        this.updateInventory();
     }
 
 }
