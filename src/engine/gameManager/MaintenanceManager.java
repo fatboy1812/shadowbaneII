@@ -183,6 +183,7 @@ public enum MaintenanceManager {
             Logger.error("Maintenance Failed To Find City To Destroy");
         for(Building building : city.getParent().zoneBuildingSet){
             building.setRank(-1);
+            DbManager.removeFromCache(building);
         }
         city.getParent().zoneBuildingSet.clear();
     }
