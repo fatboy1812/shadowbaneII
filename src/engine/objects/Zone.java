@@ -61,6 +61,8 @@ public class Zone extends AbstractGameObject {
     //public static ArrayList<Mob> respawnQue = new ArrayList<>();
     public static final Set<Mob> respawnQue = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public static long lastRespawn = 0;
+    public long lastRuneDrop = 0;
+    public long lastContractDrop = 0;
     /**
      * ResultSet Constructor
      */
