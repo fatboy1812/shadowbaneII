@@ -130,15 +130,6 @@ public class StaminaEffectModifier extends AbstractEffectModifier {
         }
         if (modAmount == 0f)
             return;
-        if(source.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)){
-            modAmount *= ((PlayerCharacter)source).ZergMultiplier;
-        }
-        if(source.getObjectType().equals(Enum.GameObjectType.Mob)){
-            Mob mob = (Mob)source;
-            if(mob.isPet() && mob.guardCaptain.getObjectType().equals(Enum.GameObjectType.PlayerCharacter)){
-                modAmount *= ((PlayerCharacter)mob.guardCaptain).ZergMultiplier;
-            }
-        }
 
         if (AbstractWorldObject.IsAbstractCharacter(awo)) {
             AbstractCharacter ac = (AbstractCharacter) awo;

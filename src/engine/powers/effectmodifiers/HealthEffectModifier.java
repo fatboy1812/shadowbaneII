@@ -171,15 +171,6 @@ public class HealthEffectModifier extends AbstractEffectModifier {
         }
         if (modAmount == 0f)
             return;
-        if(source.getObjectType().equals(GameObjectType.PlayerCharacter)){
-            modAmount *= ((PlayerCharacter)source).ZergMultiplier;
-        }
-        if(source.getObjectType().equals(GameObjectType.Mob)){
-            Mob mob = (Mob)source;
-            if(mob.isPet() && mob.guardCaptain.getObjectType().equals(GameObjectType.PlayerCharacter)){
-                modAmount *= ((PlayerCharacter)mob.guardCaptain).ZergMultiplier;
-            }
-        }
         if (AbstractWorldObject.IsAbstractCharacter(awo)) {
             AbstractCharacter ac = (AbstractCharacter) awo;
 
