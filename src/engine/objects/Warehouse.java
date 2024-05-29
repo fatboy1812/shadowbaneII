@@ -1455,4 +1455,8 @@ public class Warehouse extends AbstractWorldObject {
 
         return newCost;
     }
+    public static int getSellStackSize(int id){
+
+        return (int)500000 / (getCostForResource(id));
+    }
 }
