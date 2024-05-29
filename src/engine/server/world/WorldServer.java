@@ -553,8 +553,8 @@ public class WorldServer {
 		//Thread powerThread = new Thread(new PowersThread());
 		//powerThread.setName("power thread");
 		//powerThread.start();
-		Logger.info("Starting Box Flag Thread");
-		BoxFlagThread.startBoxFlagThread();
+		//Logger.info("Starting Box Flag Thread");
+		//BoxFlagThread.startBoxFlagThread();
 
 		return true;
 	}
