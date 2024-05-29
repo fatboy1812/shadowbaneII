@@ -35,7 +35,7 @@ public class BoxFlagThread implements Runnable {
 
     @Override
     public void run() {
-        LocalDateTime nextPulse = LocalDateTime.now();
+        LocalDateTime nextPulse = LocalDateTime.now().minusMinutes(1);
         while(true){
             if(LocalDateTime.now().isAfter(nextPulse)) {
                 for(PlayerCharacter pc : SessionManager.getAllActivePlayerCharacters()){
