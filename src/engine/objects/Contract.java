@@ -204,6 +204,11 @@ public class Contract extends AbstractGameObject {
                 me.magicValue = Warehouse.getCostForResource(me.getItemBase().getUUID());
             }
         }
+        if(this.getObjectUUID() == 1202)
+            for(MobEquipment me : this.sellInventory){
+                me.magicValue = ItemBase.getPriceCeilingForRune(me.getItemBase().getUUID());
+            }
+
         return this.sellInventory;
     }
 
