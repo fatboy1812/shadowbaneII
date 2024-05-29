@@ -135,7 +135,7 @@ public enum InterestManager implements Runnable {
             if (cc == null)
                 continue;
 
-            if (pcc.getObjectUUID() == absChar.getObjectUUID() && !sendToSelf)
+            if (pcc.getObjectUUID() == absChar.getObjectUUID())
                 continue;
 
             else {
