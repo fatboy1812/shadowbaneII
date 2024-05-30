@@ -1890,6 +1890,9 @@ public class ClientMessagePump implements NetMsgHandler {
         }
     }
 
+    public static void handlePetToggle(PetMsg msg){
+
+    }
     @Override
     public boolean handleClientMsg(ClientNetMsg msg) {
 
@@ -1920,6 +1923,9 @@ public class ClientMessagePump implements NetMsgHandler {
             protocolMsg = msg.getProtocolMsg();
 
             switch (protocolMsg) {
+                case PET:
+                    handlePetToggle((PetMsg)msg);
+                    break;
                 case SETSELECTEDOBECT:
                     ClientMessagePump.targetObject((TargetObjectMsg) msg, origin);
                     break;
