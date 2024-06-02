@@ -11,9 +11,13 @@ package engine.objects;
 
 import engine.Enum;
 import engine.InterestManagement.WorldGrid;
+import engine.db.archive.DataWarehouse;
+import engine.db.archive.MineRecord;
 import engine.gameManager.*;
 import engine.net.ByteBufferWriter;
+import engine.net.DispatchMessage;
 import engine.net.client.msg.ErrorPopupMsg;
+import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.server.MBServerStatics;
 import engine.workthreads.ZergMechanicThread;
 import org.joda.time.DateTime;
@@ -68,6 +72,9 @@ public class Mine extends AbstractGameObject {
     public static ArrayList<Mine> AmericaMines = new ArrayList<>();
 
     public boolean wasOpened = false;
+
+    public int liveHour;
+    public int liveMinute;
     /**
      * ResultSet Constructor
      */
@@ -115,140 +122,9 @@ public class Mine extends AbstractGameObject {
 
             this.production = Resource.valueOf(rs.getString("mine_resource"));
             this.lastClaimer = null;
-        }
-    }
-
-    public static void SetTimes(){
-        try {
-            EuroMines.get(0).liveTime = 16;
-            EuroMines.get(1).liveTime = 16;
-            EuroMines.get(2).liveTime = 16;
-            EuroMines.get(3).liveTime = 16;
-            EuroMines.get(4).liveTime = 16;
-            EuroMines.get(5).liveTime = 16;
-            EuroMines.get(6).liveTime = 16;
-        }catch(Exception e){
-
-        }
-        try{
-            ChinaMines.get(0).liveTime = 11;
-            ChinaMines.get(1).liveTime = 11;
-            ChinaMines.get(2).liveTime = 11;
-            ChinaMines.get(3).liveTime = 12;
-            ChinaMines.get(4).liveTime = 12;
-            ChinaMines.get(5).liveTime = 12;
-            ChinaMines.get(6).liveTime = 12;
-            ChinaMines.get(7).liveTime = 12;
-            ChinaMines.get(8).liveTime = 12;
-            ChinaMines.get(9).liveTime = 12;
-            ChinaMines.get(10).liveTime = 13;
-            ChinaMines.get(11).liveTime = 13;
-            ChinaMines.get(12).liveTime = 13;
-            ChinaMines.get(13).liveTime = 13;
-        }catch(Exception e){
-
-        }
-        try{
-            AmericaMines.get(0).liveTime = 1;
-            AmericaMines.get(1).liveTime = 1;
-            AmericaMines.get(2).liveTime = 1;
-            AmericaMines.get(3).liveTime = 2;
-            AmericaMines.get(4).liveTime = 2;
-            AmericaMines.get(5).liveTime = 2;
-            AmericaMines.get(6).liveTime = 2;
-            AmericaMines.get(7).liveTime = 2;
-            AmericaMines.get(8).liveTime = 2;
-            AmericaMines.get(9).liveTime = 2;
-            AmericaMines.get(10).liveTime = 3;
-            AmericaMines.get(11).liveTime = 3;
-            AmericaMines.get(12).liveTime = 3;
-            AmericaMines.get(13).liveTime = 3;
-        }catch(Exception e){
-
-        }
-
-        int count = 1;
-        for(Mine mine : EuroMines){
-            switch(count){
-                case 1:
-                    mine.capSize = 3;
-                    break;
-                case 2:
-                    mine.capSize = 5;
-                    break;
-                case 3:
-                    mine.capSize = 10;
-                    break;
-                case 4:
-                    mine.capSize = 3;
-                    break;
-            }
-            count ++;
-            if(count == 5)
-                count = 1;
-            if(BuildingManager.getBuilding(mine.buildingID) != null) {
-                Building mineTower = BuildingManager.getBuilding(mine.buildingID);
-                if (mineTower != null) {
-                    mineTower.setMaxHitPoints(5000 * mine.capSize);
-                    mineTower.setCurrentHitPoints((float) 5000 * mine.capSize);
-                }
-            }
-        }
-
-        for(Mine mine : ChinaMines){
-            switch(count){
-                case 1:
-                    mine.capSize = 3;
-                    break;
-                case 2:
-                    mine.capSize = 5;
-                    break;
-                case 3:
-                    mine.capSize = 10;
-                    break;
-                case 4:
-                    mine.capSize = 3;
-                    break;
-            }
-            count ++;
-            if(count == 5)
-                count = 1;
-
-            if(BuildingManager.getBuilding(mine.buildingID) != null) {
-                Building mineTower = BuildingManager.getBuilding(mine.buildingID);
-                if (mineTower != null) {
-                    mineTower.setMaxHitPoints(5000 * mine.capSize);
-                    mineTower.setCurrentHitPoints((float) 5000 * mine.capSize);
-                }
-            }
-        }
-
-        for(Mine mine : AmericaMines){
-            switch(count){
-                case 1:
-                    mine.capSize = 3;
-                    break;
-                case 2:
-                    mine.capSize = 5;
-                    break;
-                case 3:
-                    mine.capSize = 10;
-                    break;
-                case 4:
-                    mine.capSize = 3;
-                    break;
-            }
-            count ++;
-            if(count == 5)
-                count = 1;
-
-            if(BuildingManager.getBuilding(mine.buildingID) != null) {
-                Building mineTower = BuildingManager.getBuilding(mine.buildingID);
-                if (mineTower != null) {
-                    mineTower.setMaxHitPoints(5000 * mine.capSize);
-                    mineTower.setCurrentHitPoints((float) 5000 * mine.capSize);
-                }
-            }
+            this.liveHour = rs.getInt("mineLiveHour");
+            this.liveMinute = rs.getInt("mineLiveMinute");
+            this.capSize = rs.getInt("capSize");
         }
     }
     public static void releaseMineClaims(PlayerCharacter playerCharacter) {
@@ -292,8 +168,6 @@ public class Mine extends AbstractGameObject {
 
     public static void loadAllMines() {
 
-        try {
-
             //Load mine resources
             MineProduction.addResources();
 
@@ -305,91 +179,6 @@ public class Mine extends AbstractGameObject {
                 Mine.towerMap.put(mine.buildingID, mine);
                 //mine.mineType = MineProduction.LUMBER;
             }
-
-            try {
-                ChinaMines.add(serverMines.get(0));
-                ChinaMines.add(serverMines.get(3));
-                ChinaMines.add(serverMines.get(6));
-                ChinaMines.add(serverMines.get(9));
-                ChinaMines.add(serverMines.get(12));
-                ChinaMines.add(serverMines.get(15));
-                ChinaMines.add(serverMines.get(18));
-                ChinaMines.add(serverMines.get(21));
-                ChinaMines.add(serverMines.get(23));
-                ChinaMines.add(serverMines.get(25));
-                ChinaMines.add(serverMines.get(27));
-                ChinaMines.add(serverMines.get(29));
-                ChinaMines.add(serverMines.get(31));
-                ChinaMines.add(serverMines.get(33));
-            }catch(Exception e){
-
-            }
-            try{
-                AmericaMines.add(serverMines.get(1));
-                AmericaMines.add(serverMines.get(4));
-                AmericaMines.add(serverMines.get(7));
-                AmericaMines.add(serverMines.get(10));
-                AmericaMines.add(serverMines.get(13));
-                AmericaMines.add(serverMines.get(16));
-                AmericaMines.add(serverMines.get(19));
-                AmericaMines.add(serverMines.get(22));
-                AmericaMines.add(serverMines.get(24));
-                AmericaMines.add(serverMines.get(26));
-                AmericaMines.add(serverMines.get(28));
-                AmericaMines.add(serverMines.get(30));
-                AmericaMines.add(serverMines.get(32));
-                AmericaMines.add(serverMines.get(34));
-            }catch(Exception e){
-
-            }
-            try{
-                EuroMines.add(serverMines.get(2));
-                EuroMines.add(serverMines.get(5));
-                EuroMines.add(serverMines.get(8));
-                EuroMines.add(serverMines.get(11));
-                EuroMines.add(serverMines.get(14));
-                EuroMines.add(serverMines.get(17));
-                EuroMines.add(serverMines.get(20));
-            }catch(Exception e){
-
-            }
-
-
-            SetTimes();
-            for(Mine mine : EuroMines){
-                if(EuroMines.indexOf(mine) %2 == 0 ){
-                    mine.firstThirty = true;
-                } else{
-                    mine.firstThirty = false;
-                }
-            }
-            for(Mine mine : AmericaMines){
-                if(AmericaMines.indexOf(mine) %2 == 0 ){
-                    mine.firstThirty = true;
-                } else{
-                    mine.firstThirty = false;
-                }
-            }
-            for(Mine mine : ChinaMines){
-                if(ChinaMines.indexOf(mine) %2 == 0 ){
-                    mine.firstThirty = true;
-                } else{
-                    mine.firstThirty = false;
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        for(Mine mine : Mine.getMines()){
-            int minute = 0;
-            if (mine.firstThirty == false)
-                minute = 30;
-            LocalDateTime openTime = LocalDateTime.now().withHour(mine.liveTime).withMinute(minute).withSecond(0);
-            LocalDateTime closeTime = openTime.plusMinutes(30);
-            if(LocalDateTime.now().isAfter(closeTime))
-                mine.wasOpened = true;
-        }
     }
 
     /*
@@ -833,5 +622,96 @@ public class Mine extends AbstractGameObject {
             }
         }
         return true;
+    }
+
+    public static void mineWindowOpen(Mine mine) {
+        mine.setActive(true);
+        Logger.info(mine.getParentZone().getName() + "'s Mine is now Active!");
+    }
+    public static boolean mineWindowClose(Mine mine) {
+        // No need to end the window of a mine which never opened.
+        if (mine.isActive == false)
+            return false;
+        Building mineBuilding = BuildingManager.getBuildingFromCache(mine.getBuildingID());
+        if (mineBuilding == null) {
+            Logger.debug("Null mine building for Mine " + mine.getObjectUUID() + " Building " + mine.getBuildingID());
+            return false;
+        }
+        for(Integer id : mine._playerMemory ){
+            PlayerCharacter.getPlayerCharacter(id).ZergMultiplier = 1.0f;
+        }
+        for(Integer id : mine._recentMemory.keySet()){
+            PlayerCharacter.getPlayerCharacter(id).ZergMultiplier = 1.0f;
+        }
+        // Mine building still stands; nothing to do.
+        // We can early exit here.
+        if (mineBuilding.getRank() > 0) {
+            mine.setActive(false);
+            mine.lastClaimer = null;
+            return true;
+        }
+        // This mine does not have a valid claimer
+        // we will therefore set it to errant
+        // and keep the window open.
+        if (!Mine.validateClaimer(mine.lastClaimer)) {
+            mine.lastClaimer = null;
+            mine.updateGuildOwner(null);
+            mine.setActive(true);
+            return false;
+        }
+        //Update ownership to map
+        mine.guildName = mine.getOwningGuild().getName();
+        mine.guildTag = mine.getOwningGuild().getGuildTag();
+        Guild nation = mine.getOwningGuild().getNation();
+        mine.nationName = nation.getName();
+        mine.nationTag = nation.getGuildTag();
+        mineBuilding.rebuildMine(mine.capSize * 5000);
+        WorldGrid.updateObject(mineBuilding);
+        ChatSystemMsg chatMsg = new ChatSystemMsg(null, mine.lastClaimer.getName() + " has claimed the mine in " + mine.getParentZone().getName() + " for " + mine.getOwningGuild().getName() + ". The mine is no longer active.");
+        chatMsg.setMessageType(10);
+        chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
+        DispatchMessage.dispatchMsgToAll(chatMsg);
+        // Warehouse this claim event
+        MineRecord mineRecord = MineRecord.borrow(mine, mine.lastClaimer, Enum.RecordEventType.CAPTURE);
+        DataWarehouse.pushToWarehouse(mineRecord);
+        mineBuilding.setRank(mineBuilding.getRank());
+        mine.lastClaimer = null;
+        mine.setActive(false);
+        mine.wasClaimed = true;
+        return true;
+    }
+    public static void processMineWindows(){
+        LocalDateTime currentTime = LocalDateTime.now();
+        for (Mine mine : Mine.getMines()) {
+            Building tower = BuildingManager.getBuildingFromCache(mine.getBuildingID());
+            //if the tower comes back null, skip this mine
+            if(tower == null)
+                continue;
+            //check if this mine needs to open
+            LocalDateTime openTime = LocalDateTime.now().withHour(mine.liveHour).withMinute(mine.liveMinute).withSecond(0).withNano(0);
+            if(currentTime.isAfter(openTime) && currentTime.isBefore(openTime.plusMinutes(30)) && !mine.wasOpened){
+                mineWindowOpen(mine); //hour and minute match, time to open the window
+                ChatManager.chatSystemChannel(mine.getParentZone().getName() + " " +  mine.getMineType() + "MINE is now vulnerable to attack!");
+                continue;
+            }
+            //check to see if the window shoul dbe closing now
+            if(currentTime.isAfter(openTime.plusMinutes(29)) && mine.isActive) {
+                //check to see if the tower was destoryed
+                boolean towerDestroyed = tower.getRank() < 1;
+                if(towerDestroyed){
+                    //check if a valid claimer exists to close the window and claim the mine since the tower was destroyed
+                    if(mine.lastClaimer != null) {
+                        mineWindowClose(mine);
+                        ChatManager.chatSystemChannel("The fight for " + mine.getParentZone().getName() + " " +  mine.getMineType() + " MINE has concluded. " + mine.lastClaimer.getName() + " has seized it in the name of " + mine.lastClaimer.getGuild().getNation());
+                    }else{
+                        ChatManager.chatSystemChannel("The " + mine.getParentZone().getName() + " " +  mine.getMineType() + " MINE is still unclaimed. The battle continues.");
+                    }
+                }else{
+                    //tower was not destroyed, mine window closes
+                    mineWindowClose(mine);
+                    ChatManager.chatSystemChannel(tower.getGuild().getNation().getName() + "  has successfully defended the " + mine.getParentZone().getName() + " " +  mine.getMineType() + " MINE, and retains their claim.");
+                }
+            }
+        }
     }
 }

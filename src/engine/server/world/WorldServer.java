@@ -210,6 +210,7 @@ public class WorldServer {
 		LocalDateTime nextHourlyJobTime = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(0);
 		LocalDateTime nextWareHousePushTime = LocalDateTime.now();
 		LocalDateTime nextDiscSpawn = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(1);
+		LocalDateTime minePulse = LocalDateTime.now().withMinute(0).withSecond(0).plusHours(0);
 
 		// Begin execution of main game loop
 
@@ -265,6 +266,10 @@ public class WorldServer {
 
 				}
 			nextDiscSpawn = nextDiscSpawn.plusHours(1);
+			}
+			if(LocalDateTime.now().isAfter(minePulse)) {
+				Mine.processMineWindows();
+				minePulse = minePulse.plusMinutes(30);
 			}
 			ThreadUtils.sleep(50);
 		}
@@ -544,16 +549,6 @@ public class WorldServer {
 
 		Logger.info("Running garbage collection...");
 		System.gc();
-
-		Logger.info("Starting Mine Thread...");
-		Thread mineThread = new Thread(new MineThread());
-		mineThread.setName("mine thread");
-		mineThread.start();
-
-		//Logger.info("Starting Power Thread...");
-		//Thread powerThread = new Thread(new PowersThread());
-		//powerThread.setName("power thread");
-		//powerThread.start();
 
 		return true;
 	}
