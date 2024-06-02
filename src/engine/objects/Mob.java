@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 import static engine.gameManager.NPCManager._runeSetMap;
@@ -84,6 +85,9 @@ public class Mob extends AbstractIntelligenceAgent {
     private boolean lootSync = false;
 
     public boolean dropper = false;
+
+    public int contractCounter = 0;
+    public int runeCounter = 0;
 
     // New Mobile constructor.  Fill in the blanks and then call
     // PERSIST.
@@ -167,6 +171,9 @@ public class Mob extends AbstractIntelligenceAgent {
             //this.setResists(Resists.getResists(rs.getInt("mob_spawnType")));
 
             setResistsForMob(this);
+
+            this.contractCounter = ThreadLocalRandom.current().nextInt(250);
+            this.runeCounter = ThreadLocalRandom.current().nextInt(250);
         } catch (Exception e) {
             Logger.error(e + " " + this.dbID);
         }
