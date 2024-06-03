@@ -99,7 +99,8 @@ public enum LootManager {
     }
 
     private static void RunBootySet(ArrayList<BootySetEntry> entries, Mob mob) {
-
+mob.runeCounter++;
+mob.contractCounter++;
         float dropRate = NORMAL_DROP_RATE;
         //roll the geenric world drop table
         if(mob.parentZone.getSafeZone() == 0) {
