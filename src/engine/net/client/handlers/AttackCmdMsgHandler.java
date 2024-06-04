@@ -91,6 +91,8 @@ public class AttackCmdMsgHandler extends AbstractClientMsgHandler {
                 playerCharacter.getTimers().get("Attack" + mbEnums.EquipSlotType.RHELD).cancelJob();
                 addedDelay = ajR.getStopTime() - System.currentTimeMillis();
             }
+        }else{
+            return true;
         }
 
         if (playerCharacter.getTimers().containsKey("Attack" + mbEnums.EquipSlotType.LHELD)) {
@@ -99,6 +101,8 @@ public class AttackCmdMsgHandler extends AbstractClientMsgHandler {
                 playerCharacter.getTimers().get("Attack" + mbEnums.EquipSlotType.LHELD).cancelJob();
                 addedDelay = ajL.getStopTime() - System.currentTimeMillis();
             }
+        }else{
+            return true;
         }
 
         CombatManager.combatCycle(playerCharacter, target, addedDelay);
