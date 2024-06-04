@@ -142,7 +142,7 @@ public enum CombatManager {
             }
         }
 
-        attacker.getTimestamps().put("Attack" + slot, System.currentTimeMillis() + delay);
+        attacker.getTimestamps().put("Attack" + slot, System.currentTimeMillis() + delay - 500L);
 
         target.combatLock.writeLock().lock();
 
