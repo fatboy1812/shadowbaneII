@@ -148,12 +148,6 @@ public class ClientMessagePump implements NetMsgHandler {
             pc.setActive(true);
 
         pc.setLastTarget(GameObjectType.values()[msg.getTargetType()], msg.getTargetID());
-
-        if(!pc.getTimestamps().containsKey("lastTab"))
-            pc.getTimestamps().put("lastTab",System.currentTimeMillis());
-
-        if(System.currentTimeMillis() - pc.getTimestamps().get("lastTab") < 100)
-            Logger.error("USE OF /TAR SUSPECTED BY PLAYER: " + pc.getName());
     }
 
     private static void social(SocialMsg msg, ClientConnection origin) throws MsgSendException {
@@ -1385,33 +1379,24 @@ public class ClientMessagePump implements NetMsgHandler {
     }
 
     private static void buyFromNPC(BuyFromNPCMsg msg, ClientConnection origin) {
-
         PlayerCharacter sourcePlayer = SessionManager.getPlayerCharacter(origin);
-
         if (sourcePlayer == null)
             return;
-
         if (origin.buyLock.tryLock()) {
-
             try {
                 CharacterItemManager itemMan = sourcePlayer.getCharItemManager();
-
                 if (itemMan == null) {
                     return;
                 }
-
                 NPC npc = NPC.getFromCache(msg.getNPCID());
-
                 if (npc == null) {
                     return;
                 }
                 Item gold = itemMan.getGoldInventory();
-
                 if (gold == null) {
                     return;
                 }
                 Item buy = null;
-
                 if (msg.getItemType() == GameObjectType.MobEquipment.ordinal()) {
                     ArrayList<MobEquipment> sellInventory = npc.getContract().getSellInventory();
                     if (sellInventory == null) {
@@ -1436,30 +1421,19 @@ public class ClientMessagePump implements NetMsgHandler {
                             if(npc.contractUUID == 900 && me.getItemBase().getUUID() == 1705032){
                                 cost = 1000000;
                             }
-
                             float bargain = sourcePlayer.getBargain();
-
                             float profit = npc.getSellPercent(sourcePlayer) - bargain;
-
                             if(me.getItemBase().getType().equals(ItemType.POTION))
                                 profit -= 1.0f;
-
                             if (profit < 1)
                                 profit = 1;
-
-
-
                             cost *= profit;
-
-
                             if (gold.getNumOfItems() - cost < 0) {
                                 //dont' have enough goldItem exit!
                                 // chatMan.chatSystemInfo(pc, "" + "You dont have enough gold.");
                                 return;
                             }
-
                             Building b = (!npc.isStatic()) ? npc.getBuilding() : null;
-
                             if (b != null && b.getProtectionState().equals(ProtectionState.NPC))
                                 b = null;
                             int buildingDeposit = cost - me.getMagicValue();
@@ -1467,7 +1441,6 @@ public class ClientMessagePump implements NetMsgHandler {
                                 ErrorPopupMsg.sendErrorPopup(sourcePlayer, 206);
                                 return;
                             }
-
                             if (!itemMan.buyFromNPC(b, cost, buildingDeposit)) {
                                 // chatMan.chatSystemInfo(pc, "" + "You Failed to buy the item.");
                                 ChatManager.chatSystemError(sourcePlayer, "Failed To Buy Item");
@@ -1487,7 +1460,7 @@ public class ClientMessagePump implements NetMsgHandler {
                                             item.setNumOfItems(item.getNumOfItems() + buystack);
                                             stacked = true;
                                             itemMan.updateInventory();
-                                            DbManager.ItemQueries.UPDATE_NUM_ITEMS(item,item.getNumOfItems(),0);
+                                            DbManager.ItemQueries.UPDATE_NUM_ITEMS(item,item.getNumOfItems());
                                             break;
                                         }
                                     }
@@ -1498,7 +1471,7 @@ public class ClientMessagePump implements NetMsgHandler {
                                         me.transferEnchants(buy);
                                         itemMan.addItemToInventory(buy);
                                         buy.setNumOfItems(buystack);
-                                        DbManager.ItemQueries.UPDATE_NUM_ITEMS(buy,buy.getNumOfItems(),0);
+                                        DbManager.ItemQueries.UPDATE_NUM_ITEMS(buy,buy.getNumOfItems());
                                     }
                                 }
                             }else {
@@ -1508,7 +1481,7 @@ public class ClientMessagePump implements NetMsgHandler {
                                     itemMan.addItemToInventory(buy);
                                     if(npc.contractUUID == 900 && buy.getItemBaseID() == 1705032){
                                         buy.setNumOfItems(10);
-                                        DbManager.ItemQueries.UPDATE_NUM_ITEMS(buy,buy.getNumOfItems(),0);
+                                        DbManager.ItemQueries.UPDATE_NUM_ITEMS(buy,buy.getNumOfItems());
                                     }
                                     //itemMan.updateInventory();
                                 }
@@ -1516,135 +1489,90 @@ public class ClientMessagePump implements NetMsgHandler {
                         }
                     }
                 } else if (msg.getItemType() == GameObjectType.Item.ordinal()) {
-
                     CharacterItemManager npcCim = npc.getCharItemManager();
-
                     if (npcCim == null)
                         return;
-
                     buy = Item.getFromCache(msg.getItemID());
-
                     if (buy == null)
                         return;
-
                     ItemBase ib = buy.getItemBase();
-
                     if (ib == null)
                         return;
-
                     if (!npcCim.inventoryContains(buy))
                         return;
-
                     //test room available for item
                     if (!itemMan.hasRoomInventory(ib.getWeight()))
                         return;
-
                     //TODO test cost and subtract goldItem
-
                     //TODO CHnage this if we ever put NPc city npcs in buildings.
                     int cost = buy.getBaseValue();
-
                     if (buy.isID() || buy.isCustomValue())
                         cost = buy.getMagicValue();
-
                     float bargain = sourcePlayer.getBargain();
-
                     float profit = npc.getSellPercent(sourcePlayer) - bargain;
-
                     if (profit < 1)
                         profit = 1;
-
                     if (!buy.isCustomValue())
                         cost *= profit;
                     else
                         cost = buy.getValue();
-
-
                     if (gold.getNumOfItems() - cost < 0) {
                         ErrorPopupMsg.sendErrorPopup(sourcePlayer, 128);  // Insufficient Gold
                         return;
                     }
-
                     Building b = (!npc.isStatic()) ? npc.getBuilding() : null;
-
                     if (b != null)
                         if (b.getProtectionState().equals(ProtectionState.NPC))
                             b = null;
-
                     int buildingDeposit = cost;
-
                     if (b != null && (b.getStrongboxValue() + buildingDeposit) > b.getMaxGold() && !b.isOwnerIsNPC()) {
                         ErrorPopupMsg.sendErrorPopup(sourcePlayer, 206);
                         return;
                     }
-
                     if (!itemMan.buyFromNPC(b, cost, buildingDeposit)) {
                         ErrorPopupMsg.sendErrorPopup(sourcePlayer, 110);
                         return;
                     }
-
                     if (buy != null)
                         itemMan.buyFromNPC(buy, npc);
-
                 } else if (msg.getItemType() == GameObjectType.MobLoot.ordinal()) {
-
                     CharacterItemManager npcCim = npc.getCharItemManager();
-
                     if (npcCim == null)
                         return;
-
                     buy = MobLoot.getFromCache(msg.getItemID());
-
                     if (buy == null)
                         return;
-
                     ItemBase ib = buy.getItemBase();
-
                     if (ib == null)
                         return;
-
                     if (!npcCim.inventoryContains(buy))
                         return;
-
                     //test room available for item
                     if (!itemMan.hasRoomInventory(ib.getWeight()))
                         return;
-
                     //TODO test cost and subtract goldItem
-
                     //TODO CHnage this if we ever put NPc city npcs in buildings.
-
                     int cost = buy.getMagicValue();
                     cost *= npc.getSellPercent(sourcePlayer);
-
-
                     if (gold.getNumOfItems() - cost < 0) {
                         ErrorPopupMsg.sendErrorPopup(sourcePlayer, 128);  // Insufficient Gold
                         return;
                     }
-
                     Building b = (!npc.isStatic()) ? npc.getBuilding() : null;
-
                     if (b != null && b.getProtectionState().equals(ProtectionState.NPC))
                         b = null;
                     int buildingDeposit = cost;
-
                     if (b != null && (b.getStrongboxValue() + buildingDeposit) > b.getMaxGold() && !b.isOwnerIsNPC()) {
                         ErrorPopupMsg.sendErrorPopup(sourcePlayer, 206);
                         return;
                     }
-
                     if (!itemMan.buyFromNPC(b, cost, buildingDeposit))
                         return;
-
                     if (buy != null)
                         itemMan.buyFromNPC(buy, npc);
-
                 } else
                     return;
-
                 if (buy != null) {
-
                     msg.setItem(buy);
                     //send the buy message back to update player
                     //					msg.setItemType(buy.getObjectType().ordinal());
@@ -1653,14 +1581,12 @@ public class ClientMessagePump implements NetMsgHandler {
                     DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
                     itemMan.updateInventory();
                 }
-
             } finally {
                 origin.buyLock.unlock();
             }
         } else {
             ErrorPopupMsg.sendErrorPopup(origin.getPlayerCharacter(), 12); // All production slots taken
         }
-
     }
 
     private static void Repair(RepairMsg msg, ClientConnection origin) {
@@ -1890,9 +1816,6 @@ public class ClientMessagePump implements NetMsgHandler {
         }
     }
 
-    public static void handlePetToggle(PetMsg msg){
-
-    }
     @Override
     public boolean handleClientMsg(ClientNetMsg msg) {
 
@@ -1923,9 +1846,6 @@ public class ClientMessagePump implements NetMsgHandler {
             protocolMsg = msg.getProtocolMsg();
 
             switch (protocolMsg) {
-                case PET:
-                    handlePetToggle((PetMsg)msg);
-                    break;
                 case SETSELECTEDOBECT:
                     ClientMessagePump.targetObject((TargetObjectMsg) msg, origin);
                     break;

@@ -123,13 +123,13 @@ public enum LootManager {
                 case "LOOT":
                         if (ThreadLocalRandom.current().nextInt(1, 100 + 1) < (bse.dropChance * dropRate))
                             GenerateLootDrop(mob, bse.genTable);  //generate normal loot drop
-                    if(ThreadLocalRandom.current().nextInt(1,250) == 100){
+                    if(ThreadLocalRandom.current().nextInt(1,100) == 50){
                         MobLoot extraLoot = rollForContract(bse.genTable, mob);
                         if (extraLoot != null) {
                             mob.getCharItemManager().addItemToInventory(extraLoot);
                         }
                     }
-                    if(ThreadLocalRandom.current().nextInt(1,250) == 100){
+                    if(ThreadLocalRandom.current().nextInt(1,100) == 50){
                         MobLoot extraLoot = rollForRune(bse.genTable, mob);
                         if (extraLoot != null) {
                             mob.getCharItemManager().addItemToInventory(extraLoot);
