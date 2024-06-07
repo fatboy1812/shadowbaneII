@@ -90,7 +90,7 @@ public class Mine extends AbstractGameObject {
             for (Zone zone : ZoneManager.getAllZonesIn(tower.loc)) {
                 if (zone.isMacroZone()) {
                     this.parentZone = zone;
-                    this.zoneName = this.parentZone.getParent().getName();
+                    this.zoneName = this.parentZone.getName();
                 }
             }
 
