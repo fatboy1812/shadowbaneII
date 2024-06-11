@@ -2740,7 +2740,7 @@ public class mbEnums {
         WORMWOOD(1580018, 1204785075, 1532478436, 500, 5);
 
         public static HashMap<Integer, ResourceType> templateLookup = new HashMap<>();
-        public static HashMap<Integer, ResourceType> hashLookup = new HashMap<>();
+        public static HashMap<Integer, ResourceType> templateHashLookup = new HashMap<>();
         public int templateID;
         public ItemTemplate template;
         public int resourceHash;
@@ -2761,7 +2761,7 @@ public class mbEnums {
 
             for (ResourceType resourceType : ResourceType.values()) {
                 templateLookup.put(resourceType.templateID, resourceType);
-                hashLookup.put(resourceType.resourceHash, resourceType);
+                templateHashLookup.put(resourceType.templateHash, resourceType);
             }
 
         }
