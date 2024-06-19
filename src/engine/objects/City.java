@@ -286,7 +286,7 @@ public class City extends AbstractWorldObject {
         return city.getBindLoc();
     }
 
-    public static ArrayList<City> getCitiesToTeleportTo(PlayerCharacter playerCharacter) {
+    public static ArrayList<City> getCitiesToTeleportTo(PlayerCharacter playerCharacter, boolean repledge) {
 
         ArrayList<City> cities = new ArrayList<>();
 
@@ -307,7 +307,6 @@ public class City extends AbstractWorldObject {
 
                 if (city.parentZone == null)
                     continue;
-                ;
 
                 if (city.parentZone.guild_zone && city.isOpen() && city.getTOL().rank > 4 && city.getGuild().charter.equals(playerCharacter.guild.charter)) {
 
