@@ -946,25 +946,9 @@ public enum PowersManager {
                     continue;
                 // If something blocks the action, then stop
 
-                if (ab.blocked(target, pb, trains)) {
-
+                if (ab.blocked(target)) {
                     PowersManager.sendEffectMsg(playerCharacter, 5, ab, pb);
                     continue;
-                }
-
-                //Check for immunities
-                if (target.getObjectType() == GameObjectType.PlayerCharacter) {
-                    PlayerCharacter pcTarget = (PlayerCharacter) target;
-                    PlayerBonuses tarBonus = pcTarget.getBonuses();
-                    SourceType source = SourceType.GetSourceType(ab.stackType);
-                    boolean immune = tarBonus.getBool(ModType.ImmuneTo, source);
-                    if(!immune){
-                        DamageType damageType = DamageType.getDamageType(ab.stackType);
-                        immune = pcTarget.getResists().immuneTo(damageType);
-                    }
-                    if(immune){
-                        continue;
-                    }
                 }
 
                 // TODO handle overwrite stack order here
@@ -1137,7 +1121,7 @@ public enum PowersManager {
                     continue;
                 // If something blocks the action, then stop
 
-                if (ab.blocked(target, pb, trains))
+                if (ab.blocked(target))
                     continue;
                 // TODO handle overwrite stack order here
                 String stackType = ab.getStackType();
@@ -1451,7 +1435,7 @@ public enum PowersManager {
             if (trains < ab.getMinTrains() || trains > ab.getMaxTrains())
                 continue;
             // If something blocks the action, then stop
-            if (ab.blocked(target, pb, trains))
+            if (ab.blocked(target))
                 // sendPowerMsg(pc, 5, msg);
                 continue;
             // TODO handle overwrite stack order here
