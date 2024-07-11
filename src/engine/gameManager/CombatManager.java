@@ -197,8 +197,6 @@ public enum CombatManager {
                 }
         }
 
-        checkForProc(attacker,target,weapon);
-
         //get delay for the auto attack job
         long delay = 5000;
 
@@ -358,6 +356,9 @@ public enum CombatManager {
                     return;
                 }
             }
+
+            //check for proccing
+            checkForProc(attacker,target,weapon);
 
             //calculate the base damage
             int damage = ThreadLocalRandom.current().nextInt(min, max + 1);
