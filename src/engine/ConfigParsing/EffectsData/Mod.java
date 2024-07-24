@@ -1,8 +1,10 @@
 package engine.ConfigParsing.EffectsData;
 
+import engine.mbEnums;
+
 import java.util.ArrayList;
 
 public class Mod {
-    public String type;
+    public mbEnums.ModType type;
     public ArrayList<String> values;
 }

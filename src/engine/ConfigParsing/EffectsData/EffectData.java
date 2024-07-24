@@ -9,6 +9,6 @@ public class EffectData {
     public String name;
     public int icon;
     public ArrayList<mbEnums.EffectSourceType> sources;
-    public ArrayList<mbEnums.ModType> mods;
+    public ArrayList<Mod> mods;
     public ArrayList<String> conditions;
 }
