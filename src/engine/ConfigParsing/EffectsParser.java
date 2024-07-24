@@ -42,9 +42,8 @@ public class EffectsParser {
         CreateBlocks(compiledData);
     }
     public static String[] readLines(String filename) throws IOException {
-        File effectsCfg = new File(EffectsPath);
-        File absolute = new File(effectsCfg.getAbsolutePath());
-        return absolute.list();
+        File effectsCfg = new File("/home/mbdev/mb_dev/mb.data/Effects.cfg");
+        return effectsCfg.list();
 
 
         //FileReader fileReader = new FileReader(filename);
