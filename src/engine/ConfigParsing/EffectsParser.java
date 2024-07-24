@@ -43,10 +43,8 @@ public class EffectsParser {
     }
     public static String[] readLines(String filename) throws IOException {
         File effectsCfg = new File(EffectsPath);
-        for(String line : effectsCfg.list()){
-            int i = 0;
-        }
-        return effectsCfg.list();
+        File absolute = new File(effectsCfg.getAbsolutePath());
+        return absolute.list();
 
 
         //FileReader fileReader = new FileReader(filename);
