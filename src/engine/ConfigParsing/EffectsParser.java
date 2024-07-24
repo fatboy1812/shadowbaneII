@@ -138,12 +138,13 @@ public class EffectsParser {
                     try {
                         if (!data[5].isEmpty()) {
                             inMod.values.add(data[i] + " " + data[5]);
-                        } else {
-                            inMod.values.add(data[i]);
                         }
                     } catch(Exception e){
                         inMod.values.add(data[i]);
                     }
+                }
+                else {
+                    inMod.values.add(data[i]);
                 }
             }
     }
