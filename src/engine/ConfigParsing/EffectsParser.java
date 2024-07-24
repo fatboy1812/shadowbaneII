@@ -12,6 +12,8 @@ import engine.ConfigParsing.EffectsData.Condition;
 import engine.ConfigParsing.EffectsData.EffectData;
 import engine.ConfigParsing.EffectsData.Mod;
 import engine.gameManager.ConfigManager;
+import engine.mbEnums;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -82,7 +84,7 @@ public class EffectsParser {
             for(String line : lines) {
             if (line.contains("SOURCEBEGIN"))
             {
-                data.sources.add(lines.get(index + 1).replace("          ", ""));
+                data.sources.add(mbEnums.EffectSourceType.valueOf(lines.get(index + 1).replace("          ", "")));
             }
             index++;
         }
@@ -105,7 +107,7 @@ public class EffectsParser {
                         GenerateModValues(mod, lines.get(index + extra).replace("          ", "").replace("    ", "").split(" "));
                         extra++;
                     }
-                    data.mods.add(mod);
+                    data.mods.add(mbEnums.ModType.valueOf(mod.type));
                 }
                 index++;
             }
