@@ -134,10 +134,12 @@ public class EffectsParser {
 
         for (int i = 1; i < data.length; i++)
             if (!data[i].isEmpty()) {
-                if(i == 4 && !data[5].isEmpty()){
+                if(i == 4){
+                    if(data[5] != null && !data[5].isEmpty()){
                     inMod.values.add(data[i] + " " + data[5]);
-                }else {
-                    inMod.values.add(data[i]);
+                    }else {
+                        inMod.values.add(data[i]);
+                    }
                 }
             }
     }
