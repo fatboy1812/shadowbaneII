@@ -65,6 +65,7 @@ public class EffectsParser {
         while (matcher.find())
             effectEntry.sources.add(matcher.group(1).trim());
 
+        // Parse modifier entries
 
         return effectEntry;
 
