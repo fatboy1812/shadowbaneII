@@ -6,10 +6,9 @@
 //      Magicbane Emulator Project © 2013 - 2024
 //                www.magicbane.com
 
-
 package engine.ConfigParsing;
 
-import engine.ConfigParsing.EffectsData.EffectData;
+import engine.ConfigParsing.EffectEntry.EffectEntry;
 import engine.gameManager.ConfigManager;
 
 import java.io.IOException;
@@ -24,7 +23,7 @@ import java.util.regex.Pattern;
 public class EffectsParser {
 
     public static String EffectsPath = ConfigManager.DEFAULT_DATA_DIR + "wpak/Effects.cfg";
-    public static HashMap<String, EffectData> effect_data = new HashMap<>();
+    public static HashMap<String, EffectEntry> effect_data = new HashMap<>();
     private static final Pattern EFFECT_REGEX = Pattern.compile("<EFFECTBEGIN>(.+?)</EFFECTEND>", Pattern.DOTALL);
     private static final Pattern SOURCE_REGEX = Pattern.compile("<SOURCEBEGIN>(.+?)</SOURCEEND>", Pattern.DOTALL);
     private static final Pattern MODS_REGEX = Pattern.compile("<MODSBEGIN>(.+?)</MODSEND>", Pattern.DOTALL);
@@ -43,4 +42,8 @@ public class EffectsParser {
 
     }
 
+    private static void parseEffectEntry(String effectEntry) {
+
+
+    }
 }

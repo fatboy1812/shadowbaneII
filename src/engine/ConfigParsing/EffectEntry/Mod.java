@@ -1,4 +1,4 @@
-package engine.ConfigParsing.EffectsData;
+package engine.ConfigParsing.EffectEntry;
 
 import engine.mbEnums;
 
