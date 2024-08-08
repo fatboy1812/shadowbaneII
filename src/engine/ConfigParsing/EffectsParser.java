@@ -45,9 +45,10 @@ public class EffectsParser {
     private static EffectEntry parseEffectEntry(String effectData) {
         EffectEntry effectEntry = new EffectEntry();
 
-        // Remove all lines that contain a #
+        // Remove all lines that contain a # and leading/trailing blanks
 
         effectData = effectData.replaceAll("(?m)^.*#.*\r?\n?", "");
+        effectData = effectData.trim();
 
         // Parse effect entry description
 
