@@ -77,7 +77,8 @@ public class EffectsParser {
         try {
             effectEntry.icon = Integer.parseInt(effectDescription.get(2));
         } catch (Exception e) {
-            Logger.error(e);
+            effectEntry.icon = 0;
+            Logger.error(effectData);
         }
         // Parse source entries
 
