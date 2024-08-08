@@ -47,7 +47,7 @@ public class EffectsParser {
 
         // Remove all lines that contain a #
 
-        effectData = effectData.replaceAll("(?m)^.*#.*$", "");
+        effectData = effectData.replaceAll("(?m)^.*#.*\r?\n?", "");
 
         // Parse effect entry description
 
