@@ -2,9 +2,11 @@ package engine.ConfigParsing.EffectEntry;
 
 import engine.mbEnums;
 
-import java.util.ArrayList;
-
 public class Mod {
     public mbEnums.ModType type;
-    public ArrayList<String> values;
+    public int min;
+    public int max;
+    public float scale;
+    public String slopeType;
+    public String target;
 }
