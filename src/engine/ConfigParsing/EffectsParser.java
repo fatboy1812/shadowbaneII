@@ -131,6 +131,11 @@ public class EffectsParser {
                     effectModifier.min = Integer.parseInt(modValues.get(1).trim());
                     effectModifier.max = Integer.parseInt(modValues.get(2).trim());
                     break;
+                case BladeTrails:
+                    break;
+                case MeleeDamageModifier:
+                    effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
+                    effectModifier.slopeType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
                 default:
                     Logger.error("Unhandled type: " + effectModifier.type);
                     break;

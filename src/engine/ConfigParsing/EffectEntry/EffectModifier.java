@@ -7,6 +7,6 @@ public class EffectModifier {
     public int min;
     public int max;
     public float scale;
-    public String slopeType;
+    public mbEnums.CompoundCurveType slopeType;
     public String target;
 }
