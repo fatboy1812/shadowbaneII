@@ -2,7 +2,7 @@ package engine.ConfigParsing.EffectEntry;
 
 import engine.mbEnums;
 
-public class Mod {
+public class EffectModifier {
     public mbEnums.ModType type;
     public int min;
     public int max;
