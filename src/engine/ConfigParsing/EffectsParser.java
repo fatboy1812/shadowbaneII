@@ -113,22 +113,31 @@ public class EffectsParser {
     private static EffectModifier parseModEntry(String modData) {
 
         EffectModifier effectModifier = new EffectModifier();
-        ArrayList<String> modValues = new ArrayList<>();
 
         String[] modEntries = modData.trim().split("\n");
 
-        effectModifier.type = mbEnums.ModType.valueOf(modEntries[0]);
+        for (String modEntry : modEntries) {
 
-        switch (effectModifier.type) {
-            case AnimOverride:
-                effectModifier.min = Integer.parseInt(modEntries[1]);
-                effectModifier.max = Integer.parseInt(modEntries[2]);
-                break;
-            default:
-                Logger.error("Unhandled type: " + effectModifier.type);
-                break;
+            ArrayList<String> modValues = new ArrayList<>();
+            Matcher matcher = STRSPLIT_REGEX.matcher(modEntry);
+
+            while (matcher.find())
+                modValues.add(matcher.group(1).trim());
+
+            effectModifier.type = mbEnums.ModType.valueOf(modValues.get(0).trim());
+
+            switch (effectModifier.type) {
+                case AnimOverride:
+                    effectModifier.min = Integer.parseInt(modEntries[1]);
+                    effectModifier.max = Integer.parseInt(modEntries[2]);
+                    break;
+                default:
+                    Logger.error("Unhandled type: " + effectModifier.type);
+                    break;
+            }
 
         }
+
         return effectModifier;
     }
 
