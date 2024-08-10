@@ -119,7 +119,7 @@ public class EffectsParser {
         for (String modEntry : modEntries) {
 
             ArrayList<String> modValues = new ArrayList<>();
-            Matcher matcher = STRSPLIT_REGEX.matcher(modEntry);
+            Matcher matcher = STRSPLIT_REGEX.matcher(modEntry.trim());
 
             while (matcher.find())
                 modValues.add(matcher.group(1).trim());
