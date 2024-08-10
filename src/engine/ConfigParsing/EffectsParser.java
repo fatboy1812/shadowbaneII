@@ -100,7 +100,7 @@ public class EffectsParser {
         while (matcher.find()) {
             EffectModifier effectModifier = parseModEntry(matcher.group());
 
-            if (effectEntry != null)
+            if (effectModifier != null)
                 effectEntry.mods.add(effectModifier);
         }
 
