@@ -128,8 +128,8 @@ public class EffectsParser {
 
             switch (effectModifier.type) {
                 case AnimOverride:
-                    effectModifier.min = Integer.parseInt(modEntries[1]);
-                    effectModifier.max = Integer.parseInt(modEntries[2]);
+                    effectModifier.min = Integer.parseInt(modValues.get(1).trim());
+                    effectModifier.max = Integer.parseInt(modValues.get(2).trim());
                     break;
                 default:
                     Logger.error("Unhandled type: " + effectModifier.type);
