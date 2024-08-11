@@ -144,6 +144,16 @@ public class EffectsParser {
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.slopeType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
                     break;
+                case ItemName:
+                    effectModifier.arg1 = modValues.get(1).trim();
+                    effectModifier.arg2 = modValues.get(2).trim();
+                    break;
+                case Skill:
+                    effectModifier.min = Integer.parseInt(modValues.get(1).trim());
+                    effectModifier.max = Integer.parseInt(modValues.get(2).trim());
+                    effectModifier.slopeType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
+                    effectModifier.arg1 = modValues.get(4).trim();
+                    break;
                 default:
                     Logger.error("Unhandled type: " + effectModifier.type);
                     break;
