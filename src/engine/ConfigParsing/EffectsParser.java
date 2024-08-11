@@ -136,6 +136,10 @@ public class EffectsParser {
                 case MeleeDamageModifier:
                 case OCV:
                 case DCV:
+                case AttackDelay:
+                case AdjustAboveDmgCap:
+                case DamageCap:
+                case ArmorPiercing:
                     effectModifier.min = Integer.parseInt(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.slopeType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
