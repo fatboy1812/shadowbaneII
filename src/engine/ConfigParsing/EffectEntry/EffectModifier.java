@@ -7,7 +7,7 @@ public class EffectModifier {
     public int min;
     public int max;
     public float scale;
-    public mbEnums.CompoundCurveType slopeType;
+    public mbEnums.CompoundCurveType compoundCurveType;
     public String arg1; // ItemName "Masterwork" ""
     public String arg2; // ItemName "" "of the Defender"
 
