@@ -174,6 +174,7 @@ public class EffectsParser {
                 case Speed:
                 case PowerDamageModifier:
                 case DR:
+                case PassiveDefense:
                     effectModifier.min = Integer.parseInt(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
