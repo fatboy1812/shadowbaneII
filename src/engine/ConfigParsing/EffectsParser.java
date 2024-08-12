@@ -205,6 +205,7 @@ public class EffectsParser {
                 case NoMod:
                 case ConstrainedAmbidexterity:
                 case ProtectionFrom:
+                case ExclusiveDamageCap:
                     effectModifier.arg1 = modValues.get(1).trim();
                     break;
                 case WeaponProc:
