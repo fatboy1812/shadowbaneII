@@ -141,6 +141,7 @@ public class EffectsParser {
                 case Stunned:
                 case CannotMove:
                 case PowerCostHealth:
+                case Charmed:
                     break;
                 case AnimOverride:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
