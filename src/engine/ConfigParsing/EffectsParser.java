@@ -131,6 +131,12 @@ public class EffectsParser {
             effectModifier.type = mbEnums.ModType.valueOf(modValues.get(0).trim());
 
             switch (effectModifier.type) {
+                case BladeTrails:  // No parm modifiers
+                case CannotCast:
+                case ImmuneToAttack:
+                case ImmuneToPowers:
+                case Ambidexterity:
+                    break;
                 case AnimOverride:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.max = Float.parseFloat(modValues.get(2).trim());
@@ -159,12 +165,6 @@ public class EffectsParser {
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
                     effectModifier.arg1 = modValues.get(4).trim();
-                    break;
-                case BladeTrails:
-                case CannotCast:
-                case ImmuneToAttack:
-                case ImmuneToPowers:
-                case Ambidexterity:
                     break;
                 case MeleeDamageModifier:
                 case OCV:
