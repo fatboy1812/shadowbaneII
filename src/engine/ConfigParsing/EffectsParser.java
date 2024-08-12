@@ -117,9 +117,6 @@ public class EffectsParser {
 
         String[] modEntries = modData.trim().split("\n");
 
-        try {
-
-
         for (String modEntry : modEntries) {
 
             ArrayList<String> modValues = new ArrayList<>();
@@ -238,10 +235,6 @@ public class EffectsParser {
                     break;
             }
         }
-        } catch (Exception e) {
-            Logger.error(e);
-        }
-
 
         return effectModifier;
     }
