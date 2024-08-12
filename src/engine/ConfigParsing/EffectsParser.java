@@ -136,6 +136,7 @@ public class EffectsParser {
                 case ImmuneToAttack:
                 case ImmuneToPowers:
                 case Ambidexterity:
+                case Silenced:
                     break;
                 case AnimOverride:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
@@ -193,6 +194,7 @@ public class EffectsParser {
                     break;
                 case NoMod:
                 case ConstrainedAmbidexterity:
+                case ProtectionFrom:
                     effectModifier.arg1 = modValues.get(1).trim();
                     break;
                 case WeaponProc:
