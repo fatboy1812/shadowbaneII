@@ -94,7 +94,7 @@ public class WorldServer {
             return;
         }
 
-        EffectsParser.init();
+        EffectsParser.parseWpakFile();
 
         try {
 
