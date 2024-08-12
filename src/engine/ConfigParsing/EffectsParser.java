@@ -165,8 +165,12 @@ public class EffectsParser {
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
                     break;
                 case ItemName:
+                case BlockedPowerType:
                     effectModifier.arg1 = modValues.get(1).trim();
                     effectModifier.arg2 = modValues.get(2).trim();
+                    break;
+                case NoMod:
+                    effectModifier.arg1 = modValues.get(1).trim();
                     break;
                 default:
                     Logger.error("Unhandled type: " + effectModifier.type);
