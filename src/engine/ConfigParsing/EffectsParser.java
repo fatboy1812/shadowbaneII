@@ -189,6 +189,8 @@ public class EffectsParser {
                 case MinDamage:
                 case PowerCost:
                 case Block:
+                case Parry:
+                case Dodge:
                 case ScanRange:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
