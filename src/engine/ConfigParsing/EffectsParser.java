@@ -121,9 +121,7 @@ public class EffectsParser {
             }
         }
 
-
         return effectEntry;
-
     }
 
     private static EffectModifier parseModEntry(String modData) {
