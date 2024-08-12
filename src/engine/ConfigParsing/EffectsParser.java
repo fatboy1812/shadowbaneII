@@ -147,6 +147,7 @@ public class EffectsParser {
                 case CannotCast:
                 case SpireBlock:
                 case Invisible:
+                case SeeInvisible:
                     break;
                 case AnimOverride:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
