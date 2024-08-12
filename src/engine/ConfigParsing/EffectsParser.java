@@ -132,6 +132,12 @@ public class EffectsParser {
                     effectModifier.min = Integer.parseInt(modValues.get(1).trim());
                     effectModifier.max = Integer.parseInt(modValues.get(2).trim());
                     break;
+                case Health:
+                    effectModifier.min = Integer.parseInt(modValues.get(1).trim());
+                    effectModifier.max = Integer.parseInt(modValues.get(2).trim());
+                    effectModifier.scale = Float.parseFloat(modValues.get(3).trim());
+                    effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(5).trim());
+                    effectModifier.arg1 = modValues.get(6).trim();
                 case Attr:
                 case Resistance:
                 case Skill:
