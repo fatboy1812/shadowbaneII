@@ -179,6 +179,7 @@ public class EffectsParser {
                 case PassiveDefense:
                 case MaxDamage:
                 case Value:
+                case WeaponSpeed:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
@@ -193,6 +194,11 @@ public class EffectsParser {
                 case NoMod:
                 case ConstrainedAmbidexterity:
                     effectModifier.arg1 = modValues.get(1).trim();
+                    break;
+                case WeaponProc:
+                    effectModifier.min = Float.parseFloat(modValues.get(1).trim());
+                    effectModifier.arg1 = modValues.get(2).trim();
+                    effectModifier.scale = Float.parseFloat(modValues.get(3).trim());
                     break;
                 default:
                     Logger.error("Unhandled type: " + effectModifier.type);
