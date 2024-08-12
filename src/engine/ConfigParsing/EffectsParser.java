@@ -145,6 +145,7 @@ public class EffectsParser {
                 case CannotMove:
                 case CannotTrack:
                 case CannotAttack:
+                case Invisible:
                     break;
                 case AnimOverride:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
