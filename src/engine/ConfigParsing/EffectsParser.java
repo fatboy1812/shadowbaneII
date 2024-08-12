@@ -153,6 +153,8 @@ public class EffectsParser {
                 case StaminaRecoverRate:
                 case DamageShield:
                 case HealthFull:
+                case ManaFull:
+                case StaminaFull:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
