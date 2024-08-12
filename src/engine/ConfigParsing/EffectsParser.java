@@ -42,9 +42,7 @@ public class EffectsParser {
 
         while (matcher.find()) {
             EffectEntry effectEntry = parseEffectEntry(matcher.group());
-
-            if (effectEntry != null)
-                effect_data.put(effectEntry.id, effectEntry);
+            effect_data.put(effectEntry.id, effectEntry);
         }
     }
 
