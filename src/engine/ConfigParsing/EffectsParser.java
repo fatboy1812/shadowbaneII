@@ -150,6 +150,7 @@ public class EffectsParser {
                     effectModifier.arg1 = modValues.get(4).trim();
                     break;
                 case BladeTrails:
+                case CannotCast:
                     break;
                 case MeleeDamageModifier:
                 case OCV:
@@ -158,6 +159,7 @@ public class EffectsParser {
                 case AdjustAboveDmgCap:
                 case DamageCap:
                 case ArmorPiercing:
+                case Speed:
                     effectModifier.min = Integer.parseInt(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
