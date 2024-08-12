@@ -137,6 +137,7 @@ public class EffectsParser {
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
                     effectModifier.arg1 = modValues.get(4).trim();
+                    break;
                 case BladeTrails:
                     break;
                 case MeleeDamageModifier:
