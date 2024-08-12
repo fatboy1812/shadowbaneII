@@ -1,6 +1,7 @@
 package engine.ConfigParsing.EffectEntry;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 
 public class EffectEntry {
@@ -9,5 +10,5 @@ public class EffectEntry {
     public int icon;
     public HashSet<String> sources = new HashSet<>();
     public ArrayList<EffectModifier> mods = new ArrayList<>();
-    public HashSet<String> conditions = new HashSet<>();
+    public HashMap<String, Float> conditions = new HashMap<>();
 }
