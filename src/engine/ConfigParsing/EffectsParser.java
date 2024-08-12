@@ -132,7 +132,6 @@ public class EffectsParser {
 
             switch (effectModifier.type) {
                 case BladeTrails:  // No parm modifiers
-                case CannotCast:
                 case ImmuneToAttack:
                 case ImmuneToPowers:
                 case Ambidexterity:
@@ -145,6 +144,8 @@ public class EffectsParser {
                 case CannotMove:
                 case CannotTrack:
                 case CannotAttack:
+                case CannotCast:
+                case SpireBlock:
                 case Invisible:
                     break;
                 case AnimOverride:
