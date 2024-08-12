@@ -137,6 +137,9 @@ public class EffectsParser {
                 case ImmuneToPowers:
                 case Ambidexterity:
                 case Silenced:
+                case IgnorePassiveDefense:
+                case Stunned:
+                case CannotMove:
                     break;
                 case AnimOverride:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
@@ -181,6 +184,7 @@ public class EffectsParser {
                 case MaxDamage:
                 case Value:
                 case WeaponSpeed:
+                case MinDamage:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
