@@ -1,4 +1,4 @@
-package engine.ConfigParsing.EffectEntry;
+package engine.wpak;
 
 import engine.mbEnums;
 

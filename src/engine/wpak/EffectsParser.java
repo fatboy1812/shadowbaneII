@@ -6,10 +6,8 @@
 //      Magicbane Emulator Project © 2013 - 2024
 //                www.magicbane.com
 
-package engine.ConfigParsing;
+package engine.wpak;
 
-import engine.ConfigParsing.EffectEntry.EffectEntry;
-import engine.ConfigParsing.EffectEntry.EffectModifier;
 import engine.gameManager.ConfigManager;
 import engine.mbEnums;
 import org.pmw.tinylog.Logger;

@@ -9,7 +9,6 @@
 
 package engine.server.world;
 
-import engine.ConfigParsing.EffectsParser;
 import engine.InterestManagement.RealmMap;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.DataWarehouse;
@@ -39,6 +38,7 @@ import engine.workthreads.DisconnectTrashTask;
 import engine.workthreads.HourlyJobThread;
 import engine.workthreads.PurgeOprhans;
 import engine.workthreads.WarehousePushThread;
+import engine.wpak.EffectsParser;
 import org.pmw.tinylog.Configurator;
 import org.pmw.tinylog.Level;
 import org.pmw.tinylog.Logger;

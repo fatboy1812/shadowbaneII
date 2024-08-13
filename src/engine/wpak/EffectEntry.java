@@ -1,4 +1,4 @@
-package engine.ConfigParsing.EffectEntry;
+package engine.wpak;
 
 import java.util.ArrayList;
 import java.util.HashMap;
