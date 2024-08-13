@@ -34,11 +34,14 @@ public class EffectsParser {
 
     public static void parseWpakFile() throws IOException {
 
+        // Read .wpak file from disk
+
         byte[] fileData = Files.readAllBytes(Paths.get(EffectsPath));
         String fileContents = new String(fileData);
-        Matcher matcher = EFFECT_REGEX.matcher(fileContents);
 
         // Iterate effect entries from .wpak config data
+
+        Matcher matcher = EFFECT_REGEX.matcher(fileContents);
 
         while (matcher.find()) {
             EffectEntry effectEntry = parseEffectEntry(matcher.group());
