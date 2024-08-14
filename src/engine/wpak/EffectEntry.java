@@ -13,8 +13,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 public class EffectEntry {
-    public String id;
-    public String name;
+    public String effect_id;
+    public String effect_name;
     public int icon;
     public HashSet<String> sources = new HashSet<>();
     public ArrayList<EffectModifier> mods = new ArrayList<>();
