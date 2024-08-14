@@ -10,10 +10,10 @@ package engine.wpak;
 
 public class PowerEntry {
 
-    public String id;
-    public String name;
-    public String type;
+    public String power_id;
+    public String power_name;
+    public String power_type;
     public int skill_id;
-    public String skill;
+    public String skill_name;
     public String target_type;
 }
