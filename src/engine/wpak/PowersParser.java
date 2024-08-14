@@ -49,7 +49,7 @@ public class PowersParser {
 
         // Parse header
 
-        String headerString = powerEntries[0] + powerEntries[1];
+        String headerString = powerEntries[0];
         headerString = headerString.replace("\n", " ");
 
         Matcher matcher = STRSPLIT_REGEX.matcher(headerString);
