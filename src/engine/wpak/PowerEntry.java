@@ -18,4 +18,9 @@ public class PowerEntry {
     public String target_type;
     public int range;
     public String radiusType;
+    public int radius;
+    public String groupReq;
+    public String costType;
+    public int cost;
+
 }

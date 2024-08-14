@@ -64,7 +64,11 @@ public class PowersParser {
         powerEntry.skill_name = powerHeader.get(4);
         powerEntry.target_type = powerHeader.get(5);
         powerEntry.range = Integer.parseInt(powerHeader.get(6));
-        powerEntry.radiusType = powerHeader.get(2);
+        powerEntry.radiusType = powerHeader.get(7);
+        powerEntry.radius = Integer.parseInt(powerHeader.get(8));
+        powerEntry.groupReq = powerHeader.get(7);
+        powerEntry.costType = powerHeader.get(7);
+        powerEntry.cost = Integer.parseInt(powerHeader.get(8));
 
 
         for (int x = 2; x < powerEntries.length; x++) {
