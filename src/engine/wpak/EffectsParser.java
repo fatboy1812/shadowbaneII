@@ -73,7 +73,7 @@ public class EffectsParser {
         Matcher matcher = STRSPLIT_REGEX.matcher(firstLine);
 
         while (matcher.find())
-            effectHeader.add(matcher.group(1).trim());
+            effectHeader.add(matcher.group().trim());
 
         effectEntry.id = effectHeader.get(0);
         effectEntry.name = effectHeader.get(1);
@@ -135,7 +135,7 @@ public class EffectsParser {
             Matcher matcher = STRSPLIT_REGEX.matcher(modEntry.trim());
 
             while (matcher.find())
-                modValues.add(matcher.group(1).trim());
+                modValues.add(matcher.group().trim());
 
             effectModifier.type = mbEnums.ModType.valueOf(modValues.get(0).trim());
 
