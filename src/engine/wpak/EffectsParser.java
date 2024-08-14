@@ -48,6 +48,7 @@ public class EffectsParser {
     }
 
     private static EffectEntry parseEffectEntry(String effectData) {
+        
         EffectEntry effectEntry = new EffectEntry();
 
         // Remove all lines that contain a # and leading/trailing blank lines
