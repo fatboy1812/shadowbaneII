@@ -63,6 +63,9 @@ public class PowersParser {
         powerEntry.skill_id = Integer.parseInt(powerHeader.get(3));
         powerEntry.skill_name = powerHeader.get(4);
         powerEntry.target_type = powerHeader.get(5);
+        powerEntry.range = Integer.parseInt(powerHeader.get(6));
+        powerEntry.radiusType = powerHeader.get(2);
+
 
         for (int x = 2; x < powerEntries.length; x++) {
             // Parse key/pair values

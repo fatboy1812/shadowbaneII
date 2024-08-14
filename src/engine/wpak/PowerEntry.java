@@ -16,4 +16,6 @@ public class PowerEntry {
     public int skill_id;
     public String skill_name;
     public String target_type;
+    public int range;
+    public String radiusType;
 }
