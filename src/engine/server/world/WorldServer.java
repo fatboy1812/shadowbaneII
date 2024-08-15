@@ -39,6 +39,7 @@ import engine.workthreads.HourlyJobThread;
 import engine.workthreads.PurgeOprhans;
 import engine.workthreads.WarehousePushThread;
 import engine.wpak.EffectsParser;
+import engine.wpak.PowersParser;
 import org.pmw.tinylog.Configurator;
 import org.pmw.tinylog.Level;
 import org.pmw.tinylog.Logger;
@@ -95,6 +96,7 @@ public class WorldServer {
         }
 
         EffectsParser.parseWpakFile();
+        PowersParser.parseWpakFile();
 
         try {
 
