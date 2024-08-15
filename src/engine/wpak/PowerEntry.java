@@ -21,7 +21,7 @@ public class PowerEntry {
     public int radius;
     public String groupReq;
     public String costType;
-    public int cost;
+    public float cost;
     public int unknown01;
     public int unknown02;
     public float cast_time;

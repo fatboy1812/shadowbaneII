@@ -68,7 +68,7 @@ public class PowersParser {
         powerEntry.radius = Integer.parseInt(powerHeader.get(8));
         powerEntry.groupReq = powerHeader.get(9);
         powerEntry.costType = powerHeader.get(10);
-        powerEntry.cost = Integer.parseInt(powerHeader.get(11));
+        powerEntry.cost = Float.parseFloat(powerHeader.get(11));
         powerEntry.unknown01 = Integer.parseInt(powerHeader.get(12));
         powerEntry.unknown02 = Integer.parseInt(powerHeader.get(13));
         powerEntry.cast_time = Float.parseFloat(powerHeader.get(14));
