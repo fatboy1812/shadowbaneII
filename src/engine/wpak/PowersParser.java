@@ -74,7 +74,11 @@ public class PowersParser {
         powerEntry.cast_time = Float.parseFloat(powerHeader.get(14));
         powerEntry.cool_down = Float.parseFloat(powerHeader.get(15));
         powerEntry.recycle_time = Float.parseFloat(powerHeader.get(16));
-
+        powerEntry.unknown03 = Integer.parseInt(powerHeader.get(17));
+        powerEntry.combatRequirement = powerHeader.get(18);
+        powerEntry.unknown04 = Integer.parseInt(powerHeader.get(19));
+        powerEntry.unknown05 = Integer.parseInt(powerHeader.get(20));
+        powerEntry.targetRequirement = powerHeader.get(21);
 
         for (int x = 2; x < powerEntries.length; x++) {
             // Parse key/pair values
