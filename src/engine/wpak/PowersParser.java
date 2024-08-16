@@ -67,7 +67,7 @@ public class PowersParser {
             if (powerHeader.size() != 21)
                 Logger.error(powerEntry.power_id);
 
-            powerEntry.power_name = powerHeader.get(1).replaceAll("\"", "");
+            powerEntry.power = powerHeader.get(1).replaceAll("\"", "");
             powerEntry.power_type = powerHeader.get(2);
             powerEntry.icon = Integer.parseInt(powerHeader.get(3));
             powerEntry.powerbase = powerHeader.get(4).replaceAll("\"", "");

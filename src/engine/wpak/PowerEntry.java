@@ -11,7 +11,7 @@ package engine.wpak;
 public class PowerEntry {
 
     public String power_id;
-    public String power_name;
+    public String power;
     public String power_type;
     public int icon;
     public String powerbase;
