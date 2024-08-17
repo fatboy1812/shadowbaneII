@@ -61,6 +61,7 @@ public class Zone extends AbstractGameObject {
     //public static ArrayList<Mob> respawnQue = new ArrayList<>();
     public static final Set<Mob> respawnQue = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public static long lastRespawn = 0;
+    private int campLvl = 0;
     /**
      * ResultSet Constructor
      */
@@ -102,6 +103,16 @@ public class Zone extends AbstractGameObject {
             setHash();
 
 
+    }
+
+    public void setCampLvl(int level)
+    {
+        this.campLvl = level;
+    }
+
+    public int getCamplvl()
+    {
+        return this.campLvl;
     }
 
     public static void serializeForClientMsg(Zone zone, ByteBufferWriter writer) {
