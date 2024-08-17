@@ -16,7 +16,7 @@ public class PowerEntry {
     public String power_id;
     public String power;
     public ArrayList<PowerData> powers = new ArrayList<>();
-    public String target_type;
+    public mbEnums.PowerTargetType target_type;
     public int range;
     public String areaType;
     public int areaRange;

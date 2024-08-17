@@ -86,9 +86,9 @@ public class PowersParser {
                 power.icon = Integer.parseInt(iterator.next());
                 power.powerBase = iterator.next().replaceAll("\"", "");
                 powerEntry.powers.add(power);
-                powerEntry.target_type = iterator.next();
+                powerEntry.target_type = mbEnums.PowerTargetType.valueOf(iterator.next());
             } else
-                powerEntry.target_type = nextValue;
+                powerEntry.target_type = mbEnums.PowerTargetType.valueOf(nextValue);
 
             powerEntry.range = Integer.parseInt(iterator.next());
             powerEntry.areaType = iterator.next();
