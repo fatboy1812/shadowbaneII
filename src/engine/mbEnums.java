@@ -3042,5 +3042,17 @@ public class mbEnums {
         SPHERE,
         CONE;
     }
+
+    public enum ExcludeType {
+        NONE,
+        CASTER,
+        GROUP,
+        GUILD,
+        NATION,
+        PLAYERS,
+        ALLBUTGROUP,
+        ALLBUTPETS;
+
+    }
 }
 
