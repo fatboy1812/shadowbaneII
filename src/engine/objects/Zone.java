@@ -18,7 +18,10 @@ import engine.math.Bounds;
 import engine.math.Vector2f;
 import engine.math.Vector3fImmutable;
 import engine.net.ByteBufferWriter;
+import engine.net.DispatchMessage;
+import engine.net.client.msg.chat.ChatSystemMsg;
 import engine.server.MBServerStatics;
+import engine.util.ZoneLevel;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -61,7 +64,9 @@ public class Zone extends AbstractGameObject {
     //public static ArrayList<Mob> respawnQue = new ArrayList<>();
     public static final Set<Mob> respawnQue = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public static long lastRespawn = 0;
+
     private int campLvl = 0;
+
     /**
      * ResultSet Constructor
      */
@@ -101,13 +106,24 @@ public class Zone extends AbstractGameObject {
 
         if (hash == null)
             setHash();
-
-
     }
 
     public void setCampLvl(int level)
     {
         this.campLvl = level;
+
+        if (this.campLvl > ZoneLevel.CampMaxLvl)
+        {
+            this.campLvl = ZoneLevel.CampMaxLvl;
+        }
+
+        if (this.campLvl > ZoneLevel.CampLvlAnnounceThreshold)
+        {
+            ChatSystemMsg chatMsg = new ChatSystemMsg(null, this.getName() + " has reached camp level " + this.campLvl + "! Will anyone contest?!");
+            chatMsg.setMessageType(2);
+            chatMsg.setChannel(Enum.ChatChannelType.SYSTEM.getChannelID());
+            DispatchMessage.dispatchMsgToAll(chatMsg);
+        }
     }
 
     public int getCamplvl()
