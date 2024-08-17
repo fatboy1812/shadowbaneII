@@ -6,17 +6,17 @@
 //      Magicbane Emulator Project © 2013 - 2024
 //                www.magicbane.com
 
-package engine.wpak;
+package engine.wpak.data;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import engine.mbEnums;
 
-public class EffectEntry {
-    public String effect_id;
-    public String effect_name;
-    public int icon;
-    public HashSet<String> sources = new HashSet<>();
-    public ArrayList<EffectModifier> mods = new ArrayList<>();
-    public HashMap<String, Float> conditions = new HashMap<>();
+public class EffectModifier {
+    public mbEnums.ModType type;
+    public float min;
+    public float max;
+    public float scale;
+    public mbEnums.CompoundCurveType compoundCurveType;
+    public String arg1; // ItemName "Masterwork" ""
+    public String arg2; // ItemName "" "of the Defender"
+
 }

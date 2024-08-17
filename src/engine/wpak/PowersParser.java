@@ -10,6 +10,8 @@ package engine.wpak;
 
 import engine.gameManager.ConfigManager;
 import engine.mbEnums;
+import engine.wpak.data.PowerData;
+import engine.wpak.data.PowerEntry;
 import org.pmw.tinylog.Logger;
 
 import java.io.IOException;

@@ -6,12 +6,17 @@
 //      Magicbane Emulator Project © 2013 - 2024
 //                www.magicbane.com
 
-package engine.wpak;
+package engine.wpak.data;
 
-import engine.mbEnums;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
-public class PowerData {
-    public mbEnums.PowerType power_type;
+public class EffectEntry {
+    public String effect_id;
+    public String effect_name;
     public int icon;
-    public String powerBase;
+    public HashSet<String> sources = new HashSet<>();
+    public ArrayList<EffectModifier> mods = new ArrayList<>();
+    public HashMap<String, Float> conditions = new HashMap<>();
 }
