@@ -64,7 +64,7 @@ public class PowersParser {
 
             powerEntry.power_id = powerHeader.get(0);
 
-            if (powerHeader.size() != 21)
+            if (powerHeader.size() != 22)
                 Logger.error(powerEntry.power_id);
 
             powerEntry.power = powerHeader.get(1).replaceAll("\"", "");
