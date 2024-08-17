@@ -3030,6 +3030,7 @@ public class mbEnums {
     }
 
     public enum CostType {
+        NONE,
         HEALTH,
         MANA,
         STAMINA;
