@@ -9,7 +9,7 @@
 package engine.wpak;
 
 public class PowerData {
-    public String power;
     public String power_type;
     public int icon;
+    public String powerBase;
 }
