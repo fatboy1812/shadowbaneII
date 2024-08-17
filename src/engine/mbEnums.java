@@ -3035,5 +3035,12 @@ public class mbEnums {
         MANA,
         STAMINA;
     }
+
+    public enum AreaType {
+        NONE,
+        POINTBLANK,
+        SPHERE,
+        CONE;
+    }
 }
 
