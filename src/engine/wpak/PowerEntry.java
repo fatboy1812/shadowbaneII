@@ -13,7 +13,6 @@ import java.util.ArrayList;
 public class PowerEntry {
     public String power_id;
     public ArrayList<PowerData> powers = new ArrayList<>();
-    public int icon;
     public String powerbase;
     public String target_type;
     public int range;
