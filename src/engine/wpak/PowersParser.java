@@ -99,10 +99,10 @@ public class PowersParser {
             powerEntry.release_time = Float.parseFloat(iterator.next());
             powerEntry.recycle_time = Float.parseFloat(iterator.next());
             powerEntry.hitRollYN = Integer.parseInt(iterator.next());
-            powerEntry.castingMode = iterator.next();
+            powerEntry.castingMode = mbEnums.CastingModeType.valueOf(iterator.next());
             powerEntry.initAmin = Integer.parseInt(iterator.next());
             powerEntry.releaseAnim = Integer.parseInt(iterator.next());
-            powerEntry.targetSelect = iterator.next();
+            powerEntry.targetSelect = mbEnums.TargetSelectType.valueOf(iterator.next());
 
 
             for (int x = 2; x < powerEntries.length; x++) {

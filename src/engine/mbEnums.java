@@ -3052,7 +3052,22 @@ public class mbEnums {
         PLAYERS,
         ALLBUTGROUP,
         ALLBUTPETS;
+    }
 
+    public enum CastingModeType {
+        NONE,
+        COMBAT,
+        NONCOMBAT,
+        BOTH;
+    }
+
+    public enum TargetSelectType {
+        NONE,
+        CLICK,
+        GROUP,
+        GUILD,
+        NEARBYMOBS,
+        NAME;
     }
 }
 
