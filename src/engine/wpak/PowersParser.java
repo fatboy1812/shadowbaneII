@@ -95,8 +95,8 @@ public class PowersParser {
             powerEntry.costType = iterator.next();
             powerEntry.cost = Float.parseFloat(iterator.next());
             powerEntry.difficulty = Float.parseFloat(iterator.next());
-            powerEntry.precision = Float.parseFloat(iterator.next().replaceAll("(\\.0)+$", ""));
-            powerEntry.init_time = Float.parseFloat(iterator.next());
+            powerEntry.precision = Float.parseFloat(iterator.next());
+            powerEntry.init_time = Float.parseFloat(iterator.next().replaceAll("(\\.0)+$", ""));
             powerEntry.release_time = Float.parseFloat(iterator.next());
             powerEntry.recycle_time = Float.parseFloat(iterator.next());
             powerEntry.hitRollYN = Integer.parseInt(iterator.next());
