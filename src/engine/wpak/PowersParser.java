@@ -135,7 +135,7 @@ public class PowersParser {
                         powerAction.categoryToPower = mbEnums.CategoryToPowerType.valueOf(arguments[7]);
                         powerEntry.actions.add(powerAction);
                         break;
-                    case "MaLevel":
+                    case "MaxLevel":
                         powerEntry.maxLevel = Integer.parseInt(lineValues[1].trim());
                         break;
                     default:
