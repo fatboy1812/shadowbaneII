@@ -11,6 +11,7 @@ package engine.mobileAI.Threads;
 import engine.gameManager.ZoneManager;
 import engine.objects.Mob;
 import engine.objects.Zone;
+import engine.util.ZoneLevel;
 import org.pmw.tinylog.Logger;
 
 /**
@@ -38,6 +39,15 @@ public class MobRespawnThread implements Runnable {
 
             try {
                 for (Zone zone : ZoneManager.getAllZones()) {
+
+                    if (zone.respawnQue.size() > ZoneLevel.queueLengthToLevelUp) {
+                        zone.setCampLvl(zone.getCamplvl() + 1);
+                    }
+                    else if (zone.respawnQue.isEmpty() &&
+                            (zone.lastRespawn + ZoneLevel.msToLevelDown < System.currentTimeMillis()) &&
+                            zone.getCamplvl() > 0) {
+                        zone.setCampLvl(zone.getCamplvl() - 1);
+                    }
 
                     if (zone.respawnQue.isEmpty() == false && zone.lastRespawn + 100 < System.currentTimeMillis()) {
 

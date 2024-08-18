@@ -116,6 +116,10 @@ public class Zone extends AbstractGameObject {
         {
             this.campLvl = ZoneLevel.campMaxLvl;
         }
+        else if (this.campLvl < 0)
+        {
+            this.campLvl = 0;
+        }
 
         if (this.campLvl > ZoneLevel.campLvlAnnounceThreshold)
         {
