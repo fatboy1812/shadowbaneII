@@ -126,7 +126,13 @@ public class PowersParser {
                         powerAction = new PowerAction();
                         arguments = lineValues[1].trim().split(" ");
                         powerAction.effect_id = arguments[0];
-
+                        powerAction.minTrains = Integer.parseInt(arguments[1]);
+                        powerAction.maxTrains = Integer.parseInt(arguments[2]);
+                        powerAction.duration = Integer.parseInt(arguments[3]);
+                        powerAction.stackingCategory = arguments[4];
+                        powerAction.curve = mbEnums.CompoundCurveType.valueOf(arguments[5]);
+                        powerAction.stackingPriority = Integer.parseInt(arguments[6]);
+                        powerAction.categoryToPower = mbEnums.CategoryToPowerType.valueOf(arguments[7]);
                         break;
 
                     default:
