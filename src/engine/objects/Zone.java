@@ -112,12 +112,12 @@ public class Zone extends AbstractGameObject {
     {
         this.campLvl = level;
 
-        if (this.campLvl > ZoneLevel.CampMaxLvl)
+        if (this.campLvl > ZoneLevel.campMaxLvl)
         {
-            this.campLvl = ZoneLevel.CampMaxLvl;
+            this.campLvl = ZoneLevel.campMaxLvl;
         }
 
-        if (this.campLvl > ZoneLevel.CampLvlAnnounceThreshold)
+        if (this.campLvl > ZoneLevel.campLvlAnnounceThreshold)
         {
             ChatSystemMsg chatMsg = new ChatSystemMsg(null, this.getName() + " has reached camp level " + this.campLvl + "! Will anyone contest?!");
             chatMsg.setMessageType(2);
