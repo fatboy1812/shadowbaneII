@@ -128,10 +128,7 @@ public class PowersParser {
                     default:
                         Logger.error("Unhandled variable type:" + key);
                 }
-
-
             }
-
 
         } catch (Exception e) {
             Logger.error(powerEntry.power_id);
