@@ -8,6 +8,7 @@ public class ZoneLevel {
     private static final float atrPctPerLevel = (float)0.2;
     private static final float defPctPerLevel = (float)0.2;
     private static final float lootPctPerLevel = (float)0.1;
+    private static final float goldPctPerLevel = (float)0.2;
 
     public static final int campLvlAnnounceThreshold = 5;
     public static final int campMaxLvl = 10;
@@ -59,7 +60,10 @@ public class ZoneLevel {
         return getGenericModifier(zone, lootPctPerLevel);
     }
 
-
+    public static float getGoldDropModifier(Zone zone)
+    {
+        return getGenericModifier(zone, goldPctPerLevel);
+    }
 
     private static float getGenericModifier(Zone zone, float modifierPerLevel)
     {
