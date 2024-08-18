@@ -1402,6 +1402,7 @@ public class Mob extends AbstractIntelligenceAgent {
         // Set Name based on parent zone level
         Zone camp = this.getParentZone();
         this.lastName = this.originalLastName + ZoneLevel.getNameSuffix(camp);
+        PowersManager.applyPower(this, this, this.getLoc(), "CMP-001", camp.getCamplvl(), false);
 
         this.recalculateStats();
         this.setHealth(this.healthMax);
