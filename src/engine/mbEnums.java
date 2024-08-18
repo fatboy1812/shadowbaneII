@@ -3069,5 +3069,13 @@ public class mbEnums {
         NEARBYMOBS,
         NAME;
     }
+
+    public enum CategoryToPowerType {
+        None,
+        GreaterThanOrEqualTo,
+        GreaterThan,
+        Always
+    }
+
 }
 

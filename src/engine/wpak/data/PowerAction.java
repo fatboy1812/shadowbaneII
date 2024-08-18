@@ -19,6 +19,6 @@ public class PowerAction {
     public String StackingCategory;
     public mbEnums.CompoundCurveType curve;
     public boolean unknown;
-    public String categoryToPower;
+    public mbEnums.CategoryToPowerType categoryToPower;
 
 }
