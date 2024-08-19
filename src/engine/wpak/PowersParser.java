@@ -219,6 +219,7 @@ public class PowersParser {
                         effectPreReq.effect_id = arguments[9];
                         effectPreReq.level = Integer.parseInt(arguments[1]);
                         effectPreReq.message = arguments[2];
+                        powerEntry.effectPreReqs.add(effectPreReq);
                         break;
                     case "MONSTERTYPERESTRICTS":
                         arguments = lineValues[1].trim().split("\\s+");

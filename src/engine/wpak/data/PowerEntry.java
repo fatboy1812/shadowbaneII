@@ -49,6 +49,7 @@ public class PowerEntry {
     public String category;
     public boolean canCastWhileMoving = false;
     public boolean bladeTrails = false;
+    public ArrayList<EffectPreReq> effectPreReqs = new ArrayList<>();
     public EquipmentPreReq equipmentPreReq;
     public EnumSet<mbEnums.MonsterType> monsterRestricts = EnumSet.noneOf(mbEnums.MonsterType.class);
     public EnumSet<mbEnums.MonsterType> monsterPrereqs = EnumSet.noneOf(mbEnums.MonsterType.class);
