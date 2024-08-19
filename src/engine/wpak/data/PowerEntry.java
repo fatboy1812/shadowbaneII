@@ -56,5 +56,8 @@ public class PowerEntry {
     public boolean sticky = false;
     public int pulseCycle;
     public int pulseDuration;
+    public int maxMobTargets;
+    public int maxPlayerTargets;
+
 
 }

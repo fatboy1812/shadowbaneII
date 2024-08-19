@@ -255,6 +255,12 @@ public class PowersParser {
                         powerEntry.pulseCycle = Integer.parseInt(arguments[0]);
                         powerEntry.pulseDuration = Integer.parseInt(arguments[1]);
                         break;
+                    case "MAXNUMMOBTARGETS":
+                        powerEntry.maxMobTargets = Integer.parseInt(lineValues[1].trim());
+                        break;
+                    case "MAXNUMPLAYERTARGETS":
+                        powerEntry.maxPlayerTargets = Integer.parseInt(lineValues[1].trim());
+                        break;
                     default:
                         Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
