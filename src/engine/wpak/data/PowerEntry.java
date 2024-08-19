@@ -47,4 +47,5 @@ public class PowerEntry {
     public mbEnums.CompoundCurveType curve;
     public String category;
     public boolean canCastWhileMoving = false;
+    public boolean bladeTrails = false;
 }

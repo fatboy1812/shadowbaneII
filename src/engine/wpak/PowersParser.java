@@ -192,6 +192,9 @@ public class PowersParser {
                     case "CANCASTWHILEMOVING":
                         powerEntry.canCastWhileMoving = Boolean.parseBoolean(lineValues[1].trim());
                         break;
+                    case "BLADETRAILS":
+                        powerEntry.bladeTrails = Boolean.parseBoolean(lineValues[1].trim());
+                        break;
                     case "SOUNDS":   // Values not parsed
                     case "APPLYEFFECTOTHER":
                     case "FIZZLEOTHER":
