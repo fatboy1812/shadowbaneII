@@ -247,6 +247,9 @@ public class PowersParser {
                     case "SHOULDCHECKPATH":
                         powerEntry.shouldCheckPath = Boolean.parseBoolean(lineValues[1].trim());
                         break;
+                    case "STICKY":
+                        powerEntry.sticky = Boolean.parseBoolean(lineValues[1].trim());
+                        break;
                     default:
                         Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
