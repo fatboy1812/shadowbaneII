@@ -254,6 +254,9 @@ public class PowersParser {
                     case "ISADMINPOWER":
                         powerEntry.isAdminPower = Boolean.parseBoolean(lineValues[1].trim());
                         break;
+                    case "ISPROJECTILE":
+                        powerEntry.isProjectile = Boolean.parseBoolean(lineValues[1].trim());
+                        break;
                     case "CASTERSPULSEPARTICLE":
                         powerEntry.casterPulseParticle = Integer.parseInt(lineValues[1].trim());
                         break;
