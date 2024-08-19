@@ -114,7 +114,7 @@ public class EffectsParser {
             String[] conditions = matcher.group().trim().split("\n");
 
             for (String condition : conditions) {
-                String[] parameters = condition.trim().split(" ");
+                String[] parameters = condition.trim().split("\\s+");
                 effectEntry.conditions.put(parameters[0], Float.parseFloat(parameters[1]));
             }
         }
