@@ -58,6 +58,8 @@ public class PowerEntry {
     public int pulseDuration;
     public int maxMobTargets;
     public int maxPlayerTargets;
+    public boolean isAdminPower = false;
+
 
 
 }
