@@ -271,6 +271,7 @@ public class PowersParser {
                     case "APPLYDAMAGETARGET":
                     case "APPLYEFFECTSELF":
                     case "APPLYEFFECTOTHER":
+                    case "APPLYEFFECTCASTER":
                     case "FIZZLEOTHER":
                     case "FIZZLESELF":
                     case "INITSTRING":
