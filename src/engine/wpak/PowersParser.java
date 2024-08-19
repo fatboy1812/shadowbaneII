@@ -220,20 +220,6 @@ public class PowersParser {
                         effectPreReq.level = Integer.parseInt(arguments[1]);
                         effectPreReq.message = arguments[2];
                         break;
-                    case "SOUNDS":   // Values not parsed
-                    case "APPLYDAMAGECASTER":
-                    case "APPLYDAMAGEOTHER":
-                    case "APPLYDAMAGETARGET":
-                    case "APPLYEFFECTSELF":
-                    case "APPLYEFFECTOTHER":
-                    case "FIZZLEOTHER":
-                    case "FIZZLESELF":
-                    case "INITSTRING":
-                    case "SUCCESSOTHER":
-                    case "SUCCESSSELF":
-                    case "WEAROFFEFFECTOTHER":
-                    case "WEAROFFEFFECTSELF":
-                        break;
                     case "MONSTERTYPERESTRICTS":
                         arguments = lineValues[1].trim().split("\\s+");
                         for (String restriction : arguments)
@@ -267,7 +253,20 @@ public class PowersParser {
                     case "CASTERSPULSEPARTICLE":
                         powerEntry.casterPulseParticle = Integer.parseInt(lineValues[1].trim());
                         break;
-
+                    case "SOUNDS":   // Values not parsed
+                    case "APPLYDAMAGECASTER":
+                    case "APPLYDAMAGEOTHER":
+                    case "APPLYDAMAGETARGET":
+                    case "APPLYEFFECTSELF":
+                    case "APPLYEFFECTOTHER":
+                    case "FIZZLEOTHER":
+                    case "FIZZLESELF":
+                    case "INITSTRING":
+                    case "SUCCESSOTHER":
+                    case "SUCCESSSELF":
+                    case "WEAROFFEFFECTOTHER":
+                    case "WEAROFFEFFECTSELF":
+                        break;
                     default:
                         Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
