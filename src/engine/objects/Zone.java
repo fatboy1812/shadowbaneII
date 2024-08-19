@@ -66,6 +66,8 @@ public class Zone extends AbstractGameObject {
     public static long lastRespawn = 0;
 
     private int campLvl = 0;
+    public long levelUpTimer = 0;
+    public long levelDownTimer = 0;
 
     /**
      * ResultSet Constructor
@@ -121,7 +123,7 @@ public class Zone extends AbstractGameObject {
             this.campLvl = 0;
         }
 
-        if (this.campLvl > ZoneLevel.campLvlAnnounceThreshold)
+        //if (this.campLvl > ZoneLevel.campLvlAnnounceThreshold)
         {
             ChatSystemMsg chatMsg = new ChatSystemMsg(null, this.getName() + " has reached camp level " + this.campLvl + "! Will anyone contest?!");
             chatMsg.setMessageType(2);
@@ -130,7 +132,7 @@ public class Zone extends AbstractGameObject {
         }
     }
 
-    public int getCamplvl()
+    public int getCampLvl()
     {
         return this.campLvl;
     }
