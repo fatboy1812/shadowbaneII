@@ -12,6 +12,7 @@ import engine.mbEnums;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashMap;
 
 public class PowerEntry {
     public String power_id;
@@ -64,5 +65,6 @@ public class PowerEntry {
     public ArrayList<EffectPreReq> targetEffectPrereqs = new ArrayList<>();
     public boolean canCastWhileFlying = false;
     public boolean isProjectile = false;
+    public HashMap<String, Float> conditions = new HashMap<>();
 
 }
