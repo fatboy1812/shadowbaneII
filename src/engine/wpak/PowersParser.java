@@ -79,10 +79,10 @@ public class PowersParser {
 
             conditionString = new StringBuilder(conditionString.toString().replaceAll("(?m)^.*#.*\r?\n?", ""));
 
+            // Parse header line in power data
+
             String[] lineData = powerString.toString().trim().split("\n");
             ArrayList<String> powerHeader = new ArrayList<>();
-
-            // Parse header
 
             String headerString = lineData[0];
             headerString = headerString.replace("\n", " ");
