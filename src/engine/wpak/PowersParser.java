@@ -196,6 +196,7 @@ public class PowersParser {
                         powerEntry.bladeTrails = Boolean.parseBoolean(lineValues[1].trim());
                         break;
                     case "SOUNDS":   // Values not parsed
+                    case "APPLYEFFECTSELF":
                     case "APPLYEFFECTOTHER":
                     case "FIZZLEOTHER":
                     case "FIZZLESELF":
