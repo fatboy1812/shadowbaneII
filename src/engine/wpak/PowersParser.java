@@ -216,7 +216,7 @@ public class PowersParser {
                         powerEntry.bladeTrails = Boolean.parseBoolean(lineValues[1].trim());
                         break;
                     case "EFFECTPREREQ":
-                        effectDescription effectPreReq = new effectDescription();
+                        EffectDescription effectPreReq = new EffectDescription();
                         arguments = lineValues[1].trim().split("\\s+");
                         effectPreReq.effect_id = arguments[9];
                         effectPreReq.level = Integer.parseInt(arguments[1]);
@@ -260,7 +260,7 @@ public class PowersParser {
                         powerEntry.casterPulseParticle = Integer.parseInt(lineValues[1].trim());
                         break;
                     case "TARGETEFFECTPREREQS_ORED":
-                        effectDescription preReq = new effectDescription();
+                        EffectDescription preReq = new EffectDescription();
                         arguments = lineValues[1].trim().split("\\s+");
                         preReq.effect_id = arguments[0];
                         preReq.level = Integer.parseInt(arguments[1]);

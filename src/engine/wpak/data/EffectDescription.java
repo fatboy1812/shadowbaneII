@@ -8,7 +8,7 @@
 
 package engine.wpak.data;
 
-public class effectDescription {
+public class EffectDescription {
     public String effect_id;
     public int level;
     public String message;
