@@ -170,8 +170,6 @@ public class PowersParser {
                         powerEntry.grantOverrideVar = lineValues[1].trim();
                         break;
                     case "DESCRIPTION":
-                        powerEntry.description.add(lineValues[1].trim());
-                        break;
                     case "CATEGORY":
                         powerEntry.description.add(lineValues[1].trim());
                         break;
