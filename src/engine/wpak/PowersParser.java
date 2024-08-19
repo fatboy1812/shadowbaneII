@@ -189,7 +189,7 @@ public class PowersParser {
                         equipmentPreReq.skill = arguments[1].trim();
                         equipmentPreReq.level = Integer.parseInt(lineValues[2].trim());
                         break;
-                    case "SOUNDS":
+                    case "SOUNDS":   // Values not parsed
                     case "APPLYEFFECTOTHER":
                     case "FIZZLEOTHER":
                     case "FIZZLESELF":
