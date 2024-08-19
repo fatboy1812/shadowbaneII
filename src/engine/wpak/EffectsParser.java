@@ -55,7 +55,7 @@ public class EffectsParser {
 
         // Remove all lines that contain a # and leading/trailing blank lines
 
-        effectData = effectData.replaceAll("(?m)^[ \t]*\r?\n?", "");
+        effectData = effectData.replaceAll("(?m)^(\\s*#.*|\\s*)\r?\n?", "");
         effectData = effectData.trim();
 
         // Parse effect entry header
