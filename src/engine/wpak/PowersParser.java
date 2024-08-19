@@ -234,6 +234,11 @@ public class PowersParser {
                     case "WEAROFFEFFECTOTHER":
                     case "WEAROFFEFFECTSELF":
                         break;
+                    case "MONSTERRESTRICTS":
+                        arguments = lineValues[1].trim().split("\\s+");
+                        for (String restriction : arguments)
+                            powerEntry.monsterRestricts.add(mbEnums.MonsterType.valueOf(restriction.trim()));
+                        break;
                     default:
                         Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
