@@ -189,6 +189,9 @@ public class PowersParser {
                         equipmentPreReq.skill = arguments[1].trim();
                         equipmentPreReq.level = Integer.parseInt(arguments[2].trim());
                         break;
+                    case "CANCASTWHILEMOVING":
+                        powerEntry.canCastWhileMoving = Boolean.parseBoolean(lineValues[1].trim());
+                        break;
                     case "SOUNDS":   // Values not parsed
                     case "APPLYEFFECTOTHER":
                     case "FIZZLEOTHER":
