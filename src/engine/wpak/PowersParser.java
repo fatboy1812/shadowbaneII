@@ -10,6 +10,7 @@ package engine.wpak;
 
 import engine.gameManager.ConfigManager;
 import engine.mbEnums;
+import engine.wpak.data.EquipmentPreReq;
 import engine.wpak.data.PowerAction;
 import engine.wpak.data.PowerData;
 import engine.wpak.data.PowerEntry;
@@ -179,6 +180,14 @@ public class PowersParser {
                         arguments = lineValues[1].trim().split(" ");
                         powerEntry.slopeType = arguments[0];
                         powerEntry.curve = mbEnums.CompoundCurveType.valueOf(arguments[1]);
+                        break;
+                    case "EQPREREQ":
+                        EquipmentPreReq equipmentPreReq = new EquipmentPreReq();
+                        arguments = lineValues[1].trim().split(" ");
+
+                        equipmentPreReq.slot = mbEnums.EquipSlotType.valueOf(arguments[0]);
+                        equipmentPreReq.skill = arguments[1].trim();
+                        equipmentPreReq.level = Integer.parseInt(lineValues[2].trim());
                         break;
                     case "SOUNDS":
                     case "APPLYEFFECTOTHER":
