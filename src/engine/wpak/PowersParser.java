@@ -234,7 +234,7 @@ public class PowersParser {
                     case "WEAROFFEFFECTOTHER":
                     case "WEAROFFEFFECTSELF":
                         break;
-                    case "MONSTERRESTRICTS":
+                    case "MONSTERTYPERESTRICTS":
                         arguments = lineValues[1].trim().split("\\s+");
                         for (String restriction : arguments)
                             powerEntry.monsterRestricts.add(mbEnums.MonsterType.valueOf(restriction.trim()));
