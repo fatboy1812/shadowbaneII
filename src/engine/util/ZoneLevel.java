@@ -16,6 +16,7 @@ public class ZoneLevel {
     public static final int queueLengthToLevelUp = 5;
     public static final int msToLevelDown = 60 * 1000;
     public static final int msTolevelUp = 60 * 1000;
+    public static final long msDelayToCampLevel = 60 * 1000;
 
     private static final String[] nameMap =
             {

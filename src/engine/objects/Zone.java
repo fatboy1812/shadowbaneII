@@ -68,6 +68,8 @@ public class Zone extends AbstractGameObject {
     private int campLvl = 0;
     public long levelUpTimer = 0;
     public long levelDownTimer = 0;
+    public int rollingAvgMobsAlive = 0;
+    public static final int rollingAvgMobsAliveDepth = 100;
 
     /**
      * ResultSet Constructor
