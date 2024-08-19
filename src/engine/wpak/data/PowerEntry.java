@@ -45,8 +45,7 @@ public class PowerEntry {
     public int loopAnimID;
     public String grantOverrideVar;
     public ArrayList<String> description = new ArrayList<>();
-    public String slopeType;
-    public mbEnums.CompoundCurveType curve;
+    public HashMap<String, mbEnums.CompoundCurveType> curves;
     public String category;
     public boolean canCastWhileMoving = false;
     public boolean bladeTrails = false;
