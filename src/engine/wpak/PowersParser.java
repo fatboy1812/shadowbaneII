@@ -196,7 +196,7 @@ public class PowersParser {
             }
 
         } catch (Exception e) {
-            Logger.error(powerEntry.power_id);
+            Logger.error(powerEntry.power_id + " " + e);
         }
 
         return powerEntry;
