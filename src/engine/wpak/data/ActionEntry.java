@@ -10,7 +10,7 @@ package engine.wpak.data;
 
 import engine.mbEnums;
 
-public class PowerAction {
+public class ActionEntry {
 
     public String effect_id;
     public int minTrains;

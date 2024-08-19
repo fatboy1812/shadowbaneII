@@ -38,7 +38,7 @@ public class PowerEntry {
 
     // Additional key/value type power entries
 
-    public ArrayList<PowerAction> actions = new ArrayList<>();
+    public ArrayList<ActionEntry> actionEntries = new ArrayList<>();
     public int maxLevel;
     public int hateValue;
     public mbEnums.CompoundCurveType hateCurve = mbEnums.CompoundCurveType.DefaultFlat;
