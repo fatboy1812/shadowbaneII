@@ -231,7 +231,7 @@ public class PowersParser {
                     case "WEAROFFEFFECTSELF":
                         break;
                     default:
-                        Logger.error("Unhandled variable type:" + key);
+                        Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
             }
 
