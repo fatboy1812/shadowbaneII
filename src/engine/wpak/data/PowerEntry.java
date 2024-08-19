@@ -48,4 +48,5 @@ public class PowerEntry {
     public String category;
     public boolean canCastWhileMoving = false;
     public boolean bladeTrails = false;
+    public EquipmentPreReq equipmentPreReq;
 }
