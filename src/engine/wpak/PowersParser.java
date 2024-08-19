@@ -254,6 +254,13 @@ public class PowersParser {
                     case "CASTERSPULSEPARTICLE":
                         powerEntry.casterPulseParticle = Integer.parseInt(lineValues[1].trim());
                         break;
+                    case "TARGETEFFECTPREREQS_ORED":
+                        EffectPreReq preReq = new EffectPreReq();
+                        arguments = lineValues[1].trim().split("\\s+");
+                        preReq.effect_id = arguments[9];
+                        preReq.level = Integer.parseInt(arguments[1]);
+                        powerEntry.targetEffectPrereqs.add(preReq);
+                        break;
                     case "SOUNDS":   // Values not parsed
                     case "APPLYDAMAGECASTER":
                     case "APPLYDAMAGEOTHER":
