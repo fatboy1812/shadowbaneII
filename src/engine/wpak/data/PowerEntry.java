@@ -51,4 +51,5 @@ public class PowerEntry {
     public boolean bladeTrails = false;
     public EquipmentPreReq equipmentPreReq;
     public EnumSet<mbEnums.MonsterType> monsterRestricts;
+    public boolean shouldCheckPath = false;
 }
