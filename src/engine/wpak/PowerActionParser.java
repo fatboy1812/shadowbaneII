@@ -247,7 +247,7 @@ public class PowerActionParser {
                         powerActionEntry.destroyOldPet = Boolean.parseBoolean(lineValues[1].trim());
                         break;
                     case "DAMAGETYPE":
-                        powerActionEntry.damageType = mbEnums.DamageType.valueOf(lineValues[1].trim());
+                        powerActionEntry.damageType = mbEnums.DamageType.valueOf(lineValues[1].trim().toUpperCase());
                         break;
                     case "APPLYEFFECTOTHER":
                     case "APPLYEFFECTSELF":
