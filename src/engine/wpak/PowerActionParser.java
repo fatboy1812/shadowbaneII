@@ -61,7 +61,7 @@ public class PowerActionParser {
 
         powerActionData = powerActionData.replaceAll("(?m)^(\\s*#.*|\\s*)\r?\n?", "").trim();
 
-        String[] lineData = powerActionData.trim().split("\n");
+        String[] lineData = powerActionData.split("\n");
 
         // Parse effect entry header
 
@@ -85,6 +85,8 @@ public class PowerActionParser {
             effectDescription.effect_id = headerIterator.next();
             effectDescription.level = Integer.parseInt(headerIterator.next());
         }
+
+        // Process key value pairs after header
 
         return powerActionEntry;
     }
