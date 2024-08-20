@@ -12,10 +12,10 @@ import engine.mbEnums;
 
 public class StatTransfer {
     public mbEnums.CostType fromStat;
-    public int fromStatValue;
+    public float fromStatValue;
     public mbEnums.CompoundCurveType fromCurve;
     public mbEnums.CostType toStat;
-    public int toStatValue;
+    public float toStatValue;
     public mbEnums.CompoundCurveType toCurve;
     public boolean fromStatBool;
     public boolean toStatBool;
