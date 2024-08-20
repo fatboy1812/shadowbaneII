@@ -195,6 +195,7 @@ public class PowerActionParser {
                 case "Peek":
                 case "ClaimMine":
                 case "RunegateTeleport":
+                case "Steal":
                     break;
                 default:
                     Logger.error("Unhandled type " + powerActionEntry.action_type + " for Pow4erAction: " + powerActionEntry.action_id);
