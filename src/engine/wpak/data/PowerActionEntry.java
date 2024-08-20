@@ -24,6 +24,7 @@ public class PowerActionEntry {
     public StatTransfer statTransfer;
     public int levelCap;
     public mbEnums.CompoundCurveType levelCurve;
+    public TrackEntry trackEntry;
 
     // Additional variables after header go here.
 
