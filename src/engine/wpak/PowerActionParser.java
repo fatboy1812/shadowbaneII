@@ -155,9 +155,10 @@ public class PowerActionParser {
                 case "Resurrect":
                     powerActionEntry.levelCap = Integer.parseInt(headerIterator.next());
                     break;
-                case "Recall":
-                case "Teleport":// No arguments for these tags
+                case "Recall": // No arguments for these tags or not parsed
+                case "Teleport":
                 case "TreeChoke":
+                case "SimpleDamage":
                     break;
                 default:
                     Logger.error("Unhandled type " + powerActionEntry.action_type + " for Pow4erAction: " + powerActionEntry.action_id);
