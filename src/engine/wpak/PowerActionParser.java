@@ -271,6 +271,9 @@ public class PowerActionParser {
                     case "DAMAGETYPE":
                         powerActionEntry.damageType = mbEnums.DamageType.valueOf(lineValues[1].trim().toUpperCase());
                         break;
+                    case "ROOTFSMID":
+                        powerActionEntry.rootFsmID = mbEnums.MobBehaviourType.valueOf(lineValues[1].trim());
+                        break;
                     case "APPLYEFFECTOTHER":
                     case "APPLYEFFECTSELF":
                     case "WEAROFFEFFECTOTHER": // Keys not parsed go here.
