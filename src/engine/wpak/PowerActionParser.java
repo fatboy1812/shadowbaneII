@@ -155,6 +155,9 @@ public class PowerActionParser {
                 case "Resurrect":
                     powerActionEntry.levelCap = Integer.parseInt(headerIterator.next());
                     break;
+                case "SetItemFlag":
+                    powerActionEntry.itemFlag = mbEnums.ItemFlags.valueOf(headerIterator.next());
+                    break;
                 case "Recall": // No arguments for these tags or not parsed
                 case "Teleport":
                 case "TreeChoke":
