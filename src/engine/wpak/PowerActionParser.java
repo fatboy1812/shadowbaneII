@@ -225,7 +225,9 @@ public class PowerActionParser {
                     case "LEVELCAP":
                         arguments = lineValues[1].trim().split("\\s+");
                         powerActionEntry.levelCap = Integer.parseInt(arguments[0]);
-                        powerActionEntry.levelCurve = mbEnums.CompoundCurveType.valueOf(arguments[1]);
+
+                        if (arguments.length > 1)  // Not all level caps have a curve
+                            powerActionEntry.levelCurve = mbEnums.CompoundCurveType.valueOf(arguments[1]);
                         break;
                     case "CLEARAGGRO":
                         powerActionEntry.clearAggro = Boolean.parseBoolean(lineValues[1].trim());
