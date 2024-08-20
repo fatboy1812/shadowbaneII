@@ -20,5 +20,5 @@ public class StatTransfer {
     public boolean fromStatBool;
     public boolean toStatBool;
     public String transfer_action;
-    public int effect_duration;
+    public int tranfer_ticks;
 }
