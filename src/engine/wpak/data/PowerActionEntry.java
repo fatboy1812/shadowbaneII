@@ -14,9 +14,14 @@ import java.util.ArrayList;
 
 public class PowerActionEntry {
 
+    // Header values
+
     public String action_id;
     public String action_type;
     public ArrayList<EffectDescription> effects = new ArrayList<>();
+    public int petLevel;
+    public int petRace;
+    public StatTransfer statTransfer;
 
     // Additional variables after header go here.
 
@@ -32,8 +37,6 @@ public class PowerActionEntry {
     public mbEnums.DamageType damageType;
     public boolean applyEffectBlank = false;
     public boolean wearOffEffectBlank = false;
-    public int petLevel;
-    public int petRace;
     public boolean removeAll;
 
 }
