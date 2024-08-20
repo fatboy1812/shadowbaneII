@@ -25,16 +25,15 @@ public class PowerActionEntry {
     public boolean shouldShowWeapons = false;
     public boolean shouldShowArmor = false;
     public boolean bladeTrails = false;
-    public boolean isResistable = false;
-    public String effect_id;
+    public boolean isResistible = false;
     public ArrayList<Float> scaleFactor = new ArrayList<>();
     public ArrayList<Integer> attackAnimations = new ArrayList<>();
     public boolean isAggressive;
     public mbEnums.DamageType damageType;
     public boolean applyEffectBlank = false;
     public boolean wearOffEffectBlank = false;
-    public int arg1;  // used in DamageOverTime, CreateMob, etc.
-    public int arg2;
+    public int petLevel;
+    public int petRace;
     public boolean removeAll;
 
 }

@@ -12,4 +12,6 @@ public class EffectDescription {
     public String effect_id;
     public int level;
     public String message;
+    public int cycleDuration;
+    public int cycleDelay;
 }
