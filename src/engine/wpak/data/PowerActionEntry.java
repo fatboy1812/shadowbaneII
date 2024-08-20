@@ -26,14 +26,14 @@ public class PowerActionEntry {
     public boolean shouldShowArmor = false;
     public boolean bladeTrails = false;
     public boolean isResistable = false;
-    public String effectID;
+    public String effect_id;
     public ArrayList<Float> scaleFactor = new ArrayList<>();
     public ArrayList<Integer> attackAnimations = new ArrayList<>();
     public boolean isAggressive;
     public mbEnums.DamageType damageType;
     public boolean applyEffectBlank = false;
     public boolean wearOffEffectBlank = false;
-    public int petLevel;
-    public int petRace;
+    public int arg1;
+    public int arg2;
 
 }
