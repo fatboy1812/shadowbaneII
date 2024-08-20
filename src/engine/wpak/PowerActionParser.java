@@ -93,10 +93,14 @@ public class PowerActionParser {
                     powerActionEntry.arg1 = Integer.parseInt(headerIterator.next());
                     powerActionEntry.arg2 = Integer.parseInt(headerIterator.next());
                     break;
+                case "Transform":
+                case "Invis":
+                    powerActionEntry.effect_id = headerIterator.next();
+                    powerActionEntry.arg1 = Integer.parseInt(headerIterator.next());
+                    break;
                 case "ApplyEffect":
                 case "DeferredPower":
                 case "DirectDamage":
-                case "Invis":
                     while (headerIterator.hasNext()) {
                         effectDescription = new EffectDescription();
                         effectDescription.effect_id = headerIterator.next();
