@@ -224,6 +224,9 @@ public class PowerActionParser {
                     case "CLEARAGGRO":
                         powerActionEntry.clearAggro = Boolean.parseBoolean(lineValues[1].trim());
                         break;
+                    case "TARGETBECOMESPET":
+                        powerActionEntry.targetBecomesPet = Boolean.parseBoolean(lineValues[1].trim());
+                        break;
                     case "WEAROFFEFFECTOTHER": // Keys not parsed go here.
                     case "WEAROFFEFFECTSELF":
                         break;
