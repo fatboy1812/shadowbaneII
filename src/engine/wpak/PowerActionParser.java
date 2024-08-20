@@ -117,6 +117,7 @@ public class PowerActionParser {
                 case "ApplyEffect":
                 case "DeferredPower":
                 case "DirectDamage":
+                case "SpireDisable":
                     while (headerIterator.hasNext()) {
                         effectDescription = new EffectDescription();
                         effectDescription.effect_id = headerIterator.next();
