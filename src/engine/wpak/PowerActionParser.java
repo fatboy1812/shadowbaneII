@@ -152,6 +152,7 @@ public class PowerActionParser {
                     effectDescription.level = Integer.parseInt(headerIterator.next());
                     powerActionEntry.effects.add(effectDescription);
                     break;
+                case "Recall":
                 case "Teleport":// No arguments for these tags
                 case "TreeChoke":
                     break;
