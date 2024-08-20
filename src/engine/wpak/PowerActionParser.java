@@ -285,6 +285,11 @@ public class PowerActionParser {
                     case "ROOTFSMID":
                         powerActionEntry.rootFsmID = mbEnums.MobBehaviourType.valueOf(lineValues[1].trim());
                         break;
+                    case "SPLASHDAMAGE":
+                        arguments = lineValues[1].trim().split("\\s+");
+                        powerActionEntry.splashDamageMin = Integer.parseInt(arguments[0]);
+                        powerActionEntry.splashDamageMax = Integer.parseInt(arguments[1]);
+                        break;
                     case "APPLYEFFECTOTHER":
                     case "APPLYEFFECTSELF":
                     case "WEAROFFEFFECTOTHER": // Keys not parsed go here.
