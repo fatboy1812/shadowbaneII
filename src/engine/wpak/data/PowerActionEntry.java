@@ -33,5 +33,7 @@ public class PowerActionEntry {
     public mbEnums.DamageType damageType;
     public boolean applyEffectBlank = false;
     public boolean wearOffEffectBlank = false;
+    public int arg1;
+    public int arg2;
 
 }
