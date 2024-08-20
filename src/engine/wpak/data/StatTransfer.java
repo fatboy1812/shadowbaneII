@@ -20,5 +20,5 @@ public class StatTransfer {
     public boolean fromStatBool;
     public boolean toStatBool;
     public String transfer_action;
-    public int tranfer_ticks;
+    public int transfer_ticks;
 }
