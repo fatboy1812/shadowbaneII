@@ -191,6 +191,7 @@ public class PowerActionParser {
                 case "ClearAggro":
                 case "ClearNearbyAggro":
                 case "Peek":
+                case "ClaimMine":
                     break;
                 default:
                     Logger.error("Unhandled type " + powerActionEntry.action_type + " for Pow4erAction: " + powerActionEntry.action_id);
