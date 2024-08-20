@@ -152,7 +152,7 @@ public class PowerActionParser {
                     effectDescription.level = Integer.parseInt(headerIterator.next());
                     powerActionEntry.effects.add(effectDescription);
                     break;
-                case "Ressurect":
+                case "Resurrect":
                     powerActionEntry.levelCap = Integer.parseInt(headerIterator.next());
                     break;
                 case "Recall":
