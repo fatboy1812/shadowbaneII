@@ -28,11 +28,17 @@ public class PowersParser {
     private static final Pattern CONDITION_REGEX = Pattern.compile("(?<=CONDITIONBEGIN)(.+?)(?=CONDITIONEND)", Pattern.DOTALL);
     private static final String powersPath = ConfigManager.DEFAULT_DATA_DIR + "wpak/Powers.cfg";
 
-    public static void parseWpakFile() throws IOException {
+    public static void parseWpakFile() {
 
         // Read .wpak file from disk
 
-        byte[] fileData = Files.readAllBytes(Paths.get(powersPath));
+        byte[] fileData = null;
+        try {
+            fileData = Files.readAllBytes(Paths.get(powersPath));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
         String fileContents = new String(fileData);
 
         // Iterate over power entries from .wpak data

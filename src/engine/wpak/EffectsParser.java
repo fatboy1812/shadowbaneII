@@ -32,11 +32,17 @@ public class EffectsParser {
     private static final Pattern CONDITIONS_REGEX = Pattern.compile("(?<=CONDITIONBEGIN)(.+?)(?=CONDITIONEND)", Pattern.DOTALL);
     private static final Pattern STRSPLIT_REGEX = Pattern.compile("([^\"]\\S*|\"[^\"]*\")\\s*"); // Regex ignores spaces within quotes
 
-    public static void parseWpakFile() throws IOException {
+    public static void parseWpakFile() {
 
         // Read .wpak file from disk
 
-        byte[] fileData = Files.readAllBytes(Paths.get(effectsPath));
+        byte[] fileData = null;
+
+        try {
+            fileData = Files.readAllBytes(Paths.get(effectsPath));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         String fileContents = new String(fileData);
 
         // Iterate over effect entries from .wpak data
