@@ -8,6 +8,8 @@
 
 package engine.wpak.data;
 
+import engine.mbEnums;
+
 import java.util.ArrayList;
 
 public class PowerActionEntry {
@@ -15,4 +17,23 @@ public class PowerActionEntry {
     public String action_id;
     public String action_type;
     public ArrayList<EffectDescription> effects;
+
+    // Additional variables after header go here.
+
+    public ArrayList<Integer> bodyparts = new ArrayList<>();
+    public boolean shouldShowWeapons = false;
+    public boolean shouldShowArmor = false;
+    public boolean bladeTrails = false;
+    public boolean isResistable = false;
+    public String effectID;
+    public ArrayList<Float> scaleFactor = new ArrayList<>();
+    public ArrayList<Integer> attackAnimations = new ArrayList<>();
+    public boolean isAggressive;
+    public mbEnums.DamageType damageType;
+    public boolean applyEffectBlank = false;
+    public boolean wearOffEffectBlank = false;
+
+
+
+
 }
