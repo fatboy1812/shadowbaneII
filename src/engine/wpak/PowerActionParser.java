@@ -139,6 +139,13 @@ public class PowerActionParser {
                     statTransfer.tranfer_ticks = Integer.parseInt(headerIterator.next());
                     powerActionEntry.statTransfer = statTransfer;
                     break;
+                case "CHARM":
+                    effectDescription = new EffectDescription();
+                    effectDescription.effect_id = headerIterator.next();
+                    effectDescription.level = Integer.parseInt(headerIterator.next());
+                    effectDescription.type = headerIterator.next();
+                    powerActionEntry.effects.add(effectDescription);
+                    break;
                 case "Teleport":// No arguments for these tags
                 case "TreeChoke":
                     break;

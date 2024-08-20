@@ -10,6 +10,7 @@ package engine.wpak.data;
 
 public class EffectDescription {
     public String effect_id;
+    public String type;
     public int level;
     public String message;
     public int cycleDuration;
