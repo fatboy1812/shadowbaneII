@@ -102,10 +102,17 @@ public class PowerActionParser {
                     effectDescription.cycleDelay = Integer.parseInt(headerIterator.next());
                     powerActionEntry.effects.add(effectDescription);
                     break;
+                case "ApplyEffects":
+                    while (headerIterator.hasNext()) {
+                        effectDescription = new EffectDescription();
+                        effectDescription.level = Integer.parseInt(headerIterator.next());
+                        effectDescription.effect_id = headerIterator.next();
+                        powerActionEntry.effects.add(effectDescription);
+                    }
+                    break;
                 case "Transform":
                 case "Invis":
                 case "ApplyEffect":
-                case "ApplyEffects":
                 case "DeferredPower":
                 case "DirectDamage":
                     while (headerIterator.hasNext()) {
