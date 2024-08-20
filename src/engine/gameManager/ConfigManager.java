@@ -12,6 +12,7 @@ import engine.mbEnums;
 import engine.server.login.LoginServer;
 import engine.server.world.WorldServer;
 import engine.wpak.EffectsParser;
+import engine.wpak.PowerActionParser;
 import engine.wpak.PowersParser;
 import org.pmw.tinylog.Logger;
 
@@ -172,7 +173,7 @@ public enum ConfigManager {
 
         EffectsParser.parseWpakFile();
         PowersParser.parseWpakFile();
-
+        PowerActionParser.parseWpakFile();
 
         return true;
     }
