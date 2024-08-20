@@ -34,7 +34,4 @@ public class PowerActionEntry {
     public boolean applyEffectBlank = false;
     public boolean wearOffEffectBlank = false;
 
-
-
-
 }
