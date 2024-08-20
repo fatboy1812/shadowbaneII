@@ -178,8 +178,8 @@ public class PowerActionParser {
                     case "SCALEFACTOR":
                         arguments = lineValues[1].trim().split("\\s+");
 
-                        for (String bodyPart : arguments)
-                            powerActionEntry.scaleFactor.add(Float.parseFloat(bodyPart));
+                        for (String scaleFactor : arguments)
+                            powerActionEntry.scaleFactor.add(Float.parseFloat(scaleFactor));
                         break;
                     case "ISRESISTABLE":
                         powerActionEntry.isResistible = Boolean.parseBoolean(lineValues[1].trim());
@@ -205,8 +205,8 @@ public class PowerActionParser {
                     case "ATTACKANIMS":
                         arguments = lineValues[1].trim().split("\\s+");
 
-                        for (String bodyPart : arguments)
-                            powerActionEntry.attackAnimations.add(Integer.parseInt(bodyPart));
+                        for (String animation : arguments)
+                            powerActionEntry.attackAnimations.add(Integer.parseInt(animation));
                         break;
                     case "REMOVEALL":
                         powerActionEntry.removeAll = Boolean.parseBoolean(lineValues[1].trim());
@@ -215,6 +215,11 @@ public class PowerActionParser {
                         effectDescription = new EffectDescription();
                         effectDescription.effect_id = lineValues[1].trim();
                         powerActionEntry.effects.add(effectDescription);
+                        break;
+                    case "LEVELCAP":
+                        arguments = lineValues[1].trim().split("\\s+");
+                        powerActionEntry.levelCap = Integer.parseInt(arguments[0]);
+                        powerActionEntry.levelCurve = mbEnums.CompoundCurveType.valueOf(arguments[1]);
                         break;
                     case "WEAROFFEFFECTOTHER": // Keys not parsed go here.
                     case "WEAROFFEFFECTSELF":
