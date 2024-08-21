@@ -139,7 +139,7 @@ public class EffectsParser {
                     conditionEntry.curveType = mbEnums.CompoundCurveType.valueOf(iterator.next());
 
                 while (iterator.hasNext())
-                    conditionEntry.damageTypes.add(mbEnums.DamageType.valueOf(iterator.next()));
+                    conditionEntry.damageTypes.add(mbEnums.DamageType.valueOf(iterator.next().toUpperCase()));
 
                 effectEntry.conditions.add(conditionEntry);
             }
