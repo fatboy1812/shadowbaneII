@@ -8,6 +8,8 @@
 
 package engine.wpak.data;
 
+import engine.powers.effectmodifiers.AbstractEffectModifier;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;

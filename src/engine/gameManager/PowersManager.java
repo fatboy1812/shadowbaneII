@@ -127,8 +127,15 @@ public enum PowersManager {
             PowersManager.effectsBaseByIDString.put(effectBase.getIDString(), effectBase);
         }
 
-        // Add Fail Conditions
+        // Add Fail Conditions **Replace with parsed values from cfg file**
         EffectsBase.getFailConditions(PowersManager.effectsBaseByIDString);
+
+        // Add Modifiers to Effects **Replace with parsed values from cfg file**
+        dbEffectsBaseHandler.cacheAllEffectModifiers();
+
+        // Add Source Types to Effects **Replace with parsed values from cfg file**
+        //dbPowerHandler.addAllSourceTypes();
+        dbPowerHandler.addAllAnimationOverrides();
     }
 
     // This pre-loads all powers and effects
@@ -140,9 +147,7 @@ public enum PowersManager {
 
         InitializeEffects();
 
-        // Add Source Types to Effects
-        dbPowerHandler.addAllSourceTypes();
-        dbPowerHandler.addAllAnimationOverrides();
+
 
         // Add PowerActions
         AbstractPowerAction.getAllPowerActions(PowersManager.powerActionsByIDString, PowersManager.powerActionsByID, PowersManager.effectsBaseByIDString);

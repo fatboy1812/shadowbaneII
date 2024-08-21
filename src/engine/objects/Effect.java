@@ -433,12 +433,6 @@ public class Effect {
         return duration;
     }
 
-    public boolean containsSource(EffectSourceType source) {
-        if (this.eb != null)
-            return this.eb.containsSource(source);
-        return false;
-    }
-
     public JobContainer getJobContainer() {
         return this.jc;
     }
