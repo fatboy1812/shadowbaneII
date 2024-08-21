@@ -10,6 +10,7 @@ package engine.wpak;
 
 import engine.gameManager.ConfigManager;
 import engine.mbEnums;
+import engine.wpak.data.ConditionEntry;
 import engine.wpak.data.EffectEntry;
 import engine.wpak.data.EffectModifier;
 import org.pmw.tinylog.Logger;
@@ -17,8 +18,7 @@ import org.pmw.tinylog.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -60,12 +60,14 @@ public class EffectsParser {
 
         EffectEntry effectEntry = new EffectEntry();
 
-        // Remove all lines that contain a # and leading/trailing blank lines
+        // Parse fields that lie outside the other tags
+
         effectEntry.isItemEffect = effectData.contains("IsItemEffect");
         effectEntry.isSpireEffect = effectData.contains("IsSpireEffect");
         effectEntry.ignoreNoMod = effectData.contains("IgnoreNoMod");
         effectEntry.dontSave = effectData.contains("DontSave");
 
+        // Remove all lines that contain a # and leading/trailing blank lines
 
         effectData = effectData.replaceAll("(?m)^(\\s*#.*|\\s*)\r?\n?", "");
         effectData = effectData.trim();
@@ -126,8 +128,20 @@ public class EffectsParser {
             String[] conditions = matcher.group().trim().split("\n");
 
             for (String condition : conditions) {
-                String[] parameters = condition.trim().split("\\s+");
-                effectEntry.conditions.put(parameters[0], Float.parseFloat(parameters[1]));
+                List<String> parameters = Arrays.asList(condition.trim().split("\\s+"));
+                Iterator<String> iterator = parameters.iterator();
+
+                ConditionEntry conditionEntry = new ConditionEntry();
+                conditionEntry.condition = iterator.next();
+                conditionEntry.arg = Integer.parseInt(iterator.next());
+
+                if (iterator.hasNext())
+                    conditionEntry.curveType = mbEnums.CompoundCurveType.valueOf(iterator.next());
+
+                while (iterator.hasNext())
+                    conditionEntry.damageTypes.add(mbEnums.DamageType.valueOf(iterator.next().toUpperCase()));
+
+                effectEntry.conditions.add(conditionEntry);
             }
         }
 
