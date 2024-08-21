@@ -19,4 +19,9 @@ public class EffectEntry {
     public HashSet<String> sources = new HashSet<>();
     public ArrayList<EffectModifier> mods = new ArrayList<>();
     public HashMap<String, Float> conditions = new HashMap<>();
+
+    public boolean isItemEffect;
+    public boolean isSpireEffect;
+    public boolean ignoreNoMod;
+    public boolean dontSave;
 }

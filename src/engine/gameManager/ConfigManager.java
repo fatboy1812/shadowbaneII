@@ -170,9 +170,9 @@ public enum ConfigManager {
 
         Logger.info("Loading WPAK data");
 
-        EffectsParser.parseWpakFile();
-        PowersParser.parseWpakFile();
-        PowerActionParser.parseWpakFile();
+        //EffectsParser.parseWpakFile();
+        //PowersParser.parseWpakFile();
+        //PowerActionParser.parseWpakFile();
 
         return true;
     }
