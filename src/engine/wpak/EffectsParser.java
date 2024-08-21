@@ -125,7 +125,7 @@ public class EffectsParser {
         matcher = CONDITIONS_REGEX.matcher(effectData);
 
         while (matcher.find()) {
-            List<String> conditions = new ArrayList<>(Arrays.asList(matcher.group().trim().split("\n")));
+            String[] conditions = matcher.group().trim().split("\n");
 
             for (String condition : conditions) {
                 List<String> parameters = Arrays.asList(condition.trim().split("\\s+"));
