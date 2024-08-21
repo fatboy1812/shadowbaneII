@@ -22,6 +22,7 @@ import engine.jobs.FinishRecycleTimeJob;
 import engine.jobs.UseItemJob;
 import engine.jobs.UsePowerJob;
 import engine.math.Vector3fImmutable;
+import engine.mbEnums;
 import engine.mbEnums.*;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
@@ -127,9 +128,6 @@ public enum PowersManager {
             PowersManager.effectsBaseByIDString.put(effectBase.getIDString(), effectBase);
         }
 
-        // Add Fail Conditions **Replace with parsed values from cfg file**
-        EffectsBase.getFailConditions(PowersManager.effectsBaseByIDString);
-
         // Add Modifiers to Effects **Replace with parsed values from cfg file**
         dbEffectsBaseHandler.cacheAllEffectModifiers();
 
@@ -145,23 +143,8 @@ public enum PowersManager {
         PowersParser.parseWpakFile();
         PowerActionParser.parseWpakFile();
 
-        //InitializeEffects();
-
-        ArrayList<EffectsBase> ebList = dbEffectsBaseHandler.getAllEffectsBase();
-
-        for (EffectsBase eb : ebList) {
-            PowersManager.effectsBaseByToken.put(eb.getToken(), eb);
-            PowersManager.effectsBaseByIDString.put(eb.getIDString(), eb);
-
-        }
-
-        // Add Fail Conditions
-        EffectsBase.getFailConditions(PowersManager.effectsBaseByIDString);
-
-        // Add Modifiers to Effects
-        dbEffectsBaseHandler.cacheAllEffectModifiers();
-
-
+        //Initialize Effects Data
+        InitializeEffects();
 
         // Add PowerActions
         AbstractPowerAction.getAllPowerActions(PowersManager.powerActionsByIDString, PowersManager.powerActionsByID, PowersManager.effectsBaseByIDString);
@@ -186,16 +169,6 @@ public enum PowersManager {
         ActionsBase.getActionsBase(PowersManager.powersBaseByIDString,
                 PowersManager.powerActionsByIDString);
 
-    }
-
-    public static EffectsBase setEffectToken(int ID, int token) {
-        for (EffectsBase eb : PowersManager.effectsBaseByIDString.values()) {
-            if (eb.getUUID() == ID) {
-                eb.setToken(token);
-                return eb;
-            }
-        }
-        return null;
     }
 
     public static void usePower(final PerformActionMsg msg, ClientConnection origin,
