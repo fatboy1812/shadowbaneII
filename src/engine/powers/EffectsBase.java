@@ -9,7 +9,6 @@
 
 package engine.powers;
 
-import engine.gameManager.DbManager;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.PowersManager;
 import engine.job.JobContainer;
@@ -35,21 +34,13 @@ import engine.wpak.data.ConditionEntry;
 import engine.wpak.data.EffectEntry;
 import engine.wpak.data.EffectModifier;
 import org.pmw.tinylog.Logger;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class EffectsBase {
-
-    public static HashMap<String, HashSet<AbstractEffectModifier>> modifiersMap = new HashMap<>();
-    public static HashMap<Integer, HashSet<mbEnums.DamageType>> EffectDamageTypes = new HashMap<>();
-    private static ConcurrentHashMap<String, String> itemEffectsByName = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
+    private static final ConcurrentHashMap<String, String> itemEffectsByName = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
     public static int NewID = 3000;
     public int UUID;
     public String IDString;
@@ -80,13 +71,13 @@ public class EffectsBase {
     public String name = "";
     public float value = 0;
     private ConcurrentHashMap<mbEnums.ResourceType, Integer> resourceCosts = new ConcurrentHashMap<>();
-    private ConcurrentHashMap<String, Boolean> sourceTypes = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
 
     //loaded values from parser
-    public  HashSet<EffectSourceType> effectSources = new HashSet<>();
-    public  HashSet<EffectModifier> effectModifiers = new HashSet<>();
-    public  HashSet<PowerFailCondition> effectFailCondition = new HashSet<>();
-    public  HashSet<mbEnums.DamageType> effectDamageType = new HashSet<>();
+    public HashSet<EffectSourceType> effectSources = new HashSet<>();
+    public HashSet<AbstractEffectModifier> effectModifiers = new HashSet<>();
+    public HashSet<PowerFailCondition> effectFailCondition = new HashSet<>();
+
+    public  HashSet<mbEnums.DamageType> effectDamageTypes = new HashSet<>();
 
     /**
      * No Table ID Constructor
@@ -122,23 +113,28 @@ public class EffectsBase {
             this.isSuffix = true;
 
         //load effect modifiers
-        this.effectModifiers = new HashSet<>(entry.mods);
+        for (EffectModifier mod : entry.mods)
+            this.effectModifiers.add(getCombinedModifiers(null, mod, this, mod.type));
 
         //load sources
-        for(String source : entry.sources)
+        for (String source : entry.sources)
             this.effectSources.add(EffectSourceType.GetEffectSourceType(source));
 
         //load fail conditions
-        for(ConditionEntry condition : entry.conditions){
+        for (ConditionEntry condition : entry.conditions) {
             PowerFailCondition failCondition = PowerFailCondition.valueOf(condition.condition);
             this.effectFailCondition.add(failCondition);
-            loadFailConditions(failCondition,this,condition);
+            loadFailConditions(failCondition, this, condition);
+
+            //add all damage types
+            if(!condition.damageTypes.isEmpty())
+                this.effectDamageTypes.addAll(condition.damageTypes);
         }
 
-        //TODO load damage types and slopes from conditions
+
     }
 
-    public static void loadFailConditions(PowerFailCondition failCondition, EffectsBase eb, ConditionEntry entry){
+    public static void loadFailConditions(PowerFailCondition failCondition, EffectsBase eb, ConditionEntry entry) {
 
         if (failCondition == null || eb == null) {
             return;
@@ -148,52 +144,12 @@ public class EffectsBase {
 
             case TakeDamage:
 
-                // dont go any further.
-
-                if (eb == null)
-                    break;
-
                 eb.cancelOnTakeDamage = true;
 
 
                 eb.amount = entry.arg;
-                eb.amountRamp = (float)entry.curveType.getValue();
-                eb.useRampAdd = (float)entry.curveType.getValue() != 0;
-
-                ArrayList<String> damageTypes = new ArrayList<>();
-                String damageType1 = "";
-                String damageType2 = "";
-                String damageType3 = "";
-                for(mbEnums.DamageType dt : entry.damageTypes){
-                    damageTypes.add(dt.name());
-                }
-
-
-                if (damageType1.isEmpty() && damageType2.isEmpty() && damageType3.isEmpty())
-                    break;
-
-                if(damageTypes.get(0) != null)
-                    damageType1 = damageTypes.get(0);
-
-                if(damageTypes.get(1) != null)
-                    damageType1 = damageTypes.get(1);
-
-                if(damageTypes.get(2) != null)
-                    damageType1 = damageTypes.get(2);
-
-                if (!EffectsBase.EffectDamageTypes.containsKey(eb.getToken()))
-                    EffectsBase.EffectDamageTypes.put(eb.getToken(), new HashSet<>());
-
-                mbEnums.DamageType dt = mbEnums.DamageType.getDamageType(damageType1);
-                if (dt != null)
-                    EffectsBase.EffectDamageTypes.get(eb.token).add(dt);
-
-                dt = mbEnums.DamageType.getDamageType(damageType2);
-                if (dt != null)
-                    EffectsBase.EffectDamageTypes.get(eb.token).add(dt);
-                dt = mbEnums.DamageType.getDamageType(damageType3);
-                if (dt != null)
-                    EffectsBase.EffectDamageTypes.get(eb.token).add(dt);
+                eb.amountRamp = (float) entry.curveType.getValue();
+                eb.useRampAdd = (float) entry.curveType.getValue() != 0;
                 break;
             case Attack:
                 eb.cancelOnAttack = true;
@@ -313,109 +269,6 @@ public class EffectsBase {
         // getFailConditions();
     }
 
-    public static void loadFailConditions(HashMap<String, EffectsBase> effects) {
-
-        try (Connection connection = DbManager.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM static_power_failcondition WHERE powerOrEffect = 'Effect';")) {
-
-            ResultSet rs = preparedStatement.executeQuery();
-
-            PowerFailCondition failCondition = null;
-
-            while (rs.next()) {
-                String fail = rs.getString("type");
-
-
-                String IDString = rs.getString("IDString");
-                failCondition = PowerFailCondition.valueOf(fail);
-
-                if (failCondition == null) {
-                    Logger.error("Couldn't Find FailCondition " + fail + " for " + IDString);
-                    continue;
-                }
-
-
-                EffectsBase eb = effects.get(IDString);
-
-                switch (failCondition) {
-
-                    case TakeDamage:
-
-                        // dont go any further.
-
-                        if (eb == null)
-                            break;
-
-                        eb.cancelOnTakeDamage = true;
-
-
-                        eb.amount = rs.getFloat("amount");
-                        eb.amountRamp = rs.getFloat("ramp");
-                        eb.useRampAdd = rs.getBoolean("UseAddFormula");
-
-                        String damageType1 = rs.getString("damageType1");
-                        String damageType2 = rs.getString("damageType2");
-                        String damageType3 = rs.getString("damageType3");
-
-                        if (damageType1.isEmpty() && damageType2.isEmpty() && damageType3.isEmpty())
-                            break;
-
-                        if (!EffectsBase.EffectDamageTypes.containsKey(eb.getToken()))
-                            EffectsBase.EffectDamageTypes.put(eb.getToken(), new HashSet<>());
-
-                        mbEnums.DamageType dt = mbEnums.DamageType.getDamageType(damageType1);
-                        if (dt != null)
-                            EffectsBase.EffectDamageTypes.get(eb.token).add(dt);
-
-                        dt = mbEnums.DamageType.getDamageType(damageType2);
-                        if (dt != null)
-                            EffectsBase.EffectDamageTypes.get(eb.token).add(dt);
-                        dt = mbEnums.DamageType.getDamageType(damageType3);
-                        if (dt != null)
-                            EffectsBase.EffectDamageTypes.get(eb.token).add(dt);
-                        break;
-                    case Attack:
-                        eb.cancelOnAttack = true;
-                        break;
-                    case AttackSwing:
-                        eb.cancelOnAttackSwing = true;
-                        break;
-                    case Cast:
-                        eb.cancelOnCast = true;
-                        break;
-                    case CastSpell:
-                        eb.cancelOnCastSpell = true;
-                        break;
-                    case EquipChange:
-                        eb.cancelOnEquipChange = true;
-                        break;
-                    case Logout:
-                        eb.cancelOnLogout = true;
-                        break;
-                    case Move:
-                        eb.cancelOnMove = true;
-                        break;
-                    case NewCharm:
-                        eb.cancelOnNewCharm = true;
-                        break;
-                    case Sit:
-                        eb.cancelOnSit = true;
-                        break;
-                    case TerritoryClaim:
-                        eb.cancelOnTerritoryClaim = true;
-                        break;
-                    case UnEquip:
-                        eb.cancelOnUnEquip = true;
-                        break;
-                }
-            }
-
-            rs.close();
-        } catch (Exception e) {
-            Logger.error(e);
-        }
-    }
-
     public static String getItemEffectsByName(String string) {
         if (EffectsBase.itemEffectsByName.containsKey(string))
             return EffectsBase.itemEffectsByName.get(string);
@@ -439,14 +292,12 @@ public class EffectsBase {
 
     public boolean damageTypeSpecific() {
 
-        return EffectsBase.EffectDamageTypes.containsKey(this.token);
+        return !this.effectDamageTypes.isEmpty();
 
     }
 
     public boolean containsDamageType(mbEnums.DamageType dt) {
-        if (!EffectsBase.EffectDamageTypes.containsKey(this.token))
-            return false;
-        return EffectsBase.EffectDamageTypes.get(this.token).contains(dt);
+        return this.effectDamageTypes.contains(dt);
     }
 
     public int getUUID() {
@@ -467,11 +318,7 @@ public class EffectsBase {
     }
 
     public HashSet<AbstractEffectModifier> getModifiers() {
-
-        if (EffectsBase.modifiersMap.containsKey(this.IDString) == false)
-            return new HashSet<>(); // was never used or assigned to?
-
-        return EffectsBase.modifiersMap.get(this.IDString);
+        return this.effectModifiers;
     }
 
     public boolean isPrefix() {
@@ -803,16 +650,6 @@ public class EffectsBase {
         return this.cancelOnUnEquip;
     }
 
-    public String getDamageTypes() {
-        String text = "";
-        if (!EffectsBase.EffectDamageTypes.containsKey(this.token))
-            return text;
-        for (mbEnums.DamageType type : EffectsBase.EffectDamageTypes.get(this.token)) {
-            text += type.name() + ' ';
-        }
-        return text;
-    }
-
     public String getName() {
 
         return name;
@@ -820,6 +657,221 @@ public class EffectsBase {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public static AbstractEffectModifier getCombinedModifiers(AbstractEffectModifier abstractEffectModifier, EffectModifier rs, EffectsBase effectBase, mbEnums.ModType modifier){
+        switch (modifier) {
+            case AdjustAboveDmgCap:
+                abstractEffectModifier = new AdjustAboveDmgCapEffectModifier(rs);
+                break;
+            case Ambidexterity:
+                abstractEffectModifier = new AmbidexterityEffectModifier(rs);
+                break;
+            case AnimOverride:
+                break;
+            case ArmorPiercing:
+                abstractEffectModifier = new ArmorPiercingEffectModifier(rs);
+                break;
+            case AttackDelay:
+                abstractEffectModifier = new AttackDelayEffectModifier(rs);
+                break;
+            case Attr:
+                abstractEffectModifier = new AttributeEffectModifier(rs);
+                break;
+            case BlackMantle:
+                abstractEffectModifier = new BlackMantleEffectModifier(rs);
+                break;
+            case BladeTrails:
+                abstractEffectModifier = new BladeTrailsEffectModifier(rs);
+                break;
+            case Block:
+                abstractEffectModifier = new BlockEffectModifier(rs);
+                break;
+            case BlockedPowerType:
+                abstractEffectModifier = new BlockedPowerTypeEffectModifier(rs);
+                break;
+            case CannotAttack:
+                abstractEffectModifier = new CannotAttackEffectModifier(rs);
+                break;
+            case CannotCast:
+                abstractEffectModifier = new CannotCastEffectModifier(rs);
+                break;
+            case CannotMove:
+                abstractEffectModifier = new CannotMoveEffectModifier(rs);
+                break;
+            case CannotTrack:
+                abstractEffectModifier = new CannotTrackEffectModifier(rs);
+                break;
+            case Charmed:
+                abstractEffectModifier = new CharmedEffectModifier(rs);
+                break;
+            case ConstrainedAmbidexterity:
+                abstractEffectModifier = new ConstrainedAmbidexterityEffectModifier(rs);
+                break;
+            case DamageCap:
+                abstractEffectModifier = new DamageCapEffectModifier(rs);
+                break;
+            case DamageShield:
+                abstractEffectModifier = new DamageShieldEffectModifier(rs);
+                break;
+            case DCV:
+                abstractEffectModifier = new DCVEffectModifier(rs);
+                break;
+            case Dodge:
+                abstractEffectModifier = new DodgeEffectModifier(rs);
+                break;
+            case DR:
+                abstractEffectModifier = new DREffectModifier(rs);
+                break;
+            case Durability:
+                abstractEffectModifier = new DurabilityEffectModifier(rs);
+                break;
+            case ExclusiveDamageCap:
+                abstractEffectModifier = new ExclusiveDamageCapEffectModifier(rs);
+                break;
+            case Fade:
+                abstractEffectModifier = new FadeEffectModifier(rs);
+                break;
+            case Fly:
+                abstractEffectModifier = new FlyEffectModifier(rs);
+                break;
+            case Health:
+                abstractEffectModifier = new HealthEffectModifier(rs);
+                break;
+            case HealthFull:
+                abstractEffectModifier = new HealthFullEffectModifier(rs);
+                break;
+            case HealthRecoverRate:
+                abstractEffectModifier = new HealthRecoverRateEffectModifier(rs);
+                break;
+            case IgnoreDamageCap:
+                abstractEffectModifier = new IgnoreDamageCapEffectModifier(rs);
+                break;
+            case IgnorePassiveDefense:
+                abstractEffectModifier = new IgnorePassiveDefenseEffectModifier(rs);
+                break;
+            case ImmuneTo:
+                abstractEffectModifier = new ImmuneToEffectModifier(rs);
+                break;
+            case ImmuneToAttack:
+                abstractEffectModifier = new ImmuneToAttackEffectModifier(rs);
+                break;
+            case ImmuneToPowers:
+                abstractEffectModifier = new ImmuneToPowersEffectModifier(rs);
+                break;
+            case Invisible:
+                abstractEffectModifier = new InvisibleEffectModifier(rs);
+                break;
+            case ItemName:
+                abstractEffectModifier = new ItemNameEffectModifier(rs);
+                if (((ItemNameEffectModifier) abstractEffectModifier).name.isEmpty())
+                    break;
+                if (effectBase != null)
+                    effectBase.setName((((ItemNameEffectModifier) abstractEffectModifier).name));
+                break;
+            case Mana:
+                abstractEffectModifier = new ManaEffectModifier(rs);
+                break;
+            case ManaFull:
+                abstractEffectModifier = new ManaFullEffectModifier(rs);
+                break;
+            case ManaRecoverRate:
+                abstractEffectModifier = new ManaRecoverRateEffectModifier(rs);
+                break;
+            case MaxDamage:
+                abstractEffectModifier = new MaxDamageEffectModifier(rs);
+                break;
+            case MeleeDamageModifier:
+                abstractEffectModifier = new MeleeDamageEffectModifier(rs);
+                break;
+            case MinDamage:
+                abstractEffectModifier = new MinDamageEffectModifier(rs);
+                break;
+            case NoMod:
+                abstractEffectModifier = new NoModEffectModifier(rs);
+                break;
+            case OCV:
+                abstractEffectModifier = new OCVEffectModifier(rs);
+                break;
+            case Parry:
+                abstractEffectModifier = new ParryEffectModifier(rs);
+                break;
+            case PassiveDefense:
+                abstractEffectModifier = new PassiveDefenseEffectModifier(rs);
+                break;
+            case PowerCost:
+                abstractEffectModifier = new PowerCostEffectModifier(rs);
+                break;
+            case PowerCostHealth:
+                abstractEffectModifier = new PowerCostHealthEffectModifier(rs);
+                break;
+            case PowerDamageModifier:
+                abstractEffectModifier = new PowerDamageEffectModifier(rs);
+                break;
+            case ProtectionFrom:
+                abstractEffectModifier = new ProtectionFromEffectModifier(rs);
+                break;
+            case Resistance:
+                abstractEffectModifier = new ResistanceEffectModifier(rs);
+                break;
+            case ScaleHeight:
+                abstractEffectModifier = new ScaleHeightEffectModifier(rs);
+                break;
+            case ScaleWidth:
+                abstractEffectModifier = new ScaleWidthEffectModifier(rs);
+                break;
+            case ScanRange:
+                abstractEffectModifier = new ScanRangeEffectModifier(rs);
+                break;
+            case SeeInvisible:
+                abstractEffectModifier = new SeeInvisibleEffectModifier(rs);
+                break;
+            case Silenced:
+                abstractEffectModifier = new SilencedEffectModifier(rs);
+                break;
+            case Skill:
+                abstractEffectModifier = new SkillEffectModifier(rs);
+                break;
+            case Slay:
+                abstractEffectModifier = new SlayEffectModifier(rs);
+                break;
+            case Speed:
+                abstractEffectModifier = new SpeedEffectModifier(rs);
+                break;
+            case SpireBlock:
+                abstractEffectModifier = new SpireBlockEffectModifier(rs);
+                break;
+            case Stamina:
+                abstractEffectModifier = new StaminaEffectModifier(rs);
+                break;
+            case StaminaFull:
+                abstractEffectModifier = new StaminaFullEffectModifier(rs);
+                break;
+            case StaminaRecoverRate:
+                abstractEffectModifier = new StaminaRecoverRateEffectModifier(rs);
+                break;
+            case Stunned:
+                abstractEffectModifier = new StunnedEffectModifier(rs);
+                break;
+            case Value:
+                abstractEffectModifier = new ValueEffectModifier(rs);
+                if (effectBase != null) {
+                    ValueEffectModifier valueEffect = (ValueEffectModifier) abstractEffectModifier;
+                    effectBase.value = valueEffect.minMod;
+                }
+                break;
+            case WeaponProc:
+                abstractEffectModifier = new WeaponProcEffectModifier(rs);
+                break;
+            case WeaponRange:
+                abstractEffectModifier = new WeaponRangeEffectModifier(rs);
+                break;
+            case WeaponSpeed:
+                abstractEffectModifier = new WeaponSpeedEffectModifier(rs);
+                break;
+
+        }
+        return abstractEffectModifier;
     }
 
 }

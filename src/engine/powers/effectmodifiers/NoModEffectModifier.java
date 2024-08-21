@@ -12,6 +12,7 @@ package engine.powers.effectmodifiers;
 import engine.jobs.AbstractEffectJob;
 import engine.mbEnums.GameObjectType;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,6 +20,10 @@ import java.sql.SQLException;
 public class NoModEffectModifier extends AbstractEffectModifier {
 
     public NoModEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public NoModEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

@@ -13,6 +13,7 @@ import engine.jobs.AbstractEffectJob;
 import engine.mbEnums;
 import engine.objects.*;
 import engine.powers.DamageShield;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -21,6 +22,10 @@ import java.sql.SQLException;
 public class DamageShieldEffectModifier extends AbstractEffectModifier {
 
     public DamageShieldEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public DamageShieldEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

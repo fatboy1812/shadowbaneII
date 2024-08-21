@@ -21,6 +21,7 @@ import engine.powers.ActionsBase;
 import engine.powers.poweractions.AbstractPowerAction;
 import engine.powers.poweractions.DamageOverTimePowerAction;
 import engine.powers.poweractions.DirectDamagePowerAction;
+import engine.wpak.data.EffectModifier;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -41,6 +42,10 @@ public class ManaEffectModifier extends AbstractEffectModifier {
             Logger.error("DamageType could not be loaded from database. " + "UUID = " + this.UUID
                     + " value received = '" + damageTypeDB.toUpperCase() + '\'', e);
         }
+    }
+
+    public ManaEffectModifier(EffectModifier rs) {
+        super(rs);
     }
 
     @Override

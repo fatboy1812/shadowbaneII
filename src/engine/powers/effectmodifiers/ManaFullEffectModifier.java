@@ -11,6 +11,7 @@ package engine.powers.effectmodifiers;
 
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -18,6 +19,10 @@ import java.sql.SQLException;
 public class ManaFullEffectModifier extends AbstractEffectModifier {
 
     public ManaFullEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public ManaFullEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

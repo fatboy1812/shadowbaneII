@@ -12,6 +12,7 @@ package engine.powers.effectmodifiers;
 import engine.jobs.AbstractEffectJob;
 import engine.mbEnums.ModType;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -21,6 +22,10 @@ import java.util.HashSet;
 public class BlockedPowerTypeEffectModifier extends AbstractEffectModifier {
 
     public BlockedPowerTypeEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public BlockedPowerTypeEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

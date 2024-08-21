@@ -15,6 +15,7 @@ import engine.objects.AbstractWorldObject;
 import engine.objects.Building;
 import engine.objects.Item;
 import engine.powers.EffectsBase;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -120,6 +121,10 @@ public class ItemNameEffectModifier extends AbstractEffectModifier {
         String IDString = rs.getString("IDString");
         IDString = IDString.substring(0, IDString.length() - 1);
         EffectsBase.addItemEffectsByName(n, IDString);
+    }
+
+    public ItemNameEffectModifier(EffectModifier rs) {
+        super(rs);
     }
 
     public String getName() {

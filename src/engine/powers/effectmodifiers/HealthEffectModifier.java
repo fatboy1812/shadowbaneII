@@ -20,6 +20,7 @@ import engine.net.AbstractNetMsg;
 import engine.net.client.msg.ModifyHealthKillMsg;
 import engine.net.client.msg.ModifyHealthMsg;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -39,6 +40,10 @@ public class HealthEffectModifier extends AbstractEffectModifier {
             Logger.error("DamageType could not be loaded from database. " + "UUID = " + this.UUID
                     + " value received = '" + damageTypeDB.toUpperCase() + '\'', e);
         }
+    }
+
+    public HealthEffectModifier(EffectModifier rs) {
+        super(rs);
     }
 
     public static float getMinDamage(float baseMin, float intelligence, float spirit, float focus) {

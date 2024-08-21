@@ -16,6 +16,7 @@ import engine.net.client.ClientConnection;
 import engine.objects.*;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
+import engine.wpak.data.EffectModifier;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -24,6 +25,10 @@ import java.sql.SQLException;
 public class InvisibleEffectModifier extends AbstractEffectModifier {
 
     public InvisibleEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public InvisibleEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

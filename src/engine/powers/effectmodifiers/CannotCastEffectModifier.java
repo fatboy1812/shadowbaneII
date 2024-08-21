@@ -12,6 +12,7 @@ package engine.powers.effectmodifiers;
 import engine.jobs.AbstractEffectJob;
 import engine.mbEnums;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -20,6 +21,10 @@ import java.sql.SQLException;
 public class CannotCastEffectModifier extends AbstractEffectModifier {
 
     public CannotCastEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public CannotCastEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

@@ -13,6 +13,7 @@ import engine.jobs.AbstractEffectJob;
 import engine.mbEnums.ModType;
 import engine.mbEnums.SourceType;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -22,6 +23,10 @@ import java.sql.SQLException;
 public class BlackMantleEffectModifier extends AbstractEffectModifier {
 
     public BlackMantleEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public BlackMantleEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

@@ -11,6 +11,7 @@ package engine.powers.effectmodifiers;
 
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -18,6 +19,10 @@ import java.sql.SQLException;
 public class IgnorePassiveDefenseEffectModifier extends AbstractEffectModifier {
 
     public IgnorePassiveDefenseEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public IgnorePassiveDefenseEffectModifier(EffectModifier rs) {
         super(rs);
     }
 

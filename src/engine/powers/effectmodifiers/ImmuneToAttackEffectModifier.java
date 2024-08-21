@@ -11,6 +11,7 @@ package engine.powers.effectmodifiers;
 
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
+import engine.wpak.data.EffectModifier;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -18,6 +19,10 @@ import java.sql.SQLException;
 public class ImmuneToAttackEffectModifier extends AbstractEffectModifier {
 
     public ImmuneToAttackEffectModifier(ResultSet rs) throws SQLException {
+        super(rs);
+    }
+
+    public ImmuneToAttackEffectModifier(EffectModifier rs) {
         super(rs);
     }
 
