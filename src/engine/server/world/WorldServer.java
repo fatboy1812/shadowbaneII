@@ -330,9 +330,6 @@ public class WorldServer {
         Logger.info("Loading Rune Skill Adjusts");
         PowersManager._allRuneSkillAdjusts = dbRuneBaseHandler.LOAD_RUNE_SKILL_ADJUSTS();
 
-        Logger.info("Loading item enchants");
-        DbManager.LootQueries.LOAD_ENCHANT_VALUES();
-
         Logger.info("Loading Realms");
         Realm.loadAllRealms();
 
