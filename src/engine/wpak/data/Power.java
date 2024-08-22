@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
 
-public class PowerEntry {
+public class Power {
     public String power_id;
     public String power;
     public ArrayList<PowerData> powers = new ArrayList<>();
@@ -49,7 +49,7 @@ public class PowerEntry {
     public String category;
     public boolean canCastWhileMoving = false;
     public boolean bladeTrails = false;
-    public ArrayList<EffectDescription> effectPreReqs = new ArrayList<>();
+    public ArrayList<Effect> effectPreReqs = new ArrayList<>();
     public ArrayList<EquipmentPreReq> equipmentPreReq = new ArrayList<>();
     public EnumSet<mbEnums.MonsterType> monsterRestricts = EnumSet.noneOf(mbEnums.MonsterType.class);
     public EnumSet<mbEnums.MonsterType> monsterPrereqs = EnumSet.noneOf(mbEnums.MonsterType.class);
@@ -61,7 +61,7 @@ public class PowerEntry {
     public int maxPlayerTargets;
     public boolean isAdminPower = false;
     public int casterPulseParticle;
-    public ArrayList<EffectDescription> targetEffectPrereqs = new ArrayList<>();
+    public ArrayList<Effect> targetEffectPrereqs = new ArrayList<>();
     public boolean canCastWhileFlying = false;
     public boolean isProjectile = false;
     public HashMap<String, Float> conditions = new HashMap<>();

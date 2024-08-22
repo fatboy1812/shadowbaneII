@@ -26,12 +26,11 @@ import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyEffectMsg;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
-import engine.objects.Effect;
 import engine.objects.PlayerCharacter;
 import engine.powers.effectmodifiers.AbstractEffectModifier;
 import engine.server.MBServerStatics;
 import engine.util.Hasher;
-import engine.wpak.data.EffectEntry;
+import engine.wpak.data.Effect;
 import org.pmw.tinylog.Logger;
 
 import java.sql.Connection;
@@ -94,7 +93,7 @@ public class EffectsBase {
     }
 
     //EffectEntry constructor
-    public EffectsBase(EffectEntry entry) {
+    public EffectsBase(Effect entry) {
         this.IDString = entry.effect_id;
         this.name = entry.effect_name;
         this.token = Hasher.SBStringHash(entry.effect_name);
@@ -433,7 +432,7 @@ public class EffectsBase {
                 float duration = ab.getDurationInSeconds(trains);
                 if (pb.getToken() == 1672601862) {
 
-                    Effect eff = awo.getEffects().get("DeathShroud");
+                    engine.objects.Effect eff = awo.getEffects().get("DeathShroud");
 
 
                     if (eff != null) {
