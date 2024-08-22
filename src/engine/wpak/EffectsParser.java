@@ -192,7 +192,7 @@ public class EffectsParser {
                 case Stamina:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.max = Float.parseFloat(modValues.get(2).trim());
-                    effectModifier.scale = Float.parseFloat(modValues.get(3).trim());
+                    effectModifier.value = Float.parseFloat(modValues.get(3).trim());
                     // Parameter 4 is always 0.
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(5).trim());
                     effectModifier.arg1 = modValues.get(6).trim();
@@ -211,7 +211,7 @@ public class EffectsParser {
                 case Fade:
                 case Durability:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
-                    effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
+                    effectModifier.max = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
 
                     if (modValues.size() > 4)
@@ -238,14 +238,10 @@ public class EffectsParser {
                 case Dodge:
                 case WeaponRange:
                 case ScanRange:
-                    effectModifier.min = Float.parseFloat(modValues.get(1).trim());
-                    effectModifier.max = Float.parseFloat(modValues.get(2).trim());
-                    effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
-                    break;
                 case ScaleHeight:
                 case ScaleWidth:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
-                    effectModifier.scale = Float.parseFloat(modValues.get(2).trim());
+                    effectModifier.max = Float.parseFloat(modValues.get(2).trim());
                     effectModifier.compoundCurveType = mbEnums.CompoundCurveType.valueOf(modValues.get(3).trim());
                     break;
                 case ItemName:
@@ -269,7 +265,7 @@ public class EffectsParser {
                 case WeaponProc:
                     effectModifier.min = Float.parseFloat(modValues.get(1).trim());
                     effectModifier.arg1 = modValues.get(2).trim();
-                    effectModifier.scale = Float.parseFloat(modValues.get(3).trim());
+                    effectModifier.max = Float.parseFloat(modValues.get(3).trim());
                     break;
                 default:
                     Logger.error("Unhandled type: " + effectModifier.type);
