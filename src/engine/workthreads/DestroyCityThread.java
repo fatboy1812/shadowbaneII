@@ -51,8 +51,6 @@ public class DestroyCityThread implements Runnable {
         Vector3fImmutable localCoords;
         ArrayList<Guild> subGuildList;
 
-        city.destroyed.set(true);
-
         // Member variable assignment
 
         cityZone = city.getParent();

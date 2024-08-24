@@ -602,6 +602,8 @@ public class Building extends AbstractWorldObject {
             return;
         }
 
+        city.destroyed.set(true);
+
         // Must remove a bane before considering destruction of a TOL
 
         if (bane != null) {
