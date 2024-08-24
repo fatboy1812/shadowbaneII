@@ -51,6 +51,8 @@ public class DestroyCityThread implements Runnable {
         Vector3fImmutable localCoords;
         ArrayList<Guild> subGuildList;
 
+        city.destroyed.set(true);
+
         // Member variable assignment
 
         cityZone = city.getParent();
@@ -83,8 +85,6 @@ public class DestroyCityThread implements Runnable {
             }
         }
 
-        Building tol = null;
-
         // Build list of buildings within this parent zone
 
         for (Building cityBuilding : cityZone.zoneBuildingSet) {
@@ -99,13 +99,6 @@ public class DestroyCityThread implements Runnable {
 
             if (cityBuilding.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.BANESTONE))
                 continue;
-
-            // TOL is processed after all other structures in the city zone
-
-            if (cityBuilding.getBlueprint().getBuildingGroup().equals(mbEnums.BuildingGroup.TOL)) {
-                tol = cityBuilding;
-                continue;
-            }
 
             // All buildings are moved to a location relative
             // to their new parent zone
@@ -145,11 +138,6 @@ public class DestroyCityThread implements Runnable {
                     BuildingManager.setRank(cityBuilding, -1);
             }
         }
-
-        // Destroy the tol
-
-        if (tol != null)
-            BuildingManager.setRank(tol, -1);
 
         if (city.realm != null)
             city.realm.removeCity(city.getObjectUUID());
