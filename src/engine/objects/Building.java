@@ -505,6 +505,11 @@ public class Building extends AbstractWorldObject {
             return;
         }
 
+        if (this.isDeranking.compareAndSet(false, true) == false) {
+            Logger.error("Attempt to derank tol twice");
+            return;
+        }
+
         bane = city.getBane();
 
         // We need to collect the spires and shrines on the citygrid in case
@@ -599,8 +604,6 @@ public class Building extends AbstractWorldObject {
             // Cache the new owner
 
             newOwner = Guild.GetGL(bane.getOwner().getGuild());
-
-            this.isDeranking.compareAndSet(false, true);
 
             if ((bane.getOwner().getGuild().getGuildState() == GuildState.Sovereign) ||
                     (bane.getOwner().getGuild().getGuildState() == GuildState.Protectorate) ||
