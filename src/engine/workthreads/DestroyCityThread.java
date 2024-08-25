@@ -51,7 +51,6 @@ public class DestroyCityThread implements Runnable {
         Guild formerGuild;
         Vector3fImmutable localCoords;
         ArrayList<Guild> subGuildList;
-        ArrayList<Building> transferSet;
 
         // Member variable assignment
 
