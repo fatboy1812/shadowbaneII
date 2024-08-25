@@ -52,7 +52,7 @@ public class DestroyCityThread implements Runnable {
         Vector3fImmutable localCoords;
         ArrayList<Guild> subGuildList;
 
-        Logger.info("Destroy city routing started");
+        Logger.info("Destroy city routine started");
 
         try {
 
