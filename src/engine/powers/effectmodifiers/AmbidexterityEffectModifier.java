@@ -13,7 +13,7 @@ import engine.jobs.AbstractEffectJob;
 import engine.mbEnums.ModType;
 import engine.mbEnums.SourceType;
 import engine.objects.*;
-import engine.wpak.data.EffectModifier;
+import engine.wpak.data.ModifierEntry;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -21,10 +21,7 @@ import java.sql.SQLException;
 
 public class AmbidexterityEffectModifier extends AbstractEffectModifier {
 
-    public AmbidexterityEffectModifier(ResultSet rs) throws SQLException {
-        super(rs);
-    }
-    public AmbidexterityEffectModifier(EffectModifier rs) {
+    public AmbidexterityEffectModifier(ModifierEntry rs) {
         super(rs);
     }
 

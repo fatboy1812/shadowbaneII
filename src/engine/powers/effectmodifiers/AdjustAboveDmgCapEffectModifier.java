@@ -11,7 +11,7 @@ package engine.powers.effectmodifiers;
 
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
-import engine.wpak.data.EffectModifier;
+import engine.wpak.data.ModifierEntry;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,11 +19,7 @@ import java.sql.SQLException;
 
 public class AdjustAboveDmgCapEffectModifier extends AbstractEffectModifier {
 
-    public AdjustAboveDmgCapEffectModifier(ResultSet rs) throws SQLException {
-        super(rs);
-    }
-
-    public AdjustAboveDmgCapEffectModifier(EffectModifier rs){
+    public AdjustAboveDmgCapEffectModifier(ModifierEntry rs){
         super(rs);
     }
 

@@ -11,7 +11,7 @@ package engine.powers.effectmodifiers;
 
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
-import engine.wpak.data.EffectModifier;
+import engine.wpak.data.ModifierEntry;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -22,7 +22,7 @@ public class StaminaFullEffectModifier extends AbstractEffectModifier {
         super(rs);
     }
 
-    public StaminaFullEffectModifier(EffectModifier rs) {
+    public StaminaFullEffectModifier(ModifierEntry rs) {
         super(rs);
     }
 

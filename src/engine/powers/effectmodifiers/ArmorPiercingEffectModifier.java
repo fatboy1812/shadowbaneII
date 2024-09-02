@@ -11,7 +11,7 @@ package engine.powers.effectmodifiers;
 
 import engine.jobs.AbstractEffectJob;
 import engine.objects.*;
-import engine.wpak.data.EffectModifier;
+import engine.wpak.data.ModifierEntry;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,11 +19,7 @@ import java.sql.SQLException;
 
 public class ArmorPiercingEffectModifier extends AbstractEffectModifier {
 
-    public ArmorPiercingEffectModifier(ResultSet rs) throws SQLException {
-        super(rs);
-    }
-
-    public ArmorPiercingEffectModifier(EffectModifier rs){
+    public ArmorPiercingEffectModifier(ModifierEntry rs){
         super(rs);
     }
 

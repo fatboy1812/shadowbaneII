@@ -16,7 +16,7 @@ import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.objects.Building;
 import engine.objects.Item;
-import engine.wpak.data.EffectModifier;
+import engine.wpak.data.ModifierEntry;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -27,7 +27,7 @@ public class WeaponProcEffectModifier extends AbstractEffectModifier {
         super(rs);
     }
 
-    public WeaponProcEffectModifier(EffectModifier rs) {
+    public WeaponProcEffectModifier(ModifierEntry rs) {
         super(rs);
     }
 
