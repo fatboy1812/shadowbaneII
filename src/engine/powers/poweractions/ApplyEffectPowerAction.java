@@ -25,6 +25,7 @@ import engine.powers.ActionsBase;
 import engine.powers.EffectsBase;
 import engine.powers.PowersBase;
 import engine.server.MBServerStatics;
+import engine.wpak.data.PowerAction;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -38,11 +39,11 @@ public class ApplyEffectPowerAction extends AbstractPowerAction {
     private String effectParentID;
     private EffectsBase effectParent;
 
-    public ApplyEffectPowerAction(ResultSet rs, HashMap<String, EffectsBase> effects) throws SQLException {
+    public ApplyEffectPowerAction(PowerAction rs, HashMap<String, EffectsBase> effects){
         super(rs);
-        this.effectParentID = rs.getString("IDString");
+        this.effectParentID = rs.effects.get(0).effect_id;
         this.effectParent = effects.get(this.effectParentID);
-        this.effectID = rs.getString("effectID");
+        this.effectID = rs.effects.get(0).effect_id;
         this.effect = effects.get(this.effectID);
     }
 

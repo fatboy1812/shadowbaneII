@@ -18,6 +18,7 @@ import engine.net.client.msg.LootWindowResponseMsg;
 import engine.objects.*;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
+import engine.wpak.data.PowerAction;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -26,7 +27,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class PeekPowerAction extends AbstractPowerAction {
 
-    public PeekPowerAction(ResultSet rs) throws SQLException {
+    public PeekPowerAction(PowerAction rs){
         super(rs);
     }
 

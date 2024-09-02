@@ -18,6 +18,7 @@ import engine.objects.PlayerCharacter;
 import engine.powers.ActionsBase;
 import engine.powers.EffectsBase;
 import engine.powers.PowersBase;
+import engine.wpak.data.PowerAction;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -31,11 +32,11 @@ public class DeferredPowerPowerAction extends AbstractPowerAction {
     private EffectsBase effect;
     //	private EffectsBase deferedPower;
 
-    public DeferredPowerPowerAction(ResultSet rs, HashMap<String, EffectsBase> effects) throws SQLException {
+    public DeferredPowerPowerAction(PowerAction rs, HashMap<String, EffectsBase> effects){
         super(rs);
 
-        this.effectID = rs.getString("effectID");
-        this.deferedPowerID = rs.getString("deferredPowerID");
+        this.effectID = rs.effects.get(0).effect_id;
+        this.deferedPowerID = rs.action_id;
         this.effect = effects.get(this.effectID);
     }
 
