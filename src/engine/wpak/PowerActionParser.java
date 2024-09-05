@@ -93,8 +93,8 @@ public class PowerActionParser {
                 powerAction.effects.add(effect);
                 break;
             case "CreateMob":
-                powerAction.petLevel = Integer.parseInt(headerIterator.next());
                 powerAction.petRace = Integer.parseInt(headerIterator.next());
+                powerAction.petLevel = Integer.parseInt(headerIterator.next());
                 break;
             case "DamageOverTime":
                 effect = new Effect();
