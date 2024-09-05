@@ -19,16 +19,14 @@ import engine.objects.Building;
 import engine.objects.PlayerCharacter;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 public class SpireDisablePowerAction extends AbstractPowerAction {
 
     /**
      * ResultSet Constructor
      */
-    public SpireDisablePowerAction(ResultSet rs) throws SQLException {
+    public SpireDisablePowerAction(PowerAction rs) {
         super(rs);
     }
 

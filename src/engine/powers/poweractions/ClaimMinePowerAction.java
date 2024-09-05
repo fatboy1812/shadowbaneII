@@ -15,14 +15,12 @@ import engine.mbEnums;
 import engine.objects.*;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class ClaimMinePowerAction extends AbstractPowerAction {
 
-    public ClaimMinePowerAction(ResultSet rs) throws SQLException {
+    public ClaimMinePowerAction(PowerAction rs) {
         super(rs);
     }
 

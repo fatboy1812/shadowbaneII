@@ -14,14 +14,12 @@ import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class BlockPowerAction extends AbstractPowerAction {
 
-    public BlockPowerAction(ResultSet rs) throws SQLException {
+    public BlockPowerAction(PowerAction rs) {
         super(rs);
     }
 

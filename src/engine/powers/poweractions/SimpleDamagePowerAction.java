@@ -14,16 +14,14 @@ import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class SimpleDamagePowerAction extends AbstractPowerAction {
 
     private int simpleDamage;
 
-    public SimpleDamagePowerAction(ResultSet rs) throws SQLException {
+    public SimpleDamagePowerAction(PowerAction rs) {
         super(rs);
 
         this.simpleDamage = rs.getInt("simpleDamage");

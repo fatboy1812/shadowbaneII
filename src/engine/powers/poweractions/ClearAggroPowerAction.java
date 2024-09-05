@@ -16,14 +16,12 @@ import engine.objects.AbstractWorldObject;
 import engine.objects.Mob;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class ClearAggroPowerAction extends AbstractPowerAction {
 
-    public ClearAggroPowerAction(ResultSet rs) throws SQLException {
+    public ClearAggroPowerAction(PowerAction rs) {
         super(rs);
     }
 

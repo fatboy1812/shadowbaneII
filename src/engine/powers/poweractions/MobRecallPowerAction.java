@@ -14,17 +14,14 @@ import engine.math.Vector3fImmutable;
 import engine.mbEnums.GameObjectType;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
-import engine.objects.Mob;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class MobRecallPowerAction extends AbstractPowerAction {
 
-    public MobRecallPowerAction(ResultSet rs) throws SQLException {
+    public MobRecallPowerAction(PowerAction rs) {
         super(rs);
     }
 
@@ -41,7 +38,7 @@ public class MobRecallPowerAction extends AbstractPowerAction {
         MovementManager.translocate(awoac, awoac.getBindLoc());
         if (awoac.getObjectType() == GameObjectType.Mob) {
             //MobAI.setAwake((Mob)awoac,true);
-            ((Mob) awoac).setCombatTarget(null);
+            (awoac).setCombatTarget(null);
         }
 
 

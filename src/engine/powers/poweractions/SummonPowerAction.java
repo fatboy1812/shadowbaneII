@@ -23,16 +23,14 @@ import engine.objects.PlayerCharacter;
 import engine.objects.Zone;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 public class SummonPowerAction extends AbstractPowerAction {
 
     /**
      * ResultSet Constructor
      */
-    public SummonPowerAction(ResultSet rs) throws SQLException {
+    public SummonPowerAction(PowerAction rs) {
         super(rs);
     }
 

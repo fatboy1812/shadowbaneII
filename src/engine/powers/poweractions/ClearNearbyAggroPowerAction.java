@@ -15,14 +15,12 @@ import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class ClearNearbyAggroPowerAction extends AbstractPowerAction {
 
-    public ClearNearbyAggroPowerAction(ResultSet rs) throws SQLException {
+    public ClearNearbyAggroPowerAction(PowerAction rs) {
         super(rs);
     }
 

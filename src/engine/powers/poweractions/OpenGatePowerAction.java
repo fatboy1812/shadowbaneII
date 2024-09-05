@@ -19,16 +19,14 @@ import engine.objects.Building;
 import engine.objects.Runegate;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 public class OpenGatePowerAction extends AbstractPowerAction {
 
     /**
      * ResultSet Constructor
      */
-    public OpenGatePowerAction(ResultSet rs) throws SQLException {
+    public OpenGatePowerAction(PowerAction rs) {
         super(rs);
     }
 

@@ -22,9 +22,8 @@ import engine.objects.*;
 import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
 import engine.server.MBServerStatics;
+import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static engine.math.FastMath.sqr;
@@ -35,7 +34,7 @@ public class StealPowerAction extends AbstractPowerAction {
     /**
      * ResultSet Constructor
      */
-    public StealPowerAction(ResultSet rs) throws SQLException {
+    public StealPowerAction(PowerAction rs) {
         super(rs);
     }
 
