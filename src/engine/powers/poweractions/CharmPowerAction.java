@@ -20,19 +20,16 @@ import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
 import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 
 public class CharmPowerAction extends AbstractPowerAction {
 
     private int levelCap;
     private int levelCapRamp;
 
-    public CharmPowerAction(PowerAction rs){
-        super(rs);
-        this.levelCap = rs.levelCap;
-        this.levelCapRamp = rs.levelCurve.ordinal();
+    public CharmPowerAction(PowerAction powerAction) {
+        super(powerAction);
+        this.levelCap = powerAction.levelCap;
+        this.levelCapRamp = powerAction.levelCurve.ordinal();
     }
 
     @Override

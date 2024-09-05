@@ -21,8 +21,8 @@ import engine.wpak.data.PowerAction;
 
 public class MobRecallPowerAction extends AbstractPowerAction {
 
-    public MobRecallPowerAction(PowerAction rs) {
-        super(rs);
+    public MobRecallPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

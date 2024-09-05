@@ -20,15 +20,13 @@ import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
 import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.concurrent.ThreadLocalRandom;
 
 
 public class PeekPowerAction extends AbstractPowerAction {
 
-    public PeekPowerAction(PowerAction rs){
-        super(rs);
+    public PeekPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     protected static boolean peekSuccess(AbstractCharacter pc, AbstractWorldObject awo) {

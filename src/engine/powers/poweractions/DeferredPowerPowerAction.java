@@ -20,8 +20,6 @@ import engine.powers.EffectsBase;
 import engine.powers.PowersBase;
 import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.HashMap;
 
 
@@ -32,11 +30,11 @@ public class DeferredPowerPowerAction extends AbstractPowerAction {
     private EffectsBase effect;
     //	private EffectsBase deferedPower;
 
-    public DeferredPowerPowerAction(PowerAction rs, HashMap<String, EffectsBase> effects){
-        super(rs);
+    public DeferredPowerPowerAction(PowerAction powerAction, HashMap<String, EffectsBase> effects) {
+        super(powerAction);
 
-        this.effectID = rs.effects.get(0).effect_id;
-        this.deferedPowerID = rs.action_id;
+        this.effectID = powerAction.effects.get(0).effect_id;
+        this.deferedPowerID = powerAction.action_id;
         this.effect = effects.get(this.effectID);
     }
 

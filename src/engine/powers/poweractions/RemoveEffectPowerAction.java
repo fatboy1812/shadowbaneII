@@ -17,9 +17,6 @@ import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
 import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 
 public class RemoveEffectPowerAction extends AbstractPowerAction {
 
@@ -27,11 +24,11 @@ public class RemoveEffectPowerAction extends AbstractPowerAction {
     public EffectSourceType sourceType;
     private boolean removeAll;
 
-    public RemoveEffectPowerAction(PowerAction rs){
-        super(rs);
-        String effectTypeToRemove = rs.damageType.name();
+    public RemoveEffectPowerAction(PowerAction powerAction) {
+        super(powerAction);
+        String effectTypeToRemove = powerAction.damageType.name();
         sourceType = EffectSourceType.GetEffectSourceType(effectTypeToRemove);
-        this.removeAll = rs.removeAll;
+        this.removeAll = powerAction.removeAll;
     }
 
 

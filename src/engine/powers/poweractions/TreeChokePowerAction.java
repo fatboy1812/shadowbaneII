@@ -19,8 +19,8 @@ import engine.wpak.data.PowerAction;
 
 public class TreeChokePowerAction extends AbstractPowerAction {
 
-    public TreeChokePowerAction(PowerAction rs) {
-        super(rs);
+    public TreeChokePowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

@@ -18,8 +18,6 @@ import engine.powers.EffectsBase;
 import engine.powers.PowersBase;
 import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.HashMap;
 
 
@@ -29,11 +27,11 @@ public class DamageOverTimePowerAction extends AbstractPowerAction {
     private int numIterations;
     private EffectsBase effect;
 
-    public DamageOverTimePowerAction(PowerAction rs, HashMap<String, EffectsBase> effects){
-        super(rs);
+    public DamageOverTimePowerAction(PowerAction powerAction, HashMap<String, EffectsBase> effects) {
+        super(powerAction);
 
-        this.effectID = rs.action_id;
-        this.numIterations = rs.effects.get(0).cycleDelay;
+        this.effectID = powerAction.action_id;
+        this.numIterations = powerAction.effects.get(0).cycleDelay;
         this.effect = effects.get(this.effectID);
     }
 

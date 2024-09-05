@@ -34,8 +34,8 @@ public class StealPowerAction extends AbstractPowerAction {
     /**
      * ResultSet Constructor
      */
-    public StealPowerAction(PowerAction rs) {
-        super(rs);
+    public StealPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     protected static boolean stealSuccess(PlayerCharacter pc, AbstractWorldObject awo) {

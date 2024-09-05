@@ -21,8 +21,8 @@ import engine.wpak.data.PowerAction;
 
 public class ClearAggroPowerAction extends AbstractPowerAction {
 
-    public ClearAggroPowerAction(PowerAction rs) {
-        super(rs);
+    public ClearAggroPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

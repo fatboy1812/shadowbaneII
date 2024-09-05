@@ -22,18 +22,15 @@ import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
 import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 public class FearPowerAction extends AbstractPowerAction {
 
     private int levelCap;
     private int levelCapRamp;
 
-    public FearPowerAction(PowerAction rs){
-        super(rs);
-        this.levelCap = rs.levelCap;
-        this.levelCapRamp = rs.levelCurve.ordinal();
+    public FearPowerAction(PowerAction powerAction) {
+        super(powerAction);
+        this.levelCap = powerAction.levelCap;
+        this.levelCapRamp = powerAction.levelCurve.ordinal();
     }
 
     @Override

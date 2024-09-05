@@ -19,8 +19,8 @@ import engine.wpak.data.PowerAction;
 
 public class ResurrectPowerAction extends AbstractPowerAction {
 
-    public ResurrectPowerAction(PowerAction rs) {
-        super(rs);
+    public ResurrectPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

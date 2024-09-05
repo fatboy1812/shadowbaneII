@@ -21,8 +21,8 @@ public class SimpleDamagePowerAction extends AbstractPowerAction {
 
     private int simpleDamage;
 
-    public SimpleDamagePowerAction(PowerAction rs) {
-        super(rs);
+    public SimpleDamagePowerAction(PowerAction powerAction) {
+        super(powerAction);
 
         this.simpleDamage = 1;
     }

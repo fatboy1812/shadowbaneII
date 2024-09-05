@@ -27,8 +27,8 @@ public class RunegateTeleportPowerAction extends AbstractPowerAction {
     /**
      * ResultSet Constructor
      */
-    public RunegateTeleportPowerAction(PowerAction rs) {
-        super(rs);
+    public RunegateTeleportPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

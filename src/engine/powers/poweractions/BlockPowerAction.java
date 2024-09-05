@@ -19,8 +19,8 @@ import engine.wpak.data.PowerAction;
 
 public class BlockPowerAction extends AbstractPowerAction {
 
-    public BlockPowerAction(PowerAction rs) {
-        super(rs);
+    public BlockPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

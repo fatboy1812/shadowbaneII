@@ -31,11 +31,11 @@ public class CreateMobPowerAction extends AbstractPowerAction {
     private int mobID;
     private int mobLevel;
 
-    public CreateMobPowerAction(PowerAction rs) {
-        super(rs);
+    public CreateMobPowerAction(PowerAction powerAction) {
+        super(powerAction);
 
-        this.mobID = rs.petRace;
-        this.mobLevel = rs.petLevel;
+        this.mobID = powerAction.petRace;
+        this.mobLevel = powerAction.petLevel;
     }
 
     @Override

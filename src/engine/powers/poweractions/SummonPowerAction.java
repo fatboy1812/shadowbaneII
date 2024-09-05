@@ -30,8 +30,8 @@ public class SummonPowerAction extends AbstractPowerAction {
     /**
      * ResultSet Constructor
      */
-    public SummonPowerAction(PowerAction rs) {
-        super(rs);
+    public SummonPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override

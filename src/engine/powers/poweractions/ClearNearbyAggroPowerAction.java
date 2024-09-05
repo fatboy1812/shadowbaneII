@@ -20,8 +20,8 @@ import engine.wpak.data.PowerAction;
 
 public class ClearNearbyAggroPowerAction extends AbstractPowerAction {
 
-    public ClearNearbyAggroPowerAction(PowerAction rs) {
-        super(rs);
+    public ClearNearbyAggroPowerAction(PowerAction powerAction) {
+        super(powerAction);
     }
 
     @Override
