@@ -186,9 +186,12 @@ public class PowerActionParser {
                 trackEntry.max = Integer.parseInt(headerIterator.next());
                 powerAction.trackEntry = trackEntry;
                 break;
+            case "Teleport":
+                if (headerIterator.hasNext())
+                    powerAction.ignoreNoTeleSpire = Boolean.parseBoolean(headerIterator.next());
+                break;
             case "Recall": // No arguments for these tags or not parsed
             case "Summon":
-            case "Teleport":
             case "TreeChoke":
             case "SimpleDamage":
             case "MobRecall": // One argument always zero

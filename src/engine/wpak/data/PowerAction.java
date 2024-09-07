@@ -48,6 +48,7 @@ public class PowerAction {
     public mbEnums.MobBehaviourType rootFsmID;
     public int splashDamageMin;
     public int splashDamageMax;
+    public boolean ignoreNoTeleSpire = false;
 
 
 }
