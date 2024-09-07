@@ -21,20 +21,17 @@ import engine.powers.ActionsBase;
 import engine.powers.PowersBase;
 import engine.powers.effectmodifiers.AbstractEffectModifier;
 import engine.server.MBServerStatics;
-
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import engine.wpak.data.PowerAction;
 
 
 public class TeleportPowerAction extends AbstractPowerAction {
 
     private boolean ignoreNoTeleSpire;
 
-    public TeleportPowerAction(ResultSet rs) throws SQLException {
-        super(rs);
+    public TeleportPowerAction(PowerAction powerAction) {
+        super(powerAction);
 
-        int flags = rs.getInt("flags");
-        this.ignoreNoTeleSpire = ((flags & 32768) != 0) ? true : false;
+        this.ignoreNoTeleSpire = powerAction.ignoreNoTeleSpire;
     }
 
     private static void failTeleport(PowersBase pb, AbstractCharacter awo) {
@@ -44,10 +41,6 @@ public class TeleportPowerAction extends AbstractPowerAction {
 
         //teleport failed. Reset teleport power
         PowersManager.finishRecycleTime(pb.getToken(), (PlayerCharacter) awo, true);
-    }
-
-    public boolean ignoreNoTeleSpire() {
-        return this.ignoreNoTeleSpire;
     }
 
     @Override
