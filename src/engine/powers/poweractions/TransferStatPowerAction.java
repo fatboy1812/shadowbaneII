@@ -50,17 +50,17 @@ public class TransferStatPowerAction extends AbstractPowerAction {
         super(powerAction);
         this.effectID = powerAction.effects.get(0).effect_id;
 
-        String st = powerAction.statTransfer.fromStat;
-        if (st.equals("HEALTH"))
+
+        if (powerAction.statTransfer.fromStat.equals(mbEnums.CostType.HEALTH))
             this.transferFromHealth = true;
-        else if (st.equals("MANA"))
+        else if (powerAction.statTransfer.fromStat.equals(mbEnums.CostType.MANA))
             this.transferFromMana = true;
         else
             this.transferFromStamina = true;
-        st = powerAction.getString("transferToType");
-        if (st.equals("HEALTH"))
+
+        if (powerAction.statTransfer.toStat.equals(mbEnums.CostType.HEALTH))
             this.transferToHealth = true;
-        else if (st.equals("MANA"))
+        else if (powerAction.statTransfer.fromStat.equals(mbEnums.CostType.MANA))
             this.transferToMana = true;
         else
             this.transferToStamina = true;
