@@ -106,4 +106,15 @@ public class Power {
             return this.cost * (1 + (float)(this.curves.get("COSTAMT").getValue() * trains));
 
     }
+
+    public boolean isSpell(){
+        return true;
+    }
+    public boolean isSkill(){
+        return true;
+    }
+
+    public boolean isChant(){
+        return true;
+    }
 }
