@@ -32,6 +32,7 @@ import engine.server.MBServerStatics;
 import engine.wpak.EffectsParser;
 import engine.wpak.PowerActionParser;
 import engine.wpak.PowersParser;
+import engine.wpak.WpakPowerManager;
 import engine.wpak.data.Effect;
 import engine.wpak.data.PowerAction;
 import org.pmw.tinylog.Logger;
@@ -118,7 +119,7 @@ public enum PowersManager {
         // Add EffectsBase
         ArrayList<EffectsBase> effectList = new ArrayList<>();
 
-        for (Effect entry : EffectsParser.effect_data.values()) {
+        for (Effect entry : WpakPowerManager.effect_data.values()) {
             EffectsBase effectBase = new EffectsBase(entry);
             effectList.add(effectBase);
             PowersManager.effectsBaseByToken.put(effectBase.getToken(), effectBase);
@@ -133,7 +134,7 @@ public enum PowersManager {
 
         HashMap<String, EffectsBase> effects = PowersManager.effectsBaseByIDString;
 
-        for (PowerAction powerAction : PowerActionParser.power_actions) {
+        for (PowerAction powerAction : WpakPowerManager.power_actions.values()) {
             AbstractPowerAction apa;
             String type = powerAction.action_type;
             String IDString = powerAction.action_id;

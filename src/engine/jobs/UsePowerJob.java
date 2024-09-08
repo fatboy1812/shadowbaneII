@@ -14,6 +14,7 @@ import engine.job.AbstractScheduleJob;
 import engine.net.client.msg.PerformActionMsg;
 import engine.objects.PlayerCharacter;
 import engine.powers.PowersBase;
+import engine.wpak.data.Power;
 
 public class UsePowerJob extends AbstractScheduleJob {
 
@@ -25,6 +26,16 @@ public class UsePowerJob extends AbstractScheduleJob {
     private final int targetLiveCounter;
 
     public UsePowerJob(PlayerCharacter pc, PerformActionMsg msg, int token, PowersBase pb, int casterLiveCounter, int targetLiveCounter) {
+        super();
+        this.pc = pc;
+        this.msg = msg;
+        this.token = token;
+        this.pb = pb;
+        this.casterLiveCounter = casterLiveCounter;
+        this.targetLiveCounter = targetLiveCounter;
+    }
+
+    public UsePowerJob(PlayerCharacter pc, PerformActionMsg msg, int token, Power pb, int casterLiveCounter, int targetLiveCounter) {
         super();
         this.pc = pc;
         this.msg = msg;
