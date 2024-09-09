@@ -9,6 +9,7 @@
 package engine.wpak.data;
 
 import engine.mbEnums;
+import engine.objects.AbstractWorldObject;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
