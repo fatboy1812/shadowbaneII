@@ -17,9 +17,8 @@ import engine.objects.AbstractWorldObject;
 import engine.powers.ActionsBase;
 import engine.powers.EffectsBase;
 import engine.powers.PowersBase;
+import engine.wpak.data.PowerAction;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.HashMap;
 
 
@@ -27,10 +26,10 @@ public class TransferStatOTPowerAction extends TransferStatPowerAction {
 
     private int numIterations;
 
-    public TransferStatOTPowerAction(ResultSet rs, HashMap<String, EffectsBase> effects) throws SQLException {
-        super(rs, effects);
+    public TransferStatOTPowerAction(PowerAction powerAction, HashMap<String, EffectsBase> effects) {
+        super(powerAction, effects);
 
-        this.numIterations = rs.getInt("numIterations");
+        this.numIterations = powerAction.statTransfer.transfer_ticks;
     }
 
     public int getNumIterations() {
