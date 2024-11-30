@@ -71,7 +71,7 @@ public class TransferStatPowerAction extends AbstractPowerAction {
 
     public float getTransferAmount(float trains) {
         //		if (this.transferRampAdd)
-        return this.powerAction.statTransfer.fromStatValue + (this.transferRamp * trains);
+        return this.powerAction.statTransfer.ramp + (this.transferRamp * trains);
         //		else
         //			return this.transferAmount * (1 + (this.transferRamp * trains));
     }
