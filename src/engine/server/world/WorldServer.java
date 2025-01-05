@@ -524,7 +524,7 @@ public class WorldServer {
 		printThreads();
 		Logger.info("Threads Running:");
 
-		StrongholdManager.initStrongholdIslands();
+		StrongholdManager.generateMaze();
 		return true;
 	}
 
