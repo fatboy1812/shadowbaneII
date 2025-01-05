@@ -524,6 +524,7 @@ public class WorldServer {
 		printThreads();
 		Logger.info("Threads Running:");
 
+		StrongholdManager.initStrongholdIslands();
 		return true;
 	}
 
