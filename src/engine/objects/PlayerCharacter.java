@@ -851,7 +851,7 @@ public class PlayerCharacter extends AbstractCharacter {
                 return DbManager.getFromCache(GameObjectType.Building, this.lastTargetID);
 
             case NPC:
-                return NPC.getFromCache(this.lastTargetID);
+                return NPCManager.getFromCache(this.lastTargetID);
 
             case Mob:
                 return Mob.getFromCache(this.lastTargetID);

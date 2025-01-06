@@ -231,7 +231,7 @@ public class Mob extends AbstractIntelligenceAgent {
             else
                 this.contract = DbManager.ContractQueries.GET_CONTRACT(contractID);
 
-            if (this.contract != null && NPC.ISGuardCaptain(contract.getContractID())) {
+            if (this.contract != null && NPCManager.ISGuardCaptain(contract.getContractID())) {
                 this.spawnTime = 60 * 15;
                 this.isPlayerGuard = true;
             }
@@ -1012,7 +1012,7 @@ public class Mob extends AbstractIntelligenceAgent {
         this.charItemManager.load();
 
         //load AI for general mobs.
-        if (this.contract != null && NPC.ISWallArcher(this.contract)) {
+        if (this.contract != null && NPCManager.ISWallArcher(this.contract)) {
             this.BehaviourType = MobBehaviourType.GuardWallArcher;
             this.isPlayerGuard = true;
             this.spawnTime = 450;
@@ -2156,7 +2156,7 @@ public class Mob extends AbstractIntelligenceAgent {
                 this.BehaviourType = this.getMobBase().fsm;
 
             if (this.isPlayerGuard() && this.contract != null)
-                if (NPC.ISWallArcher(this.getContract())) {
+                if (NPCManager.ISWallArcher(this.getContract())) {
                     this.BehaviourType = MobBehaviourType.GuardWallArcher;
                     this.spawnTime = 450;
                 } else {

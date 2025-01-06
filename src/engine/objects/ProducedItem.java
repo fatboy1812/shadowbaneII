@@ -10,6 +10,7 @@
 package engine.objects;
 
 import engine.Enum.DispatchChannel;
+import engine.gameManager.NPCManager;
 import engine.gameManager.PowersManager;
 import engine.net.DispatchMessage;
 import engine.net.client.msg.ItemProductionMsg;
@@ -170,7 +171,7 @@ public class ProducedItem {
     }
 
     public boolean finishProduction() {
-        NPC npc = NPC.getFromCache(this.getNpcUID());
+        NPC npc = NPCManager.getFromCache(this.getNpcUID());
 
         if (npc == null)
             return false;

@@ -692,7 +692,7 @@ public class City extends AbstractWorldObject {
             return null;
 
         if (this.isNpc == 1)
-            return NPC.getNPC(ownerID);
+            return NPCManager.getNPC(ownerID);
         else
             return PlayerManager.getPlayerCharacter(ownerID);
     }

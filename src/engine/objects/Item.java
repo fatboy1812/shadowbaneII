@@ -12,10 +12,7 @@ package engine.objects;
 import engine.Enum;
 import engine.Enum.*;
 import engine.exception.SerializationException;
-import engine.gameManager.ConfigManager;
-import engine.gameManager.DbManager;
-import engine.gameManager.PlayerManager;
-import engine.gameManager.PowersManager;
+import engine.gameManager.*;
 import engine.net.ByteBufferReader;
 import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
@@ -849,7 +846,7 @@ public class Item extends AbstractWorldObject {
 
     public AbstractGameObject getOwner() {
         if (this.ownerType == OwnerType.Npc)
-            return NPC.getFromCache(this.ownerID);
+            return NPCManager.getFromCache(this.ownerID);
         else if (this.ownerType == OwnerType.PlayerCharacter)
             return PlayerManager.getFromCache(this.ownerID);
         else if (this.ownerType == OwnerType.Mob)

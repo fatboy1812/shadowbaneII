@@ -178,7 +178,7 @@ public class Guild extends AbstractWorldObject {
             return null;
 
         if (guild.ownerIsNPC)
-            return NPC.getFromCache(guild.guildLeaderUUID);
+            return NPCManager.getFromCache(guild.guildLeaderUUID);
 
         return PlayerManager.getFromCache(guild.guildLeaderUUID);
     }
@@ -831,7 +831,7 @@ public class Guild extends AbstractWorldObject {
 
         //LOad Owners in Cache so we do not have to continuely look in the db for owner.
         if (this.ownerIsNPC) {
-            if (NPC.getNPC(this.guildLeaderUUID) == null)
+            if (NPCManager.getNPC(this.guildLeaderUUID) == null)
                 Logger.info("Guild UID " + this.getObjectUUID() + " Failed to Load NPC Owner with ID " + this.guildLeaderUUID);
 
         } else if (this.guildLeaderUUID != 0) {

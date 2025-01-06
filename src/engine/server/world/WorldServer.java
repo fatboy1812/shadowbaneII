@@ -122,7 +122,7 @@ public class WorldServer {
 
 	public static void trainerInfo(TrainerInfoMsg msg, ClientConnection origin) {
 
-		NPC npc = NPC.getFromCache(msg.getObjectID());
+		NPC npc = NPCManager.getFromCache(msg.getObjectID());
 		float sellPercent = 1;
 
 		if (npc != null) {
@@ -143,7 +143,7 @@ public class WorldServer {
 	public static void refinerScreen(RefinerScreenMsg msg, ClientConnection origin)
 			throws MsgSendException {
 
-		NPC npc = NPC.getFromCache(msg.getNpcID());
+		NPC npc = NPCManager.getFromCache(msg.getNpcID());
 
 		if (npc != null)
 			msg.setUnknown02(0); //cost to refine?

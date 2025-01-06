@@ -303,7 +303,7 @@ public final class Bane {
         if(commanderuuid == 0) {
             //add bane commander NPC
             int contractID = 1502042;
-            baneCommander = NPC.createNPC("Bane Commander", contractID, spawnLoc, bane.getCity().getGuild(), ZoneManager.findSmallestZone(bane.getStone().loc), (short) 70, bane.getStone());
+            baneCommander = NPCManager.createNPC("Bane Commander", contractID, spawnLoc, bane.getCity().getGuild(), ZoneManager.findSmallestZone(bane.getStone().loc), (short) 70, bane.getStone());
             try {
                 NPCManager.slotCharacterInBuilding(baneCommander);
             }catch(Exception e){
@@ -314,7 +314,7 @@ public final class Bane {
         }
         else
         {
-            baneCommander = NPC.getNPC(commanderuuid);
+            baneCommander = NPCManager.getNPC(commanderuuid);
         }
         //try {
         //    NPCManager.slotCharacterInBuilding(baneCommander);

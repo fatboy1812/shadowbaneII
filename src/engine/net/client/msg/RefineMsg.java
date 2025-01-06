@@ -10,6 +10,7 @@
 package engine.net.client.msg;
 
 
+import engine.gameManager.NPCManager;
 import engine.gameManager.PlayerManager;
 import engine.gameManager.SessionManager;
 import engine.net.*;
@@ -63,7 +64,7 @@ public class RefineMsg extends ClientNetMsg {
         PlayerCharacter pc = SessionManager.getPlayerCharacter(origin);
         if (pc == null)
             return;
-        NPC npc = NPC.getFromCache(msg.npcID);
+        NPC npc = NPCManager.getFromCache(msg.npcID);
         if (npc == null)
             return;
         int type = msg.type;
