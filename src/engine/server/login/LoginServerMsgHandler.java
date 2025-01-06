@@ -14,6 +14,7 @@ import engine.Enum.DispatchChannel;
 import engine.Enum.GameObjectType;
 import engine.gameManager.ConfigManager;
 import engine.gameManager.DbManager;
+import engine.gameManager.PlayerManager;
 import engine.gameManager.SessionManager;
 import engine.job.JobScheduler;
 import engine.jobs.DisconnectJob;
@@ -346,7 +347,7 @@ public class LoginServerMsgHandler implements NetMsgHandler {
                 return;
             }
 
-            PlayerCharacter pc = PlayerCharacter.generatePCFromCommitNewCharacterMsg(session.getAccount(), commitNewCharacterMessage, clientConnection);
+            PlayerCharacter pc = PlayerManager.generatePCFromCommitNewCharacterMsg(session.getAccount(), commitNewCharacterMessage, clientConnection);
 
             if (pc == null) {
                 Logger.info("Player returned null while creating character.");
@@ -354,7 +355,7 @@ public class LoginServerMsgHandler implements NetMsgHandler {
                 return;
             }
 
-            PlayerCharacter.initializePlayer(pc);
+            PlayerManager.initializePlayer(pc);
             session.getAccount().characterMap.putIfAbsent(pc.getObjectUUID(), pc);
             // Send back to Character Select Screen
             this.sendCharacterSelectScreen(session, true);
@@ -372,7 +373,7 @@ public class LoginServerMsgHandler implements NetMsgHandler {
             Session session;
 
             session = SessionManager.getSession(origin);
-            playerCharacter = PlayerCharacter.getPlayerCharacter(msg.getCharacterUUID());
+            playerCharacter = PlayerManager.getPlayerCharacter(msg.getCharacterUUID());
 
             if (playerCharacter == null) {
                 Logger.error("Delete Error: PlayerID=" + msg.getCharacterUUID() + " not found.");

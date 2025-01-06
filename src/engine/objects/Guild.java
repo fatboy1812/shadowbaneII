@@ -180,7 +180,7 @@ public class Guild extends AbstractWorldObject {
         if (guild.ownerIsNPC)
             return NPC.getFromCache(guild.guildLeaderUUID);
 
-        return PlayerCharacter.getFromCache(guild.guildLeaderUUID);
+        return PlayerManager.getFromCache(guild.guildLeaderUUID);
     }
 
     public static boolean sameGuild(Guild a, Guild b) {
@@ -268,7 +268,7 @@ public class Guild extends AbstractWorldObject {
             writer.putInt(GuildStatusController.getTitle(pc.getGuildStatus())); // TODO Double check this is
             // title and rank
             if (GuildStatusController.isGuildLeader(pc.getGuildStatus()))
-                writer.putInt(PlayerCharacter.GetPlayerRealmTitle(pc));
+                writer.putInt(PlayerManager.GetPlayerRealmTitle(pc));
             else
                 writer.putInt(GuildStatusController.getRank(pc.getGuildStatus()));
             //writer.putInt(GuildStatusController.getRank(pc.getGuildStatus()));
@@ -576,14 +576,14 @@ public class Guild extends AbstractWorldObject {
             return false;
         }
 
-        PlayerCharacter oldGuildLeader = PlayerCharacter.getFromCache(this.guildLeaderUUID);
+        PlayerCharacter oldGuildLeader = PlayerManager.getFromCache(this.guildLeaderUUID);
 
         //old guildLeader no longer has guildLeadership stauts.
         if (oldGuildLeader != null)
-            oldGuildLeader.setGuildLeader(false);
+            PlayerManager.setGuildLeader(oldGuildLeader, false);
 
         if (ac.getObjectType().equals(GameObjectType.PlayerCharacter))
-            ((PlayerCharacter) ac).setGuildLeader(true);
+            PlayerManager.setGuildLeader(((PlayerCharacter) ac), true);
         this.guildLeaderUUID = ac.getObjectUUID();
 
         return true;
@@ -597,7 +597,7 @@ public class Guild extends AbstractWorldObject {
             return false;
 
         if (ac.getObjectType().equals(GameObjectType.PlayerCharacter))
-            ((PlayerCharacter) ac).setGuildLeader(true);
+            PlayerManager.setGuildLeader(((PlayerCharacter) ac), true);
         this.guildLeaderUUID = ac.getObjectUUID();
 
         return true;
@@ -665,7 +665,7 @@ public class Guild extends AbstractWorldObject {
         }
 
         // Clear Guild Ranks
-        pc.resetGuildStatuses();
+        PlayerManager.resetGuildStatuses(pc);
         pc.setGuild(Guild.getErrantGuild());
 
         pc.incVer();
@@ -835,7 +835,7 @@ public class Guild extends AbstractWorldObject {
                 Logger.info("Guild UID " + this.getObjectUUID() + " Failed to Load NPC Owner with ID " + this.guildLeaderUUID);
 
         } else if (this.guildLeaderUUID != 0) {
-            if (PlayerCharacter.getPlayerCharacter(this.guildLeaderUUID) == null)
+            if (PlayerManager.getPlayerCharacter(this.guildLeaderUUID) == null)
                 Logger.info("Guild UID " + this.getObjectUUID() + " Failed to Load Player Owner with ID " + this.guildLeaderUUID);
         }
 

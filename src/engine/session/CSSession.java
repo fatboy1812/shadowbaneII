@@ -10,6 +10,7 @@
 package engine.session;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.PlayerManager;
 import engine.objects.AbstractGameObject;
 import engine.objects.Account;
 import engine.objects.PlayerCharacter;
@@ -34,7 +35,7 @@ public class CSSession extends AbstractGameObject {
         this.machineID = machineID;
 
         if (this.playerCharacter != null)
-            PlayerCharacter.initializePlayer(this.playerCharacter);
+            PlayerManager.initializePlayer(this.playerCharacter);
     }
 
     /*

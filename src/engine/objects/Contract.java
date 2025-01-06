@@ -242,7 +242,7 @@ public class Contract extends AbstractGameObject {
             }
             break;
             case 15020401:
-                PlayerCharacter.unboxPlayer(pc);
+                PlayerManager.unboxPlayer(pc);
                 vd.getOptions().clear();
                 break;
         }

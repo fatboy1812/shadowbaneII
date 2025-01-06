@@ -12,6 +12,7 @@ package engine.objects;
 import engine.Enum.GameObjectType;
 import engine.gameManager.BuildingManager;
 import engine.gameManager.DbManager;
+import engine.gameManager.PlayerManager;
 import engine.job.JobContainer;
 import engine.job.JobScheduler;
 import engine.jobs.DatabaseUpdateJob;
@@ -107,7 +108,7 @@ public abstract class AbstractGameObject {
 
         switch (objectType) {
             case PlayerCharacter:
-                return PlayerCharacter.getPlayerCharacter(tableID);
+                return PlayerManager.getPlayerCharacter(tableID);
 
             case NPC:
                 return NPC.getNPC(tableID);

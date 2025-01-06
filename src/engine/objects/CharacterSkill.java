@@ -14,6 +14,7 @@ import engine.Enum.CharacterSkills;
 import engine.Enum.ModType;
 import engine.Enum.SourceType;
 import engine.gameManager.DbManager;
+import engine.gameManager.PlayerManager;
 import engine.net.ByteBufferWriter;
 import engine.server.MBServerStatics;
 import org.pmw.tinylog.Logger;
@@ -287,7 +288,7 @@ public class CharacterSkill extends AbstractGameObject {
         if (cs.isMobOwner)
             return Mob.getFromCache(cs.ownerUID);
         else
-            return PlayerCharacter.getFromCache(cs.ownerUID);
+            return PlayerManager.getFromCache(cs.ownerUID);
     }
 
     /*

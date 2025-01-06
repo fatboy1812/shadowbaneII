@@ -12,42 +12,26 @@ package engine.objects;
 import engine.Enum;
 import engine.Enum.*;
 import engine.InterestManagement.HeightMap;
-import engine.InterestManagement.InterestManager;
 import engine.InterestManagement.RealmMap;
 import engine.InterestManagement.WorldGrid;
 import engine.db.archive.CharacterRecord;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.PvpRecord;
-import engine.exception.MsgSendException;
-import engine.exception.SerializationException;
 import engine.gameManager.*;
-import engine.job.JobContainer;
-import engine.job.JobScheduler;
 import engine.jobs.DeferredPowerJob;
-import engine.jobs.FinishSpireEffectJob;
-import engine.jobs.NoTimeJob;
 import engine.math.Bounds;
 import engine.math.FastMath;
 import engine.math.Vector3fImmutable;
-import engine.net.ByteBufferWriter;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.*;
-import engine.net.client.msg.login.CommitNewCharacterMsg;
-import engine.powers.EffectsBase;
 import engine.server.MBServerStatics;
-import engine.server.login.LoginServer;
-import engine.server.login.LoginServerMsgHandler;
-import engine.server.world.WorldServer;
-import engine.util.MiscUtils;
-import org.joda.time.DateTime;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReadWriteLock;
@@ -60,7 +44,7 @@ public class PlayerCharacter extends AbstractCharacter {
     //any time the name of a PlayerCharacter needs to be set or
     //changed.  It ensures the uniqueness check and subsequent
     //database update can happen exclusively.
-    private static final Object FirstNameLock = new Object();
+    public static final Object FirstNameLock = new Object();
     public final ReadWriteLock respawnLock = new ReentrantReadWriteLock(true);
     public final ArrayList<Mob> necroPets = new ArrayList<>();
     private final Account account;
@@ -72,17 +56,17 @@ public class PlayerCharacter extends AbstractCharacter {
     private final byte beardStyle;
     //All Guild information should be held here
     private final AtomicInteger guildStatus;
-    private final AtomicInteger strMod = new AtomicInteger(); // Stat Modifiers
-    private final AtomicInteger dexMod = new AtomicInteger();
-    private final AtomicInteger conMod = new AtomicInteger();
-    private final AtomicInteger intMod = new AtomicInteger();
-    private final AtomicInteger spiMod = new AtomicInteger();
+    public final AtomicInteger strMod = new AtomicInteger(); // Stat Modifiers
+    public final AtomicInteger dexMod = new AtomicInteger();
+    public final AtomicInteger conMod = new AtomicInteger();
+    public final AtomicInteger intMod = new AtomicInteger();
+    public final AtomicInteger spiMod = new AtomicInteger();
     private final ReadWriteLock teleportLock = new ReentrantReadWriteLock(true);
     private final HashMap<Integer, Long> summoners = new HashMap<>();
     private final HashSet<AbstractWorldObject> loadedObjects = new HashSet<>();
     private final ConcurrentHashMap<Integer, LinkedList<Long>> chatChanFloodList = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
     private final ConcurrentHashMap<Integer, Long> killMap = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
-    private final AtomicInteger trainsAvailable = new AtomicInteger(0); // num skill trains not used
+    public final AtomicInteger trainsAvailable = new AtomicInteger(0); // num skill trains not used
 
     public boolean notDeleted; // <-Use this for deleting character
     // ===========================================
@@ -119,15 +103,14 @@ public class PlayerCharacter extends AbstractCharacter {
     public FriendStatus friendStatus = FriendStatus.Available;
     protected ArrayList<CharacterRune> runes;
     private BaseClass baseClass;
-    private PromotionClass promotionClass;
-    private long channelMute = 0; // none muted.
+    public PromotionClass promotionClass;
     private ConcurrentHashMap<Integer, String> ignoredPlayerIDs = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
-    private boolean lfGroup = false;
-    private boolean lfGuild = false;
+    private boolean lfGroup;
+    private boolean lfGuild;
     private boolean recruiting = false;
     private MovementState movementState = MovementState.IDLE;
     private MovementState lastMovementState = MovementState.IDLE;
-    private int overFlowEXP = 0;
+    public int overFlowEXP = 0;
     private int lastGuildToInvite;
     private int lastGroupToInvite;
     private boolean follow = false;
@@ -137,12 +120,11 @@ public class PlayerCharacter extends AbstractCharacter {
     private int lastTargetID;
     private int hidden = 0; // current rank of hide/sneak/invis
     private int seeInvis = 0; // current rank of see invis
-    private float speedMod;
+    public float speedMod;
     private boolean teleportMode = false; // Teleport on MoveToPoint
-    private float dexPenalty;
     private long lastPlayerAttackTime = 0;
-    private long lastUpdateTime = System.currentTimeMillis();
-    private long lastStamUpdateTime = System.currentTimeMillis();
+    public long lastUpdateTime = System.currentTimeMillis();
+    public long lastStamUpdateTime = System.currentTimeMillis();
     private boolean safeZone = false;
     private int bindBuildingID;
 
@@ -150,19 +132,16 @@ public class PlayerCharacter extends AbstractCharacter {
     DataWarehouse based kill/death tracking.
     These sets contain the last 10 UUID's
      */
-    private boolean noTeleScreen = false;
     private int lastRealmID = -2;
     private int subRaceID = 0;
-    private boolean hasAnniversery = false;
     private DeferredPowerJob weaponPower;
     private NPC lastNPCDialog;
     private Mob pet;
     //Used for skill/Power calculation optimization
-    private CharacterTitle title = CharacterTitle.NONE;
-    private boolean asciiLastName = true;
-    private int spamCount = 0;
-    private boolean initialized = false;
-    private boolean enteredWorld = false;
+    public CharacterTitle title = CharacterTitle.NONE;
+    public boolean asciiLastName = true;
+    public boolean initialized = false;
+    public boolean enteredWorld = false;
     private boolean canBreathe = true;
     private String hash;
     private ArrayList<GuildHistory> guildHistory = new ArrayList<>();
@@ -170,10 +149,9 @@ public class PlayerCharacter extends AbstractCharacter {
     private boolean wasTripped50 = false;
     private boolean wasTripped25 = false;
     private float characterHeight = 0;
-    private boolean lastSwimming = false;
-    private boolean isTeleporting = false;
-    private boolean dirtyLoad = true;
-    private final ReadWriteLock dirtyLock = new ReentrantReadWriteLock(true);
+    public boolean lastSwimming = false;
+    public boolean dirtyLoad = true;
+    public final ReadWriteLock dirtyLock = new ReentrantReadWriteLock(true);
 
     public float ZergMultiplier = 1.0f;
 
@@ -247,18 +225,15 @@ public class PlayerCharacter extends AbstractCharacter {
         this.guildStatus = new AtomicInteger(0);
 
         Guild guild = Guild.getGuild(this.getGuildUUID());
-        if (guild != null && guild.isGuildLeader(this.getObjectUUID()))
-            this.setGuildLeader(true);
-        else
-            this.setGuildLeader(false);
+        PlayerManager.setGuildLeader(this, guild != null && guild.isGuildLeader(this.getObjectUUID()));
 
-        this.hasAnniversery = rs.getBoolean("anniversery");
+        boolean hasAnniversery = rs.getBoolean("anniversery");
 
-        this.setInnerCouncil(rs.getBoolean("guild_isInnerCouncil"));
-        this.setFullMember(rs.getBoolean("guild_isFullMember"));
-        this.setTaxCollector(rs.getBoolean("guild_isTaxCollector"));
-        this.setRecruiter(rs.getBoolean("guild_isRecruiter"));
-        this.setGuildTitle(rs.getInt("guild_title"));
+        PlayerManager.setInnerCouncil(this, rs.getBoolean("guild_isInnerCouncil"));
+        PlayerManager.setFullMember(this, rs.getBoolean("guild_isFullMember"));
+        PlayerManager.setTaxCollector(this, rs.getBoolean("guild_isTaxCollector"));
+        PlayerManager.setRecruiter(this, rs.getBoolean("guild_isRecruiter"));
+        PlayerManager.setGuildTitle(this, rs.getInt("guild_title"));
 
         if (this.account != null)
             this.ignoredPlayerIDs = DbManager.PlayerCharacterQueries.GET_IGNORE_LIST(this.account.getObjectUUID(), false);
@@ -276,1422 +251,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
         // For debugging skills
         // CharacterSkill.printSkills(this);
-    }
-
-    public static Building getUpdatedBindBuilding(PlayerCharacter player) {
-        Building returnBuilding = null;
-
-        //update bindBuilding based on Guild or nation TOL;
-
-        if (player.getBindBuildingID() == 0) {
-
-            returnBuilding = PlayerCharacter.getBindBuildingForGuild(player);
-
-            if (returnBuilding != null)
-                player.setBindBuildingID(returnBuilding.getObjectUUID());
-            return returnBuilding;
-        }
-        returnBuilding = BuildingManager.getBuildingFromCache(player.getBindBuildingID());
-
-        if (returnBuilding == null) {
-            returnBuilding = PlayerCharacter.getBindBuildingForGuild(player);
-
-            if (returnBuilding != null)
-                player.setBindBuildingID(returnBuilding.getObjectUUID());
-        }
-        return returnBuilding;
-    }
-
-    public static Building getBindBuildingForGuild(PlayerCharacter player) {
-
-        Building returnBuilding;
-
-        if (player.getGuild() == null || player.getGuild().isEmptyGuild())
-            return null;
-
-        if (player.getGuild().getOwnedCity() == null) {
-
-            if (player.getGuild().getNation().getOwnedCity() == null)
-                return null;
-
-            if (player.getGuild().getNation().getOwnedCity().getTOL() == null)
-                return null;
-
-            returnBuilding = player.getGuild().getNation().getOwnedCity().getTOL();
-            player.setBindBuildingID(returnBuilding.getObjectUUID());
-            return returnBuilding;
-        }
-
-        if (player.getGuild().getOwnedCity().getTOL() == null)
-            return null;
-
-        returnBuilding = player.getGuild().getOwnedCity().getTOL();
-        return returnBuilding;
-    }
-
-    public static void __serializeForClientMsg(PlayerCharacter playerCharacter, ByteBufferWriter writer) throws SerializationException {
-        serializeForClientCommon(playerCharacter, writer, true, false, false, false);
-    }
-
-    public static void serializeForClientMsgLogin(PlayerCharacter playerCharacter, ByteBufferWriter writer) throws SerializationException {
-        serializeForClientCommon(playerCharacter, writer, true, false, false, false);
-    }
-
-    public static void serializeForClientMsgCommit(PlayerCharacter playerCharacter, ByteBufferWriter writer) throws SerializationException {
-        serializeForClientCommon(playerCharacter, writer, true, true, false, false);
-    }
-
-    public static void serializeForClientMsgFull(PlayerCharacter playerCharacter, ByteBufferWriter writer) throws SerializationException {
-        serializeForClientCommon(playerCharacter, writer, false, false, false, false);
-    }
-
-    public static void serializeForClientMsgOtherPlayer(PlayerCharacter playerCharacter, ByteBufferWriter writer) throws SerializationException {
-        serializeForClientCommon(playerCharacter, writer, false, false, true, false);
-    }
-
-    public static void serializePlayerForClientMsgOtherPlayer(PlayerCharacter playerCharacter, ByteBufferWriter writer, boolean hideAsciiLastName) throws SerializationException {
-        serializeForClientCommon(playerCharacter, writer, false, false, true, hideAsciiLastName);
-    }
-
-    // TODO what is a Fresh Char?
-    private static void serializeForClientCommon(PlayerCharacter playerCharacter, ByteBufferWriter writer, boolean loginData, boolean freshChar, boolean otherPlayer, boolean hideAsciiLastName)
-            throws SerializationException {
-
-        /*
-         * RUNES
-         */
-        // Handle Applied Runes
-        writer.putInt(0); // Pad
-        writer.putInt(0); // Pad
-
-        // Put number of runes
-        //We need to send all runes to everyone, otherwise playerCharacter will cause major issues
-        if (playerCharacter.promotionClass != null)
-            writer.putInt(playerCharacter.runes.size() + 3);
-        else
-            writer.putInt(playerCharacter.runes.size() + 2);
-
-        // Cant forget that Race and baseClass are technically Runes :0
-        if (playerCharacter.subRaceID != 0) {
-            writer.putInt(1); // For Race
-            writer.putInt(0); // Pad
-            writer.putInt(playerCharacter.subRaceID);
-
-            writer.putInt(Enum.GameObjectType.Race.ordinal());
-            writer.putInt(playerCharacter.subRaceID);
-        } else
-            playerCharacter.race.serializeForClientMsg(writer);
-        if (playerCharacter.promotionClass != null) {
-            BaseClass.serializeForClientMsg(playerCharacter.baseClass, writer, 2);
-            PromotionClass.serializeForClientMsg(playerCharacter.promotionClass, writer);
-        } else
-            BaseClass.serializeForClientMsg(playerCharacter.baseClass, writer, 3);
-
-        // Put runes.
-
-        for (CharacterRune rb : playerCharacter.runes) {
-            CharacterRune.serializeForClientMsg(rb, writer);
-        }
-
-        /*
-         * STATS
-         */
-        // Number of Stats to follow
-        writer.putInt(5);
-
-        writer.putInt(MBServerStatics.STAT_STR_ID); // Strength ID
-        writer.putInt(freshChar ? 0 : playerCharacter.getStrMod());
-
-        writer.putInt(MBServerStatics.STAT_SPI_ID); // Spirit ID
-        writer.putInt(freshChar ? 0 : playerCharacter.getSpiMod());
-
-        writer.putInt(MBServerStatics.STAT_CON_ID); // Constitution ID
-        writer.putInt(freshChar ? 0 : playerCharacter.getConMod());
-
-        writer.putInt(MBServerStatics.STAT_DEX_ID); // Dexterity ID
-        writer.putInt(freshChar ? 0 : playerCharacter.getDexMod());
-
-        writer.putInt(MBServerStatics.STAT_INT_ID); // Intelligence ID
-        writer.putInt(freshChar ? 0 : playerCharacter.getIntMod());
-
-        // Handle Info
-        playerCharacter.title._serializeFirstName(writer, playerCharacter.firstName);
-        playerCharacter.title._serializeLastName(writer, playerCharacter.lastName, hideAsciiLastName, playerCharacter.asciiLastName);
-
-        // Unknown
-        writer.putInt(0);
-
-        writer.putString(ConfigManager.MB_WORLD_NAME.getValue());
-        writer.putInt(WorldServer.worldMapID);
-
-        writer.put((byte) 1); // End Datablock byte
-        writer.putInt(0); // Unsure, Pad?
-        writer.putInt(playerCharacter.getObjectType().ordinal());
-        writer.putInt(playerCharacter.getObjectUUID());
-
-        // Perhaps playerCharacter is loc and the next 3 are Facing dir?
-        writer.putFloat(1); // Unknown
-        writer.putFloat(playerCharacter.race.getRaceType().getScaleHeight()); // Unknown
-        writer.putFloat(1); // Unknown
-
-        writer.putVector3f(playerCharacter.getLoc());
-        writer.putFloat(playerCharacter.faceDir.getRotation()); // Rotation, direction
-
-        // facing
-
-        // Running trains.
-
-        if (otherPlayer) {
-            CharacterSkill runSkill = playerCharacter.skills.get("Running");
-            if (runSkill == null)
-                // Logger.log.log(
-                // LogEventType.WARNING,
-                // "Failed to find the 'Running Skill' when serializing PlayerCharacter '"
-                // + playerCharacter.getCombinedName() + "'");
-                // TODO put int=0 for now.
-                writer.putInt(0);
-            else
-                writer.putInt(runSkill.getNumTrains());
-        } else
-            writer.putInt(0);
-
-
-        ArrayList<Item> equipped = playerCharacter.charItemManager.getEquippedList();
-
-        writer.putInt(equipped.size());
-        for (Item item : equipped) {
-            Item._serializeForClientMsg(item, writer);
-        }
-        writer.putInt(playerCharacter.getRank());
-
-        writer.putInt(playerCharacter.getLevel());
-        if (loginData)
-            writer.putInt(5);
-        else
-            writer.putInt(playerCharacter.getIsSittingAsInt()); // 5
-        writer.putInt(playerCharacter.getIsWalkingAsInt()); // 1
-        writer.putInt(playerCharacter.getIsCombatAsInt()); // 1
-        writer.putInt(playerCharacter.getIsFlightAsInt()); // 2 or 3
-
-        writer.putInt(playerCharacter.getIsLfGroupAsInt()); // 1
-
-        // if (loginData)
-        // writer.putInt(0);
-        // else
-        writer.putInt(playerCharacter.getHeadlightsAsInt());
-
-
-        if (playerCharacter.region != null && !loginData) {
-            Building building = Regions.GetBuildingForRegion(playerCharacter.region);
-
-            if (building == null) {
-                writer.putInt(0);
-                writer.putInt(0);
-            } else {
-                writer.putInt(GameObjectType.Building.ordinal());
-                writer.putInt(building.getObjectUUID());
-            }
-
-        } else {
-            writer.putInt(0);
-            writer.putInt(0);
-        }
-
-
-        writer.put((byte) 0);
-        writer.put((byte) 0);
-        writer.put((byte) 0);
-        writer.putInt(0);
-        writer.put((byte) 0);
-        writer.put((byte) 0);
-        writer.put((byte) 0);
-
-//		writer.putInt(0);
-//		writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-
-        if (!playerCharacter.isAlive() && otherPlayer) {
-            writer.putInt(0);
-            writer.putInt(0);
-        }
-
-
-        //TODO FIGURE OUT THE REAL SEARLIZATION FOR NEXT 2 SHORTS?
-        writer.putInt(playerCharacter.skinColor); // Skin Color
-        writer.putFloat(20);
-        writer.put((byte) 0); //Unknown
-
-        //unknown object
-        writer.putInt(0);
-        writer.putInt(0);
-
-        //unknown type
-        writer.putInt(0);
-        //0x4080 should be the next short here, instead it wraps 0's down their in for loops.. seriously.. who wrote playerCharacter shit.
-        // playerCharacter aint right!
-        // ByteBufferUtils.putString(writer, playerCharacter.guild.getName());
-        // writer.putInt(playerCharacter.getGuild().getUUID());
-        // ByteBufferUtils.putString(writer, playerCharacter.guild.getNation().getName());
-        // writer.putInt(playerCharacter.getGuild().getNation().getUUID());
-        Guild.serializeForClientMsg(playerCharacter.getGuild(), writer, playerCharacter, false);
-
-        //Send Tokens for race/class/promotion (disciplines?)
-        if (playerCharacter.promotionClass != null)
-            writer.putInt(3);
-        else
-            writer.putInt(2);
-        writer.putInt(playerCharacter.race.getToken());
-        writer.putInt(playerCharacter.baseClass.getToken());
-        if (playerCharacter.promotionClass != null)
-            writer.putInt(playerCharacter.promotionClass.getToken());
-        //		writer.putInt(2); // Unknown Counter
-        //		writer.putInt(0x04C1BE88); // Unknown
-        //		writer.putInt(0x0F651512); // Unknown
-
-        writer.putFloat(playerCharacter.altitude); // altitude?
-        writer.putFloat(playerCharacter.altitude); // altitude?
-        writer.put((byte) 0); // End Datablock byte
-
-        writer.putFloat(playerCharacter.healthMax);
-        writer.putFloat(playerCharacter.health.get());
-
-        writer.put((byte) 0); // End Datablock byte
-        //size
-
-
-        if (loginData) {
-            writer.putInt(0);
-        } else {
-            int indexPosition = writer.position();
-            writer.putInt(0); //placeholder for item cnt
-            int total = 0;
-            //	Logger.info("",""+ playerCharacter.getEffects().size());
-            for (Effect eff : playerCharacter.getEffects().values()) {
-                if (eff.getPower() == null && otherPlayer)
-                    continue;
-                if (eff.getPower() != null && eff.getPower().token == 429506619) // Oblivion's Caress
-                    continue;
-                if (!eff.serializeForLoad(writer))
-                    continue;
-                ++total;
-
-            }
-
-            writer.putIntAt(total, indexPosition);
-        }
-
-        if (otherPlayer) {
-            writer.put((byte) 0); // End Datablock Byte
-            return;
-
-        }
-
-        //made up for sendalleffects
-        //writer.putInt(0); // Pad
-        //writer.put((byte) 0); // End Datablock byte
-        writer.putInt(playerCharacter.getUnusedStatPoints());
-        writer.putInt(playerCharacter.getLevel());
-        writer.putInt(playerCharacter.getExp() + playerCharacter.overFlowEXP);
-        writer.putFloat(playerCharacter.manaMax);
-        writer.putFloat(playerCharacter.mana.get());
-        writer.putFloat(playerCharacter.staminaMax);
-        writer.putFloat(playerCharacter.stamina.get());
-        writer.putInt(playerCharacter.getAtrHandOne());
-        writer.putInt(playerCharacter.getAtrHandTwo());
-        writer.putInt(playerCharacter.getDefenseRating());
-
-        if (MBServerStatics.POWERS_DEBUG) //debug mode, grant lots of trains
-            writer.putInt(1000);
-        else
-            writer.putInt(playerCharacter.trainsAvailable.get());
-
-        /*
-         * Skills
-         */
-        if (loginData)
-            writer.putInt(0); // Skip skills
-        else {
-            writer.putInt(playerCharacter.skills.size());
-            Iterator<String> it = playerCharacter.skills.keySet().iterator();
-            while (it.hasNext()) {
-                String name = it.next();
-                CharacterSkill.serializeForClientMsg(playerCharacter.skills.get(name), writer);
-            }
-        }
-
-        /*
-         * Powers
-         */
-        if (loginData)
-            writer.putInt(0); // Skip Powers
-        else if (MBServerStatics.POWERS_DEBUG) //debug mode, grant all powers
-            PowersManager.testPowers(writer);
-        else {
-            writer.putInt(playerCharacter.powers.size());
-            for (CharacterPower sp : playerCharacter.powers.values()) {
-                CharacterPower.serializeForClientMsg(sp, writer);
-            }
-        }
-
-        /*
-         * Inventory
-         */
-        if (loginData) {
-            writer.putInt(0); // Skip Inventory
-            writer.putInt(playerCharacter.getInventoryCapacity()); // Inventory Capacity
-
-        } else {
-            ArrayList<Item> inv = playerCharacter.charItemManager.getInventory(true);
-            Item.putList(writer, inv, false, playerCharacter.getObjectUUID());
-            writer.putInt(playerCharacter.getInventoryCapacityRemaining());
-        }
-
-        /*
-         * Bank
-         */
-        if (loginData) {
-            writer.putInt(0); // Skip Bank
-            writer.putInt(AbstractCharacter.getBankCapacity()); // Bank Capacity
-
-        } else {
-            ArrayList<Item> bank = playerCharacter.charItemManager.getBank();
-
-            Item.putList(writer, bank, false, playerCharacter.getObjectUUID());
-            writer.putInt(playerCharacter.getBankCapacityRemaining());
-        }
-        //load player friends.
-        if (loginData)
-            writer.putInt(0);
-        else {
-            HashSet<Integer> friendMap = PlayerFriends.PlayerFriendsMap.get(playerCharacter.getObjectUUID());
-            if (friendMap == null)
-                writer.putInt(0);
-            else {
-                writer.putInt(friendMap.size());
-                for (int friendID : friendMap) {
-                    PlayerCharacter friend = PlayerCharacter.getFromCache(friendID);
-                    //shouldn't get here, but if null serialize blank friend.
-                    if (friend == null) {
-                        writer.putInt(0);
-                        writer.putInt(0);
-                        writer.putInt(0);
-                        writer.putInt(0);
-                        writer.putInt(0);
-                    } else {
-                        writer.putInt(friend.getObjectType().ordinal());
-                        writer.putInt(friend.getObjectUUID());
-                        writer.putString(friend.getName());
-                        boolean online = SessionManager.getPlayerCharacterByID(friend.getObjectUUID()) != null ? true : false;
-                        writer.putInt(online ? 0 : 1);
-                        writer.putInt(friend.friendStatus.ordinal());
-                    }
-
-                }
-            }
-        }
-
-
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-        writer.putInt(0);
-
-        writer.putShort((short) 0);
-        writer.put((byte) 0);
-        // playerCharacter is for send self in enter world (full character)
-        if (!loginData && !freshChar) {
-            int size = playerCharacter.getRecycleTimers().size();
-            writer.putInt(size);
-            if (size > 0)
-                for (int token : playerCharacter.getRecycleTimers().keySet()) {
-
-                    JobContainer frtj = playerCharacter.getRecycleTimers().get(token);
-                    long timeLeft = frtj.timeOfExection() - System.currentTimeMillis();
-                    writer.putInt(token);
-                    writer.putInt((int) timeLeft / 1000);
-                }
-            DateTime enterWorld = new DateTime(playerCharacter.timestamps.get("EnterWorld"));
-            writer.putDateTime(enterWorld);
-
-            writer.putInt(0x49EF1E98); //DUnno what playerCharacter is.
-            writer.putFloat(DateTime.now().hourOfDay().get()); //daylight in float.
-            writer.putFloat(6); //interval of light to change per game hour //float
-            //writer.putInt(1637194901); //playerCharacter is actually an opcode taht is in recordings, no clue what it is, dumped it and it changes nothing
-        } else {
-            writer.put((byte) 0); //added to compensate the cooldown check.
-
-            //add server up or down
-            int serverUp = LoginServer.worldServerRunning ? 1 : 0;
-
-            if (playerCharacter.account == null)
-                serverUp = 0;
-
-            if ((playerCharacter.account.status.equals(AccountStatus.ADMIN) == false) &&
-                    (playerCharacter.account.status.equals(WorldServer.worldAccessLevel) == false))
-                serverUp = 0;
-
-            writer.putInt(serverUp);
-            writer.putInt(0); // effects, not sure used by players
-            writer.put((byte) 0); // End Player Datablock
-        }
-
-    }
-
-    public static PlayerCharacter generatePCFromCommitNewCharacterMsg(Account a, CommitNewCharacterMsg msg, ClientConnection clientConnection) {
-
-        String firstName = msg.getFirstName().trim();
-        String lastName = msg.getLastName().trim();
-
-        if (firstName.length() < 3) {
-            LoginServerMsgHandler.sendInvalidNameMsg(firstName, lastName, MBServerStatics.INVALIDNAME_FIRSTNAME_MUST_BE_LONGER,
-                    clientConnection);
-            return null;
-        }
-
-        // Ensure names are below required length
-        if (firstName.length() > 15 || lastName.length() > 15) {
-            LoginServerMsgHandler.sendInvalidNameMsg(firstName, lastName, MBServerStatics.INVALIDNAME_FIRSTANDLAST_MUST_BE_SHORTER,
-                    clientConnection);
-            return null;
-        }
-
-        // Check if firstname is valid
-        if (MiscUtils.checkIfFirstNameInvalid(firstName)) {
-            LoginServerMsgHandler.sendInvalidNameMsg(firstName, lastName, MBServerStatics.INVALIDNAME_PLEASE_CHOOSE_ANOTHER_FIRSTNAME,
-                    clientConnection);
-            return null;
-        }
-
-        // Check if last name is valid
-        if (MiscUtils.checkIfLastNameInvalid(lastName)) {
-            LoginServerMsgHandler.sendInvalidNameMsg(firstName, lastName, MBServerStatics.INVALIDNAME_LASTNAME_UNAVAILABLE,
-                    clientConnection);
-            return null;
-        }
-
-        // Verify Race
-        int raceID = msg.getRace();
-
-        if(raceID == 0)
-            raceID = 1999;
-
-        Race race = Race.getRace(raceID);
-
-        if (race == null) {
-            Logger.info("Invalid RaceID: " + raceID);
-            return null;
-        }
-
-        // Verify BaseClass Object.
-        int baseClassID = msg.getBaseClass();
-        BaseClass baseClass = DbManager.BaseClassQueries.GET_BASE_CLASS(baseClassID);
-
-        if (baseClass == null) {
-            Logger.info("Invalid BaseClasID: " + baseClassID);
-            return null;
-        }
-
-        // Verify Race/baseClass combo.
-        boolean valid = false;
-
-        for (BaseClass bc : race.getValidBaseClasses()) {
-
-            if (bc.getObjectUUID() == baseClassID) {
-                valid = true;
-                break;
-            }
-        }
-
-        if (!valid) {
-            Logger.info("Invalid BaseClass/Race Combo");
-            return null;
-        }
-
-            // Verify HairStyle/BeardStyle/SkinColor/HairColor/BeardColor
-            int hairStyleID = msg.getHairStyle();
-            int beardStyleID = msg.getBeardStyle();
-            int skinColorID = msg.getSkinColor();
-            int hairColorID = msg.getHairColor();
-            int beardColorID = msg.getBeardColor();
-
-        if(raceID != 1999) {
-            if (!race.isValidHairStyle(hairStyleID)) {
-                Logger.info("Invalid HairStyleID: " + hairStyleID + " for race: " + race.getName());
-                return null;
-            }
-
-            if (!race.isValidSkinColor(skinColorID)) {
-                Logger.info("Invalid skinColorID: " + skinColorID + " for race: " + race.getName());
-                return null;
-            }
-
-            if (!race.isValidHairColor(hairColorID)) {
-                Logger.info("Invalid hairColorID: " + hairColorID + " for race: " + race.getName());
-                return null;
-            }
-
-            if (!race.isValidBeardColor(beardColorID)) {
-                Logger.info("Invalid beardColorID: " + beardColorID + " for race: " + race.getName());
-                return null;
-            }
-        }
-        // Get stat modifiers
-        int strMod = msg.getStrengthMod();
-        int dexMod = msg.getDexterityMod();
-        int conMod = msg.getConstitutionMod();
-        int intMod = msg.getIntelligenceMod();
-        int spiMod = msg.getSpiritMod();
-
-
-        if (intMod < -5 || dexMod < -5 || conMod < -5 || strMod < -5 || spiMod < -5) {
-            Logger.error("NEGATIVE STAT CHEAT ATTEMPTED! ACCOUNT: " + a.getUname() + "(" + a.getObjectUUID() + ") IP ADDRESS: " + clientConnection.getClientIpAddress());
-            return null;
-        }
-
-        // calculate current stats:
-        short strCur = (short) (race.getStrStart() + baseClass.getStrMod() + strMod);
-        short dexCur = (short) (race.getDexStart() + baseClass.getDexMod() + dexMod);
-        short conCur = (short) (race.getConStart() + baseClass.getConMod() + conMod);
-        short intCur = (short) (race.getIntStart() + baseClass.getIntMod() + intMod);
-        short spiCur = (short) (race.getSpiStart() + baseClass.getSpiMod() + spiMod);
-
-        // calculate max stats:
-        short strMax = race.getStrMax();
-        short dexMax = race.getDexMax();
-        short conMax = race.getConMax();
-        short intMax = race.getIntMax();
-        short spiMax = race.getSpiMax();
-
-        // Verify not too many runes applied
-        int numRunes = msg.getNumRunes();
-
-        if (numRunes > 16) {
-            Logger.info("Too many Runes applied");
-            return null;
-        }
-
-        // Get Runes
-        // ArrayList<RuneBase> characterRunesUsed = new ArrayList<RuneBase>();
-        // ArrayList<Byte> subtypesUsed = new ArrayList<Byte>();
-        int remainingPoints = race.getStartingPoints() - strMod - dexMod - conMod - intMod - spiMod;
-
-        int[] characterRunes = msg.getRunes();
-
-        HashSet<Byte> usedRunesSubType = new HashSet<>();
-        HashSet<RuneBase> usedRunes = new HashSet<>();
-
-        // So that all the penalties can be added at the end.
-        ConcurrentHashMap<String, Integer> penalties = new ConcurrentHashMap<>(MBServerStatics.CHM_INIT_CAP, MBServerStatics.CHM_LOAD, MBServerStatics.CHM_THREAD_LOW);
-
-        penalties.put("StrCur", 0);
-        penalties.put("StrMax", 0);
-        penalties.put("DexCur", 0);
-        penalties.put("DexMax", 0);
-        penalties.put("ConCur", 0);
-        penalties.put("ConMax", 0);
-        penalties.put("IntCur", 0);
-        penalties.put("IntMax", 0);
-        penalties.put("SpiCur", 0);
-        penalties.put("SpiMax", 0);
-
-        PriorityQueue<Map.Entry<Integer, RuneBase>> orderedRunes = new PriorityQueue<>(14,
-                new Comparator<Map.Entry<Integer, RuneBase>>() {
-
-                    @Override
-                    public int compare(Entry<Integer, RuneBase> o1, Entry<Integer, RuneBase> o2) {
-                        return o1.getKey() - o2.getKey();
-                    }
-                });
-
-        // Figure out which Runes we are adding.
-        for (int i : characterRunes) {
-            // Zero skip
-            if (i == 0)
-                continue;
-
-            // Skip the Race and BaseClass runes... already dealt with.
-            if (i == raceID || i == baseClassID)
-                continue;
-
-            RuneBase runeBase = RuneBase.getRuneBase(i);
-
-            // Null check
-            if (runeBase == null) {
-                Logger.info("GOM returned NULL RuneBase");
-                return null;
-            }
-
-            // Validate Rune against Race
-            if(raceID != 1999) {
-                if (!race.isAllowedRune(runeBase)) {
-                    Logger.info("Trait Not valid for Race");
-                    return null;
-                }
-            }
-            // Validate BaseClass against Race
-            if (!baseClass.isAllowedRune(runeBase)) {
-                Logger.info("Trait Not valid for BaseClass");
-                return null;
-            }
-
-            int previous_size = usedRunes.size();
-            int previous_subtype = usedRunesSubType.size();
-
-            usedRunes.add(runeBase);
-            usedRunesSubType.add(runeBase.getSubtype());
-
-            // Duplicate Rune check
-            if (usedRunes.size() <= previous_size) {
-                Logger.info("Duplicate RuneBase");
-                return null;
-            }
-
-            // Duplicate Subtype check
-            if (runeBase.getSubtype() != 0 && usedRunesSubType.size() <= previous_subtype) {
-                Logger.info("Duplicate RuneBase Subtype");
-                return null;
-            }
-
-            int maxValue = 0;
-
-            // Every attempt is made to load MIN_NEEDED_ATTRIBUTES first.
-
-            if (runeBase.getAttrs() != null)
-                for (RuneBaseAttribute rba : runeBase.getAttrs()) {
-                    if (rba.getAttributeID() == MBServerStatics.RUNE_STR_MIN_NEEDED_ATTRIBUTE_ID
-                            || rba.getAttributeID() == MBServerStatics.RUNE_DEX_MIN_NEEDED_ATTRIBUTE_ID
-                            || rba.getAttributeID() == MBServerStatics.RUNE_CON_MIN_NEEDED_ATTRIBUTE_ID
-                            || rba.getAttributeID() == MBServerStatics.RUNE_INT_MIN_NEEDED_ATTRIBUTE_ID
-                            || rba.getAttributeID() == MBServerStatics.RUNE_SPI_MIN_NEEDED_ATTRIBUTE_ID) {
-                        maxValue = rba.getModValue();
-                        if (runeBase.getName().equals("Giant's Blood"))
-                            maxValue = 45; // Take care of the Giant's Blood special
-                        // case.
-                        break;
-                    }
-                }
-
-            orderedRunes.add(new AbstractMap.SimpleEntry<>(maxValue, runeBase));
-        }
-
-        while (orderedRunes.size() > 0) {
-            RuneBase rb = orderedRunes.remove().getValue();
-            ArrayList<RuneBaseAttribute> attrs = rb.getAttrs();
-
-            if (attrs != null)
-                for (RuneBaseAttribute abr : attrs) {
-
-                    int attrID = abr.getAttributeID();
-                    int value = abr.getModValue();
-
-                    switch (attrID) {
-                        case MBServerStatics.RUNE_COST_ATTRIBUTE_ID:
-
-                            Logger.info("Bought " + rb.getName() + " for " + value + " points. "
-                                    + (remainingPoints - value) + " left.");
-
-                            if ((remainingPoints - value) >= 0) {
-                                remainingPoints -= value;
-                                continue;
-                            }
-                            Logger.info("Not enough points left");
-                            return null;
-                        case MBServerStatics.RUNE_STR_MIN_NEEDED_ATTRIBUTE_ID:
-
-                            if (strCur >= value)
-                                continue;
-
-                            Logger.info("STR fails to meet Rune Minimum --> " + rb.getName());
-                            return null;
-                        case MBServerStatics.RUNE_DEX_MIN_NEEDED_ATTRIBUTE_ID:
-
-                            if (dexCur >= value)
-                                continue;
-
-                            Logger.info("DEX fails to meet Rune Minimum --> " + rb.getName());
-                            return null;
-                        case MBServerStatics.RUNE_CON_MIN_NEEDED_ATTRIBUTE_ID:
-
-                            if (conCur >= value)
-                                continue;
-
-                            Logger.info("CON fails to meet Rune Minimum --> " + rb.getName());
-                            return null;
-                        case MBServerStatics.RUNE_INT_MIN_NEEDED_ATTRIBUTE_ID:
-
-                            if (intCur >= value)
-                                continue;
-
-                            Logger.info("INT fails to meet Rune Minimum --> " + rb.getName());
-                            return null;
-                        case MBServerStatics.RUNE_SPI_MIN_NEEDED_ATTRIBUTE_ID:
-
-                            if (spiCur >= value)
-                                continue;
-
-                            Logger.info("SPI fails to meet Rune Minimum --> " + rb.getName());
-                            return null;
-                        case MBServerStatics.RUNE_STR_ATTRIBUTE_ID:
-
-                            if (value < 0)
-                                penalties.put("StrCur", (penalties.get("StrCur") + value));
-                            else
-                                strCur += value;
-                            continue;
-
-                        case MBServerStatics.RUNE_DEX_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("DexCur", (penalties.get("DexCur") + value));
-                            else
-                                dexCur += value;
-                            continue;
-                        case MBServerStatics.RUNE_CON_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("ConCur", (penalties.get("ConCur") + value));
-                            else
-                                conCur += value;
-                            continue;
-                        case MBServerStatics.RUNE_INT_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("IntCur", (penalties.get("IntCur") + value));
-                            else
-                                intCur += value;
-                            continue;
-                        case MBServerStatics.RUNE_SPI_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("SpiCur", (penalties.get("SpiCur") + value));
-                            else
-                                spiCur += value;
-                            continue;
-                        case MBServerStatics.RUNE_STR_MAX_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("StrMax", (penalties.get("StrMax") + value));
-                            else
-                                strMax += value;
-                            continue;
-                        case MBServerStatics.RUNE_DEX_MAX_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("DexMax", (penalties.get("DexMax") + value));
-                            else
-                                dexMax += value;
-                            continue;
-                        case MBServerStatics.RUNE_CON_MAX_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("ConMax", (penalties.get("ConMax") + value));
-                            else
-                                conMax += value;
-                            continue;
-                        case MBServerStatics.RUNE_INT_MAX_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("IntMax", (penalties.get("IntMax") + value));
-                            else
-                                intMax += value;
-                            continue;
-                        case MBServerStatics.RUNE_SPI_MAX_ATTRIBUTE_ID:
-                            if (value < 0)
-                                penalties.put("SpiMax", (penalties.get("SpiMax") + value));
-                            else
-                                spiMax += value;
-                            continue;
-
-                        default:
-                            Logger.info("Unknown ATTRIBUTE_ID while checking RuneBaseAttributes: " + attrID);
-                            return null;
-                    }
-                }
-        }
-
-        // Add in all of the penalties.
-        strCur += penalties.get("StrCur");
-        strMax += penalties.get("StrMax");
-        dexCur += penalties.get("DexCur");
-        dexMax += penalties.get("DexMax");
-        conCur += penalties.get("ConCur");
-        conMax += penalties.get("ConMax");
-        intCur += penalties.get("IntCur");
-        intMax += penalties.get("IntMax");
-        spiCur += penalties.get("SpiCur");
-        spiMax += penalties.get("SpiMax");
-
-        int kitID = msg.getKit();
-
-        // get the correctKit
-        int raceClassID;
-        if(raceID != 1999){
-            raceClassID = Kit.GetKitIDByRaceClass(raceID, baseClassID);
-        }else{
-            raceClassID = Kit.GetKitIDByRaceClass(2011, baseClassID);
-        }
-        ArrayList<Kit> allKits = Kit.RaceClassIDMap.get(raceClassID);
-
-
-        Kit kit = null;
-
-        for (Kit k : allKits) {
-            if (k.getKitNumber() == kitID) {
-                kit = k;
-                break;
-            }
-        }
-
-        if (kit == null) {
-            Logger.info("Unable to find matching kitID: " + kitID);
-            return null;
-        }
-
-        byte runningTrains = 0;
-        PlayerCharacter playerCharacter;
-
-        //Synchronized block to allow exclusive access when confirming
-        //uniqueness of FirstName and subsequently saving the new record
-        //to the database with that FirstName
-        synchronized (FirstNameLock) {
-            // Test if FirstName already exists.
-            // This must be the very last check before calling the
-            // DB to create the character record
-            if (DbManager.PlayerCharacterQueries.IS_CHARACTER_NAME_UNIQUE(firstName) == false) {
-                LoginServerMsgHandler.sendInvalidNameMsg(firstName, lastName, MBServerStatics.INVALIDNAME_FIRSTNAME_UNAVAILABLE,
-                        clientConnection);
-                return null;
-            }
-            if(raceID == 1999){
-                hairStyleID = 0;
-                beardStyleID = 0;
-                skinColorID = 0;
-                hairColorID = 0;
-                beardColorID = 0;
-            }
-
-            // Make PC
-            PlayerCharacter pcWithoutID = new PlayerCharacter(firstName, lastName, (short) strMod, (short) dexMod, (short) conMod,
-                    (short) intMod, (short) spiMod, Guild.getErrantGuild(), runningTrains, a, race, baseClass, (byte) skinColorID, (byte) hairColorID,
-                    (byte) beardColorID, (byte) beardStyleID, (byte) hairStyleID);
-
-            try {
-                playerCharacter = DbManager.PlayerCharacterQueries.ADD_PLAYER_CHARACTER(pcWithoutID);
-            } catch (Exception e) {
-                Logger.error("generatePCFromCommitNewCharacterMsg", "An error occurred while saving new PlayerCharacter to DB", e);
-                return null;
-            }
-
-            if (playerCharacter == null) {
-                Logger.info("GOM Failed to create PlayerCharacter");
-                return null;
-            }
-
-        } // END synchronized(FirstNameLock)
-
-        // Add creation runes
-        for (RuneBase rb : usedRunes) {
-            CharacterRune runeWithoutID = new CharacterRune(rb, playerCharacter.getObjectUUID());
-            CharacterRune characterRune;
-            try {
-                characterRune = DbManager.CharacterRuneQueries.ADD_CHARACTER_RUNE(runeWithoutID);
-            } catch (Exception e) {
-                characterRune = null;
-            }
-
-            if (characterRune == null) {
-                playerCharacter.deactivateCharacter();
-                Logger.info("GOM Failed to create CharacterRune");
-                return null;
-            }
-
-            playerCharacter.addRune(characterRune);
-        }
-
-        if (hairStyleID != 0) {
-            // Create Hair
-            Item tempHair = new Item(ItemBase.getItemBase(hairStyleID), playerCharacter.getObjectUUID(), OwnerType.PlayerCharacter,
-                    (byte) 0, (byte) 0, (short) 1, (short) 1, false, false, ItemContainerType.EQUIPPED,
-                    (byte) MBServerStatics.SLOT_HAIRSTYLE, new ArrayList<>(), "");
-
-            Item hair;
-
-            try {
-                hair = DbManager.ItemQueries.ADD_ITEM(tempHair);
-            } catch (Exception e) {
-                hair = null;
-            }
-
-            if (hair == null) {
-                playerCharacter.deactivateCharacter();
-                Logger.info("GameObjectManager failed to create Hair:" + hairStyleID + " in Slot:"
-                        + MBServerStatics.SLOT_HAIRSTYLE);
-                return null;
-            }
-        }
-
-        if (beardStyleID != 0) {
-            // Create Beard
-            Item tempBeard = new Item(ItemBase.getItemBase(beardStyleID), playerCharacter.getObjectUUID(), OwnerType.PlayerCharacter,
-                    (byte) 0, (byte) 0, (short) 1, (short) 1, false, false, ItemContainerType.EQUIPPED,
-                    (byte) MBServerStatics.SLOT_BEARDSTYLE, new ArrayList<>(), "");
-            Item beard;
-            try {
-                beard = DbManager.ItemQueries.ADD_ITEM(tempBeard);
-            } catch (Exception e) {
-                beard = null;
-            }
-
-            if (beard == null) {
-                playerCharacter.deactivateCharacter();
-                Logger.info("GameObjectManager failed to create Beard:" + beardStyleID + " in Slot:"
-                        + MBServerStatics.SLOT_BEARDSTYLE);
-                return null;
-            }
-        }
-        // Create items from Kit and equip on character.
-        try {
-            kit.equipPCwithKit(playerCharacter);
-        } catch (Exception e) {
-            Logger.info("Unable to find KIT ID for Race: " + raceID + "||" + "Class:" + baseClassID);
-            playerCharacter.deactivateCharacter();
-            return null;
-        }
-
-        // Get any new skills that belong to the player
-        playerCharacter.calculateSkills();
-
-        a.setLastCharacter(playerCharacter.getObjectUUID());
-        playerCharacter.charItemManager.load();
-
-        playerCharacter.activateCharacter();
-
-        return playerCharacter;
-    }
-
-    public static boolean isIgnoreListFull() {
-        return false; //Why were we setting a limit on ignores? -
-        //return (ignoredPlayerIDs.size() >= MBServerStatics.IGNORE_LIST_MAX);
-    }
-
-    public static boolean isIgnorable() {
-        return true;
-        //		// if (account == null) return false;
-        //		if (account.getAccessLevel() > 0) {
-        //			return false;
-        //		}
-        //		return true;
-    }
-
-    /**
-     * @ Initialize player upon creation
-     */
-    public static void initializePlayer(PlayerCharacter player) {
-
-        if (player.initialized)
-            return;
-        //	Logger.info("", " Initializing " + player.getCombinedName());
-        player.skills = DbManager.CharacterSkillQueries.GET_SKILLS_FOR_CHARACTER(player);
-        player.powers = player.initializePowers();
-
-
-        if (ConfigManager.serverType.equals(ServerType.WORLDSERVER))
-            player.setLoc(player.getBindLoc());
-        player.endLoc = Vector3fImmutable.ZERO;
-
-        //get level based on experience
-        player.level = (short) Experience.getLevel(player.exp);
-
-        player.setHealth(999999f);
-        player.mana.set(999999f);
-        player.stamina.set(999999f);
-        player.bonuses = new PlayerBonuses(player);
-        PlayerBonuses.InitializeBonuses(player);
-        player.resists = new Resists(player);
-        player.charItemManager.load();
-
-        if (ConfigManager.serverType.equals(ServerType.WORLDSERVER)) {
-
-            //CharacterSkill.updateAllBaseAmounts(this);
-            CharacterPower.grantTrains(player);
-
-            // calculate skills. Make sure none are missing.
-            AbstractCharacter.runBonusesOnLoad(player);
-
-            PlayerCharacter.InitializeSkillsOnLoad(player);
-
-            //apply all bonuses
-            player.recalculatePlayerStats(true);
-            player.trainsAvailable.set(CharacterSkill.getTrainsAvailable(player));
-
-            if (player.trainsAvailable.get() < 0)
-                player.recalculateTrains();
-
-            //this.resists.calculateResists(this);
-            player.newChar = true;
-
-            //check current guild valid for player
-            player.checkGuildStatus();
-
-            player.setHealth(player.getHealthMax());
-            player.mana.set(player.manaMax);
-            player.stamina.set(player.staminaMax);
-        } else
-            player.setBindLoc(Vector3fImmutable.ZERO);
-
-        player.initialized = true;
-
-        String lastAscii = player.lastName.replaceAll("[^\\p{ASCII}]", "");
-        player.asciiLastName = lastAscii.equals(player.lastName);
-    }
-
-    public static void recalculatePlayerStatsOnLoad(PlayerCharacter pc) {
-
-        //calculate base stats
-        pc.calculateBaseStats();
-
-        //calculate base skills
-        CharacterSkill.updateAllBaseAmounts(pc);
-        pc.calculateModifiedStats();
-
-        //calculate modified skills
-        CharacterSkill.updateAllModifiedAmounts(pc);
-
-
-        //calculate modified stats
-
-
-        //calculate ATR, damage and defense
-        pc.calculateAtrDefenseDamage();
-
-        //calculate movement bonus
-        pc.calculateSpeedMod();
-
-        // recalculate Max Health/Mana/Stamina
-        pc.calculateMaxHealthManaStamina();
-
-        // recalculate Resists
-        Resists.calculateResists(pc);
-
-    }
-
-    public static boolean hideNonAscii() {
-
-        return false;
-    }
-
-    public static float getDexPenalty(Item armor) {
-        if (armor == null)
-            return 0f;
-        ItemBase ab = armor.getItemBase();
-        if (ab == null)
-            return 0f;
-        return ab.getDexPenalty();
-    }
-
-    private static float getModifiedAmount(CharacterSkill skill) {
-        if (skill == null)
-            return 0f;
-        return skill.getModifiedAmount();
-    }
-
-    public static void InitializeSkillsOnLoad(PlayerCharacter pc) {
-        try {
-            {
-
-                //see if any new skills or powers granted
-                CharacterSkill.calculateSkills(pc);
-
-                // calculate granted Trains in powers.
-                CharacterPower.grantTrains(pc);
-
-                //see if any new powers unlocked from previous check
-                CharacterPower.calculatePowers(pc);
-            }
-        } catch (Exception e) {
-            Logger.error(e.getMessage());
-        }
-
-    }
-
-    public static String getFirstName(int tableId) {
-
-        PlayerCharacter player;
-
-        if (tableId == 0)
-            return "";
-
-        player = (PlayerCharacter) DbManager.getObject(GameObjectType.PlayerCharacter, tableId);
-
-        return player.getFirstName();
-    }
-
-    public static PlayerCharacter getFromCache(int id) {
-        return (PlayerCharacter) DbManager.getFromCache(GameObjectType.PlayerCharacter, id);
-    }
-
-    public static PlayerCharacter getByFirstName(String name) {
-
-        PlayerCharacter returnPlayer = null;
-        for (AbstractGameObject ago : DbManager.getList(GameObjectType.PlayerCharacter)) {
-            PlayerCharacter cachePlayer = (PlayerCharacter) ago;
-            if (!name.equalsIgnoreCase(cachePlayer.getFirstName()))
-                continue;
-            if (cachePlayer.isDeleted())
-                continue;
-            returnPlayer = cachePlayer;
-            break;
-        }
-
-        return returnPlayer;
-    }
-
-    public static PlayerCharacter getPlayerCharacter(int uuid) {
-
-        PlayerCharacter outPlayer;
-
-        outPlayer = DbManager.PlayerCharacterQueries.GET_PLAYER_CHARACTER(uuid);
-
-        if (outPlayer != null)
-            return outPlayer;
-
-        return (PlayerCharacter) DbManager.getFromCache(GameObjectType.PlayerCharacter, uuid);
-    }
-
-    public static int GetPlayerRealmTitle(PlayerCharacter player) {
-
-        if (player.getGuild().isEmptyGuild())
-            return 0;
-        if (!player.getGuild().isGuildLeader(player.getObjectUUID()))
-            return 0;
-        if (player.getGuild().getOwnedCity() == null)
-            return 10;
-        if (player.getGuild().getOwnedCity().getRealm() == null)
-            return 10;
-        if (player.getGuild().getOwnedCity().getRealm().getRulingCity() == null)
-            return 10;
-
-        if (player.getGuild().getOwnedCity().getRealm().getRulingCity().getObjectUUID() != player.getGuild().getOwnedCity().getObjectUUID())
-            return 10;
-        int realmTitle = 1;
-        if (player.getGuild().getSubGuildList() == null || player.getGuild().getSubGuildList().isEmpty())
-            return 11;
-        for (Guild subGuild : player.getGuild().getSubGuildList()) {
-            if (subGuild.getOwnedCity() == null)
-                continue;
-            if (subGuild.getOwnedCity().getRealm() == null)
-                continue;
-            if (subGuild.getOwnedCity().getRealm().getRulingCity() == null)
-                continue;
-            if (subGuild.getOwnedCity().getRealm().getRulingCity().getObjectUUID() != subGuild.getOwnedCity().getObjectUUID())
-                continue;
-            realmTitle++;
-        }
-
-        if (realmTitle < 3)
-            return 11;
-        else if (realmTitle < 5)
-            return 12;
-        else
-            return 13;
-    }
-
-    public static void UpdateClientPlayerRank(PlayerCharacter pc) {
-        if (pc == null)
-            return;
-        boolean disable = true;
-
-        if (disable)
-            return;
-        UpdateCharOrMobMessage ucm = new UpdateCharOrMobMessage(pc, 2, pc.getRank());
-        DispatchMessage.sendToAllInRange(pc, ucm);
-    }
-
-    public static void GroundPlayer(PlayerCharacter groundee) {
-        if (groundee.getDesiredAltitude() == 0 && groundee.getAltitude() == 0)
-            return;
-        groundee.setAltitude(groundee.getAltitude());
-        groundee.setDesiredAltitude(0);
-        groundee.setTakeOffTime(System.currentTimeMillis());
-
-        ChangeAltitudeMsg msg = ChangeAltitudeMsg.GroundPlayerMsg(groundee);
-        // force a landing
-        DispatchMessage.dispatchMsgToInterestArea(groundee, msg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
-
-    }
-
-    public static boolean CanBreathe(PlayerCharacter breather) {
-        try {
-            if (breather.isFlying())
-                return true;
-            Zone zone = ZoneManager.findSmallestZone(breather.getLoc());
-
-            if (zone.getSeaLevel() != 0) {
-
-                float localAltitude = breather.getLoc().y;
-
-
-                if (localAltitude + breather.characterHeight < zone.getSeaLevel() - 2)
-                    return false;
-
-                if (breather.isMoving()) {
-                    if (localAltitude + breather.characterHeight < zone.getSeaLevel())
-                        return false;
-                }
-            } else {
-                if (breather.getLoc().y + breather.characterHeight < -2)
-                    return false;
-
-                if (breather.isMoving()) {
-                    if (breather.getLoc().y + breather.characterHeight < 0)
-                        return false;
-                }
-            }
-
-
-        } catch (Exception e) {
-            Logger.info(breather.getName() + e);
-        }
-
-
-        return true;
-    }
-
-    public static boolean enterWater(PlayerCharacter enterer) {
-
-        try {
-            if (enterer.isFlying())
-                return false;
-
-
-            Zone zone = ZoneManager.findSmallestZone(enterer.getLoc());
-
-            if (zone.getSeaLevel() != 0) {
-
-                float localAltitude = enterer.getLoc().y + enterer.characterHeight;
-
-
-                if (localAltitude < zone.getSeaLevel())
-                    return true;
-            } else {
-                if (enterer.getLoc().y + enterer.characterHeight < 0)
-                    return true;
-            }
-        } catch (Exception e) {
-            Logger.info(enterer.getName() + e);
-        }
-
-        return false;
-
-    }
-
-    public static boolean LeaveWater(PlayerCharacter leaver) {
-
-        try {
-
-
-            Zone zone = ZoneManager.findSmallestZone(leaver.getLoc());
-
-            float leaveWater = leaver.centerHeight;
-
-            if (leaver.isMoving())
-                leaveWater = 1f;
-
-
-            if (zone.getSeaLevel() != 0) {
-
-                float localAltitude = leaver.getLoc().y;
-
-
-                if (localAltitude + leaveWater < zone.getSeaLevel())
-                    return false;
-            } else {
-                if (leaver.getLoc().y + leaveWater < 0)
-                    return false;
-            }
-        } catch (Exception e) {
-            Logger.info(leaver.getName() + e);
-        }
-
-        return true;
-    }
-
-    public static boolean CanBindToBuilding(PlayerCharacter player, int buildingID) {
-        if (buildingID == 0)
-            return false;
-
-        Building bindBuilding = BuildingManager.getBuildingFromCache(buildingID);
-
-        if (bindBuilding == null)
-            return false;
-
-        if (!BuildingManager.playerCanManage(player, bindBuilding))
-            return false;
-
-        return true;
-    }
-
-    public void setGuildTitle(int value) {
-        if (GuildStatusController.getTitle(this.guildStatus) == value)
-            return;
-        DbManager.PlayerCharacterQueries.SET_GUILD_TITLE(this, value);
-        GuildStatusController.setTitle(guildStatus, value);
-    }
-
-    public void setFullMember(boolean value) {
-        if (GuildStatusController.isFullMember(this.guildStatus) == value)
-            return;
-        DbManager.PlayerCharacterQueries.SET_FULL_MEMBER(this, value);
-        GuildStatusController.setFullMember(guildStatus, value);
-    }
-
-    public void setRecruiter(boolean value) {
-        if (GuildStatusController.isRecruiter(this.guildStatus) == value)
-            return;
-        DbManager.PlayerCharacterQueries.SET_RECRUITER(this, value);
-        GuildStatusController.setRecruiter(guildStatus, value);
-    }
-
-    public void setTaxCollector(boolean value) {
-        if (GuildStatusController.isTaxCollector(this.guildStatus) == value)
-            return;
-        DbManager.PlayerCharacterQueries.SET_TAX_COLLECTOR(this, value);
-        GuildStatusController.setTaxCollector(guildStatus, value);
-    }
-
-    public void setInnerCouncil(boolean value) {
-
-        // dont update if its the same.
-        if (GuildStatusController.isInnerCouncil(this.guildStatus) == value)
-            return;
-
-        DbManager.PlayerCharacterQueries.SET_INNERCOUNCIL(this, value);
-        GuildStatusController.setInnerCouncil(guildStatus, value);
-    }
-
-    public void setGuildLeader(boolean value) {
-        if (GuildStatusController.isGuildLeader(this.guildStatus) == value)
-            return;
-
-        GuildStatusController.setGuildLeader(guildStatus, value);
-        if (value == true) {
-            this.setInnerCouncil(true);
-            this.setFullMember(true);
-        }
-    }
-
-    //END -> Guild Status Interface
-    public void resetGuildStatuses() {
-        this.setInnerCouncil(false);
-        this.setFullMember(false);
-        this.setGuildTitle(0);
-        this.setTaxCollector(false);
-        this.setRecruiter(false);
-        this.setGuildLeader(false);
     }
 
     /*
@@ -1866,7 +425,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         //DeathShroud
 
-        if (zone.getSafeZone() == 0)
+        if (zone != null && zone.getSafeZone() == 0)
             PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
 
         if (doPVPEXP) {
@@ -1986,7 +545,7 @@ public class PlayerCharacter extends AbstractCharacter {
         try {
             if (SessionManager.getPlayerCharacterByID(this.getObjectUUID()) == null && !this.enteredWorld) {
                 WorldGrid.RemoveWorldObject(this);
-                this.respawn(false, false, true);
+                PlayerManager.respawn(this, false, false, true);
             } else {
                 TargetedActionMsg killmsg = new TargetedActionMsg(this, true);
                 DispatchMessage.dispatchMsgToInterestArea(this, killmsg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
@@ -2044,100 +603,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
     }
 
-    public void respawn(boolean setAlive, boolean enterWorld, boolean makeCorpse) {
-
-        // Recalculate everything
-        if(this.timestamps.containsKey("DeathTime"))
-            this.timestamps.remove("DeathTime");
-
-        this.recalculatePlayerStats(true);
-        this.setCombat(false);
-
-        // Set Health to 1/4 max
-
-
-        Corpse corpse = null;
-
-        if (makeCorpse) {
-            try {
-                corpse = Corpse.makeCorpse(this, enterWorld);
-            } catch (Exception e) {
-                Logger.error(e);
-            }
-            //if we're not making corpse, just purge inventory. used for characters dead while logged out.
-        }
-
-        if (!setAlive) {
-            if (corpse == null && makeCorpse) {
-                Logger.error("Corpse not created.");
-            } else {
-                if (makeCorpse && corpse != null) {
-                    InterestManager.forceLoad(corpse);
-                }
-            }
-            return;
-        }
-
-        this.setHealth((float) (healthMax * .25));
-        this.isAlive.set(true);
-
-
-        // Put player in safe mode
-        // Teleport the player to his bind loc
-        // or to a ruin as apporpriate.
-
-        Building bindBuilding = BuildingManager.getBuildingFromCache(this.getBindBuildingID());
-
-        if (enterWorld) {
-            this.stopMovement(this.getBindLoc());
-        } else if (bindBuilding != null) {
-            if (bindBuilding.getParentZone().equals(ZoneManager.findSmallestZone(this.getLoc())))
-                this.teleport(Ruins.getRandomRuin().getLocation());
-            else
-                this.teleport(this.getBindLoc());
-        } else // no bind building found for player, teleport to ruins.
-            this.teleport(Ruins.getRandomRuin().getLocation());
-
-        this.lastUpdateTime = System.currentTimeMillis();
-        this.lastStamUpdateTime = System.currentTimeMillis();
-
-        this.update(false);
-
-        PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, -1661758934, 40, false);
-
-        if (corpse == null && makeCorpse) {
-            Logger.error("Corpse not created.");
-        } else {
-            if (makeCorpse && corpse != null) {
-                InterestManager.forceLoad(corpse);
-            }
-        }
-    }
-
-    public Effect addCityEffect(String name, EffectsBase eb, int trains, int duration, boolean onEnter, City city) {
-        JobContainer jc = null;
-        if (onEnter) {
-            NoTimeJob ntj = new NoTimeJob(this, name, eb, trains); //infinite timer
-            ntj.setEffectSourceType(city.getObjectType().ordinal());
-            ntj.setEffectSourceID(city.getObjectUUID());
-            jc = new JobContainer(ntj);
-        } else {
-            FinishSpireEffectJob fsej = new FinishSpireEffectJob(this, name, eb, trains);
-            fsej.setEffectSourceType(city.getObjectType().ordinal());
-            fsej.setEffectSourceID(city.getObjectUUID());
-            jc = JobScheduler.getInstance().scheduleJob(fsej, duration);
-        }
-
-        if (this.effects.get(name) != null)
-            this.effects.get(name).cancelJob();
-
-        Effect eff = new Effect(jc, eb, trains);
-        this.effects.put(name, eff);
-        applyAllBonuses();
-        eff.sendSpireEffect(this.getClientConnection(), onEnter);
-        return eff;
-    }
-
     /**
      * @return the race
      */
@@ -2192,7 +657,7 @@ public class PlayerCharacter extends AbstractCharacter {
         if (ConfigManager.serverType.equals(ServerType.LOGINSERVER))
             return Vector3fImmutable.ZERO;
 
-        Building bindBuilding = PlayerCharacter.getUpdatedBindBuilding(this);
+        Building bindBuilding = PlayerManager.getUpdatedBindBuilding(this);
 
         //handle rented room binds.
 
@@ -2274,13 +739,6 @@ public class PlayerCharacter extends AbstractCharacter {
         return beardColor;
     }
 
-    /**
-     * @return the lfGroup
-     */
-    public boolean isLfGroup() {
-        return lfGroup;
-    }
-
     public int getIsLfGroupAsInt() {
         if (lfGroup)
             return 2;
@@ -2303,31 +761,12 @@ public class PlayerCharacter extends AbstractCharacter {
         return this.lfGroup;
     }
 
-    public final void setLFGroup(final boolean value) {
-        this.lfGroup = value;
-    }
-
     public final boolean isLFGuild() {
         return this.lfGuild;
     }
 
-    public final void setLFGuild(final boolean value) {
-        this.lfGuild = value;
-    }
-
     public final boolean isRecruiting() {
         return this.recruiting;
-    }
-
-    public final void setRecruiting(final boolean value) {
-        this.recruiting = value;
-    }
-
-    /**
-     * @return the lfGuild
-     */
-    public boolean isLfGuild() {
-        return lfGuild;
     }
 
     public final int getHeadlightsAsInt() {
@@ -2352,12 +791,6 @@ public class PlayerCharacter extends AbstractCharacter {
             return 0; // No Headlights
     }
 
-    public int getIsLfGuildAsInt() {
-        if (lfGuild)
-            return 2;
-        return 1;
-    }
-
     public int getStrMax() {
         return this.statStrMax;
     }
@@ -2376,358 +809,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
     public int getSpiMax() {
         return this.statSpiMax;
-    }
-
-    public void addStr(int amount) {
-
-        boolean worked = false;
-        short newStr = (short) 0;
-        while (!worked) {
-
-            if ((this.unusedStatPoints - this.trainedStatPoints) <= 0)
-                return;
-
-            newStr = (short) (this.statStrBase + amount);
-            short mod = (short) this.strMod.get();
-            short newStrMod = (short) (mod + amount);
-
-            if (newStr > this.statStrMax) {
-                newStrMod += (this.statStrMax - newStr);
-                newStr = this.statStrMax;
-            }
-            worked = this.strMod.compareAndSet(mod, newStrMod);
-        }
-        this.trainedStatPoints++;
-        this.statStrBase = newStr;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-    }
-
-    public void addDex(int amount) {
-
-        boolean worked = false;
-        short newDex = (short) 0;
-
-        while (!worked) {
-
-            if ((this.unusedStatPoints - this.trainedStatPoints) <= 0)
-                return;
-
-            newDex = (short) (this.statDexBase + amount);
-            short mod = (short) this.dexMod.get();
-            short newDexMod = (short) (mod + amount);
-
-            if (newDex > this.statDexMax) {
-                newDexMod += (this.statDexMax - newDex);
-                newDex = this.statDexMax;
-            }
-
-            worked = this.dexMod.compareAndSet(mod, newDexMod);
-        }
-        this.trainedStatPoints++;
-        this.statDexBase = newDex;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-    }
-
-    public void addCon(int amount) {
-        boolean worked = false;
-        short newCon = (short) 0;
-        while (!worked) {
-
-            if ((this.unusedStatPoints - this.trainedStatPoints) <= 0)
-                return;
-
-            newCon = (short) (this.statConBase + amount);
-            short mod = (short) this.conMod.get();
-            short newConMod = (short) (mod + amount);
-
-            if (newCon > this.statConMax) {
-                newConMod += (this.statConMax - newCon);
-                newCon = this.statConMax;
-            }
-            worked = this.conMod.compareAndSet(mod, newConMod);
-        }
-        this.trainedStatPoints++;
-        this.statConBase = newCon;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-    }
-
-    public void addInt(int amount) {
-        boolean worked = false;
-        short newInt = (short) 0;
-        while (!worked) {
-
-            if ((this.unusedStatPoints - this.trainedStatPoints) <= 0)
-                return;
-
-            newInt = (short) (this.statIntBase + amount);
-            short mod = (short) this.intMod.get();
-            short newIntMod = (short) (mod + amount);
-
-            if (newInt > this.statIntMax) {
-                newIntMod += (this.statIntMax - newInt);
-                newInt = this.statIntMax;
-            }
-            worked = this.intMod.compareAndSet(mod, newIntMod);
-        }
-        this.trainedStatPoints++;
-        this.statIntBase = newInt;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-    }
-
-    public void addSpi(int amount) {
-        boolean worked = false;
-        short newSpi = (short) 0;
-
-        while (!worked) {
-
-            if ((this.unusedStatPoints - this.trainedStatPoints) <= 0)
-                return;
-
-            newSpi = (short) (this.statSpiBase + amount);
-            short mod = (short) this.spiMod.get();
-            short newSpiMod = (short) (mod + amount);
-
-            if (newSpi > this.statSpiMax) {
-                newSpiMod += (this.statSpiMax - newSpi);
-                newSpi = this.statSpiMax;
-            }
-            worked = this.spiMod.compareAndSet(mod, newSpiMod);
-        }
-        this.trainedStatPoints++;
-        this.statSpiBase = newSpi;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-    }
-
-    public boolean refineStr() {
-        boolean worked = false;
-        short newStr = (short) 0;
-
-        while (!worked) {
-
-            newStr = (short) (this.statStrBase - 1);
-            short mod = (short) this.strMod.get();
-
-            if (mod == 0)
-                return false;
-
-            short newStrMod = (short) (mod - 1);
-
-            if (newStr < this.statStrMin)
-                return false;
-
-            if (!canRefineLower(MBServerStatics.STAT_STR_ID))
-                return false;
-
-            worked = this.strMod.compareAndSet(mod, newStrMod);
-        }
-        this.trainedStatPoints--;
-        this.statStrBase = newStr;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-        return true;
-    }
-
-    public boolean refineDex() {
-        boolean worked = false;
-        short newDex = (short) 0;
-
-        while (!worked) {
-            newDex = (short) (this.statDexBase - 1);
-            short mod = (short) this.dexMod.get();
-
-            if (mod == 0)
-                return false;
-
-            short newDexMod = (short) (mod - 1);
-
-            if (newDex < this.statDexMin)
-                return false;
-
-            if (!canRefineLower(MBServerStatics.STAT_DEX_ID))
-                return false;
-
-            worked = this.dexMod.compareAndSet(mod, newDexMod);
-        }
-        this.trainedStatPoints--;
-        this.statDexBase = newDex;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-        return true;
-    }
-
-    public boolean refineCon() {
-        boolean worked = false;
-        short newCon = (short) 0;
-
-        while (!worked) {
-            newCon = (short) (this.statConBase - 1);
-            short mod = (short) this.conMod.get();
-
-            if (mod == 0)
-                return false;
-
-            short newConMod = (short) (mod - 1);
-
-            if (newCon < this.statConMin)
-                return false;
-
-            if (!canRefineLower(MBServerStatics.STAT_CON_ID))
-                return false;
-
-            worked = this.conMod.compareAndSet(mod, newConMod);
-        }
-        this.trainedStatPoints--;
-        this.statConBase = newCon;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-        return true;
-    }
-
-    public boolean refineInt(RefineMsg msg) {
-        boolean worked = false;
-        short newInt = (short) 0;
-
-        while (!worked) {
-            newInt = (short) (this.statIntBase - 1);
-            short mod = (short) this.intMod.get();
-
-            if (mod == 0)
-                return false;
-            short newIntMod = (short) (mod
-                    - 1);
-
-            if (newInt < this.statIntMin)
-                return false;
-
-            if (!canRefineLower(MBServerStatics.STAT_INT_ID))
-                return false;
-
-            worked = this.intMod.compareAndSet(mod, newIntMod);
-        }
-        this.trainedStatPoints--;
-        this.statIntBase = newInt;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-
-        verifySkillMax(msg);
-
-        this.applyBonuses();
-        this.calculateSkills();
-        return true;
-    }
-
-    public boolean refineSpi() {
-        boolean worked = false;
-        short newSpi = (short) 0;
-        while (!worked) {
-            newSpi = (short) (this.statSpiBase - 1);
-            short mod = (short) this.spiMod.get();
-            if (mod == 0)
-                return false;
-            short newSpiMod = (short) (mod - 1);
-            if (newSpi < this.statSpiMin)
-                return false;
-            if (!canRefineLower(MBServerStatics.STAT_SPI_ID))
-                return false;
-            worked = this.spiMod.compareAndSet(mod, newSpiMod);
-        }
-        this.trainedStatPoints--;
-        this.statSpiBase = newSpi;
-        this.addDatabaseJob("Stats", MBServerStatics.THIRTY_SECONDS);
-        this.applyBonuses();
-        this.calculateSkills();
-        return true;
-    }
-
-    //this verifies stat doesn't fall too low to keep runes applied while refining
-    private boolean canRefineLower(int stat) {
-        for (CharacterRune cr : this.runes) {
-            if (cr != null) {
-                RuneBase rb = cr.getRuneBase();
-                if (rb != null) {
-                    ArrayList<RuneBaseAttribute> attrs = rb.getAttrs();
-
-                    if (attrs != null)
-                        for (RuneBaseAttribute rba : attrs) {
-                            int attrID = rba.getAttributeID();
-                            int mod = rba.getModValue();
-                            if (stat == MBServerStatics.STAT_STR_ID) {
-                                if (attrID == MBServerStatics.RUNE_STR_MIN_NEEDED_ATTRIBUTE_ID && ((int) this.statStrBase <= mod))
-                                    return false;
-                            } else if (stat == MBServerStatics.STAT_DEX_ID) {
-                                if (attrID == MBServerStatics.RUNE_DEX_MIN_NEEDED_ATTRIBUTE_ID && ((int) this.statDexBase <= mod))
-                                    return false;
-                            } else if (stat == MBServerStatics.STAT_CON_ID) {
-                                if (attrID == MBServerStatics.RUNE_CON_MIN_NEEDED_ATTRIBUTE_ID && ((int) this.statConBase <= mod))
-                                    return false;
-                            } else if (stat == MBServerStatics.STAT_INT_ID) {
-                                if (attrID == MBServerStatics.RUNE_INT_MIN_NEEDED_ATTRIBUTE_ID && ((int) this.statIntBase <= mod))
-                                    return false;
-                            } else if (stat == MBServerStatics.STAT_SPI_ID)
-                                if (attrID == MBServerStatics.RUNE_SPI_MIN_NEEDED_ATTRIBUTE_ID && ((int) this.statSpiBase <= mod))
-                                    return false;
-                        }
-                }
-            }
-        }
-
-        return true;
-    }
-
-    //checked on refining int to see if skills need refined also.
-    private void verifySkillMax(RefineMsg msg) {
-
-        ConcurrentHashMap<String, CharacterSkill> skills = getSkills();
-
-        //make sure no skills are over the max number of trains
-        int maxTrains = CharacterSkill.getMaxTrains((int) this.statIntBase);
-
-        RefineMsg rm = new RefineMsg(msg.getNpcType(), msg.getNpcID(), 0, 0);
-
-        for (CharacterSkill skill : skills.values()) {
-
-            while (skill.getNumTrains() > maxTrains) {
-                boolean worked = skill.refine(this, false); //refine skill, do not recalculate everything
-                if (worked) {
-                    rm.setToken(skill.getToken());
-
-                    Dispatch dispatch = Dispatch.borrow(this, rm);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                } else {
-                    Logger.error("Failed to force refine of skill " + skill.getObjectUUID() + " by character " + this.getObjectUUID());
-                    break;
-                }
-            }
-        }
-    }
-
-    public int getClassToken() {
-        if (this.promotionClass != null)
-            return this.promotionClass.getToken();
-        else if (this.baseClass != null)
-            return this.baseClass.getToken();
-        return 0;
-    }
-
-    public int getRaceToken() {
-
-        if (this.race == null)
-            return 0;
-
-        return this.race.getToken();
     }
 
     public void setLastTarget(GameObjectType type, int id) {
@@ -2895,7 +976,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         float speed;
 
-        if (this.isFlying())
+        if (PlayerManager.isFlying(this))
             if (this.walkMode) {
                 speed = race.getRaceType().getRunSpeed().getFlyWalk();
             } else {
@@ -2922,247 +1003,6 @@ public class PlayerCharacter extends AbstractCharacter {
             endSpeed = 41;
 
         return endSpeed;
-    }
-
-    public synchronized void grantXP(int xp) {
-        if(this.promotionClass == null && this.level == 10){
-            this.setOverFlowEXP(0);
-            this.update(false);
-            this.incVer();
-            this.recalculate();
-            this.calculateMaxHealthManaStamina();
-            this.setHealth(this.healthMax);
-            this.mana.set(this.manaMax);
-            this.stamina.set(this.staminaMax);
-            //LoadJob.reloadCharacter(this);
-            DbManager.PlayerCharacterQueries.SET_PROPERTY(this, "char_experience", this.exp);
-            //			updateDatabase();
-            DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(this.getObjectUUID(), "character");
-            return;
-        }
-        // Stop players from getting experience past the cap
-        if (this.exp + xp >= Experience.getBaseExperience(MBServerStatics.LEVELCAP))
-            xp = Experience.getBaseExperience(MBServerStatics.LEVELCAP) - this.exp + 1;
-
-        if (xp == 0)
-            xp = 1;
-
-        boolean isNewLevel = false;
-        boolean charReloadRequired = false;
-        int remainingXP = xp;
-        int neededXP = 0;
-
-        // handle players that have not yet promoted.
-        ClientConnection origin = this.getClientConnection();
-
-        //not promoted at level 10, start checking for negative EXP
-        if (this.promotionClass == null && this.getLevel() == 10) {
-
-            if (this.getExp() == Experience.getBaseExperience(11)) {
-                if (this.overFlowEXP == 110000)
-                    return;
-
-                if (this.overFlowEXP + xp > 110000) {
-                    remainingXP = 110000 - this.overFlowEXP;
-                    this.overFlowEXP = 110000;
-
-
-                } else {
-                    this.overFlowEXP += remainingXP;
-                }
-
-                GrantExperienceMsg gem = new GrantExperienceMsg(this, remainingXP);
-                Dispatch dispatch = Dispatch.borrow(this, gem);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                this.addDatabaseJob("EXP", MBServerStatics.FIVE_MINUTES);
-                return;
-                //didnt reach level 11 EXP to start overflow, add exp normally till we get here;
-            } else {
-
-                //Player exp begins negative exp, add remaing exp after level 11 to overflow
-                if (this.getExp() + remainingXP >= Experience.getBaseExperience(11)) {
-
-                    this.overFlowEXP = remainingXP - (Experience.getBaseExperience(11) - this.getExp());
-                    this.exp = Experience.getBaseExperience(11);
-
-                    GrantExperienceMsg grantExperienceMsg = new GrantExperienceMsg(this, remainingXP);
-                    Dispatch dispatch = Dispatch.borrow(this, grantExperienceMsg);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                    this.addDatabaseJob("EXP", MBServerStatics.FIVE_MINUTES);
-                    return;
-
-                    //didnt reach negative exp yet, just do normal exp gain.
-                } else {
-                    this.exp += remainingXP;
-                    GrantExperienceMsg grantExperienceMsg = new GrantExperienceMsg(this, remainingXP);
-                    remainingXP = 0;
-                    Dispatch dispatch = Dispatch.borrow(this, grantExperienceMsg);
-                    DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                    this.addDatabaseJob("EXP", MBServerStatics.FIVE_MINUTES);
-                    return;
-                }
-            }
-        }
-
-        if (this.overFlowEXP > 0) {
-
-            int nextLevel;
-
-            if (level == 10)
-                nextLevel = 12;
-            else
-                nextLevel = level + 2;
-
-            int nextLevelEXP = Experience.getBaseExperience(nextLevel);
-
-            // if overflow > 0, u have level 11 experience + overflow, but level is still 10 due to just promoting.
-            //Use level + 2 experience for next level.
-            this.overFlowEXP += 1;
-
-            if (this.getExp() + this.overFlowEXP >= nextLevelEXP) {
-
-                int expToNextLevel = nextLevelEXP - this.getExp();
-                this.overFlowEXP -= expToNextLevel;
-                this.exp += expToNextLevel;
-                this.level++;
-                charReloadRequired = true;
-
-                GrantExperienceMsg grantExperienceMsg = new GrantExperienceMsg(this, 1);
-                Dispatch dispatch = Dispatch.borrow(this, grantExperienceMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                SetObjectValueMsg upm = new SetObjectValueMsg(this, 9);
-                DispatchMessage.dispatchMsgToInterestArea(this, upm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
-                checkGuildStatus();
-                this.addDatabaseJob("EXP", MBServerStatics.FIVE_MINUTES);
-                //  double overflow exp used up, remaining overflow will just add to level + 1.
-            } else if (this.getExp() + this.overFlowEXP >= Experience.getBaseExperience(level + 1)) {
-                int nextExperience = Experience.getBaseExperience(level + 1) + this.overFlowEXP;
-                this.exp = nextExperience;
-                this.level++;
-                charReloadRequired = true;
-                this.overFlowEXP = 0;
-                GrantExperienceMsg grantExperienceMsg = new GrantExperienceMsg(this, 1);
-                Dispatch dispatch = Dispatch.borrow(this, grantExperienceMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-                SetObjectValueMsg upm = new SetObjectValueMsg(this, 9);
-                DispatchMessage.dispatchMsgToInterestArea(this, upm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
-                checkGuildStatus();
-                this.addDatabaseJob("EXP", MBServerStatics.FIVE_MINUTES);
-            }
-
-        } else {
-            // Hand out each Level one at a time.
-            isNewLevel = Experience.getLevel(exp + remainingXP) > this.getLevel();
-
-            if (isNewLevel) {
-                neededXP = Experience.getBaseExperience(this.getLevel() + 1) - this.exp;
-
-                charReloadRequired = true;
-                this.exp += neededXP;
-                this.level++;
-
-                GrantExperienceMsg grantExperienceMsg = new GrantExperienceMsg(this, neededXP);
-                Dispatch dispatch = Dispatch.borrow(this, grantExperienceMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                remainingXP -= neededXP;
-
-                //Send newLevel.
-                SetObjectValueMsg upm = new SetObjectValueMsg(this, 9);
-                DispatchMessage.dispatchMsgToInterestArea(this, upm, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, false, false);
-                checkGuildStatus();
-            } else {
-
-                this.exp += remainingXP;
-                GrantExperienceMsg grantExperienceMsg = new GrantExperienceMsg(this, remainingXP);
-                remainingXP = 0;
-                Dispatch dispatch = Dispatch.borrow(this, grantExperienceMsg);
-                DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.SECONDARY);
-
-                this.addDatabaseJob("EXP", MBServerStatics.FIVE_MINUTES);
-            }
-        }
-
-        if (charReloadRequired) {
-            this.update(false);
-            this.incVer();
-            this.recalculate();
-            this.calculateMaxHealthManaStamina();
-            this.setHealth(this.healthMax);
-            this.mana.set(this.manaMax);
-            this.stamina.set(this.staminaMax);
-            //LoadJob.reloadCharacter(this);
-            DbManager.PlayerCharacterQueries.SET_PROPERTY(this, "char_experience", this.exp);
-            //			updateDatabase();
-            DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(this.getObjectUUID(), "character");
-        }
-    }
-
-    //This checks if a player meets the requirements to be in current guild.
-    public void checkGuildStatus() {
-
-        Guild g = this.guild;
-
-        if (g == null || g.isEmptyGuild() || GuildStatusController.isGuildLeader(guildStatus))
-            return;
-
-        //check level
-        int curLevel = (int) getPCLevel();
-        if (curLevel < g.getRepledgeMin() || curLevel >= g.getRepledgeKick()) {
-            //TODO kick from guild
-            g.removePlayer(this, GuildHistoryType.LEAVE);
-            ChatManager.chatGuildInfo(this, "You no longer meet the level requirements for the guild.");
-        }
-    }
-
-    public void calculateSpeedMod() {
-        // get base race speed modifer
-
-
-        //this is retarded. *** Refactor
-        //        if (this.race != null) {
-        //            int ID = this.race.getObjectUUID();
-        //            if (ID == 2004 || ID == 2005)
-        //                this.raceRunMod = 1.21f; // centaur run bonus 22%
-        ////            else if (ID == 2017)
-        ////                this.raceRunMod = 1.14f; // mino run bonus 15%
-        //            else
-        //                this.raceRunMod = 1;
-        //        } else
-        //            this.raceRunMod = 1;
-
-
-        float bonus = 1f;
-
-        //        // TODO: hardcoded, as didnt have time to introduce DB column to base object
-        //        if (baseClass.getName().equals("Fighter") || baseClass.getName().equals("Rogue"))
-        //            bonus += .05f;
-
-        // get running skill
-        if (this.skills != null) {
-            CharacterSkill running = this.skills.get("Running");
-            if (running != null) {
-
-                float runningBonus = (float) (Math.log(Math.round(running.getModifiedAmount()) * .01f) / Math.log(2) * .50f);
-                runningBonus = (float) (Math.pow(2, runningBonus) - 1);
-                runningBonus += 1;
-                runningBonus *= .25f;
-                bonus += runningBonus;
-
-            }
-        }
-
-        if (this.bonuses != null)
-            // get rune and effect bonuses
-            bonus += this.bonuses.getFloatPercentNullZero(ModType.Speed, SourceType.None);
-
-        // TODO get equip bonus
-        this.update(false);
-        this.speedMod = bonus;
     }
 
     public ClientConnection getClientConnection() {
@@ -3250,10 +1090,6 @@ public class PlayerCharacter extends AbstractCharacter {
         return this.loadedStaticObjects;
     }
 
-    public void setLoadedStaticObjects(HashSet<AbstractWorldObject> value) {
-        this.loadedStaticObjects = value;
-    }
-
     public boolean isTeleportMode() {
         return teleportMode;
     }
@@ -3262,19 +1098,6 @@ public class PlayerCharacter extends AbstractCharacter {
         this.teleportMode = teleportMode;
     }
 
-    // public ConcurrentHashMap<Integer, FinishRecycleTimeJob>
-    // getRecycleTimers() {
-    // return this.recycleTimers;
-    // }
-    // public UsePowerJob getLastPower() {
-    // return this.lastPower;
-    // }
-    // public void setLastPower(UsePowerJob value) {
-    // this.lastPower = value;
-    // }
-    // public void clearLastPower() {
-    // this.lastPower = null;
-    // }
     public long chatFloodTime(int chatOpcode, long chatTimeMilli, int qtyToSave) {
         if (qtyToSave < 1)
             return 0L; // disabled
@@ -3411,7 +1234,7 @@ public class PlayerCharacter extends AbstractCharacter {
         this.calculateAtrDefenseDamage();
 
         //calculate movement bonus
-        this.calculateSpeedMod();
+        PlayerManager.calculateSpeedMod(this);
 
         // recalculate Max Health/Mana/Stamina
         this.calculateMaxHealthManaStamina();
@@ -3439,7 +1262,7 @@ public class PlayerCharacter extends AbstractCharacter {
     }
 
     //This is run to auto-fix any overage on skill training.
-    private void recalculateTrains() {
+    public void recalculateTrains() {
         int trainsAvailable = CharacterSkill.getTrainsAvailable(this);
         if (trainsAvailable < 0) {
 
@@ -3726,7 +1549,7 @@ public class PlayerCharacter extends AbstractCharacter {
         float intVal = this.statIntBase;
         float spiVal = this.statSpiBase;
 
-        this.dexPenalty = getDexPenalty();
+        float dexPenalty = getDexPenalty();
 
         // TODO modify for equipment
         if (this.bonuses != null) {
@@ -3738,7 +1561,7 @@ public class PlayerCharacter extends AbstractCharacter {
             spiVal += Math.round(this.bonuses.getFloat(ModType.Attr, SourceType.Spirit));
 
             // apply dex penalty for armor
-            dexVal *= this.dexPenalty;
+            dexVal *= dexPenalty;
 
             // modify percent amounts. DO THIS LAST!
             strVal *= (1 + this.bonuses.getFloatPercentAll(ModType.Attr, SourceType.Strength));
@@ -3749,7 +1572,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         } else
             // apply dex penalty for armor
-            dexVal *= this.dexPenalty;
+            dexVal *= dexPenalty;
 
         // Set current stats
         this.statStrCurrent = (strVal < 1) ? (short) 1 : (short) strVal;
@@ -3775,12 +1598,12 @@ public class PlayerCharacter extends AbstractCharacter {
 
         ConcurrentHashMap<Integer, Item> equipped = this.charItemManager.getEquipped();
         float dexPenalty = 0f;
-        dexPenalty += getDexPenalty(equipped.get(MBServerStatics.SLOT_HELMET));
-        dexPenalty += getDexPenalty(equipped.get(MBServerStatics.SLOT_CHEST));
-        dexPenalty += getDexPenalty(equipped.get(MBServerStatics.SLOT_ARMS));
-        dexPenalty += getDexPenalty(equipped.get(MBServerStatics.SLOT_GLOVES));
-        dexPenalty += getDexPenalty(equipped.get(MBServerStatics.SLOT_LEGGINGS));
-        dexPenalty += getDexPenalty(equipped.get(MBServerStatics.SLOT_FEET));
+        dexPenalty += PlayerManager.getDexPenalty(equipped.get(MBServerStatics.SLOT_HELMET));
+        dexPenalty += PlayerManager.getDexPenalty(equipped.get(MBServerStatics.SLOT_CHEST));
+        dexPenalty += PlayerManager.getDexPenalty(equipped.get(MBServerStatics.SLOT_ARMS));
+        dexPenalty += PlayerManager.getDexPenalty(equipped.get(MBServerStatics.SLOT_GLOVES));
+        dexPenalty += PlayerManager.getDexPenalty(equipped.get(MBServerStatics.SLOT_LEGGINGS));
+        dexPenalty += PlayerManager.getDexPenalty(equipped.get(MBServerStatics.SLOT_FEET));
         return (1 - (dexPenalty / 100));
     }
 
@@ -3939,8 +1762,8 @@ public class PlayerCharacter extends AbstractCharacter {
             } else
                 this.rangeHandTwo = -1; // set to do not attack
 
-            skillPercentage = getModifiedAmount(this.skills.get("Unarmed Combat"));
-            masteryPercentage = getModifiedAmount(this.skills.get("Unarmed Combat Mastery"));
+            skillPercentage = PlayerManager.getModifiedAmount(this.skills.get("Unarmed Combat"));
+            masteryPercentage = PlayerManager.getModifiedAmount(this.skills.get("Unarmed Combat Mastery"));
             if (masteryPercentage == 0f)
                 mastDam = CharacterSkill.getQuickMastery(this, "Unarmed Combat Mastery");
             else
@@ -3963,8 +1786,8 @@ public class PlayerCharacter extends AbstractCharacter {
                     this.rangeHandTwo *= range_bonus;
 
             }
-            skillPercentage = getModifiedAmount(this.skills.get(wb.getSkillRequired()));
-            masteryPercentage = getModifiedAmount(this.skills.get(wb.getMastery()));
+            skillPercentage = PlayerManager.getModifiedAmount(this.skills.get(wb.getSkillRequired()));
+            masteryPercentage = PlayerManager.getModifiedAmount(this.skills.get(wb.getMastery()));
             if (masteryPercentage == 0f)
                 mastDam = 0f;
                 //				mastDam = CharacterSkill.getQuickMastery(this, wb.getMastery());
@@ -4512,40 +2335,6 @@ public class PlayerCharacter extends AbstractCharacter {
         return !this.isAlive();
     }
 
-    public void ResetLevel(short targetLevel) {
-
-        if (targetLevel > 13) {
-            ChatManager.chatSystemError(this, "Please choose a level between 1 and 13.");
-            return;
-        }
-        this.promotionClass = null;
-        if (targetLevel > 10) {
-            this.level = 10;
-            this.exp = Experience.getBaseExperience(11);
-            int maxEXP = Experience.getBaseExperience(targetLevel); //target level exp;
-            this.overFlowEXP = maxEXP - this.exp;
-        } else {
-            this.level = targetLevel;
-            this.exp = Experience.getBaseExperience(level);
-            this.overFlowEXP = 0;
-        }
-
-
-        for (CharacterSkill skill : this.getSkills().values()) {
-            skill.reset(this, true);
-        }
-
-        for (CharacterPower power : this.getPowers().values()) {
-            power.reset(this);
-        }
-
-        this.recalculatePlayerStats(initialized);
-        this.recalculate();
-
-        ChatManager.chatSystemInfo(this, "Character reset to " + targetLevel + ". All training points have been refunded. Relog to update changes on client.");
-
-    }
-
     @Override
     public void removeFromCache() {
         Logger.info("Removing " + this.getName() + " from Object Cache.");
@@ -4582,21 +2371,6 @@ public class PlayerCharacter extends AbstractCharacter {
         super.removeFromCache();
     }
 
-    public void storeIgnoreListDB() {
-
-    }
-
-    public void updateSkillsAndPowersToDatabase() {
-        if (this.skills != null)
-            for (CharacterSkill skill : this.skills.values()) {
-                DbManager.CharacterSkillQueries.UPDATE_TRAINS(skill);
-                if (this.powers != null)
-                    for (CharacterPower power : this.powers.values()) {
-                        DbManager.CharacterPowerQueries.UPDATE_TRAINS(power);
-                    }
-            }
-    }
-
     @Override
     public void updateDatabase() {
     }
@@ -4614,7 +2388,7 @@ public class PlayerCharacter extends AbstractCharacter {
     }
 
     @Override
-    protected ConcurrentHashMap<Integer, CharacterPower> initializePowers() {
+    public ConcurrentHashMap<Integer, CharacterPower> initializePowers() {
         return DbManager.CharacterPowerQueries.GET_POWERS_FOR_CHARACTER(this);
     }
 
@@ -4643,7 +2417,7 @@ public class PlayerCharacter extends AbstractCharacter {
         tmpLevel = (short) Math.min(tmpLevel, 75);
 
         while (this.level < tmpLevel) {
-            grantXP(Experience.getBaseExperience(tmpLevel) - this.exp);
+            PlayerManager.grantXP(this, Experience.getBaseExperience(tmpLevel) - this.exp);
         }
 
     }
@@ -4678,7 +2452,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         this.setBindBuildingID(cityTol != null ? cityTol.getObjectUUID() : 0);
         //update binds, checks for nation tol if guild tol == null;
-        PlayerCharacter.getUpdatedBindBuilding(this);
+        PlayerManager.getUpdatedBindBuilding(this);
 
 
         DbManager.AccountQueries.INVALIDATE_LOGIN_CACHE(this.getObjectUUID(), "character");
@@ -4705,66 +2479,6 @@ public class PlayerCharacter extends AbstractCharacter {
         }
     }
 
-    public boolean commandSiegeMinion(Mob toCommand) {
-        if (!toCommand.isSiege())
-            return false;
-        if (toCommand.isPet() || !toCommand.isAlive())
-            return false;
-
-        if (toCommand.getGuild().getNation() != this.getGuild().getNation())
-            return false;
-
-        if (this.pet != null) {
-            Mob currentPet = this.pet;
-            if (!currentPet.isSiege()) {
-
-                currentPet.setCombatTarget(null);
-
-                if (currentPet.getParentZone() != null)
-
-                    currentPet.getParentZone().zoneMobSet.remove(currentPet);
-
-                try {
-                    currentPet.clearEffects();
-                } catch (Exception e) {
-                    Logger.error(e.getMessage());
-                }
-                currentPet.playerAgroMap.clear();
-                WorldGrid.RemoveWorldObject(currentPet);
-                DbManager.removeFromCache(currentPet);
-
-            } else if (currentPet.isSiege()) {
-                currentPet.agentType = AIAgentType.MOBILE;
-                currentPet.setOwner(null);
-                currentPet.setCombatTarget(null);
-                if (currentPet.isAlive())
-                    WorldGrid.updateObject(currentPet);
-            }
-        }
-
-        toCommand.setPet(this, false);
-        this.setPet(toCommand);
-        toCommand.setCombatTarget(null);
-        PetMsg petMsg = new PetMsg(6, toCommand);
-        Dispatch dispatch = Dispatch.borrow(this, petMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
-
-        if (toCommand.isAlive())
-            WorldGrid.updateObject(toCommand);
-        return true;
-    }
-
-    // Method is called by Server Heartbeat simulation tick.
-    // Stat regen and transform updates should go in here.
-
-    public boolean isNoTeleScreen() {
-        return noTeleScreen;
-    }
-
-    public void setNoTeleScreen(boolean noTeleScreen) {
-        this.noTeleScreen = noTeleScreen;
-    }
-
     private double getDeltaTime() {
 
         return (System.currentTimeMillis() - lastUpdateTime) * .001f;
@@ -4773,73 +2487,6 @@ public class PlayerCharacter extends AbstractCharacter {
     private double getStamDeltaTime() {
 
         return (System.currentTimeMillis() - lastStamUpdateTime) * .001f;
-    }
-
-    public boolean isFlying() {
-
-        return this.getAltitude() > 0;
-
-    }
-
-    public boolean isSwimming() {
-
-        // If char is flying they aren't quite swimming
-        try {
-            if (this.isFlying())
-                return false;
-
-            Zone zone = ZoneManager.findSmallestZone(this.getLoc());
-
-            if (zone.getSeaLevel() != 0) {
-
-                float localAltitude = this.getLoc().y + this.centerHeight;
-                if (localAltitude < zone.getSeaLevel())
-                    return true;
-            } else {
-                if (this.getLoc().y + this.centerHeight < 0)
-                    return true;
-            }
-        } catch (Exception e) {
-            Logger.info(this.getName() + e);
-        }
-
-        return false;
-    }
-
-    public boolean isSwimming(Vector3fImmutable currentLoc) {
-
-        // If char is flying they aren't quite swimming
-        try {
-
-            float localAltitude = HeightMap.getWorldHeight(currentLoc);
-
-            Zone zone = ZoneManager.findSmallestZone(currentLoc);
-
-            if (zone.getSeaLevel() != 0) {
-
-                if (localAltitude < zone.getSeaLevel())
-                    return true;
-            } else {
-                if (localAltitude < 0)
-                    return true;
-            }
-        } catch (Exception e) {
-            Logger.info(this.getName() + e);
-        }
-
-        return false;
-    }
-
-    private static void forceRespawn(PlayerCharacter sourcePlayer) throws MsgSendException {
-
-        if (sourcePlayer == null)
-            return;
-        try {
-            sourcePlayer.getClientConnection().disconnect();
-        } catch (Exception e) {
-
-        }
-
     }
 
     @Override
@@ -4855,7 +2502,7 @@ public class PlayerCharacter extends AbstractCharacter {
                     if(!this.timestamps.containsKey("DeathTime")){
                         this.timestamps.put("DeathTime",System.currentTimeMillis());
                     }else if((System.currentTimeMillis() - this.timestamps.get("DeathTime")) > 600000)
-                        forceRespawn(this);
+                        PlayerManager.forceRespawn(this);
                     return;
                 }
                 this.updateLocation();
@@ -4864,27 +2511,27 @@ public class PlayerCharacter extends AbstractCharacter {
 
                 if (this.getStamina() < 10) {
                     if (this.getAltitude() > 0 || this.getDesiredAltitude() > 0) {
-                        PlayerCharacter.GroundPlayer(this);
+                        PlayerManager.GroundPlayer(this);
                         this.updateRegen();
                     }
                 }
 
                 RealmMap.updateRealm(this);
-                this.updateBlessingMessage();
+                PlayerManager.updateBlessingMessage(this);
 
                 this.safeZone = this.isInSafeZone();
                 if(!this.timestamps.containsKey("nextBoxCheck"))
                     this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
 
                 if(!this.isBoxed && this.timestamps.get("nextBoxCheck") < System.currentTimeMillis()) {
-                    this.isBoxed = checkIfBoxed(this);
+                    this.isBoxed = PlayerManager.checkIfBoxed(this);
                     this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
                 }
 
                 if(this.level < 10 && this.enteredWorld) {
                    // this.setLevel((short) 10);
                     while (this.level < 10) {
-                        grantXP(Experience.getBaseExperience(this.level + 1) - this.exp);
+                        PlayerManager.grantXP(this, Experience.getBaseExperience(this.level + 1) - this.exp);
                     }
                     if(this.charItemManager != null && this.charItemManager.getGoldInventory() != null && this.charItemManager.getGoldInventory().getNumOfItems() < 1000) {
                         this.getCharItemManager().addGoldToInventory(1000, false);
@@ -4897,10 +2544,10 @@ public class PlayerCharacter extends AbstractCharacter {
                     PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
                 }
 
-                if(this.isFlying()){
+                if(PlayerManager.isFlying(this)){
                     //if (!AbstractCharacter.CanFly(this)) {
                     if(this.effects.containsKey("MoveBuff")){
-                        GroundPlayer(this);
+                        PlayerManager.GroundPlayer(this);
                         //ChatManager.chatSystemInfo(this, "You Cannot Fly While Having A MovementBuff");
                     }
                 }
@@ -4912,47 +2559,7 @@ public class PlayerCharacter extends AbstractCharacter {
             }
         }
     }
-    public static void unboxPlayer(PlayerCharacter player){
-        String machineID = player.getClientConnection().machineID;
-        ArrayList<PlayerCharacter> sameMachine = new ArrayList<>();
-        for(PlayerCharacter pc : SessionManager.getAllActivePlayerCharacters()){
-            if(!pc.equals(player) && pc. isActive && pc.isEnteredWorld() && pc.getClientConnection().machineID.equals(machineID)){
-                sameMachine.add(pc);
-            }
-        }
 
-        for(PlayerCharacter pc : sameMachine)
-            pc.isBoxed = true;
-
-        player.isBoxed = false;
-        if(player.containsEffect(1672601862)) {
-            player.removeEffectBySource(EffectSourceType.DeathShroud,41,false);
-        }
-
-    }
-    public static boolean checkIfBoxed(PlayerCharacter player){
-        if(ConfigManager.MB_WORLD_TESTMODE.getValue().equals("true")) {
-            return false;
-        }
-        try {
-            String machineID = player.getClientConnection().machineID;
-            ArrayList<PlayerCharacter> sameMachine = new ArrayList<>();
-            for (PlayerCharacter pc : SessionManager.getAllActivePlayerCharacters()) {
-                if (!pc.equals(player) && pc.isActive && pc.isEnteredWorld() && pc.getClientConnection().machineID.equals(machineID)) {
-                    sameMachine.add(pc);
-                }
-            }
-
-            boolean boxed = false;
-            for (PlayerCharacter pc : sameMachine)
-                if (!pc.isBoxed)
-                    boxed = true;
-
-            return boxed;
-        }catch(Exception e){
-            return false;
-        }
-    }
     @Override
     public void updateFlight() {
 
@@ -4982,34 +2589,6 @@ public class PlayerCharacter extends AbstractCharacter {
         }
 
         this.loc = this.loc.setY(HeightMap.getWorldHeight(this) + this.getAltitude());
-    }
-
-    public boolean hasBoon() {
-        for (Effect eff : this.getEffects().values()) {
-            if (eff.getPowerToken() == -587743986 || eff.getPowerToken() == -1660519801 || eff.getPowerToken() == -1854683250)
-                return true;
-        }
-        return false;
-    }
-
-    public void updateBlessingMessage() {
-
-        if (this.getTimeStamp("RealmClaim") > System.currentTimeMillis())
-            return;
-
-        int count = 0;
-
-        for (Effect eff : this.getEffects().values()) {
-            if (eff.getPowerToken() == -587743986 || eff.getPowerToken() == -1660519801 || eff.getPowerToken() == -1854683250)
-                count++;
-        }
-
-        if (count > 0) {
-            this.timestamps.put("RealmClaim", DateTime.now().plusMinutes(3).getMillis());
-            for (PlayerCharacter toSend : SessionManager.getAllActivePlayerCharacters()) {
-                ChatManager.chatSystemInfo(toSend, this.getCombinedName() + " is seeking to claim a realm and already has " + count + " blessngs!");
-            }
-        }
     }
 
     @Override
@@ -5062,7 +2641,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         if (this.enteredWorld) {
             if (!this.lastSwimming) {
-                boolean enterWater = PlayerCharacter.enterWater(this);
+                boolean enterWater = PlayerManager.enterWater(this);
 
                 if (enterWater) {
                     this.lastSwimming = enterWater;
@@ -5070,7 +2649,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
                 }
             } else {
-                if (PlayerCharacter.LeaveWater(this)) {
+                if (PlayerManager.LeaveWater(this)) {
                     this.lastSwimming = false;
                     if (!this.isMoving())
                         MovementManager.sendRWSSMsg(this);
@@ -5078,7 +2657,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
             }
 
-            boolean breathe = PlayerCharacter.CanBreathe(this);
+            boolean breathe = PlayerManager.CanBreathe(this);
 
             if (breathe != this.canBreathe) {
                 this.canBreathe = breathe;
@@ -5088,7 +2667,7 @@ public class PlayerCharacter extends AbstractCharacter {
         }
 
         //char is flying
-        if (this.isFlying() == true) {
+        if (PlayerManager.isFlying(this) == true) {
             this.movementState = MovementState.FLYING;
             return;
         }
@@ -5147,7 +2726,7 @@ public class PlayerCharacter extends AbstractCharacter {
                 else
                     manaRegen = 0;
 
-                if (!PlayerCharacter.CanBreathe(this))
+                if (!PlayerManager.CanBreathe(this))
                     stamRegen = MBServerStatics.STAMINA_REGEN_SWIM;
                 else if ((!this.isCasting() && !this.isItemCasting()) || this.lastMovementState.equals(MovementState.FLYING))
                     stamRegen = MBServerStatics.STAMINA_REGEN_IDLE * getRegenModifier(ModType.StaminaRecoverRate);
@@ -5255,7 +2834,7 @@ public class PlayerCharacter extends AbstractCharacter {
 
         // Are we drowning?
         if ((this.getStamina() <= 0)
-                && (PlayerCharacter.CanBreathe(this) == false))
+                && (PlayerManager.CanBreathe(this) == false))
             healthRegen = (this.healthMax * -.03f);
 
         // Multiple regen values by current deltaTime
@@ -5331,7 +2910,7 @@ public class PlayerCharacter extends AbstractCharacter {
         switch (this.movementState) {
 
             case IDLE:
-                if (!PlayerCharacter.CanBreathe(this))
+                if (!PlayerManager.CanBreathe(this))
                     stamRegen = MBServerStatics.STAMINA_REGEN_SWIM;
                 else if ((!this.isCasting() && !this.isItemCasting()) || this.lastMovementState.equals(MovementState.FLYING))
                     stamRegen = MBServerStatics.STAMINA_REGEN_IDLE * getRegenModifier(ModType.StaminaRecoverRate);
@@ -5427,23 +3006,6 @@ public class PlayerCharacter extends AbstractCharacter {
         return movementState;
     }
 
-    public boolean isHasAnniversery() {
-        return hasAnniversery;
-    }
-
-    public void setHasAnniversery(boolean hasAnniversery) {
-        DbManager.PlayerCharacterQueries.SET_ANNIVERSERY(this, hasAnniversery);
-        this.hasAnniversery = hasAnniversery;
-    }
-
-    public int getSpamCount() {
-        return spamCount;
-    }
-
-    public void setSpamCount(int spamCount) {
-        this.spamCount = spamCount;
-    }
-
     public String getHash() {
         return hash;
     }
@@ -5485,29 +3047,6 @@ public class PlayerCharacter extends AbstractCharacter {
         this.guildHistory = guildHistory;
     }
 
-    public void moveTo(Vector3fImmutable endLoc) {
-        this.setInBuilding(-1);
-        this.setInFloorID(-1);
-        MoveToPointMsg moveToMsg = new MoveToPointMsg();
-        moveToMsg.setStartCoord(this.getLoc());
-        moveToMsg.setEndCoord(endLoc);
-        moveToMsg.setInBuilding(-1);
-        moveToMsg.setUnknown01(-1);
-        moveToMsg.setSourceType(GameObjectType.PlayerCharacter.ordinal());
-        moveToMsg.setSourceID(this.getObjectUUID());
-
-        Dispatch dispatch = Dispatch.borrow(this, moveToMsg);
-        DispatchMessage.dispatchMsgDispatch(dispatch, DispatchChannel.PRIMARY);
-
-        try {
-            MovementManager.movement(moveToMsg, this);
-        } catch (MsgSendException e) {
-            // TODO Auto-generated catch block
-            Logger.error("Player.MoveTo", this.getName() + " tripped error " + e.getMessage());
-        }
-
-    }
-
     public void updateScaleHeight() {
 
         float strengthScale = 0;
@@ -5544,10 +3083,6 @@ public class PlayerCharacter extends AbstractCharacter {
         this.overFlowEXP = overFlowEXP;
     }
 
-    public MovementState getLastMovementState() {
-        return lastMovementState;
-    }
-
     public void setLastMovementState(MovementState lastMovementState) {
         this.lastMovementState = lastMovementState;
     }
@@ -5575,88 +3110,12 @@ public class PlayerCharacter extends AbstractCharacter {
         return characterHeight;
     }
 
-    public void setCharacterHeight(float characterHeight) {
-        this.characterHeight = characterHeight;
-    }
-
-    public void setCenterHeight(float centerHeight) {
-        this.centerHeight = centerHeight;
-    }
-
     public boolean isEnteredWorld() {
         return enteredWorld;
-    }
-
-    public void setEnteredWorld(boolean enteredWorld) {
-        this.enteredWorld = enteredWorld;
-    }
-
-    public long getChannelMute() {
-        return channelMute;
-    }
-
-    public void setChannelMute(long channelMute) {
-        this.channelMute = channelMute;
-    }
-
-    public boolean isLastSwimming() {
-        return lastSwimming;
-    }
-
-    public boolean isTeleporting() {
-        return isTeleporting;
-    }
-
-    public void setTeleporting(boolean isTeleporting) {
-        this.isTeleporting = isTeleporting;
-    }
-
-    @Override
-    public final void teleport(final Vector3fImmutable targetLoc) {
-
-        Regions targetRegion = Regions.GetRegionForTeleport(targetLoc);
-        locationLock.writeLock().lock();
-
-        try {
-            MovementManager.translocate(this, targetLoc, targetRegion);
-        } catch (Exception e) {
-            Logger.error(e);
-        } finally {
-            locationLock.writeLock().unlock();
-        }
     }
 
     public ReadWriteLock getTeleportLock() {
         return teleportLock;
     }
 
-    public float getBargain() {
-        float bargain = 0;
-
-        CharacterSkill bargainSkill = this.getSkills().get(engine.Enum.CharacterSkills.Bargaining.name());
-
-        if (bargainSkill != null)
-            bargain = bargainSkill.getModifiedAmountBeforeMods();
-
-        if (bargain > 100)
-            bargain = 100;
-
-        bargain *= .01f;
-
-        return bargain;
-    }
-
-    public boolean isDirtyLoad() {
-        boolean dirtyValue;
-        dirtyLock.readLock().lock();
-        dirtyValue = dirtyLoad;
-        dirtyLock.readLock().unlock();
-        return dirtyValue;
-    }
-
-    public void setDirtyLoad(boolean dirtyLoad) {
-        dirtyLock.writeLock().lock();
-        this.dirtyLoad = dirtyLoad;
-        dirtyLock.writeLock().unlock();
-    }
 }

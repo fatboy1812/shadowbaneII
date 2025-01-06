@@ -694,7 +694,7 @@ public class City extends AbstractWorldObject {
         if (this.isNpc == 1)
             return NPC.getNPC(ownerID);
         else
-            return PlayerCharacter.getPlayerCharacter(ownerID);
+            return PlayerManager.getPlayerCharacter(ownerID);
     }
 
     public Guild getGuild() {
@@ -882,7 +882,7 @@ public class City extends AbstractWorldObject {
                 continue;
 
             player = (PlayerCharacter) playerObject;
-            player.addCityEffect(Integer.toString(effectBase.getUUID()), effectBase, rank, MBServerStatics.FOURTYFIVE_SECONDS, true, this);
+            PlayerManager.addCityEffect(player, Integer.toString(effectBase.getUUID()), effectBase, rank, MBServerStatics.FOURTYFIVE_SECONDS, true, this);
         }
 
     }
@@ -903,7 +903,7 @@ public class City extends AbstractWorldObject {
 
         for (Integer playerID : this._playerMemory) {
 
-            player = PlayerCharacter.getFromCache(playerID);
+            player = PlayerManager.getFromCache(playerID);
             if (player == null)
                 continue;
 
@@ -912,7 +912,7 @@ public class City extends AbstractWorldObject {
             // Reapply effect with timeout?
 
             if (refreshEffect == true)
-                player.addCityEffect(Integer.toString(effectBase.getUUID()), effectBase, rank, MBServerStatics.FOURTYFIVE_SECONDS, false, this);
+                PlayerManager.addCityEffect(player, Integer.toString(effectBase.getUUID()), effectBase, rank, MBServerStatics.FOURTYFIVE_SECONDS, false, this);
 
         }
 
@@ -969,7 +969,7 @@ public class City extends AbstractWorldObject {
                 if (effectBase == null)
                     continue;
 
-                player.addCityEffect(Integer.toString(effectBase.getUUID()), effectBase, effect.getTrains(), MBServerStatics.FOURTYFIVE_SECONDS, true, this);
+                PlayerManager.addCityEffect(player, Integer.toString(effectBase.getUUID()), effectBase, effect.getTrains(), MBServerStatics.FOURTYFIVE_SECONDS, true, this);
             }
         } catch (Exception e) {
             Logger.error(e.getMessage());
@@ -992,7 +992,7 @@ public class City extends AbstractWorldObject {
                     return;
 
                 //                player.endEffectNoPower(cityEffect);
-                player.addCityEffect(Integer.toString(effectBase.getUUID()), effectBase, effect.getTrains(), MBServerStatics.FOURTYFIVE_SECONDS, false, this);
+                PlayerManager.addCityEffect(player, Integer.toString(effectBase.getUUID()), effectBase, effect.getTrains(), MBServerStatics.FOURTYFIVE_SECONDS, false, this);
             }
         } catch (Exception e) {
             Logger.error(e.getMessage());
@@ -1089,7 +1089,7 @@ public class City extends AbstractWorldObject {
             playerUUID = iter.next();
 
 
-            player = PlayerCharacter.getFromCache(playerUUID);
+            player = PlayerManager.getFromCache(playerUUID);
 
             if (this.isLocationWithinSiegeBounds(player.getLoc()))
                 continue;

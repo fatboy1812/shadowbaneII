@@ -10,6 +10,7 @@
 package engine.powers.poweractions;
 
 import engine.Enum;
+import engine.gameManager.PlayerManager;
 import engine.math.Vector3fImmutable;
 import engine.net.Dispatch;
 import engine.net.DispatchMessage;
@@ -22,7 +23,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import static engine.math.FastMath.sqr;
-import static engine.math.FastMath.sqrt;
 
 public class RunegateTeleportPowerAction extends AbstractPowerAction {
 
@@ -65,7 +65,7 @@ public class RunegateTeleportPowerAction extends AbstractPowerAction {
 
         } else {
             if (rg != null) {
-                pc.teleport(rg.getLoc());
+                PlayerManager.teleport(pc, rg.getLoc());
                 pc.setSafeMode();
             }
         }

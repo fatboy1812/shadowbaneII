@@ -14,6 +14,7 @@ import engine.InterestManagement.RealmMap;
 import engine.db.archive.DataWarehouse;
 import engine.db.archive.RealmRecord;
 import engine.gameManager.DbManager;
+import engine.gameManager.PlayerManager;
 import engine.gameManager.PowersManager;
 import engine.net.ByteBufferWriter;
 import engine.powers.PowersBase;
@@ -281,7 +282,7 @@ public class Realm {
         if (this.getRulingCity().getTOL() == null)
             return;
 
-        rulingCharacter = PlayerCharacter.getPlayerCharacter(this.getRulingCity().getTOL().getOwnerUUID());
+        rulingCharacter = PlayerManager.getPlayerCharacter(this.getRulingCity().getTOL().getOwnerUUID());
         if (rulingCharacter == null) {
             Logger.info(this.realmName + " failed to load " + this.getRulingCity().getCityName() + " ID : " + this.rulingCityUUID);
             return;

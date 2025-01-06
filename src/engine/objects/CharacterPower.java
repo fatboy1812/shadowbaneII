@@ -10,6 +10,7 @@
 package engine.objects;
 
 import engine.gameManager.DbManager;
+import engine.gameManager.PlayerManager;
 import engine.gameManager.PowersManager;
 import engine.net.ByteBufferWriter;
 import engine.net.client.msg.ErrorPopupMsg;
@@ -90,7 +91,7 @@ public class CharacterPower extends AbstractGameObject {
     }
 
     public static PlayerCharacter getOwner(CharacterPower cp) {
-        return PlayerCharacter.getFromCache(cp.ownerUID);
+        return PlayerManager.getFromCache(cp.ownerUID);
     }
 
     /*

@@ -10,6 +10,7 @@
 package engine.net.client.msg;
 
 
+import engine.gameManager.PlayerManager;
 import engine.gameManager.SessionManager;
 import engine.net.*;
 import engine.net.client.ClientConnection;
@@ -160,15 +161,15 @@ public class RefineMsg extends ClientNetMsg {
 
     private static boolean refineStat(ClientConnection origin, PlayerCharacter pc, int token, RefineMsg msg) {
         if (token == MBServerStatics.STAT_STR_ID)
-            return pc.refineStr();
+            return PlayerManager.refineStr(pc);
         if (token == MBServerStatics.STAT_DEX_ID)
-            return pc.refineDex();
+            return PlayerManager.refineDex(pc);
         if (token == MBServerStatics.STAT_CON_ID)
-            return pc.refineCon();
+            return PlayerManager.refineCon(pc);
         if (token == MBServerStatics.STAT_INT_ID)
-            return pc.refineInt(msg);
+            return PlayerManager.refineInt(pc, msg);
         if (token == MBServerStatics.STAT_SPI_ID)
-            return pc.refineSpi();
+            return PlayerManager.refineSpi(pc);
         return false;
     }
 

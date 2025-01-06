@@ -4,6 +4,7 @@ import engine.Enum;
 import engine.Enum.PortalType;
 import engine.InterestManagement.WorldGrid;
 import engine.gameManager.ConfigManager;
+import engine.gameManager.PlayerManager;
 import engine.job.JobScheduler;
 import engine.jobs.CloseGateJob;
 import engine.math.Vector3fImmutable;
@@ -104,7 +105,7 @@ public class Portal {
         if (player.getTimeStamp("lastMoveGate") < this.lastActive)
             return;
 
-        player.teleport(targetGate.getLoc());
+        PlayerManager.teleport(player, targetGate.getLoc());
         player.setSafeMode();
 
     }
