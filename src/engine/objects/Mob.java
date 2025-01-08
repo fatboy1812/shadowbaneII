@@ -2160,7 +2160,7 @@ public class Mob extends AbstractIntelligenceAgent {
                     this.patrolPoints.add(newPatrolPoint);
 
                     if (i == 1) {
-                        MovementManager.translocate(this, newPatrolPoint, null);
+                        this.setLoc(newPatrolPoint);
                         WorldGrid.updateObject(this);
                     }
                 }
