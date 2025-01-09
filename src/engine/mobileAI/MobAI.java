@@ -560,21 +560,6 @@ public class MobAI {
 
     public static void MobCallForHelp(Mob mob) {
 
-        boolean continueExecution = false;
-        switch(mob.BehaviourType){
-            case GuardCaptain:
-            case GuardMinion:
-            case Pet1:
-            case GuardWallArcher:
-            case HamletGuard:
-            case SimpleStandingGuard:
-                continueExecution = true;
-                break;
-        }
-        if(!continueExecution) {
-            MobAi2.runAI(mob);
-            return;
-        }
         try {
 
             boolean callGotResponse = false;
@@ -616,6 +601,23 @@ public class MobAI {
 
             if (mob == null)
                 return;
+
+            boolean continueExecution = false;
+            switch(mob.BehaviourType){
+                case GuardCaptain:
+                case GuardMinion:
+                case Pet1:
+                case GuardWallArcher:
+                case HamletGuard:
+                case SimpleStandingGuard:
+                    continueExecution = true;
+                    break;
+            }
+            if(!continueExecution) {
+                MobAi2.runAI(mob);
+                return;
+            }
+
             if(mob.isAlive())
                 if(!mob.getMovementLoc().equals(Vector3fImmutable.ZERO))
                     mob.setLoc(mob.getMovementLoc());
