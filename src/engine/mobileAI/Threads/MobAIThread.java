@@ -34,8 +34,7 @@ public class MobAIThread implements Runnable{
 
                     try {
                         if (mob != null)
-                            //EasyAI.aiRun(mob);
-                            MobAI.DetermineAction(mob);
+                            EasyAI.aiRun(mob);
                     } catch (Exception e) {
                         Logger.error("Mob: " + mob.getName() + " UUID: " + mob.getObjectUUID() + " ERROR: " + e);
                         e.printStackTrace();
