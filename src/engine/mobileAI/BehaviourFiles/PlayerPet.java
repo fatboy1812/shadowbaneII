@@ -57,7 +57,7 @@ public class PlayerPet {
             return;
         }
 
-        mob.stopMovement(mob.getMovementLoc());
+        mob.updateLocation();
 
         ItemBase weapon = mob.getWeaponItemBase(true);
         boolean mainHand = true;
@@ -73,7 +73,7 @@ public class PlayerPet {
     }
     public static void aggro(Mob mob){
 
-            for(AbstractWorldObject awo : WorldGrid.getObjectsInRangePartial(mob.loc,30, MBServerStatics.MASK_PET)) {
+            for(AbstractWorldObject awo : WorldGrid.getObjectsInRangePartial(mob.loc,30, MBServerStatics.MASK_MOB)) {
                 Mob potentialTarget = (Mob) awo;
                 if (!potentialTarget.isAlive())
                     continue;
