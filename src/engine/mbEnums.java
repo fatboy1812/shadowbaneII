@@ -1013,20 +1013,7 @@ public class mbEnums {
         TRANSFORM,
         VAMPDRAIN,
         WEAPON,
-        Wizardry,
-        //added for parser failings
-        HealthRecoverRate,
-        ManaRecoverRate,
-        StaminaRecoverRate,
-        MeleeDamageModifier,
-        PowerDamageModifier,
-        Attr,
-        Resistance,
-        Health,
-        Mana,
-        Stamina,
-        Skill,
-        Spell;
+        Wizardry;
 
         public static SourceType GetSourceType(String modName) {
             try {

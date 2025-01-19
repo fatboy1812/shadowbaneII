@@ -299,8 +299,9 @@ public class PowersParser {
                         Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
             }catch(Exception e){
-                Logger.info(loggerString + " ERROR: " + e);
+                Logger.error(loggerString + " ERROR: " + e);
             }
+            Logger.error("POWER PARSE COMPLETED");
         }
 
         // Parse power conditions
