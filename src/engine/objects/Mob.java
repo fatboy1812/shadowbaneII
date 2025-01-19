@@ -1277,6 +1277,7 @@ public class Mob extends AbstractIntelligenceAgent {
                 PlayerCharacter pc = (PlayerCharacter)attacker;
                 if(QuestManager.acceptedQuests.containsKey(pc)){
                     QuestManager.acceptedQuests.get(pc).tryProgress(this.firstName);
+                    QuestManager.completeQuest(pc,QuestManager.acceptedQuests.get(pc));
                 }
 
 

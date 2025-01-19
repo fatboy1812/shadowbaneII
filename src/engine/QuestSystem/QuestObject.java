@@ -24,8 +24,8 @@ public class QuestObject {
         else
             return;
 
-        if(this.objectiveCount >= this.objectiveCountRequired){
-            QuestManager.completeQuest(this.owner,this);
-        }
+        //if(this.objectiveCount >= this.objectiveCountRequired){
+        //    //QuestManager.completeQuest(this.owner,this);
+        //}
     }
 }
