@@ -64,10 +64,12 @@ public enum PowersManager {
 
     public static void initPowersManager(boolean fullPowersLoad) {
 
-        if (fullPowersLoad)
-            PowersManager.InitializePowers();
-        else
+        if (fullPowersLoad) {
+            //PowersManager.InitializePowers();
+            WpakPowerManager.init();
+        }else {
             PowersManager.InitializeLoginPowers();
+        }
 
         PowersManager.js = JobScheduler.getInstance();
 
