@@ -483,10 +483,8 @@ public class Contract extends AbstractGameObject {
         //vd.getOptions().clear();
         switch(optionId) {
             default:
-                if (pc.isBoxed) {
                     MenuOption optionAcceptQuest = new MenuOption(25020401, "Accept Quest", 25020401);
                     vd.getOptions().add(optionAcceptQuest);
-                }
                 break;
             case 25020401:
                 QuestManager.acceptQuest(pc,QuestManager.getQuestForContract(npc));
