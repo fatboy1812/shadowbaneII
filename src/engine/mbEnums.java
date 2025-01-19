@@ -1016,7 +1016,9 @@ public class mbEnums {
         Wizardry,
         HealthRecoverRate,
         ManaRecoverRate,
-        StaminaRecoverRate;
+        StaminaRecoverRate,
+        MeleeDamageModifier,
+        PowerDamageModifier;
 
         public static SourceType GetSourceType(String modName) {
             SourceType returnMod;
