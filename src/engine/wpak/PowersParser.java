@@ -153,7 +153,7 @@ public class PowersParser {
             ActionEntry actionEntry;
             List<String> arguments;
             Matcher argumentMatcher;
-            String loggerString = "PARSING: " + power.powerBase + "KEY: " + key;
+            String loggerString = "PARSING: " + power.powerBase + " KEY: " + key;
             Logger.info(loggerString);
             switch (key) {
                 case "ACTION":
