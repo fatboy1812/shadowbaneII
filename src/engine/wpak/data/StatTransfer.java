@@ -18,7 +18,7 @@ public class StatTransfer {
     public float efficiency;
     public mbEnums.CompoundCurveType efficiencyCurve;
     public boolean fromStatBool;
-    public boolean toStatBool;
+    public boolean isDrain;
     public String transfer_action;
     public int transfer_ticks;
 }
