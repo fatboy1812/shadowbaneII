@@ -13,5 +13,5 @@ import engine.mbEnums;
 public class PowerEntry {
     public mbEnums.PowerType power_type;
     public int icon;
-    public String powerBase;
+    public String focusLine;
 }
