@@ -300,7 +300,6 @@ public class PowersParser {
                     default:
                         Logger.error("Unhandled variable type:" + key + " for power: " + powerEntry.power_id);
                 }
-            Logger.info("POWER: " + powerEntry.power_id + " " + key);
         }
 
         // Parse power conditions
