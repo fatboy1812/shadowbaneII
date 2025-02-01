@@ -82,8 +82,8 @@ public class SendSummonsMsgHandler extends AbstractClientMsgHandler {
 
         // Client removes 200 mana on summon use.. so don't send message to self
         target.addSummoner(playerCharacter.getObjectUUID(), System.currentTimeMillis() + MBServerStatics.FOURTYFIVE_SECONDS);
-        //usePower(pam, origin, false);
-        WpakPowerManager.usePower(pam, origin, false);
+        //beginCast(pam, origin, false);
+        WpakPowerManager.beginCast(pam, origin, false);
 
         return true;
     }
