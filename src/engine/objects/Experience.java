@@ -405,6 +405,9 @@ public class Experience {
             if(leadership > 0){
                 mod += (leadership * 0.01f);
             }
+
+            mod += 1.9f;
+
             baseXP *= mod;
             if(baseXP < 1)
                 baseXP = 1;
