@@ -380,10 +380,10 @@ public class Experience {
 
                     baseXP *= mod;
 
-                    baseXP *= (1.0f / g.members.size()+0.9f);
-
                     if(baseXP < 1)
                         baseXP = 1;
+
+                    baseXP *= (1.0f / g.members.size()+0.9f);
 
                     member.grantXP((int) baseXP);
                 }
@@ -406,11 +406,11 @@ public class Experience {
                 mod += (leadership * 0.01f);
             }
 
-            mod += 1.9f;
-
             baseXP *= mod;
             if(baseXP < 1)
                 baseXP = 1;
+
+            baseXP *= 1.9f;
 
             killer.grantXP((int) baseXP);
         }
