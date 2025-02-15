@@ -132,6 +132,9 @@ public class MobBase extends AbstractGameObject {
 
         for (BootySetEntry equipmentSetEntry : equipList) {
             try {
+                if(equipmentSetEntry.itemBase == 189500){
+                    int i = 0;
+                }
                 MobEquipment mobEquipment = new MobEquipment(equipmentSetEntry.itemBase, equipmentSetEntry.dropChance);
                 ItemBase itemBase = mobEquipment.getItemBase();
 
