@@ -1962,7 +1962,7 @@ public class Mob extends AbstractIntelligenceAgent {
 
         }
         try {
-            if(this.getObjectUUID() == 16245) {
+            if(this.equipmentSetID == 6481) {
                 int i = 0;
             }
             if (this.equipmentSetID != 0)
