@@ -371,7 +371,7 @@ public class Experience {
                     continue; // cannot PVE higher than level 75
 
                 float range = member.loc.distanceSquared(killer.loc);
-                if((range * range) < (MBServerStatics.EXP_RANGE * MBServerStatics.EXP_RANGE)){
+                if((range * range) < (MBServerStatics.CHARACTER_LOAD_RANGE * MBServerStatics.CHARACTER_LOAD_RANGE)){
                     baseXP = LOOTMANAGER.NORMAL_EXP_RATE * maxXPPerKill(member.getLevel());
                     double mod = getConMod(member, mob);
 
