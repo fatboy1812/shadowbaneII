@@ -63,7 +63,7 @@ public abstract class AbstractWorldObject extends AbstractGameObject {
 
     // Effects collection for wpak power manager
 
-    public ConcurrentHashMap<engine.wpak.data.Effect, ConcurrentHashMap<mbEnums.ModType, Integer>> _effects = new ConcurrentHashMap<>();
+    public ConcurrentHashMap<Integer, ConcurrentHashMap<mbEnums.ModType, Integer>> _effects = new ConcurrentHashMap<>();
 
     /**
      * No Id Constructor

@@ -328,20 +328,21 @@ public class WpakPowerManager {
 
         for(ActionEntry powerAction: power.actionEntries){
 
-            Effect effect = effect_data.get(Hasher.SBStringHash(powerAction.effect_id));
+            int powerToken = Hasher.SBStringHash(powerAction.effect_id);
+            Effect effect = effect_data.get(powerToken);
 
             if (effect == null)
                 continue;
 
             // New entry for this power effect?
 
-            if (target._effects.containsKey(effect) == false)
-                target._effects.put(effect, new ConcurrentHashMap<>());
+            if (target._effects.containsKey(powerToken) == false)
+                target._effects.put(powerToken, new ConcurrentHashMap<>());
 
             // Write modifier values
 
             for (ModifierEntry modifierEntry : effect.mods)
-                target._effects.get(effect).put(modifierEntry.type, rank);
+                target._effects.get(powerToken).put(modifierEntry.type, rank);
         }
 
     }
