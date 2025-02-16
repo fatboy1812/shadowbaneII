@@ -29,6 +29,7 @@ import engine.net.client.ClientConnection;
 import engine.net.client.msg.UpdateEffectsMsg;
 import engine.powers.EffectsBase;
 import engine.server.MBServerStatics;
+import engine.wpak.data.ModifierEntry;
 import org.pmw.tinylog.Logger;
 
 import java.sql.ResultSet;
@@ -59,6 +60,10 @@ public abstract class AbstractWorldObject extends AbstractGameObject {
     private Vector3f rot = new Vector3f(0.0f, 0.0f, 0.0f);
     private int objectTypeMask = 0;
     private Bounds bounds;
+
+    // Effects collection for wpak power manager
+
+    public ConcurrentHashMap<engine.wpak.data.Effect, ConcurrentHashMap<ModifierEntry, Integer>> _effects = new ConcurrentHashMap<>();
 
     /**
      * No Id Constructor
