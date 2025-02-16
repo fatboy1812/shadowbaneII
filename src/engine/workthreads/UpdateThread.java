@@ -32,33 +32,22 @@ public class UpdateThread implements Runnable {
     private static final long INSTANCE_DELAY = 1500; // Adjust as needed
 
     public void processPlayerUpdate() {
-        ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+        //try {
+        //    for (PlayerCharacter player : SessionManager.getAllActivePlayerCharacters()) {
+        //        if (player != null) {
+        //            try {
+        //                player.update(true);
+        //            } catch (Exception e) {
+        //                Logger.error(e);
+        //            }
+        //        }
+         //   }
+        //}catch(Exception e){
+        //    Logger.error(e);
+        //}
 
-        try {
-            for (PlayerCharacter player : SessionManager.getAllActivePlayerCharacters()) {
-                if (player != null) {
-                    Future<?> future = executor.submit(() -> {
-                        try {
-                            player.update(true);
-                        } catch (Exception e) {
-                            Logger.error(e);
-                        }
-                    });
-
-                    try {
-                        future.get(10, TimeUnit.SECONDS); // Enforce max execution time
-                    } catch (TimeoutException e) {
-                        Logger.error("Player update timed out for: " + player.getName());
-                        future.cancel(true); // Attempt to cancel the task
-                    } catch (Exception e) {
-                        Logger.error(e);
-                    }
-                }
-            }
-        } catch (Exception e) {
-            Logger.error("UPDATE ERROR", e);
-        } finally {
-            executor.shutdown();
+        for (PlayerCharacter player : SessionManager.getAllActivePlayerCharacters()) {
+            ProcessUpdate.startUpdate(player);
         }
     }
 
@@ -66,6 +55,7 @@ public class UpdateThread implements Runnable {
     public void run() {
         try {
             processPlayerUpdate();
+            Thread.sleep(1000);
         } catch (Exception e) {
             Logger.error("Thread Execution Error", e);
         }

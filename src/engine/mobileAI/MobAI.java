@@ -1204,7 +1204,6 @@ public class MobAI {
         try {
 
             //check for players that can be aggroed if mob is agressive and has no target
-            Enum.GameObjectType targetType = mob.getCombatTarget().getObjectType();
             if (mob.getCombatTarget() != null && mob.playerAgroMap.containsKey(mob.getCombatTarget().getObjectUUID()) == false && !mob.getCombatTarget().getObjectType().equals(Enum.GameObjectType.Mob))
                 mob.setCombatTarget(null);
 
