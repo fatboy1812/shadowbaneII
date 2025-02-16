@@ -32,7 +32,11 @@ public class UpdateThread implements Runnable {
         try {
             for(PlayerCharacter player : SessionManager.getAllActivePlayerCharacters()){
                 if (player != null) {
-                    player.update(true);
+                    try {
+                        player.update(true);
+                    }catch(Exception e){
+                        Logger.error("UPDATE ERROR FOR PLAYER: " + player.getFirstName(),e);
+                    }
                 }
             }
         } catch (Exception e) {
@@ -43,20 +47,31 @@ public class UpdateThread implements Runnable {
     }
 
     public void run() {
-        lastRun = System.currentTimeMillis();
+        //lastRun = System.currentTimeMillis();
+        //while (true) {
+          //  if (System.currentTimeMillis() >= lastRun + instancedelay) { // Correct condition
+          //      this.processPlayerUpdate();
+          //      lastRun = System.currentTimeMillis(); // Update lastRun after processing
+          //  }else {
+          //      try {
+         //           Thread.sleep(100); // Pause for 100ms to reduce CPU usage
+         //       } catch (InterruptedException e) {
+         //           Logger.error("Thread interrupted", e);
+         //           Thread.currentThread().interrupt();
+        //        }
+        //    }
+        //    Thread.yield();
+        //}
+
         while (true) {
-            if (System.currentTimeMillis() >= lastRun + instancedelay) { // Correct condition
-                this.processPlayerUpdate();
-                lastRun = System.currentTimeMillis(); // Update lastRun after processing
-            }else {
-                try {
-                    Thread.sleep(100); // Pause for 100ms to reduce CPU usage
-                } catch (InterruptedException e) {
-                    Logger.error("Thread interrupted", e);
-                    Thread.currentThread().interrupt();
-                }
+            try {
+                this.processPlayerUpdate(); // Execute update logic
+                Thread.sleep(250); // Always sleep for 250ms
+            } catch (InterruptedException e) {
+                Logger.error("Thread interrupted", e);
+                Thread.currentThread().interrupt();
+                break; // Exit loop if interrupted
             }
-            Thread.yield();
         }
     }
 
