@@ -890,12 +890,14 @@ public class PlayerCombatStats {
 
     public void regenerate(){
         if(!this.owner.effects.containsKey("Stunned")) {
-            healthRegen(this.owner);
-            manaRegen(this.owner);
-            staminaRegen(this.owner);
+           // healthRegen(this.owner);
+            //manaRegen(this.owner);
+            //staminaRegen(this.owner);
+            this.owner.doRegen();
+            this.owner.syncClient();
         }
-        staminaConsume(this.owner);
-        this.owner.syncClient();
+        //staminaConsume(this.owner);
+        //this.owner.syncClient();
     }
     public static void healthRegen(PlayerCharacter pc){
         if(!pc.timestamps.containsKey("LASTHEALTHREGEN"))
