@@ -14,9 +14,7 @@ import engine.job.AbstractScheduleJob;
 import engine.net.client.msg.PerformActionMsg;
 import engine.objects.AbstractWorldObject;
 import engine.objects.PlayerCharacter;
-import engine.powers.PowersBase;
-import engine.wpak.WpakPowerManager;
-import engine.wpak.data.Power;
+import engine.wpakpowers.WpakPowerManager;
 
 public class WpakUsePowerJob extends AbstractScheduleJob {
 

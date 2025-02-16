@@ -12,6 +12,7 @@ import engine.gameManager.ConfigManager;
 import engine.mbEnums;
 import engine.util.Hasher;
 import engine.wpak.data.*;
+import engine.wpakpowers.WpakPowerManager;
 import org.pmw.tinylog.Logger;
 
 import java.io.IOException;
