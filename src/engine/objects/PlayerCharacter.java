@@ -5177,8 +5177,8 @@ public class PlayerCharacter extends AbstractCharacter {
                         } else {
                             this.combatStats.update();
                         }
-                        //this.doRegen();
-                        this.combatStats.regenerate();
+                        this.doRegen();
+                        //this.combatStats.regenerate();
                     }
 
                     if (this.getStamina() < 10) {
