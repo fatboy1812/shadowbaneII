@@ -1338,126 +1338,126 @@ public class mbEnums {
     public enum ModBehaviorType {
         Behavior {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.Behaviour();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.Behaviour();
             }
         },
         Flag {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.Flag();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.Flag();
             }
         },
         MapIntToInts {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.MapIntToInts();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.MapIntToInts();
             }
         },
         Standard {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.Standard();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.Standard();
             }
         },
         FPSubTypeAttr {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.FPSubTypeAttr();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.FPSubTypeAttr();
             }
         },
         SubTypeSourceType {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.SubTypeSourceType();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.SubTypeSourceType();
             }
         },
         SubTypePowerType {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.SubTypePowerType();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.SubTypePowerType();
             }
         },
         SubTypeSkill {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.SubTypeSkill();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.SubTypeSkill();
             }
         },
         FPSubTypeDmg {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.FPSubTypeDmg();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.FPSubTypeDmg();
             }
         },
         DD {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.DD();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.DD();
             }
         },
         String {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.StringBehaviour();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.StringBehaviour();
             }
         },
         SubTypeMod {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.SubTypeMod();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.SubTypeMod();
             }
         },
         SubTypePower {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.SubTypePower();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.SubTypePower();
             }
         },
         SubTypeDmg {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.SubTypeDmg();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.SubTypeDmg();
             }
         },
         FPSubTypeSkill {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.FPSubTypeSkill();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.FPSubTypeSkill();
             }
         },
         FPSubTypeMonster {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.FPSubTypeMonster();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.FPSubTypeMonster();
             }
         },
         ProcInfo {
             @Override
-            public void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                              ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                Behaviour.ProcInfo();
+            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
+                return Behaviour.ProcInfo();
             }
         };
 
-        public abstract void apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                                   ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank);
+        public abstract Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
+                                     ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank);
     }
 
     public enum MovementState {

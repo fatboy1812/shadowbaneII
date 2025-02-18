@@ -10,71 +10,88 @@ package engine.wpakpowers;
 
 public class Behaviour {
 
-    public static void Behaviour() {
+    public static Object Behaviour() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void Flag() {
+    public static Object Flag() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void MapIntToInts() {
+    public static Object MapIntToInts() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void Standard() {
+    public static Object Standard() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void FPSubTypeAttr() {
+    public static Object FPSubTypeAttr() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void SubTypeSourceType() {
+    public static Object SubTypeSourceType() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void SubTypePowerType() {
+    public static Object SubTypePowerType() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void SubTypeSkill() {
+    public static Object SubTypeSkill() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void FPSubTypeDmg() {
+    public static Object FPSubTypeDmg() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void DD() {
+    public static Object DD() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void StringBehaviour() {
+    public static Object StringBehaviour() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void SubTypeMod() {
+    public static Object SubTypeMod() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void SubTypePower() {
+    public static Object SubTypePower() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void SubTypeDmg() {
+    public static Object SubTypeDmg() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void FPSubTypeSkill() {
+    public static Object FPSubTypeSkill() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void FPSubTypeMonster() {
+    public static Object FPSubTypeMonster() {
         System.out.println("Behavior method called");
+        return null;
     }
 
-    public static void ProcInfo() {
+    public static Object ProcInfo() {
         System.out.println("Behavior method called");
+        return null;
     }
 }
