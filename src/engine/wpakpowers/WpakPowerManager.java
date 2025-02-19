@@ -358,6 +358,7 @@ public class WpakPowerManager {
             }
 
             // Add this power effect to the target
+            // or overwrite the old value
 
             target._effects.put(effect, appliedEffect);
         }
