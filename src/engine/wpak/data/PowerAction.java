@@ -11,6 +11,7 @@ package engine.wpak.data;
 import engine.mbEnums;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class PowerAction {
 
@@ -50,5 +51,18 @@ public class PowerAction {
     public int splashDamageMax;
     public boolean ignoreNoTeleSpire = false;
 
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
 
+        PowerAction powerAction = (PowerAction) o;
+        return Objects.equals(action_id, powerAction.action_id);
+    }
+
+    @Override
+    public int hashCode() {
+        return action_id.hashCode(); // Use only the id field for hashCode
+    }
 }

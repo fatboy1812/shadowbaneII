@@ -8,10 +8,9 @@
 
 package engine.wpak.data;
 
-import engine.powers.effectmodifiers.AbstractEffectModifier;
-
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Objects;
 
 public class Effect {
     public String effect_id;
@@ -34,4 +33,19 @@ public class Effect {
     public String message;
     public int cycleDuration;
     public int cycleDelay;
+
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
+
+        Effect effect = (Effect) o;
+        return Objects.equals(effect_id, effect.effect_id);
+    }
+
+    @Override
+    public int hashCode() {
+        return effect_id.hashCode(); // Use only the id field for hashCode
+    }
 }
