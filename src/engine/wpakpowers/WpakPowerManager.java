@@ -352,7 +352,8 @@ public class WpakPowerManager {
             // Add calculated modifiers to pojo
 
             for (ModifierEntry modifierEntry : effect.mods) {
-                Object modifier = modifierEntry.type.behaviorType.apply(caster, target, power, powerAction, effect, modifierEntry, rank);
+                Object modifier = modifierEntry.type.behaviorType.apply(caster, target, power,
+                        powerAction, effect, modifierEntry, rank);
                 appliedEffect.modifiers.put(modifierEntry.type, modifier);
             }
 
