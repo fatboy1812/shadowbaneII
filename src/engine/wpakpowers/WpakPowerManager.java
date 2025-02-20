@@ -361,6 +361,7 @@ public class WpakPowerManager {
             // or overwrite the old value
 
             target._effects.put(effect, appliedEffect);
+            // target.updateBonuses()?
         }
 
     }
