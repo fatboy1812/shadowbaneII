@@ -334,12 +334,12 @@ public class WpakPowerManager {
 
     public static void applyAllPowerEffects(AbstractCharacter caster, Power power, int rank, AbstractWorldObject target) {
 
-        for (ActionEntry powerAction : power.actionEntries) {
+        for (ActionEntry actionEntry : power.actionEntries) {
 
-            Effect effect = effect_data.get(powerAction.effect_id);
+            Effect effect = effect_data.get(actionEntry.effect_id);
 
             if (effect == null) {
-                Logger.error("Null effect for " + powerAction.effect_id);
+                Logger.error("Null effect for " + actionEntry.effect_id);
                 continue;
             }
 
@@ -353,7 +353,7 @@ public class WpakPowerManager {
 
             for (ModifierEntry modifierEntry : effect.mods) {
                 Object modifier = modifierEntry.type.behaviorType.apply(caster, target, power,
-                        powerAction, effect, modifierEntry, rank);
+                        actionEntry, effect, modifierEntry, rank);
                 appliedEffect.modifiers.put(modifierEntry.type, modifier);
             }
 
