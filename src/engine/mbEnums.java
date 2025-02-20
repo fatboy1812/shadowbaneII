@@ -1336,13 +1336,7 @@ public class mbEnums {
     }
 
     public enum ModBehaviorType {
-        Behavior {
-            @Override
-            public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                                ActionEntry powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-                return Behaviour.Behaviour(caster, target, power, powerAction, effect, modifierEntry, rank);
-            }
-        },
+
         Flag {
             @Override
             public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
