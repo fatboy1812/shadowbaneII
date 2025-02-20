@@ -56,7 +56,7 @@ public class EffectsParser {
         while (matcher.find()) {
             try {
                 Effect effect = parseEffectEntry(matcher.group());
-                WpakPowerManager.effect_data.put(effect.effect_id, effect);
+                WpakPowerManager._effectsLookup.put(effect.effect_id, effect);
             }catch(Exception e){
                 Logger.error("EFFECT PARSE FAILED: " + e);
             }

@@ -121,7 +121,7 @@ public enum PowersManager {
         // Add EffectsBase
         ArrayList<EffectsBase> effectList = new ArrayList<>();
 
-        for (Effect entry : WpakPowerManager.effect_data.values()) {
+        for (Effect entry : WpakPowerManager._effectsLookup.values()) {
             EffectsBase effectBase = new EffectsBase(entry);
             effectList.add(effectBase);
             PowersManager.effectsBaseByToken.put(effectBase.getToken(), effectBase);
@@ -136,7 +136,7 @@ public enum PowersManager {
 
         HashMap<String, EffectsBase> effects = PowersManager.effectsBaseByIDString;
 
-        for (PowerAction powerAction : WpakPowerManager.power_actions.values()) {
+        for (PowerAction powerAction : WpakPowerManager._powerActionLookup.values()) {
             AbstractPowerAction apa;
             String type = powerAction.action_type;
             String IDString = powerAction.action_id;
