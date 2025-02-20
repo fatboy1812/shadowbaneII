@@ -27,6 +27,7 @@ import engine.net.client.msg.RecyclePowerMsg;
 import engine.net.client.msg.UpdateStateMsg;
 import engine.objects.*;
 import engine.server.MBServerStatics;
+import engine.util.Hasher;
 import engine.wpak.EffectsParser;
 import engine.wpak.PowerActionParser;
 import engine.wpak.PowersParser;
@@ -337,7 +338,7 @@ public class WpakPowerManager {
 
         for (ActionEntry actionEntry : power.actionEntries) {
 
-            PowerAction powerAction = _powerActionLookup.get(actionEntry.action_id);
+            PowerAction powerAction = _powerActionLookup.get(Hasher.SBStringHash(actionEntry.action_id));
 
             if (powerAction == null) {
                 Logger.error("Null PowerAction for " + actionEntry.action_id);
