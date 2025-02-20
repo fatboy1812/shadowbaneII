@@ -358,7 +358,7 @@ public class WpakPowerManager {
 
                 for (ModifierEntry modifierEntry : effect.mods) {
                     Object modifier = modifierEntry.type.behaviorType.apply(caster, target, power,
-                            actionEntry, effect, modifierEntry, rank);
+                            powerAction, effect, modifierEntry, rank);
                     appliedEffect.modifiers.put(modifierEntry.type, modifier);
                 }
 
@@ -433,17 +433,17 @@ public class WpakPowerManager {
         return false;
     }
 
-    public static float applyCurveToModifier(ActionEntry powerAction, ModifierEntry modifierEntry, int rank) {
+    public static float applyCurveToModifier(PowerAction powerAction, ModifierEntry modifierEntry, int rank) {
 
         float scaledValue;
 
         // Method scales by either integer or float values driven by the curve type
 
         if (EnumSet.of(mbEnums.CompoundCurveType.DefaultFlat, mbEnums.CompoundCurveType.DefaultSlope,
-                mbEnums.CompoundCurveType.DefaultSlopeDown).contains(powerAction.curve))
-            scaledValue = powerAction.curve.getValue() + (modifierEntry.compoundCurveType.getValue() * rank);
+                mbEnums.CompoundCurveType.DefaultSlopeDown).contains(powerAction.rampCurve))
+            scaledValue = powerAction.rampCurve.getValue() + (modifierEntry.compoundCurveType.getValue() * rank);
         else
-            scaledValue = powerAction.curve.getValue() * (1 + (modifierEntry.compoundCurveType.getValue() * rank));
+            scaledValue = powerAction.rampCurve.getValue() * (1 + (modifierEntry.compoundCurveType.getValue() * rank));
 
         scaledValue = scaledValue * 0.01f;
 
