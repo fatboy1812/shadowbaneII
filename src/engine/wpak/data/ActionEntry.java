@@ -12,7 +12,7 @@ import engine.mbEnums;
 
 public class ActionEntry {
 
-    public String effect_id;
+    public String action_id;
     public int minTrains;
     public int maxTrains;
     public float duration;

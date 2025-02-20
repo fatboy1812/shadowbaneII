@@ -337,10 +337,10 @@ public class WpakPowerManager {
 
         for (ActionEntry actionEntry : power.actionEntries) {
 
-            Effect effect = effect_data.get(actionEntry.effect_id);
+            Effect effect = effect_data.get(actionEntry.action_id);
 
             if (effect == null) {
-                Logger.error("Null effect for " + actionEntry.effect_id);
+                Logger.error("Null effect for " + actionEntry.action_id);
                 continue;
             }
 

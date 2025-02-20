@@ -159,7 +159,7 @@ public class PowersParser {
                     case "ACTION":
                         actionEntry = new ActionEntry();
                         arguments = Arrays.asList(lineValues.get(1).trim().split("\\s+"));
-                        actionEntry.effect_id = arguments.get(0);
+                        actionEntry.action_id = arguments.get(0);
                         actionEntry.minTrains = Integer.parseInt(arguments.get(1));
                         actionEntry.maxTrains = Integer.parseInt(arguments.get(2));
                         actionEntry.duration = Float.parseFloat(arguments.get(3));
