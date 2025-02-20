@@ -1623,8 +1623,7 @@ public class mbEnums {
         Warrior(SexType.NONE),
         Wizard(SexType.NONE),
         Nightstalker(SexType.NONE),
-        Necromancer(SexType.NONE),
-        ;
+        Necromancer(SexType.NONE);
 
         private final SexType sexRestriction;
 
