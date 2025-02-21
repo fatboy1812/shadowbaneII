@@ -30,7 +30,7 @@ public class OpenGatePowerAction extends AbstractPowerAction {
         super(powerAction);
     }
 
-    public OpenGatePowerAction(int uUID, String iDString, String type, boolean isAggressive, long validItemFlags) {
+    public OpenGatePowerAction(int uUID, String iDString, mbEnums.PowerActionType type, boolean isAggressive, long validItemFlags) {
         super(uUID, iDString, type, isAggressive, validItemFlags);
         // TODO Auto-generated constructor stub
     }
