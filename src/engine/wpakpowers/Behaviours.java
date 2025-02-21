@@ -15,7 +15,7 @@ import engine.wpak.data.ModifierEntry;
 import engine.wpak.data.Power;
 import engine.wpak.data.PowerAction;
 
-public class Behaviour {
+public class Behaviours {
 
     public static Object Flag(AbstractCharacter caster, AbstractWorldObject target, Power power,
                               PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
