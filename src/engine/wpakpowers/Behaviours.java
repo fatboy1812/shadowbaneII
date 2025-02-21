@@ -48,8 +48,7 @@ public class Behaviours {
 
     public static Object SubTypePowerType(AbstractCharacter caster, AbstractWorldObject target, Power power,
                                           PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-        System.out.println("Behavior method called");
-        return null;
+        return modifierEntry.arg1;
     }
 
     public static Object SubTypeSkill(AbstractCharacter caster, AbstractWorldObject target, Power power,
