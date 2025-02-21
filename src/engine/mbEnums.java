@@ -2869,12 +2869,12 @@ public class mbEnums {
 
         private final PowerActionFunction function;
 
-        // Need to figure out what this signature looks like.
-        // Identical to behaviours?
-
         PowerActionType(PowerActionFunction function) {
             this.function = function;
         }
+
+        // Need to figure out what this signature looks like.
+        // Identical to behaviours?
 
         public void execute() {
             function.execute();
