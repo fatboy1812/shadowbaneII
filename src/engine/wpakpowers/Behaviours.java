@@ -8,8 +8,10 @@
 
 package engine.wpakpowers;
 
+import com.mysql.cj.conf.ConnectionUrlParser;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
+import engine.util.Pair;
 import engine.wpak.data.Effect;
 import engine.wpak.data.ModifierEntry;
 import engine.wpak.data.Power;
@@ -58,8 +60,8 @@ public class Behaviours {
 
     public static Object FPSubTypeDmg(AbstractCharacter caster, AbstractWorldObject target, Power power,
                                       PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-        System.out.println("Behavior method called");
-        return null;
+
+        return new Pair<>(modifierEntry.arg1,WpakPowerManager.applyCurveToModifier(powerAction, modifierEntry, rank));
     }
 
     public static Object DD(AbstractCharacter caster, AbstractWorldObject target, Power power,
