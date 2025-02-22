@@ -1323,7 +1323,7 @@ public class mbEnums {
         SpireBlock(mbEnums.ModBehaviorType.Flag),
         PowerCostHealth(mbEnums.ModBehaviorType.Flag);
 
-        public ModBehaviorType behaviorType;
+        public final ModBehaviorType behaviorType;
 
         ModType(ModBehaviorType behaviorType) {
             this.behaviorType = behaviorType;
