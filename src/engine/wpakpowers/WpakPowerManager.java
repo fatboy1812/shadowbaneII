@@ -351,7 +351,7 @@ public class WpakPowerManager {
                 continue;
             }
 
-            powerAction.action_type.execute(caster, target, power, rank,
+            powerAction.action_type.execute(caster, power, rank, target,
                     powerAction);
         }
     }

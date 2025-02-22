@@ -1375,8 +1375,8 @@ public class mbEnums {
 
     @FunctionalInterface
     public interface PowerActionFunction {
-        void execute(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                     Integer rank, PowerAction powerAction);
+        void execute(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
+                     PowerAction powerAction);
     }
 
     public enum PowerActionType {
@@ -1420,9 +1420,9 @@ public class mbEnums {
         // Need to figure out what this signature looks like.
         // Identical to behaviours?
 
-        public void execute(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                            Integer rank, PowerAction powerAction) {
-            function.execute(caster, target, power, rank, powerAction);
+        public void execute(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
+                            PowerAction powerAction) {
+            function.execute(caster, power, rank, target, powerAction);
         }
     }
 
