@@ -8,7 +8,6 @@
 
 package engine.wpakpowers;
 
-import com.mysql.cj.conf.ConnectionUrlParser;
 import engine.objects.AbstractCharacter;
 import engine.objects.AbstractWorldObject;
 import engine.util.Pair;
