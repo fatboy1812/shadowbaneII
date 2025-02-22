@@ -29,7 +29,7 @@ public class CharmPowerAction extends AbstractPowerAction {
     public CharmPowerAction(PowerAction powerAction) {
         super(powerAction);
         this.levelCap = powerAction.levelCap;
-        this.levelCapRamp = powerAction.compoundCurveType.ordinal();
+        this.levelCapRamp = powerAction.levelCapCurve.ordinal();
     }
 
     @Override
