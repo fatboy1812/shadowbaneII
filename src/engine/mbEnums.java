@@ -1376,7 +1376,7 @@ public class mbEnums {
     @FunctionalInterface
     public interface PowerActionFunction {
         void execute(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                     PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank);
+                     Integer rank, PowerAction powerAction);
     }
 
     public enum PowerActionType {
@@ -1421,8 +1421,8 @@ public class mbEnums {
         // Identical to behaviours?
 
         public void execute(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                            PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-            function.execute(caster, target, power, powerAction, effect, modifierEntry, rank);
+                            Integer rank, PowerAction powerAction) {
+            function.execute(caster, target, power, rank, powerAction);
         }
     }
 
