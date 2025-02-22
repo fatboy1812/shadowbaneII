@@ -35,8 +35,8 @@ public class Actions {
             // based on the needs of the behaviour.
 
             for (ModifierEntry modifierEntry : effect.mods) {
-                Object modifier = modifierEntry.type.behaviorType.apply(caster, target, power,
-                        powerAction, effect, modifierEntry, rank);
+                Object modifier = modifierEntry.type.behaviorType.apply(caster, power, rank, target,
+                        powerAction, effect, modifierEntry);
                 appliedEffect.modifiers.put(modifierEntry.type, modifier);
             }
 

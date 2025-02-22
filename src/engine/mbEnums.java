@@ -1338,8 +1338,8 @@ public class mbEnums {
 
     @FunctionalInterface
     public interface ModBehaviorFunction {
-        Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                     PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank);
+        Object apply(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
+                     PowerAction powerAction, Effect effect, ModifierEntry modifierEntry);
     }
 
     public enum ModBehaviorType {
@@ -1367,9 +1367,9 @@ public class mbEnums {
             this.function = function;
         }
 
-        public Object apply(AbstractCharacter caster, AbstractWorldObject target, Power power,
-                            PowerAction powerAction, Effect effect, ModifierEntry modifierEntry, Integer rank) {
-            return function.apply(caster, target, power, powerAction, effect, modifierEntry, rank);
+        public Object apply(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
+                            PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
+            return function.apply(caster, power, rank, target, powerAction, effect, modifierEntry);
         }
     }
 
