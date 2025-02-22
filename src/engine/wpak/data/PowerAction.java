@@ -24,7 +24,7 @@ public class PowerAction {
     public int petRace;
     public StatTransfer statTransfer;
     public int ramp;
-    public mbEnums.CompoundCurveType rampCurve;
+    public mbEnums.CompoundCurveType compoundCurve;
     public TrackEntry trackEntry;
 
     // Additional variables after header go here.

@@ -30,7 +30,7 @@ public class FearPowerAction extends AbstractPowerAction {
     public FearPowerAction(PowerAction powerAction) {
         super(powerAction);
         this.levelCap = powerAction.ramp;
-        this.levelCapRamp = powerAction.rampCurve.ordinal();
+        this.levelCapRamp = powerAction.compoundCurve.ordinal();
     }
 
     @Override
