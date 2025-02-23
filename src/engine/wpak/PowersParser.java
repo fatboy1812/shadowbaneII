@@ -191,7 +191,7 @@ public class PowersParser {
                         powerEntry.description.add(lineValues.get(1).trim());
                         break;
                     case "CATEGORY":
-                        powerEntry.category = lineValues.get(1).trim();
+                        powerEntry.category = mbEnums.PowerCategoryType.valueOf(lineValues.get(1).trim());
                         break;
                     case "CURVE":
                         arguments = Arrays.asList(lineValues.get(1).trim().split("\\s+"));
