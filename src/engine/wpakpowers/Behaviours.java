@@ -87,7 +87,7 @@ public class Behaviours {
 
     public static Object SubTypeDmg(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                     PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
-        return mbEnums.PowerCategoryType.valueOf(modifierEntry.arg1);
+        return power.category;
     }
 
     public static Object FPSubTypeSkill(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
