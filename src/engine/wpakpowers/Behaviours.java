@@ -82,8 +82,8 @@ public class Behaviours {
 
     public static Object SubTypePower(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                       PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
-        System.out.println("Behavior method called");
-        return null;
+
+        return mbEnums.PowerCategoryType.valueOf(modifierEntry.arg1);
     }
 
     public static Object SubTypeDmg(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
