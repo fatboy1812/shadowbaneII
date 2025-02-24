@@ -422,7 +422,7 @@ public class WpakPowerManager {
 
         mbEnums.ModificationType modificationType = mbEnums.ModificationType.ADD;
 
-        // Only a subset of these ModTypes used for percent heals and such
+        // Only a subset of these ModTypes used for percents
         // are multiplicative.  Everything else is additive.
 
         if (EnumSet.of(mbEnums.ModType.Health, mbEnums.ModType.Mana,
