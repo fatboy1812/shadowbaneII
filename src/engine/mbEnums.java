@@ -3154,5 +3154,10 @@ public class mbEnums {
         Always
     }
 
+    public enum ModificationType {
+        ADD,
+        MULTIPLY
+    }
+
 }
 
