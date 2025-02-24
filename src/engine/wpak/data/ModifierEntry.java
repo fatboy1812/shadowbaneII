@@ -14,6 +14,7 @@ public class ModifierEntry {
     public mbEnums.ModType type;
     public float min;
     public float max;
+    public float percentage;
     public float value;
     public mbEnums.CompoundCurveType compoundCurveType;
     public String arg1; // ItemName "Masterwork" ""
