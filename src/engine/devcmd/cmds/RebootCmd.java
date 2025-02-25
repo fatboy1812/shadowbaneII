@@ -2,6 +2,7 @@ package engine.devcmd.cmds;
 
 import engine.Enum;
 import engine.InterestManagement.WorldGrid;
+import engine.PlayerAi;
 import engine.devcmd.AbstractDevCmd;
 import engine.math.Vector3fImmutable;
 import engine.objects.*;
@@ -45,6 +46,7 @@ public class RebootCmd extends AbstractDevCmd {
         newPLayer.setObjectTypeMask(MBServerStatics.MASK_PLAYER);
         WorldGrid.addObject(newPLayer,pc.loc.x,pc.loc.z);
         //WorldGrid.updateObject(newPLayer);
+        PlayerAi.addPlayer(newPLayer);
 
     }
 

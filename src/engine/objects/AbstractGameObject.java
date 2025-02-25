@@ -169,7 +169,7 @@ public abstract class AbstractGameObject {
         return this.objectUUID;
     }
 
-    protected void setObjectUUID(int objectUUID) {
+    public void setObjectUUID(int objectUUID) {
         this.objectUUID = objectUUID;
     }
 

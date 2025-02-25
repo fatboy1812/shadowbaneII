@@ -17,6 +17,7 @@ import engine.Enum.SupportMsgType;
 import engine.InterestManagement.HeightMap;
 import engine.InterestManagement.RealmMap;
 import engine.InterestManagement.WorldGrid;
+import engine.PlayerAi;
 import engine.db.archive.DataWarehouse;
 import engine.exception.MsgSendException;
 import engine.gameManager.*;
@@ -530,6 +531,8 @@ public class WorldServer {
 		Logger.info("Starting Player Update Thread");
 		UpdateThread.startUpdateThread();
 
+		Logger.info("Spawnign AI Players");
+		PlayerAi.populate_world();
 
 		printThreads();
 		Logger.info("Threads Running:");
