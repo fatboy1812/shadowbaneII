@@ -92,8 +92,7 @@ public class Behaviours {
 
     public static Object FPSubTypeSkill(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                         PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
-        System.out.println("Behavior method called");
-        return null;
+        return WpakPowerManager.getModifiedValue(modifierEntry, rank);
     }
 
     public static Object FPSubTypeMonster(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
