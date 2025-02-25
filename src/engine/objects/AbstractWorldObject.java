@@ -618,6 +618,8 @@ public abstract class AbstractWorldObject extends AbstractGameObject {
     }
 
     public GridObjectType getGridObjectType() {
+        if(gridObjectType == null)
+            gridObjectType = GridObjectType.DYNAMIC;
         return gridObjectType;
     }
 
