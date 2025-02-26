@@ -32,12 +32,12 @@ public class Behaviours {
     public static Object Standard(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                   PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
 
-        return WpakPowerManager.getModifiedValue(modifierEntry, rank).first;
+        return WpakPowerManager.getModifierValues(modifierEntry, rank).first;
     }
 
     public static Object FPSubTypeAttr(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                        PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
-        return WpakPowerManager.getModifiedValue(modifierEntry, rank).first;
+        return WpakPowerManager.getModifierValues(modifierEntry, rank).first;
     }
 
     public static Object SubTypeSourceType(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
@@ -59,7 +59,7 @@ public class Behaviours {
     public static Object FPSubTypeDmg(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                       PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
         String key = modifierEntry.arg1;
-        float modifierValue = WpakPowerManager.getModifiedValue(modifierEntry, rank).first;
+        float modifierValue = WpakPowerManager.getModifierValues(modifierEntry, rank).first;
         return new Pair<>(key, modifierValue);
     }
 
@@ -92,7 +92,7 @@ public class Behaviours {
 
     public static Object FPSubTypeSkill(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,
                                         PowerAction powerAction, Effect effect, ModifierEntry modifierEntry) {
-        return WpakPowerManager.getModifiedValue(modifierEntry, rank);
+        return WpakPowerManager.getModifierValues(modifierEntry, rank);
     }
 
     public static Object FPSubTypeMonster(AbstractCharacter caster, Power power, Integer rank, AbstractWorldObject target,

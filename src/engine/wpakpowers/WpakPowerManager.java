@@ -418,7 +418,7 @@ public class WpakPowerManager {
         return false;
     }
 
-    public static Pair<Float, Float> getModifiedValue(ModifierEntry modifierEntry, int rank) {
+    public static Pair<Float, Float> getModifierValues(ModifierEntry modifierEntry, int rank) {
 
         Pair<Float, Float> outData = new Pair<>(0f, 0f);
 
