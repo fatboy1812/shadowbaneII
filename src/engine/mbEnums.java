@@ -2222,8 +2222,8 @@ public class mbEnums {
         SIVL0243(0.243f, ADD),
         SIVL0360(0.360f, ADD);
 
-        private final float value;
-        private final ModificationType type;
+        public final float value;
+        public final ModificationType type;
 
         CompoundCurveType(float value, ModificationType type) {
 
