@@ -428,7 +428,8 @@ public class WpakPowerManager {
             return outData;
         }
 
-        // As there is a min/max we return both as a pair.
+        // As there is a min/max we return both as a pair enabling
+        // use in the DD modifier.
 
         // MB Dev Note:
         // A subset of health/mana/stam modifiers are additive.
