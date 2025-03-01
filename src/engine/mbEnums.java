@@ -2232,9 +2232,6 @@ public class mbEnums {
 
         }
 
-        public float getValue() {
-            return value;
-        }
     }
 
     public enum PowerFailCondition {

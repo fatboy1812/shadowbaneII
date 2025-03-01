@@ -23,7 +23,10 @@ import engine.mbEnums.PowerFailCondition;
 import engine.net.Dispatch;
 import engine.net.client.ClientConnection;
 import engine.net.client.msg.ApplyEffectMsg;
-import engine.objects.*;
+import engine.objects.AbstractCharacter;
+import engine.objects.AbstractWorldObject;
+import engine.objects.Item;
+import engine.objects.PlayerCharacter;
 import engine.powers.effectmodifiers.*;
 import engine.server.MBServerStatics;
 import engine.util.Hasher;
@@ -31,6 +34,7 @@ import engine.wpak.data.ConditionEntry;
 import engine.wpak.data.Effect;
 import engine.wpak.data.ModifierEntry;
 import org.pmw.tinylog.Logger;
+
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashSet;
@@ -148,8 +152,8 @@ public class EffectsBase {
 
 
                 eb.amount = entry.arg;
-                eb.amountRamp = (float) entry.curveType.getValue();
-                eb.useRampAdd = (float) entry.curveType.getValue() != 0;
+                eb.amountRamp = (float) entry.curveType.value;
+                eb.useRampAdd = (float) entry.curveType.value != 0;
                 break;
             case Attack:
                 eb.cancelOnAttack = true;
