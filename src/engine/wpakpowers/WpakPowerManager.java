@@ -465,7 +465,7 @@ public class WpakPowerManager {
             focus = skill.getModifiedAmount();
 
         float minDmg = getMinDamage(modEntry.min,caster.getStatIntCurrent(),caster.getStatSpiCurrent(),focus);
-        float maxDmg = getMinDamage(modEntry.max,caster.getStatIntCurrent(),caster.getStatSpiCurrent(),focus);
+        float maxDmg = getMaxDamage(modEntry.max,caster.getStatIntCurrent(),caster.getStatSpiCurrent(),focus);
 
         int damage = ThreadLocalRandom.current().nextInt((int) minDmg, (int) (maxDmg + 1));
 
