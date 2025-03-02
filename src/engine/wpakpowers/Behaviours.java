@@ -90,7 +90,7 @@ public class Behaviours {
                 removeList.add(appliedEffect.effect);
 
         for (Effect effectEntry : removeList)
-            target._effects.remove(effectEntry);
+            target._effects.remove(effectEntry);  // wpakPowerManager.removeEffect() instead?
 
         // target.updateBonuses?
 
