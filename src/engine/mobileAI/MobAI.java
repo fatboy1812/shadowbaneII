@@ -14,6 +14,7 @@ import engine.InterestManagement.WorldGrid;
 import engine.gameManager.*;
 import engine.math.Vector3f;
 import engine.math.Vector3fImmutable;
+import engine.mobileAI.Behaviours.StandardMob;
 import engine.mobileAI.Threads.MobAIThread;
 import engine.mobileAI.utilities.CombatUtilities;
 import engine.mobileAI.utilities.MovementUtilities;
@@ -619,6 +620,22 @@ public class MobAI {
     public static void DetermineAction(Mob mob) {
 
         try {
+
+
+            boolean override = true;
+            switch (mob.BehaviourType) {
+                case GuardCaptain:
+                case GuardMinion:
+                case GuardWallArcher:
+                case Pet1:
+                case HamletGuard:
+                    override = false;
+                    break;
+            }
+            if(override){
+                if(!mob.isSiege())
+                    StandardMob.run(mob);
+            }
 
             //always check the respawn que, respawn 1 mob max per second to not flood the client
 
