@@ -116,6 +116,9 @@ public class StandardMob {
             return;
         }
 
+        if(!mob.BehaviourType.isAgressive)
+            return;
+
         if(mob.BehaviourType.equals(Enum.MobBehaviourType.HamletGuard)){
             return;
         }
@@ -179,6 +182,9 @@ public class StandardMob {
     }
 
     public static void CheckForMovement(Mob mob){
+
+        if(!mob.BehaviourType.canRoam)
+            return;
 
         if(mob.combatTarget != null){
             //chase player
