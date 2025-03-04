@@ -41,11 +41,11 @@ import engine.server.MBServerStatics;
 import engine.server.login.LoginServer;
 import engine.server.login.LoginServerMsgHandler;
 import engine.server.world.WorldServer;
+import engine.util.KeyCloneAudit;
 import engine.util.MiscUtils;
 import org.joda.time.DateTime;
 import org.pmw.tinylog.Logger;
 
-import javax.swing.*;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -182,6 +182,8 @@ public class PlayerCharacter extends AbstractCharacter {
     public boolean isBoxed = false;
 
     public PlayerCombatStats combatStats;
+
+    public Integer selectedUUID = 0;
 
     /**
      * No Id Constructor
@@ -1534,25 +1536,48 @@ public class PlayerCharacter extends AbstractCharacter {
                 return true;
             Zone zone = ZoneManager.findSmallestZone(breather.getLoc());
 
+            if(zone == null)
+                return true;
+
+            if(zone.isPlayerCity())
+                return true;
+
+            float seaLevel = zone.getSeaLevel();
+
             if (zone.getSeaLevel() != 0) {
+                Zone parent = zone.getParent();
+                if(parent != null && parent.isMacroZone()){
+                    float parentLevel = parent.getSeaLevel();
+                    seaLevel -= parentLevel;
+                }
+
+                if(seaLevel == 0)
+                    return true;
 
                 float localAltitude = breather.getLoc().y;
+                float characterHeight = breather.characterHeight;
 
-
-                if (localAltitude + breather.characterHeight < zone.getSeaLevel() - 2)
+                if (localAltitude + characterHeight < seaLevel - 2) {
+                    //ChatManager.chatSystemInfo(breather, "YOU CANNOT BREATHE!");
                     return false;
-
+                }
                 if (breather.isMoving()) {
-                    if (localAltitude + breather.characterHeight < zone.getSeaLevel())
+                    if (localAltitude + breather.characterHeight < zone.getSeaLevel()) {
+                        //ChatManager.chatSystemInfo(breather, "YOU CANNOT BREATHE!");
                         return false;
+                    }
                 }
             } else {
-                if (breather.getLoc().y + breather.characterHeight < -2)
+                if (breather.getLoc().y + breather.characterHeight < -2) {
+                    //ChatManager.chatSystemInfo(breather, "YOU CANNOT BREATHE!");
                     return false;
+                }
 
                 if (breather.isMoving()) {
-                    if (breather.getLoc().y + breather.characterHeight < 0)
+                    if (breather.getLoc().y + breather.characterHeight < 0) {
+                        //ChatManager.chatSystemInfo(breather, "YOU CANNOT BREATHE!");
                         return false;
+                    }
                 }
             }
 
@@ -1845,6 +1870,11 @@ public class PlayerCharacter extends AbstractCharacter {
         message += " was killed by " + att.getFirstName();
         if (att.guild != null && (!(att.guild.getName().equals("Errant"))))
             message += " of " + att.guild.getName();
+
+        Zone killZone = ZoneManager.findSmallestZone(this.loc);
+        if(killZone != null){
+            message += " in " + killZone.getName();
+        }
         message += "!";
 
 
@@ -1964,8 +1994,7 @@ public class PlayerCharacter extends AbstractCharacter {
         this.altitude = (float) 0;
 
         // Release Mine Claims
-
-        Mine.releaseMineClaims(this);
+        //Mine.releaseMineClaims(this);
 
         this.getCharItemManager().closeTradeWindow();
 
@@ -2929,6 +2958,7 @@ public class PlayerCharacter extends AbstractCharacter {
     }
 
     public synchronized void grantXP(int xp) {
+        xp *= LootManager.NORMAL_EXP_RATE;
         int groupSize = 1;
         if(GroupManager.getGroup(this)!= null)
             groupSize = GroupManager.getGroup(this).members.size();
@@ -3084,7 +3114,7 @@ public class PlayerCharacter extends AbstractCharacter {
                 checkGuildStatus();
 
                 //give gold for level up if level is under or equal to 20 and over 10
-                if(!this.isBoxed && this.level > 10 && this.level <= 20 && this.safeZone) {
+                if(!this.isBoxed && this.level > 10 && this.level <= 20) {
                     int gold = (int) ((100000 * (this.level - 10) / 55.0) );
                     this.charItemManager.addGoldToInventory(gold, false);
                     this.charItemManager.updateInventory();
@@ -4705,7 +4735,7 @@ public class PlayerCharacter extends AbstractCharacter {
         ModType modType = ModType.GetModType(type);
 
         // must be allowed to use this passive
-        if (!this.bonuses.getBool(modType, SourceType.None))
+        if (!this.bonuses.getBool(modType, SourceType.None) && this.getRaceID() != 1999)
             return 0f;
 
         // must not be stunned
@@ -4754,13 +4784,13 @@ public class PlayerCharacter extends AbstractCharacter {
                 if(this.bonuses != null)
                     blockChance *= 1 + this.bonuses.getFloatPercentAll(ModType.Block, SourceType.None);
                 return blockChance;
-
             case "Parry":
                 if(!fromCombat)
                     return 0;
 
                 if(mainHand == null && this.getRaceID() != 1999) // saetors can always parry using their horns
                     return 0;
+
                 int parryBonus = 0;
 
                 if(mainHand != null && offHand != null && !offHand.getItemBase().isShield())
@@ -5078,6 +5108,12 @@ public class PlayerCharacter extends AbstractCharacter {
 
             Zone zone = ZoneManager.findSmallestZone(this.getLoc());
 
+            if(zone == null)
+                return false;
+
+            if(zone.isPlayerCity())
+                return false;
+
             if (zone.getSeaLevel() != 0) {
 
                 float localAltitude = this.getLoc().y + this.centerHeight;
@@ -5109,38 +5145,31 @@ public class PlayerCharacter extends AbstractCharacter {
     @Override
     public void update(Boolean newSystem) {
 
-        this.updateLocation();
+        if(!newSystem)
+            this.updateLocation();
+
         this.updateMovementState();
 
         if(!newSystem)
             return;
 
-        this.updateLocation();
-        this.updateMovementState();
-
         try {
 
             if (this.updateLock.writeLock().tryLock()) {
                 try {
-                    if (!this.isAlive() && this.isEnteredWorld()) {
-                        if (!this.timestamps.containsKey("DeathTime")) {
-                            this.timestamps.put("DeathTime", System.currentTimeMillis());
-                        } else if ((System.currentTimeMillis() - this.timestamps.get("DeathTime")) > 600000)
-                            forceRespawn(this);
-                        return;
-                    }
 
                     if (this.isAlive() && this.isActive && this.enteredWorld) {
-
-                        this.updateMovementState();
 
                         if (this.combatStats == null) {
                             this.combatStats = new PlayerCombatStats(this);
                         } else {
-                            this.combatStats.update();
+                            try {
+                                this.combatStats.update();
+                            }catch(Exception ignored){
+
+                            }
                         }
                         this.doRegen();
-                        //this.combatStats.regenerate();
                     }
 
                     if (this.getStamina() < 10) {
@@ -5153,24 +5182,26 @@ public class PlayerCharacter extends AbstractCharacter {
                     this.updateBlessingMessage();
 
                     this.safeZone = this.isInSafeZone();
-                    if (!this.timestamps.containsKey("nextBoxCheck"))
-                        this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
 
-                    if (!this.isBoxed && this.timestamps.get("nextBoxCheck") < System.currentTimeMillis()) {
-                        this.isBoxed = checkIfBoxed(this);
-                        this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
-                    }
+                    if(this.isActive && this.enteredWorld) {
+                        if (!this.timestamps.containsKey("nextBoxCheck"))
+                            this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
 
-                    if (this.level < 10 && this.enteredWorld) {
-                        while (this.level < 10) {
-                            grantXP(Experience.getBaseExperience(this.level + 1) - this.exp);
+                        if (!this.isBoxed && this.timestamps.get("nextBoxCheck") < System.currentTimeMillis()) {
+                            this.isBoxed = checkIfBoxed(this);
+                            this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
+                        }
+
+                        if (this.level < 10 && this.enteredWorld) {
+                            while (this.level < 10) {
+                                grantXP(Experience.getBaseExperience(this.level + 1) - this.exp);
+                            }
+                        }
+
+                        if (this.isBoxed && !this.containsEffect(1672601862)) {
+                            PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
                         }
                     }
-
-                    if (this.isBoxed && !this.containsEffect(1672601862)) {
-                        PowersManager.applyPower(this, this, Vector3fImmutable.ZERO, 1672601862, 40, false);
-                    }
-
                     if (this.isFlying()) {
                         if (this.effects.containsKey("MoveBuff")) {
                             GroundPlayer(this);
@@ -5338,8 +5369,10 @@ public class PlayerCharacter extends AbstractCharacter {
             return;
         }
 
-        setLoc(newLoc);
+
         this.region = AbstractWorldObject.GetRegionByWorldObject(this);
+
+        setLoc(newLoc);
 
         if (this.getDebug(1))
             ChatManager.chatSystemInfo(this,
@@ -5637,6 +5670,8 @@ public class PlayerCharacter extends AbstractCharacter {
     }
 
     public void setEnteredWorld(boolean enteredWorld) {
+        if(enteredWorld)
+            this.timestamps.put("nextBoxCheck", System.currentTimeMillis() + 10000);
         this.enteredWorld = enteredWorld;
     }
 
@@ -5742,10 +5777,15 @@ public class PlayerCharacter extends AbstractCharacter {
                     } else {
                         healthRegen = 0;
                         manaRegen = 0;
-                        if (this.combat == true)
-                            stamRegen = MBServerStatics.STAMINA_REGEN_RUN_COMBAT;
-                        else
-                            stamRegen = MBServerStatics.STAMINA_REGEN_RUN_NONCOMBAT;
+
+                        if(this.containsEffect(441156479) || this.containsEffect(441156455)) {
+                            stamRegen = MBServerStatics.STAMINA_REGEN_WALK;
+                        }else {
+                            if (this.combat == true)
+                                stamRegen = MBServerStatics.STAMINA_REGEN_RUN_COMBAT;
+                            else
+                                stamRegen = MBServerStatics.STAMINA_REGEN_RUN_NONCOMBAT;
+                        }
                     }
                     break;
                 case FLYING:
@@ -5876,10 +5916,16 @@ public class PlayerCharacter extends AbstractCharacter {
             // Reset this char's frame time.
             this.lastUpdateTime = System.currentTimeMillis();
             this.lastStamUpdateTime = System.currentTimeMillis();
-
+        //this.updateMovementState();
+        ///boolean updateHealth = this.regenerateHealth();
+        //boolean updateMana = this.regenerateMana();
+        //boolean updateStamina = this.regenerateStamina();
+        //boolean consumeStamina = this.consumeStamina();
         if (this.timestamps.get("SyncClient") + 5000L < System.currentTimeMillis()) {
-            this.syncClient();
-            this.timestamps.put("SyncClient", System.currentTimeMillis());
+            //if (updateHealth || updateMana || updateStamina || consumeStamina) {
+                this.syncClient();
+                this.timestamps.put("SyncClient", System.currentTimeMillis());
+            //}
         }
     }
 

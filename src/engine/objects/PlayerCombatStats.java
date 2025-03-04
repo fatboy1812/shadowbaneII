@@ -1,21 +1,17 @@
 package engine.objects;
 
 import engine.Enum;
-import engine.gameManager.ChatManager;
-import engine.math.Vector2f;
-import engine.math.Vector3fImmutable;
+import engine.jobs.DeferredPowerJob;
 import engine.powers.EffectsBase;
+import engine.powers.PowersBase;
 import engine.powers.effectmodifiers.AbstractEffectModifier;
 import engine.server.MBServerStatics;
-import org.pmw.tinylog.Logger;
 
-import javax.swing.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerCombatStats {
 
@@ -26,7 +22,7 @@ public class PlayerCombatStats {
     public float attackSpeedHandOne;
     public float rangeHandOne;
     public float atrHandOne;
-    //off hand data
+    //offhand data
     public int minDamageHandTwo;
     public int maxDamageHandTwo;
     public float attackSpeedHandTwo;
@@ -254,18 +250,6 @@ public class PlayerCombatStats {
         HIT_VALUE_MAP.put(2.50f, 100f);
     }
 
-    //Values for health and mana are in terms of the number of seconds it takes to recover 1%
-    //Values for stamina are in terms of the number of seconds it takes to recover 1 point
-    //HEALTH//MANA//STAMINA
-    private static Vector3fImmutable resting = new Vector3fImmutable(3.0f,1.2f,0.5f);
-    private static Vector3fImmutable idling = new Vector3fImmutable(15.0f,6.0f,5.0f);
-    private static Vector3fImmutable walking = new Vector3fImmutable(20.0f,8.0f,0.0f);
-    private static Vector3fImmutable running = new Vector3fImmutable(0.0f,0.0f,0.0f);
-
-    //#Values for how fast mana is consumed.  The first is how fast when player is not in combat
-    //#mode, the second is when he IS in combat mode.  This is in Stamina reduction per second.
-    private static Vector2f consumption = new Vector2f(0.4f,0.65f);
-
     public PlayerCombatStats(PlayerCharacter pc) {
         this.owner = pc;
         this.update();
@@ -368,20 +352,29 @@ public class PlayerCombatStats {
         float masteryLevel = 0;
 
         if(this.owner.skills.containsKey(skill)) {
-            skillLevel = this.owner.skills.get(skill).getModifiedAmount();//calculateBuffedSkillLevel(skill,this.owner);//this.owner.skills.get(skill).getTotalSkillPercet();
+            skillLevel = this.owner.skills.get(skill).getModifiedAmount();
         }
         if(this.owner.skills.containsKey(mastery))
-            masteryLevel = this.owner.skills.get(mastery).getModifiedAmount();//calculateBuffedSkillLevel(mastery,this.owner);//this.owner.skills.get(mastery).getTotalSkillPercet();
+            masteryLevel = this.owner.skills.get(mastery).getModifiedAmount();
 
         float stanceValue = 0.0f;
         float atrEnchants = 0;
-
+        float healerDefStance = 0.0f;
         for(String effID : this.owner.effects.keySet()) {
             if (effID.contains("Stance")) {
                 Effect effect = this.owner.effects.get(effID);
                 EffectsBase eb = effect.getEffectsBase();
-                if(eb.getIDString().equals("STC-H-DA"))
+                if(eb.getIDString().equals("STC-H-DA")){
+                    for (AbstractEffectModifier mod : this.owner.effects.get(effID).getEffectModifiers()) {
+                        if (mod.modType.equals(Enum.ModType.OCV)) {
+                            float percent = mod.getPercentMod();
+                            int trains = this.owner.effects.get(effID).getTrains();
+                            float modValue = percent + (trains * mod.getRamp());
+                            healerDefStance += modValue * 0.01f;
+                        }
+                    }
                     continue;
+                }
                 for (AbstractEffectModifier mod : this.owner.effects.get(effID).getEffectModifiers()) {
                     if (mod.modType.equals(Enum.ModType.OCV)) {
                         float percent = mod.getPercentMod();
@@ -432,7 +425,7 @@ public class PlayerCombatStats {
                 preciseRune += 0.05f;
         }
 
-            atr = primaryStat / 2;
+            atr = primaryStat / 2.0f;
             atr += skillLevel * 4;
             atr += masteryLevel * 3;
             atr += prefixValues;
@@ -441,17 +434,21 @@ public class PlayerCombatStats {
 
             atr *= 1.0f + stanceValue;
         if(this.owner.bonuses != null) {
-            float positivePercentBonuses = this.owner.bonuses.getFloatPercentPositive(Enum.ModType.OCV, Enum.SourceType.None);
+            float positivePercentBonuses = this.owner.bonuses.getFloatPercentPositive(Enum.ModType.OCV, Enum.SourceType.None) - stanceValue;
             float negativePercentBonuses = this.owner.bonuses.getFloatPercentNegative(Enum.ModType.OCV, Enum.SourceType.None);
             float modifier = 1 + (positivePercentBonuses + negativePercentBonuses);
             if(preciseRune > 1.0f)
                 modifier -= 0.05f;
-            if(stanceValue > 1.0f){
-                modifier -= (stanceValue - 1.0f);
+            if(stanceValue > 0.0f){
+                modifier -= (stanceValue);
             }
+            modifier -= healerDefStance;
             atr *= modifier;
         }
             atr = (float) Math.round(atr);
+
+        if(atr < 0)
+            atr = 0;
 
         if(mainHand){
             this.atrHandOne = atr;
@@ -490,7 +487,6 @@ public class PlayerCombatStats {
             skill = weapon.getItemBase().getSkillRequired();
             mastery = weapon.getItemBase().getMastery();
             if (weapon.getItemBase().isStrBased()) {
-                //primaryStat = this.owner.statStrCurrent;
                 //secondaryStat = specialDex;//getDexAfterPenalty(this.owner);
                 primaryStat = this.owner.statStrCurrent;
                 secondaryStat = this.owner.statDexCurrent;
@@ -521,6 +517,7 @@ public class PlayerCombatStats {
         );
         if(this.owner.bonuses != null){
             minDMG += this.owner.bonuses.getFloat(Enum.ModType.MinDamage, Enum.SourceType.None);
+            minDMG += this.owner.bonuses.getFloat(Enum.ModType.MeleeDamageModifier, Enum.SourceType.None);
             minDMG *= 1 + this.owner.bonuses.getFloatPercentAll(Enum.ModType.MeleeDamageModifier, Enum.SourceType.None);
         }
 
@@ -536,11 +533,13 @@ public class PlayerCombatStats {
             this.minDamageHandOne = roundedMin;
         } else {
             this.minDamageHandTwo = roundedMin;
-            if(this.owner.charItemManager.getEquipped(1) == null && this.owner.charItemManager.getEquipped(2) != null){
-                if(!this.owner.charItemManager.getEquipped(2).getItemBase().isShield())
-                    this.minDamageHandOne = 0;
-            }else if(this.owner.charItemManager.getEquipped(2) == null && this.owner.charItemManager.getEquipped(1) != null){
-                this.minDamageHandTwo = 0;
+            if(this.owner.charItemManager != null) {
+                if (this.owner.charItemManager.getEquipped(1) == null && this.owner.charItemManager.getEquipped(2) != null) {
+                    if (!this.owner.charItemManager.getEquipped(2).getItemBase().isShield())
+                        this.minDamageHandOne = 0;
+                } else if (this.owner.charItemManager.getEquipped(2) == null && this.owner.charItemManager.getEquipped(1) != null) {
+                    this.minDamageHandTwo = 0;
+                }
             }
         }
     }
@@ -599,6 +598,7 @@ public class PlayerCombatStats {
 
         if(this.owner.bonuses != null){
             maxDMG += this.owner.bonuses.getFloat(Enum.ModType.MaxDamage, Enum.SourceType.None);
+            maxDMG += this.owner.bonuses.getFloat(Enum.ModType.MeleeDamageModifier, Enum.SourceType.None);
             maxDMG *= 1 + this.owner.bonuses.getFloatPercentAll(Enum.ModType.MeleeDamageModifier, Enum.SourceType.None);
         }
 
@@ -612,13 +612,15 @@ public class PlayerCombatStats {
 
         if(mainHand){
             this.maxDamageHandOne = roundedMax;
-        }else{
-            this.maxDamageHandTwo = roundedMax;
-            if(this.owner.charItemManager.getEquipped(1) == null && this.owner.charItemManager.getEquipped(2) != null){
-                if(!this.owner.charItemManager.getEquipped(2).getItemBase().isShield())
-                    this.maxDamageHandOne = 0;
-            }else if(this.owner.charItemManager.getEquipped(2) == null && this.owner.charItemManager.getEquipped(1) != null){
-                this.maxDamageHandTwo = 0;
+        }else {
+            if (this.owner.charItemManager != null) {
+                this.maxDamageHandTwo = roundedMax;
+                if (this.owner.charItemManager.getEquipped(1) == null && this.owner.charItemManager.getEquipped(2) != null) {
+                    if (!this.owner.charItemManager.getEquipped(2).getItemBase().isShield())
+                        this.maxDamageHandOne = 0;
+                } else if (this.owner.charItemManager.getEquipped(2) == null && this.owner.charItemManager.getEquipped(1) != null) {
+                    this.maxDamageHandTwo = 0;
+                }
             }
         }
     }
@@ -689,9 +691,9 @@ public class PlayerCombatStats {
         }
 
         float bonusValues = 1 + this.owner.bonuses.getFloatPercentAll(Enum.ModType.AttackDelay,Enum.SourceType.None);//1.0f;
-        bonusValues -= stanceValue + delayExtra; // take away stance modifier from alac bonus values
+        bonusValues -= stanceValue + delayExtra; // take away stance modifier from alacrity bonus values
         speed *= 1 + stanceValue; // apply stance bonus
-        speed *= bonusValues; // apply alac bonuses without stance mod
+        speed *= bonusValues; // apply alacrity bonuses without stance mod
 
         if(speed < 10.0f)
             speed = 10.0f;
@@ -745,23 +747,23 @@ public class PlayerCombatStats {
         float armorSkill = 0.0f;
         float armorDefense = 0.0f;
         ArrayList<String> armorsUsed = new ArrayList<>();
-        int itemdef = 0;
+        int itemDef;
         for(Item equipped : this.owner.charItemManager.getEquipped().values()){
             ItemBase ib = equipped.getItemBase();
             if(ib.isHeavyArmor() || ib.isMediumArmor() || ib.isLightArmor() || ib.isClothArmor()){
-                itemdef = ib.getDefense();
+                itemDef = ib.getDefense();
 
                 for(Effect eff : equipped.effects.values()){
                     for(AbstractEffectModifier mod : eff.getEffectModifiers()){
                         if(mod.modType.equals(Enum.ModType.DR)){
-                            itemdef += mod.minMod + (mod.getRamp() * eff.getTrains());
+                            itemDef += mod.minMod + (mod.getRamp() * eff.getTrains());
                         }
                     }
                 }
                 if(!ib.isClothArmor() && !armorsUsed.contains(ib.getSkillRequired())) {
                     armorsUsed.add(ib.getSkillRequired());
                 }
-                armorDefense += itemdef;
+                armorDefense += itemDef;
             }
         }
         for(String armorUsed : armorsUsed){
@@ -777,16 +779,20 @@ public class PlayerCombatStats {
             blockSkill = this.owner.skills.get("Block").getModifiedAmount();
 
         float shieldDefense = 0.0f;
-        if(this.owner.charItemManager.getEquipped(2) != null && this.owner.charItemManager.getEquipped(2).getItemBase().isShield()){
-            Item shield = this.owner.charItemManager.getEquipped(2);
-            shieldDefense += shield.getItemBase().getDefense();
-            for(Effect eff : shield.effects.values()){
-                for(AbstractEffectModifier mod : eff.getEffectModifiers()){
-                    if(mod.modType.equals(Enum.ModType.DR)){
-                        shieldDefense += mod.minMod + (mod.getRamp() * eff.getTrains());
+        try {
+            if (this.owner.charItemManager.getEquipped(2) != null && this.owner.charItemManager.getEquipped(2).getItemBase().isShield()) {
+                Item shield = this.owner.charItemManager.getEquipped(2);
+                shieldDefense += shield.getItemBase().getDefense();
+                for (Effect eff : shield.effects.values()) {
+                    for (AbstractEffectModifier mod : eff.getEffectModifiers()) {
+                        if (mod.modType.equals(Enum.ModType.DR)) {
+                            shieldDefense += mod.minMod + (mod.getRamp() * eff.getTrains());
+                        }
                     }
                 }
             }
+        }catch(Exception ignore){
+
         }
 
         float weaponSkill = 0.0f;
@@ -846,10 +852,76 @@ public class PlayerCombatStats {
                 }
             }
         }
-        if(this.owner.charItemManager.getEquipped(2) == null)
-            blockSkill = 0;
-        else if(this.owner.charItemManager != null && this.owner.charItemManager.getEquipped(2) != null && !this.owner.charItemManager.getEquipped(2).getItemBase().isShield())
-            blockSkill = 0;
+
+        //right ring
+        if(this.owner.charItemManager != null){
+            try{
+            if(this.owner.charItemManager.getEquipped(7) != null){
+                for(String effID : this.owner.charItemManager.getEquipped(7).effects.keySet()) {
+                    for (AbstractEffectModifier mod : this.owner.charItemManager.getEquipped(7).effects.get(effID).getEffectModifiers()) {
+                        if (mod.modType.equals(Enum.ModType.DCV)) {
+                            if (mod.getPercentMod() == 0) {
+                                float value = mod.getMinMod();
+                                int trains = this.owner.effects.get(effID).getTrains();
+                                float modValue = value + (trains * mod.getRamp());
+                                flatBonuses += modValue;
+                            }
+                        }
+                    }
+                }
+            }
+            }catch(Exception e){
+
+            }
+            //left ring
+            try {
+                if (this.owner.charItemManager.getEquipped(8) != null) {
+                    for (String effID : this.owner.charItemManager.getEquipped(8).effects.keySet()) {
+                        for (AbstractEffectModifier mod : this.owner.charItemManager.getEquipped(8).effects.get(effID).getEffectModifiers()) {
+                            if (mod.modType.equals(Enum.ModType.DCV)) {
+                                if (mod.getPercentMod() == 0) {
+                                    float value = mod.getMinMod();
+                                    int trains = this.owner.effects.get(effID).getTrains();
+                                    float modValue = value + (trains * mod.getRamp());
+                                    flatBonuses += modValue;
+                                }
+                            }
+                        }
+                    }
+                }
+            }catch(Exception e){
+
+            }
+            //necklace
+            try{
+            if(this.owner.charItemManager.getEquipped(9) != null){
+                for(String effID : this.owner.charItemManager.getEquipped(9).effects.keySet()) {
+                    for (AbstractEffectModifier mod : this.owner.charItemManager.getEquipped(9).effects.get(effID).getEffectModifiers()) {
+                        if (mod.modType.equals(Enum.ModType.DCV)) {
+                            if (mod.getPercentMod() == 0) {
+                                float value = mod.getMinMod();
+                                int trains = this.owner.effects.get(effID).getTrains();
+                                float modValue = value + (trains * mod.getRamp());
+                                flatBonuses += modValue;
+                            }
+                        }
+                    }
+                }
+            }
+            }catch(Exception e){
+
+            }
+            try{
+            if(this.owner.charItemManager.getEquipped(2) == null)
+                blockSkill = 0;
+            else if(this.owner.charItemManager != null && this.owner.charItemManager.getEquipped(2) != null && !this.owner.charItemManager.getEquipped(2).getItemBase().isShield())
+                blockSkill = 0;
+            }catch(Exception e){
+
+            }
+        }
+
+
 
         float defense = (1 + armorSkill / 50) * armorDefense;
         defense += (1 + blockSkill / 100) * shieldDefense;
@@ -868,6 +940,9 @@ public class PlayerCombatStats {
         }
         defense = Math.round(defense);
 
+        if(defense < 0)
+            defense = 0;
+
         this.defense = (int) defense;
     } // PERFECT DO NOT TOUCH
 
@@ -877,7 +952,7 @@ public class PlayerCombatStats {
         if(def == 0)
             return 100.0f;
 
-        float key = (float)((float)atr / def);
+        float key = ((float)atr / def);
         BigDecimal bd = new BigDecimal(key).setScale(2, RoundingMode.HALF_UP);
         key = bd.floatValue(); // handles rounding for mandatory 2 decimal places
         if(key < 0.40f)
@@ -887,184 +962,212 @@ public class PlayerCombatStats {
         return HIT_VALUE_MAP.get(key);
     }
 
+    public static float getSpellAtr(PlayerCharacter pc, PowersBase pb) {
 
-    public void regenerate(){
-        if(!this.owner.effects.containsKey("Stunned")) {
-           // healthRegen(this.owner);
-            //manaRegen(this.owner);
-            //staminaRegen(this.owner);
-            this.owner.doRegen();
-            this.owner.syncClient();
-        }
-        //staminaConsume(this.owner);
-        //this.owner.syncClient();
-    }
-    public static void healthRegen(PlayerCharacter pc){
-        if(!pc.timestamps.containsKey("LASTHEALTHREGEN"))
-            pc.timestamps.put("LASTHEALTHREGEN",System.currentTimeMillis());
+        if (pc == null)
+            return 0f;
 
-        double current = pc.health.get();
-        if (Double.isNaN(current))
-            current = 0.0;
+        if(pb == null)
+            return 0.0f;
 
-        double recovered = pc.healthMax * (0.01f / getRecoveryType(pc).health);
-
-        double mod = current + recovered;
-
-        if(pc.bonuses != null)
-            mod *= 1 + pc.bonuses.getFloatPercentAll(Enum.ModType.HealthRecoverRate, Enum.SourceType.None);
-
-        boolean worked = false;
-        if(mod > pc.healthMax)
-            mod =  pc.healthMax;
-
-        while (!worked) {
-            worked = pc.health.compareAndSet((float) current, (float) mod);
+        float modifiedFocusLine = 0.0f;
+        if(pc.skills.containsKey(pb.skillName)){
+            modifiedFocusLine = pc.skills.get(pb.skillName).getModifiedAmount();
         }
 
-        pc.timestamps.put("LASTHEALTHREGEN",System.currentTimeMillis());
-    }
+        float modifiedDexterity = pc.statDexCurrent;
 
-    public static void manaRegen(PlayerCharacter pc){
-        if(!pc.timestamps.containsKey("LASTMANAREGEN"))
-            pc.timestamps.put("LASTMANAREGEN",System.currentTimeMillis());
-
-        if(pc.isCasting){
-            pc.timestamps.put("LASTMANAREGEN",System.currentTimeMillis());
-            return;
-        }
-
-        double current = pc.mana.get();
-        if (Double.isNaN(current)) {
-            current = 0.0;
-        }
-
-        double recovered = pc.manaMax * (0.01f / getRecoveryType(pc).mana);
-
-        double mod = current + recovered;
-        if(pc.bonuses != null)
-            mod *= 1 + pc.bonuses.getFloatPercentAll(Enum.ModType.ManaRecoverRate, Enum.SourceType.None);
-
-        boolean worked = false;
-        if(mod > pc.manaMax)
-            mod =  pc.manaMax;
-
-        while (!worked) {
-            worked = pc.mana.compareAndSet((float) current, (float) mod);
-        }
-
-        pc.timestamps.put("LASTMANAREGEN",System.currentTimeMillis());
-    }
-
-    public static void staminaRegen(PlayerCharacter pc){
-        //cannot regen is moving, swimming or flying
-        if(pc.isFlying() || pc.isSwimming() || pc.isMoving()) {
-            pc.timestamps.put("LASTSTAMINAREGEN",System.currentTimeMillis());
-            return;
-        }
-
-        if(!pc.timestamps.containsKey("LASTSTAMINAREGEN"))
-            pc.timestamps.put("LASTSTAMINAREGEN",System.currentTimeMillis());
-
-        float stateMultiplier = 1.0f;
-        if(pc.isSit())
-            stateMultiplier = 2.0f;
-
-        long deltaTime = System.currentTimeMillis() - pc.timestamps.get("LASTSTAMINAREGEN");
-        float current = pc.stamina.get();
-        float properDelay = (deltaTime  / getRecoveryType(pc).stamina) * 0.001f;
-        float mod = current + (properDelay * stateMultiplier);
-
-        if(pc.bonuses != null)
-            mod *= 1 + pc.bonuses.getFloatPercentAll(Enum.ModType.StaminaRecoverRate, Enum.SourceType.None);
-
-        boolean worked = false;
-        if(mod > pc.staminaMax)
-            mod =  pc.staminaMax;
-
-        while (!worked) {
-            worked = pc.stamina.compareAndSet(current, mod);
-        }
-
-        pc.timestamps.put("LASTSTAMINAREGEN",System.currentTimeMillis());
-    }
-
-    public static void staminaConsume(PlayerCharacter pc){
-        //no natural consumption if not moving, swimming or flying
-        if(!pc.isFlying() && !pc.isSwimming() && !pc.isMoving()) {
-            pc.timestamps.put("LASTSTAMINACONSUME",System.currentTimeMillis());
-            return;
-        }
-        //no stamina consumption for TravelStance
-        if(pc.containsEffect(441156479) || pc.containsEffect(441156455)) {
-            pc.timestamps.put("LASTSTAMINACONSUME",System.currentTimeMillis());
-            return;
-        }
-        float stateMultiplier = 1.0f;
-        if(pc.isSwimming() || pc.isFlying())
-            stateMultiplier = 2.5f;
-
-        if(!pc.timestamps.containsKey("LASTSTAMINACONSUME"))
-            pc.timestamps.put("LASTSTAMINACONSUME",System.currentTimeMillis());
-
-        long deltaTime = System.currentTimeMillis() - pc.timestamps.get("LASTSTAMINACONSUME");
-        float current = pc.stamina.get();
-        float consumed = ((deltaTime * 0.001f) * 0.6f * stateMultiplier);
-        float mod = current - consumed;
-        boolean worked = false;
-        if(mod <= 0)
-            mod =  0;
-        if(mod == 0){
-            healthConsume(pc, (int) (consumed * 2.5f));
-        }else {
-            while (!worked) {
-                worked = pc.stamina.compareAndSet(current,mod);
+        float weaponATR1 = 0.0f;
+        if(pc.charItemManager != null && pc.charItemManager.getEquipped(1) != null){
+            for(Effect eff : pc.charItemManager.getEquipped(1).effects.values()){
+                for (AbstractEffectModifier mod : eff.getEffectModifiers()){
+                    if(mod.modType.equals(Enum.ModType.OCV)){
+                        float base = mod.minMod;
+                        float ramp = mod.getRamp();
+                        int trains = eff.getTrains();
+                        weaponATR1 = base + (ramp * trains);
+                    }
+                }
             }
         }
-        pc.timestamps.put("LASTSTAMINACONSUME",System.currentTimeMillis());
+
+        float weaponATR2 = 0.0f;
+        if(pc.charItemManager != null && pc.charItemManager.getEquipped(2) != null){
+            for(Effect eff : pc.charItemManager.getEquipped(2).effects.values()){
+                for (AbstractEffectModifier mod : eff.getEffectModifiers()){
+                    if(mod.modType.equals(Enum.ModType.OCV)){
+                        float base = mod.minMod;
+                        float ramp = mod.getRamp();
+                        int trains = eff.getTrains();
+                        weaponATR2 = base + (ramp * trains);
+                    }
+                }
+            }
+        }
+
+        float precise = 1.0f;
+        for(CharacterRune rune : pc.runes){
+            if(rune.getRuneBase().getName().equals("Precise"))
+                precise += 0.05f;
+        }
+
+        float stanceMod = 1.0f;
+        float atrBuffs = 0.0f;
+
+        float healerDefStance = 0.0f;
+        for(String effID : pc.effects.keySet()) {
+            if (effID.contains("Stance")) {
+                Effect effect = pc.effects.get(effID);
+                EffectsBase eb = effect.getEffectsBase();
+                if(eb.getIDString().equals("STC-H-DA")){
+                    for (AbstractEffectModifier mod : pc.effects.get(effID).getEffectModifiers()) {
+                        if (mod.modType.equals(Enum.ModType.OCV)) {
+                            float percent = mod.getPercentMod();
+                            int trains = pc.effects.get(effID).getTrains();
+                            float modValue = percent + (trains * mod.getRamp());
+                            healerDefStance += modValue * 0.01f;
+                        }
+                    }
+                    continue;
+                }
+                for (AbstractEffectModifier mod : pc.effects.get(effID).getEffectModifiers()) {
+                    if (mod.modType.equals(Enum.ModType.OCV)) {
+                        float percent = mod.getPercentMod();
+                        int trains = pc.effects.get(effID).getTrains();
+                        float modValue = percent + (trains * mod.getRamp());
+                        stanceMod += modValue * 0.01f;
+                    }
+                }
+            } else {
+                for (AbstractEffectModifier mod : pc.effects.get(effID).getEffectModifiers()) {
+                    if (mod.modType.equals(Enum.ModType.OCV)) {
+                        if(mod.getPercentMod() == 0) {
+                            float value = mod.getMinMod();
+                            int trains = pc.effects.get(effID).getTrains();
+                            float modValue = value + (trains * mod.getRamp());
+                            atrBuffs += modValue;
+                        }
+                    }
+                }
+            }
+        }
+
+        float atr = 7 * modifiedFocusLine;
+        atr += (modifiedDexterity * 0.5f) + weaponATR1 + weaponATR2;
+        atr *= precise;
+        atr += atrBuffs;
+        if(pc.getWeaponPower() != null){
+            DeferredPowerJob dpj = pc.getWeaponPower();
+            dpj.endEffect();
+        }
+
+        if(pc.bonuses != null)
+            atr *= 1 + (pc.bonuses.getFloatPercentAll(Enum.ModType.OCV, Enum.SourceType.None) - (stanceMod - 1) - (precise - 1) - healerDefStance);
+
+        atr *= stanceMod;
+        return atr;
     }
 
-    public static void healthConsume(PlayerCharacter pc, int amount){
-        boolean worked = false;
-        float current = pc.health.get();
-        float mod = current - amount;
-        if(mod <= 0){
-            if (pc.isAlive.compareAndSet(true, false))
-                pc.killCharacter("Water");
+    public void grantExperience(AbstractCharacter killed, Group group){
+
+        if(killed == null)
             return;
-        }
-        while(!worked){
-            worked = pc.health.compareAndSet(current,mod);
+        double grantedXP;
+
+        if(group != null){
+
+            for(PlayerCharacter member : group.members){
+                //white mob, early exit
+                if(Experience.getConMod(member,killed) <= 0)
+                    continue;
+
+                //can only get XP over level 75 for player kills
+                if(member.level >= 75 && !killed.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
+                    continue;
+
+                //cannot gain xp while dead
+                if(!member.isAlive())
+                    continue;
+
+                //out of XP range
+                if(member.loc.distanceSquared(killed.loc) > MBServerStatics.CHARACTER_LOAD_RANGE * MBServerStatics.CHARACTER_LOAD_RANGE)
+                    continue;
+
+                float mod;
+                switch(group.members.size()){
+                    default:
+                        mod = 1.0f;
+                        break;
+                    case 2:
+                        mod = 0.8f;
+                        break;
+                    case 3:
+                        mod = 0.73f;
+                        break;
+                    case 4:
+                        mod = 0.69f;
+                        break;
+                    case 5:
+                        mod = 0.65f;
+                        break;
+                    case 6:
+                        mod = 0.58f;
+                        break;
+                    case 7:
+                        mod = 0.54f;
+                        break;
+                    case 8:
+                        mod = 0.50f;
+                        break;
+                    case 9:
+                        mod = 0.47f;
+                        break;
+                    case 10:
+                        mod = 0.45f;
+                        break;
+                }
+                double xp = getXP(member) * mod;
+
+                member.grantXP((int) xp);
+            }
+
+        }else{
+            //Solo XP
+
+            //white mob, early exit
+            if(Experience.getConMod(this.owner,killed) <= 0)
+                return;
+
+            //can only get XP over level 75 for player kills
+            if(this.owner.level >= 75 && !killed.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
+                return;
+
+            //cannot gain xp while dead
+            if(!this.owner.isAlive())
+                return;
+
+            this.owner.grantXP(getXP(this.owner));
         }
     }
 
-    private enum recoveryType{
-        RESTING(3.0f,1.25f,0.5f),
-        IDLING(15.0f,6.0f,5.0f),
-        WALKING(20.0f,8.0f,0.0f),
-        RUNNING(0.0f,0.0f,0.0f);
-        public float health;
-        public float mana;
-        public float stamina;
+    public static int getXP(PlayerCharacter pc){
+        double xp = 0;
+        float mod = 0.10f;
 
-
-        recoveryType(float health,float mana, float stamina){
-            this.health = health;
-            this.mana = mana;
-            this.stamina = stamina;
+        if (pc.level >= 26 && pc.level <= 75)
+        {
+            mod = 0.10f - (0.001f * (pc.level - 24));
         }
-    }
+        else if (pc.level > 75)
+        {
+            mod = 0.05f;
+        }
 
-    public static recoveryType getRecoveryType(PlayerCharacter pc){
-        if(pc.sit)
-            return recoveryType.RESTING;
-        else if(!pc.isMoving() && !pc.isFlying())
-            return recoveryType.IDLING;
-        else
-            if(pc.walkMode)
-                return recoveryType.WALKING;
-            else
-                return recoveryType.RUNNING;
+        float levelFull = Experience.LevelToExp[pc.level + 1] - Experience.LevelToExp[pc.level];
+
+        xp = levelFull * mod;
+
+        return (int) xp;
     }
 
 }

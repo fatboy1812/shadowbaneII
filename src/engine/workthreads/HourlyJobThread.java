@@ -53,10 +53,8 @@ public class HourlyJobThread implements Runnable {
             Logger.error("missing city map");
         }
 
-        //run maintenance every day at 2 am
-        if(LocalDateTime.now().getHour() == 2) {
-            MaintenanceManager.dailyMaintenance();
-
+        //run mines every day at 1:00 am CST
+        if(LocalDateTime.now().getHour() == 1) {
             //produce mine resources once a day
             for (Mine mine : Mine.getMines()) {
                 try {
@@ -66,6 +64,11 @@ public class HourlyJobThread implements Runnable {
                 }
                 mine.wasClaimed = false;
             }
+        }
+
+        //run maintenance every day at 2 am
+        if(LocalDateTime.now().getHour() == 2) {
+            MaintenanceManager.dailyMaintenance();
         }
 
         switch(LocalDateTime.now().getHour()){
@@ -93,6 +96,28 @@ public class HourlyJobThread implements Runnable {
             if(bane.getSiegePhase().equals(Enum.SiegePhase.CHALLENGE)){
                 bane.setDefaultTime();
             }
+        }
+
+        try{
+            Logger.info("Trashing Multibox Cheaters");
+            DbManager.AccountQueries.TRASH_CHEATERS();
+
+            //disconnect all players who were banned and are still in game
+            for(PlayerCharacter pc : SessionManager.getAllActivePlayers()){
+                Account account = pc.getClientConnection().getAccount();
+                if(account == null)
+                    continue;
+                try {
+                    boolean banned = DbManager.AccountQueries.GET_ACCOUNT(account.getUname()).status.equals(Enum.AccountStatus.BANNED);
+                    if (banned) {
+                        pc.getClientConnection().forceDisconnect();
+                    }
+                }catch(Exception e){
+                    Logger.error(e.getMessage());
+                }
+            }
+        }catch(Exception e){
+            Logger.error("Failed To Run Ban Multibox Abusers");
         }
     }
 }

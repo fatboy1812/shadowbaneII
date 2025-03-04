@@ -11,7 +11,6 @@ package engine.objects;
 
 import engine.Enum;
 import engine.Enum.TargetColor;
-import engine.gameManager.LootManager;
 import engine.gameManager.ZoneManager;
 import engine.math.Vector3fImmutable;
 import engine.server.MBServerStatics;
@@ -24,7 +23,7 @@ import static engine.gameManager.LootManager.LOOTMANAGER;
 public class Experience {
 
     private static final TreeMap<Integer, Integer> ExpToLevel;
-    private static final int[] LevelToExp = {Integer.MIN_VALUE, // Pad
+    public static final int[] LevelToExp = {Integer.MIN_VALUE, // Pad
             // everything
             // over 1
 
@@ -122,6 +121,8 @@ public class Experience {
             190585732,  // Level 77
             201714185,  // Level 78
             213319687,  // Level 79
+
+            // R8
             225415457,   // Level 80
             238014819   // Level 81
 
@@ -303,7 +304,7 @@ public class Experience {
             case Cyan:
                 return 0.9;
             case Green:
-                return 0.7;
+                return 0.8;
             default:
                 return 0;
         }
@@ -353,66 +354,143 @@ public class Experience {
         if(killer.pvpKills.contains(mob.getObjectUUID()))
             return;
 
-        double baseXP;
+        if(true){
+            if(killer.combatStats == null)
+                killer.combatStats = new PlayerCombatStats(killer);
 
-        if(g != null) {
-            //group experience
-            PlayerCharacter leader = g.getGroupLead();
-            float leadership = 0.0f;
-            if(leader.skills.containsKey("Leadership"))
-                leadership = leader.skills.get("Leadership").getModifiedAmount();
+            killer.combatStats.grantExperience(mob,g);
+            return;
+        }
 
-            for(PlayerCharacter member : g.members){
+        double grantedExperience = 0.0;
 
-                if (member.getLevel() >= MBServerStatics.LEVELCAP)
-                    continue;
+        if (g != null) { // Do group EXP stuff
 
-                if(member.level >= 75 && !mob.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
-                    continue; // cannot PVE higher than level 75
+            int leadership = 0;
+            int highestLevel = 0;
+            double penalty = 0.0;
 
-                float range = member.loc.distanceSquared(killer.loc);
-                if(range <= (MBServerStatics.CHARACTER_LOAD_RANGE * MBServerStatics.CHARACTER_LOAD_RANGE)){
-                    baseXP = LootManager.NORMAL_EXP_RATE * maxXPPerKill(member.getLevel());
-                    double mod = getConMod(member, mob);
+            ArrayList<PlayerCharacter> giveEXPTo = new ArrayList<>();
 
-                    if(leadership > 0 && mod != 0)
-                        mod += (leadership * 0.01f);
+            // Check if leader is within range of kill and then get leadership
+            // skill
 
-                    baseXP *= mod;
+            Vector3fImmutable killLoc = mob.getLoc();
 
-                    if(baseXP < 1)
-                        baseXP = 1;
+            if (killLoc.distanceSquared2D(g.getGroupLead().getLoc()) < (MBServerStatics.EXP_RANGE * MBServerStatics.EXP_RANGE)) {
+                CharacterSkill leaderskill = g.getGroupLead().skills
+                        .get("Leadership");
 
-                    baseXP *= (1.0f / g.members.size()+0.9f);
+                if (leaderskill != null)
+                    leadership = leaderskill.getNumTrains();
+                if (leadership > 90)
+                    leadership = 90; // leadership caps at 90%
+            }
 
-                    member.grantXP((int) baseXP);
+            // Check every group member for distance to see if they get xp
+
+            for (PlayerCharacter pc : g.getMembers()) {
+                if (pc.isAlive()) { // Skip if the player is dead.
+
+                    // Check within range
+
+                    if (killLoc.distanceSquared2D(pc.getLoc()) < (MBServerStatics.EXP_RANGE * MBServerStatics.EXP_RANGE)) {
+
+                        giveEXPTo.add(pc);
+
+                        // Track highest level character
+
+                        if (pc.getLevel() > highestLevel)
+                            highestLevel = pc.getLevel();
+                    }
                 }
             }
-        }else{
-            //solo no group
+
+            // Process every player in the group getting XP
+
+            for (PlayerCharacter playerCharacter : giveEXPTo) {
+                if (playerCharacter.getLevel() >= MBServerStatics.LEVELCAP)
+                    continue;
+
+                if(playerCharacter.level >= 75 && !mob.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
+                    continue; // cannot PVE higher than level 75
+
+                // Sets Max XP with server exp mod taken into account.
+
+                grantedExperience = (double) LOOTMANAGER.NORMAL_EXP_RATE * maxXPPerKill(playerCharacter.getLevel());
+
+                // Adjust XP for Mob Level
+
+                grantedExperience *= getConMod(playerCharacter, mob);
+
+                // Process XP for this member
+
+                penalty = getGroupMemberPenalty(leadership, playerCharacter, giveEXPTo,
+                        highestLevel);
+
+                // Leadership Penalty Reduction
+
+                if (leadership > 0)
+                    penalty -= ((leadership) * 0.01) * penalty;
+
+                // Modify for hotzone
+
+                if (grantedExperience != 0)
+                    if (ZoneManager.inHotZone(mob.getLoc()))
+                        grantedExperience *= LOOTMANAGER.HOTZONE_EXP_RATE;
+
+                // Check for 0 XP due to white mob, otherwise subtract penalty
+                // xp
+
+                if (grantedExperience == 0)
+                    grantedExperience = 1;
+                else {
+                    grantedExperience -= (penalty * 0.01) * grantedExperience;
+
+                    // Errant Penalty Calculation
+                    if (playerCharacter.getGuild().isEmptyGuild())
+                        grantedExperience *= 0.6;
+                }
+
+                if (grantedExperience == 0)
+                    grantedExperience = 1;
+
+                //scaling
+                grantedExperience *= (1 / giveEXPTo.size()+0.9);
+
+                // Grant the player the EXP
+                playerCharacter.grantXP((int) Math.floor(grantedExperience));
+            }
+
+        } else { // Give EXP to a single character
+            //if (!killer.isAlive()) // Skip if the player is dead.
+             //   return;
 
             if (killer.getLevel() >= MBServerStatics.LEVELCAP)
                 return;
 
             if(killer.level >= 75 && !mob.getObjectType().equals(Enum.GameObjectType.PlayerCharacter))
-                return; // cannot PVE higher than level 75
+                return;
 
-            baseXP = LootManager.NORMAL_EXP_RATE * maxXPPerKill(killer.getLevel());
-            double mod =  getConMod(killer, mob);
-            float leadership = 0.0f;
-            if(killer.skills.containsKey("Leadership"))
-                leadership = killer.skills.get("Leadership").getModifiedAmount();
-            if(leadership > 0 && mod != 0){
-                mod += (leadership * 0.01f);
+            // Get XP and adjust for Mob Level with world xp modifier taken into account
+            grantedExperience = (double) LOOTMANAGER.NORMAL_EXP_RATE * maxXPPerKill(killer.getLevel());
+            grantedExperience *= getConMod(killer, mob);
+
+            // Modify for hotzone
+            if (ZoneManager.inHotZone(mob.getLoc()))
+                grantedExperience *= LOOTMANAGER.HOTZONE_EXP_RATE;
+
+            // Errant penalty
+            if (grantedExperience != 1) {
+                if (killer.getGuild().isEmptyGuild())
+                    grantedExperience *= 0.6f;
             }
 
-            baseXP *= mod;
-            if(baseXP < 1)
-                baseXP = 1;
+            //bonus for no group
+            grantedExperience *= 1.9f;
 
-            baseXP *= 1.9f;
-
-            killer.grantXP((int) baseXP);
+            // Grant XP
+            killer.grantXP((int) Math.floor(grantedExperience));
         }
     }
 }
