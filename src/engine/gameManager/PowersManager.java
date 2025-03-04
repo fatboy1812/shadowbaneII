@@ -846,6 +846,11 @@ public enum PowersManager {
     // called when a spell finishes casting. perform actions
     public static void finishUsePower(final PerformActionMsg msg, PlayerCharacter playerCharacter, int casterLiveCounter, int targetLiveCounter) {
 
+        if(true) {
+            newFinishCast(msg);
+            return;
+        }
+
         PerformActionMsg performActionMsg;
         Dispatch dispatch;
 
@@ -1198,10 +1203,6 @@ public enum PowersManager {
 
     public static void finishUseMobPower(PerformActionMsg msg, Mob caster, int casterLiveCounter, int targetLiveCounter) {
 
-        if(true) {
-            newFinishCast(msg);
-            return;
-        }
         if (caster == null || msg == null)
             return;
 
@@ -3130,7 +3131,13 @@ public enum PowersManager {
         if(source.getPowers().containsKey(msg.getPowerUsedID())){
             trains = source.getPowers().get(msg.getPowerUsedID()).getTrains();
         }
+
+        if(powerBase.targetSelf) {
+            msg.setTargetID(source.getObjectUUID());
+            msg.setTargetType(GameObjectType.PlayerCharacter.ordinal());
+        }
         AbstractWorldObject target = getTarget(msg);
+
 
         if(target == null)
             return;
@@ -3154,8 +3161,15 @@ public enum PowersManager {
                     }
                 }
             }
-            action.getPowerAction().startAction(source,target,target.loc,trains,action,powerBase);
+            int duration = action.getDuration(trains);
+            runPowerAction(source,target,target.loc,action,trains,powerBase,duration);
+            //action.getPowerAction().startAction(source,target,target.loc,trains,action,powerBase);
         }
+        source.setIsCasting(false);
+        PerformActionMsg castMsg = new PerformActionMsg(msg);
+        castMsg.setNumTrains(9999);
+        castMsg.setUnknown04(2);
+        DispatchMessage.dispatchMsgToInterestArea(source, castMsg, DispatchChannel.PRIMARY, MBServerStatics.CHARACTER_LOAD_RANGE, true, false);
     }
 }
 
