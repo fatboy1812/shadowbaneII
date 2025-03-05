@@ -49,13 +49,16 @@ public class PrintEffectsCmd extends AbstractDevCmd {
         String output = "Effects for Player:" + newline;
 
         AbstractCharacter absTar = (AbstractCharacter) target;
-        for(Effect eff : absTar.effects.values()){
+
+        for(String key : absTar.effects.keySet()){
+            Effect eff = absTar.effects.get(key);
             if(eff.getJobContainer() != null) {
-                output += eff.getName() + " (" + eff.getTrains() + ") " + eff.getJobContainer().timeToExecutionLeft() + newline;
+                output += "[" + key + "] " + eff.getName() + " (" + eff.getTrains() + ") " + eff.getJobContainer().timeToExecutionLeft() * 0.001f + newline;
             }else{
                 output += eff.getName() + " (" + eff.getTrains() + ") " + "PERMANENT" + newline;
             }
         }
+
         throwbackInfo(pc, output);
     }
 
