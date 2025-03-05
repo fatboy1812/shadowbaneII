@@ -67,6 +67,8 @@ public class Mine extends AbstractGameObject {
     public HashMap<Integer,Integer> oldBuildings;
     public HashMap<Integer, Long> mineAttendees = new HashMap<>();
 
+    public ZergTracker zergTracker;
+
     /**
      * ResultSet Constructor
      */
