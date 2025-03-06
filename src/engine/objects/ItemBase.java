@@ -333,6 +333,13 @@ public class ItemBase {
     }
 
     public int getBaseValue() {
+        if(this.getUUID() == 971070){
+            return 2000000;
+        }
+
+        if(this.getUUID() == 971012){
+            return 500000;
+        }
         return this.value;
     }
 
