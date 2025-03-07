@@ -21,6 +21,7 @@ public enum CharacterTitle {
     CSR_3(255, 0, 0, "CCR"),
     CSR_4(251, 181, 13, "CCR"),
     DEVELOPER(166, 153, 114, "Programmer"),
+    PVE(166, 153, 114, "PvE"),
     QA(88, 250, 244, "GIRLFRIEND");
 
     int headerLength, footerLength;
