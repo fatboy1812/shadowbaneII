@@ -241,16 +241,6 @@ public enum CombatManager {
         if (ac == null)
             return;
 
-        if(ac.getObjectType().equals(GameObjectType.PlayerCharacter)){
-            PlayerCharacter pc = (PlayerCharacter)ac;
-            if(pc.isBoxed){
-                if(pc.combatTarget != null && pc.combatTarget.getObjectType().equals(GameObjectType.PlayerCharacter)) {
-                    ChatManager.chatSystemInfo(pc, " You Are PvE Flagged: Cannot Attack Players.");
-                    return;
-                }
-            }
-        }
-
         // Attempt to eat null targets until we can clean
         // up this unholy mess and refactor it into a thread.
 
@@ -322,6 +312,7 @@ public enum CombatManager {
                     if(pet.combatTarget == null && pet.assist)
                         pet.setCombatTarget(attacker.combatTarget);
                 }
+
             }
 
 
@@ -510,6 +501,16 @@ public enum CombatManager {
                 if (mob.isPet()) {
                     attack(abstractCharacter, target, weapon, wb, slot == MBServerStatics.SLOT_MAINHAND);
                     return 2;
+                }
+            }
+
+            if(abstractCharacter.getObjectType().equals(GameObjectType.PlayerCharacter)){
+                PlayerCharacter pc = (PlayerCharacter)abstractCharacter;
+                if(pc.isBoxed){
+                    if(target.getObjectType().equals(GameObjectType.PlayerCharacter)) {
+                        ChatManager.chatSystemInfo(pc, "You Are PvE Flagged: Cannot Attack Players.");
+                        attackFailure = true;
+                    }
                 }
             }
 
