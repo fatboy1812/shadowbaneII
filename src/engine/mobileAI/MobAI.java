@@ -246,6 +246,8 @@ public class MobAI {
 
             //no weapons, default mob attack speed 3 seconds.
 
+            MobVsMobRetaliate(target,mob);
+
             ItemBase mainHand = mob.getWeaponItemBase(true);
             ItemBase offHand = mob.getWeaponItemBase(false);
 
@@ -1495,5 +1497,12 @@ public class MobAI {
 
         if(mostHated != null)
             mob.setCombatTarget(mostHated);
+    }
+
+    public static void MobVsMobRetaliate(Mob retaliator, Mob attacker){
+        if(CombatUtilities.inRangeToAttack(retaliator,attacker)){
+            CombatUtilities.combatCycle(retaliator,attacker,true,null);
+        }
+
     }
 }
