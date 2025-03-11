@@ -246,7 +246,7 @@ public class MobAI {
 
             //no weapons, default mob attack speed 3 seconds.
 
-            MobVsMobRetaliate(target,mob);
+            //MobVsMobRetaliate(target,mob);
 
             ItemBase mainHand = mob.getWeaponItemBase(true);
             ItemBase offHand = mob.getWeaponItemBase(false);
