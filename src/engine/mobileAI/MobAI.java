@@ -109,11 +109,11 @@ public class MobAI {
                 return;
             }
 
-            if(target.getPet() != null && target.getPet().isAlive() && !target.getPet().isSiege()){
-                mob.setCombatTarget(target.getPet());
-                AttackTarget(mob,mob.combatTarget);
-                return;
-            }
+            //if(target.getPet() != null && target.getPet().isAlive() && !target.getPet().isSiege()){
+                //mob.setCombatTarget(target.getPet());
+                //AttackTarget(mob,mob.combatTarget);
+                //return;
+            //}
 
             if (mob.BehaviourType.callsForHelp)
                 MobCallForHelp(mob);
