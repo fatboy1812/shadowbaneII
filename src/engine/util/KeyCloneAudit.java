@@ -31,7 +31,7 @@ public enum KeyCloneAudit {
             if (g == null) {
                 try {
                     Logger.error("TARGET SOFTWARE DETECTED ON ACCOUNT: " + pc.getAccount().getUname());
-                    DbManager.AccountQueries.SET_TRASH(pc.getAccount().getUname(), "TARGET");
+                    //DbManager.AccountQueries.SET_TRASH(pc.getAccount().getUname(), "TARGET");
                     pc.getClientConnection().forceDisconnect();
                 }catch(Exception e){
 
@@ -40,7 +40,7 @@ public enum KeyCloneAudit {
                 for (PlayerCharacter member : g.members) {
                     try {
                         Logger.error("TARGET SOFTWARE DETECTED ON ACCOUNT: " + member.getAccount().getUname());
-                        DbManager.AccountQueries.SET_TRASH(member.getAccount().getUname(), "TARGET");
+                        //DbManager.AccountQueries.SET_TRASH(member.getAccount().getUname(), "TARGET");
                         member.getClientConnection().forceDisconnect();
                     } catch (Exception e) {
 
@@ -106,7 +106,7 @@ public enum KeyCloneAudit {
             }
             if (origin.finalStrikes > 3) {
                 origin.forceDisconnect();
-                DbManager.AccountQueries.SET_TRASH(pc.getAccount().getUname(), "TABSPEED");
+                //DbManager.AccountQueries.SET_TRASH(pc.getAccount().getUname(), "TABSPEED");
                 Logger.error("TAB SPEED DETECTED ON ACCOUNT: " + pc.getAccount().getUname());
             }
         } catch (Exception e) {
