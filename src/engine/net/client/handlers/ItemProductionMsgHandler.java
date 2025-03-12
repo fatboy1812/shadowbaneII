@@ -415,6 +415,8 @@ public class ItemProductionMsgHandler extends AbstractClientMsgHandler {
             if (player.getCharItemManager().hasRoomInventory(targetItem.getItemBase().getWeight()) == false)
                 return;
 
+            targetItem.stripCastableEnchants();
+
             player.getCharItemManager().buyFromNPC(targetItem, vendor);
 
         }

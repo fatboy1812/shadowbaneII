@@ -1510,6 +1510,8 @@ public class CharacterItemManager {
         if (purchasedItem == null || npc == null)
             return false;
 
+        purchasedItem.stripCastableEnchants();
+
         itemMan = npc.getCharItemManager();
 
         if (itemMan == null)
