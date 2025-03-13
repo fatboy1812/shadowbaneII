@@ -792,6 +792,8 @@ public class ClientMessagePump implements NetMsgHandler {
         if (item == null)
             return;
 
+        item.stripCastableEnchants();
+
         if (item.lootLock.tryLock()) {
             try {
                 Item itemRet = null;
