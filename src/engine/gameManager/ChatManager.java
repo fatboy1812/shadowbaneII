@@ -89,7 +89,7 @@ public enum ChatManager {
             return;
         }
 
-        if(msg.getMessage().equalsIgnoreCase("/zerg")){
+        if(msg.getMessage().equalsIgnoreCase("./zerg")){
             ZergManager.PrintDetailsToClient(pc);
             return;
         }
