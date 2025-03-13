@@ -114,9 +114,9 @@ public class TeleportRepledgeListMsg extends ClientNetMsg {
         for (City city : cities)
             City.serializeForClientMsg(city, writer);
 
-        for(Mine mine : mines)
+        for(Mine mine : mines) {
             Mine.serializeForClientMsgTeleport(mine, writer);
-
+        }
         //Dungeon.serializeForClientMsgTeleport(writer);
     }
 
