@@ -24,10 +24,14 @@ public class Hellgate {
         }
         this.parent = parentZone;
         this.entrances = new ArrayList<>();
-        entrances.add(ZoneManager.getZoneByUUID(994).getLoc());
-        entrances.add(ZoneManager.getZoneByUUID(996).getLoc());
-        entrances.add(ZoneManager.getZoneByUUID(997).getLoc());
-        entrances.add(ZoneManager.getZoneByUUID(998).getLoc());
+        Zone entrance1 = ZoneManager.getZoneByUUID(994);
+        Zone entrance2 = ZoneManager.getZoneByUUID(996);
+        Zone entrance3 = ZoneManager.getZoneByUUID(997);
+        Zone entrance4 = ZoneManager.getZoneByUUID(998);
+        //entrances.add(ZoneManager.getZoneByUUID(994).getLoc());
+        //entrances.add(ZoneManager.getZoneByUUID(996).getLoc());
+        //entrances.add(ZoneManager.getZoneByUUID(997).getLoc());
+        //entrances.add(ZoneManager.getZoneByUUID(998).getLoc());
         this.mobs = new ArrayList<>();
         this.mini_bosses = new ArrayList<>();
         this.completionTime = 0L;

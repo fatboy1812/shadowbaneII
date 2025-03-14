@@ -142,6 +142,7 @@ public class Mob extends AbstractIntelligenceAgent {
         if (building != null && building.getOwner() != null) {
             this.lastName = "the " + contract.getName();
         }
+        this.gridObjectType = GridObjectType.DYNAMIC;
         clearStatic();
     }
 
@@ -2003,11 +2004,15 @@ public class Mob extends AbstractIntelligenceAgent {
         //skip for pets
 
         if (this.isPet() == false && (this.agentType.equals(AIAgentType.PET)) == false && this.isNecroPet() == false) {
-            if (this.getMobBase().notEnemy.size() > 0)
-                this.notEnemy.addAll(this.getMobBase().notEnemy);
+            try {
+                if (this.getMobBase().notEnemy.size() > 0)
+                    this.notEnemy.addAll(this.getMobBase().notEnemy);
 
-            if (this.getMobBase().enemy.size() > 0)
-                this.enemy.addAll(this.getMobBase().enemy);
+                if (this.getMobBase().enemy.size() > 0)
+                    this.enemy.addAll(this.getMobBase().enemy);
+            }catch(Exception ignored){
+
+            }
         }
 
         try {
