@@ -622,6 +622,19 @@ public class MobAI {
 
         try {
 
+            if (HellgateManager.hellgate_mobs != null && HellgateManager.hellgate_mobs.contains(mob)) {
+                HellgateManager.SpecialMobAIHandler(mob);
+                return;
+            }
+
+            if (HellgateManager.hellgate_mini_bosses != null && HellgateManager.hellgate_mini_bosses.contains(mob)) {
+                HellgateManager.SpecialMobAIHandler(mob);
+                return;
+            }
+            if(HellgateManager.hellgate_boss != null && mob.equals(HellgateManager.hellgate_boss)){
+                HellgateManager.SpecialMobAIHandler(mob);
+                return;
+            }
 
             //boolean override = true;
             //switch (mob.BehaviourType) {
@@ -1035,7 +1048,7 @@ public class MobAI {
         }
     }
 
-    private static void chaseTarget(Mob mob) {
+    public static void chaseTarget(Mob mob) {
 
         try {
 
