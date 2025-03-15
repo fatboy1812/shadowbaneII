@@ -5144,16 +5144,18 @@ public class PlayerCharacter extends AbstractCharacter {
     @Override
     public void update(Boolean newSystem) {
 
+        this.updateLocation();
+        this.updateMovementState();
+
         if(!newSystem) {
-            this.updateLocation();
-            this.updateMovementState();
+        //    this.updateLocation();
+        //    this.updateMovementState();
             return;
         }
 
         try {
 
             if (this.updateLock.writeLock().tryLock()) {
-
 
                 //if(!this.timestamps.containsKey("SetDirty")){
                 //    this.timestamps.put("SetDirty", System.currentTimeMillis());
