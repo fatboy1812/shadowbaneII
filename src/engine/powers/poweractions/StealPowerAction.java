@@ -180,7 +180,7 @@ public class StealPowerAction extends AbstractPowerAction {
 
             int targetGold = ownerCIM.getGoldInventory().getNumOfItems();
             int myGold = myCIM.getGoldInventory().getNumOfItems();
-            if(myGold + amount > 10000000)
+            if(myGold + amount > MBServerStatics.PLAYER_GOLD_LIMIT)
                 return;
 
             ownerCIM.getGoldInventory().setNumOfItems(targetGold - amount);
