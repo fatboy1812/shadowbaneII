@@ -742,7 +742,7 @@ public class MobAI {
 
                 }
             }
-            mob.refresh();
+            //mob.refresh();
 
             switch (mob.BehaviourType) {
                 case GuardCaptain:
