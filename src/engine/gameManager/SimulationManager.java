@@ -144,6 +144,11 @@ public enum SimulationManager {
         }catch(Exception e){
 
         }
+        try{
+            HotzoneManager.pulse();
+        }catch(Exception e){
+
+        }
         SimulationManager.executionTime = Duration.between(startTime, Instant.now());
 
         if (executionTime.compareTo(executionMax) > 0)
