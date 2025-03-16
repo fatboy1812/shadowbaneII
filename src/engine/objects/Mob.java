@@ -1539,7 +1539,9 @@ public class Mob extends AbstractIntelligenceAgent {
             this.setResists(new Resists("Dropper"));
         } else if(this.isDropper){
             this.setResists(new Resists("Dropper"));
-        } else{
+        } else if(this.getMobBaseID() == 14104){
+            this.setResists(new Resists("Elite"));
+        }else{
             this.setResists(new Resists());
         }
         this.resists.calculateResists(this, false);
