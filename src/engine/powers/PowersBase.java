@@ -458,7 +458,7 @@ public class PowersBase {
     }
 
     public float getRange() {
-        return this.range;
+        return this.range + 5;
     }
 
     public boolean requiresHitRoll() {
