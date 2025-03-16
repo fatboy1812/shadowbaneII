@@ -534,6 +534,9 @@ public class WorldServer {
 		printThreads();
 		Logger.info("Threads Running:");
 
+		Logger.info("Starting Hotzone...");
+		HotzoneManager.SelectRandomHotzone();
+
 		return true;
 	}
 
