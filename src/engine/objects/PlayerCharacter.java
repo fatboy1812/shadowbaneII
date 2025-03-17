@@ -5144,9 +5144,6 @@ public class PlayerCharacter extends AbstractCharacter {
     @Override
     public void update(Boolean newSystem) {
 
-        this.updateLocation();
-        this.updateMovementState();
-
         if(!newSystem)
             return;
 
@@ -5154,6 +5151,10 @@ public class PlayerCharacter extends AbstractCharacter {
         try {
 
             if (this.updateLock.writeLock().tryLock()) {
+
+                this.updateMovementState();
+
+                this.updateLocation();
 
                 try {
 
