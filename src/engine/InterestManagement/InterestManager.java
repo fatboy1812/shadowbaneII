@@ -567,4 +567,14 @@ public enum InterestManager implements Runnable {
             playerCharacter.setDirtyLoad(true);
         }
     }
+
+    public void RefreshLoadedObjects(PlayerCharacter pc){
+        try {
+            pc.getLoadedObjects().clear();
+            updateStaticList(pc, pc.getClientConnection());
+            updateMobileList(pc, pc.getClientConnection());
+        }catch(Exception e){
+            Logger.error(e.getMessage());
+        }
+    }
 }
