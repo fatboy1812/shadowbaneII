@@ -73,6 +73,7 @@ public class Mine extends AbstractGameObject {
 
     public Long allowed_teleport_time;
     public Boolean enforceLore = false;
+    public HashMap<Guild, Enum.GuildType> chosen_charters;
 
     /**
      * ResultSet Constructor
@@ -670,7 +671,7 @@ public class Mine extends AbstractGameObject {
             Guild nation = player.guild.getNation();
 
             if(this.enforceLore){
-                LoreMineManager.AuditPlayer(player);
+                LoreMineManager.AuditPlayer(player, this);
             }
 
             if(charactersByNation.containsKey(nation)){
