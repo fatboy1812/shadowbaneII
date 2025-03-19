@@ -31,6 +31,8 @@ public class MoveToPointHandler extends AbstractClientMsgHandler {
         if (pc == null)
             return false;
 
+        pc.setIsCasting(false);
+        pc.setItemCasting(false);
         MovementManager.movement(msg, pc);
         return true;
     }
