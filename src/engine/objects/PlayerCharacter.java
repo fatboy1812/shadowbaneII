@@ -5369,7 +5369,6 @@ public class PlayerCharacter extends AbstractCharacter {
 
 
         if (!this.isMoving()) {
-            this.teleport(this.loc);
             return;
         }
 
