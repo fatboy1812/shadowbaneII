@@ -944,6 +944,8 @@ public class MobAI {
                     }
                 return;
                 }
+            for(Effect eff : aiAgent.effects.values())
+                eff.endEffect();
 
             if(Mob.discDroppers.contains(aiAgent))
                 return;
