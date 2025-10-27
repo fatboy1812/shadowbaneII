@@ -1125,6 +1125,9 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
 
         // Configure AI related values
 
+        if (this.objectUUID == 889440)
+            this.building = BuildingManager.getBuilding(this.buildingUUID);
+
         switch (this.behaviourType) {
             case GuardCaptain:
                 this.agentType = AIAgentType.GUARDCAPTAIN;
@@ -1225,9 +1228,6 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
             // Mobiles inside buildings are offset from it not the zone
             // with the exceptions being  mobiles
             // with a contract.
-
-            if (this.objectUUID == 889440)
-                this.bindLoc = building.getLoc().add(bindLoc);
 
             if (this.contract != null || this.behaviourType.equals(MobBehaviourType.SiegeEngine))
                 NPCManager.slotCharacterInBuilding(this);
