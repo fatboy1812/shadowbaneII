@@ -1125,9 +1125,6 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
 
         // Configure AI related values
 
-        if (this.objectUUID == 889440)
-            this.building = BuildingManager.getBuilding(this.buildingUUID);
-
         switch (this.behaviourType) {
             case GuardCaptain:
                 this.agentType = AIAgentType.GUARDCAPTAIN;
