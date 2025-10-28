@@ -150,9 +150,6 @@ public class Mob extends AbstractIntelligenceAgent implements Delayed {
 
             this.currentID = this.dbID;
 
-            if (this.dbID == 889440)
-                Logger.info("hit");
-
         } catch (Exception e) {
             Logger.error(e + " " + this.dbID);
         }
