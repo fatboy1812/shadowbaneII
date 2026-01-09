@@ -13,7 +13,6 @@ import engine.mbEnums;
 import engine.wpak.data.ConditionEntry;
 import engine.wpak.data.Effect;
 import engine.wpak.data.ModifierEntry;
-import engine.wpakpowers.WpakPowerManager;
 import org.pmw.tinylog.Logger;
 
 import java.io.IOException;
@@ -56,7 +55,7 @@ public class EffectsParser {
         while (matcher.find()) {
             try {
                 Effect effect = parseEffectEntry(matcher.group());
-                WpakPowerManager._effectsLookup.put(effect.effect_id, effect);
+                // WpakPowerManager._effectsLookup.put(effect.effect_id, effect);
             } catch (Exception e) {
                 Logger.error("EFFECT PARSE FAILED: " + e);
             }

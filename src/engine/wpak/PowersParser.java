@@ -10,9 +10,7 @@ package engine.wpak;
 
 import engine.gameManager.ConfigManager;
 import engine.mbEnums;
-import engine.util.Hasher;
 import engine.wpak.data.*;
-import engine.wpakpowers.WpakPowerManager;
 import org.pmw.tinylog.Logger;
 
 import java.io.IOException;
@@ -52,7 +50,7 @@ public class PowersParser {
         while (matcher.find()) {
 
             Power power = parsePowerEntry(matcher.group().trim());
-            WpakPowerManager._powersLookup.put(Hasher.SBStringHash(power.power_id), power);
+            // @TODO WpakPowerManager._powersLookup.put(Hasher.SBStringHash(power.power_id), power);
         }
     }
 

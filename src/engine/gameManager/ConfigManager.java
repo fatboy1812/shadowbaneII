@@ -167,6 +167,8 @@ public enum ConfigManager {
 
         Logger.info("Loading WPAK data");
 
+        // *** Needs powermanager collection
+        // defined before activation.
         // EffectsParser.parseWpakFile();
         // PowersParser.parseWpakFile();
         // PowerActionParser.parseWpakFile();
