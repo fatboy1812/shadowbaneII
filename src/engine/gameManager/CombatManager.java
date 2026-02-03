@@ -465,7 +465,7 @@ public enum CombatManager {
                 if (AbstractCharacter.IsAbstractCharacter(target)) {
                     ((AbstractCharacter) target).modifyHealth(-damage, attacker, true);
                     //PowersManager.cancelOnTakeDamage((AbstractCharacter) target);
-                    ((AbstractCharacter) target).cancelOnTakeDamage(damageType,-damage);
+                    ((AbstractCharacter) target).cancelOnTakeDamage(damageType,damage);
                 }else {
                     ((Building) target).modifyHealth(-damage, attacker);
                 }
