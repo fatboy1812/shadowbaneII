@@ -75,12 +75,12 @@ public class BreakFealtyHandler extends AbstractClientMsgHandler {
                 return true;
             }
 
-            switch (guild.getGuildState()) {
+            switch (guild.guildState) {
                 case Sworn:
                     guild.setNation(Guild.getErrantNation());
                     GuildManager.updateAllGuildTags(guild);
                     GuildManager.updateAllGuildBinds(guild, null);
-                    guild.setGuildState(mbEnums.GuildState.Errant);
+                    guild.guildState = mbEnums.GuildState.Errant;
                     break;
                 case Province:
                 case Protectorate:
@@ -95,9 +95,9 @@ public class BreakFealtyHandler extends AbstractClientMsgHandler {
                             isNation = true;
 
                     if (isNation)
-                        guild.setGuildState(mbEnums.GuildState.Nation);
+                        guild.guildState = mbEnums.GuildState.Nation;
                     else
-                        guild.setGuildState(mbEnums.GuildState.Sovereign);
+                        guild.guildState = mbEnums.GuildState.Sovereign;
                     break;
             }
 
@@ -149,7 +149,7 @@ public class BreakFealtyHandler extends AbstractClientMsgHandler {
             return true;
         }
 
-        switch (guild.getGuildState()) {
+        switch (guild.guildState) {
             case Sworn:
                 guild.setNation(null);
                 GuildManager.updateAllGuildTags(guild);

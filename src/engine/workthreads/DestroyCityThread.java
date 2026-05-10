@@ -63,7 +63,7 @@ public class DestroyCityThread implements Runnable {
 
             //Successful Update of guild
 
-            formerGuild.setGuildState(mbEnums.GuildState.Errant);
+            formerGuild.guildState = mbEnums.GuildState.Errant;
             formerGuild.setNation(null);
             formerGuild.setCityUUID(0);
             GuildManager.updateAllGuildTags(formerGuild);

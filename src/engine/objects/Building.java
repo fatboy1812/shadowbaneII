@@ -602,10 +602,10 @@ public class Building extends AbstractWorldObject {
 
             this.isDeranking.compareAndSet(false, true);
 
-            if ((bane.getOwner().getGuild().getGuildState() == GuildState.Sovereign) ||
-                    (bane.getOwner().getGuild().getGuildState() == GuildState.Protectorate) ||
-                    (bane.getOwner().getGuild().getGuildState() == GuildState.Province) ||
-                    (bane.getOwner().getGuild().getGuildState() == GuildState.Nation))
+            if ((bane.getOwner().getGuild().guildState == GuildState.Sovereign) ||
+                    (bane.getOwner().getGuild().guildState == GuildState.Protectorate) ||
+                    (bane.getOwner().getGuild().guildState == GuildState.Province) ||
+                    (bane.getOwner().getGuild().guildState == GuildState.Nation))
                 siegeResult = SiegeResult.DESTROY;
             else
                 siegeResult = SiegeResult.CAPTURE;
