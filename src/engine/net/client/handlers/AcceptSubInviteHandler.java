@@ -96,7 +96,7 @@ public class AcceptSubInviteHandler extends AbstractClientMsgHandler {
         dispatch = Dispatch.borrow(sourcePlayer, msg);
         DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
 
-        ChatManager.chatSystemInfo(sourcePlayer, "Your guild is now a " + swornGuild.getGuildState().name() + '.');
+        ChatManager.chatGuildInfo(sourcePlayer, "Your guild is now a " + swornGuild.getGuildState().name() + '.');
         return true;
     }
 }
