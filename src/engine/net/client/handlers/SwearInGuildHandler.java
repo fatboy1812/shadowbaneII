@@ -112,7 +112,7 @@ public class SwearInGuildHandler extends AbstractClientMsgHandler {
             ArrayList<PlayerCharacter> guildMembers = SessionManager.getActivePCsInGuildID(nation.getObjectUUID());
 
             for (PlayerCharacter member : guildMembers)
-                ChatManager.chatGuildInfo(member, "Your Guild is now a " + protectorate.getGuildState().name() + '.');
+                ChatManager.chatGuildInfo(member, protectorate.getName() + " has sworn fealty to you.");
 
             ArrayList<PlayerCharacter> swornMembers = SessionManager.getActivePCsInGuildID(protectorate.getObjectUUID());
 

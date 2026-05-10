@@ -9,7 +9,6 @@
 
 package engine.net.client.handlers;
 
-import engine.gameManager.ChatManager;
 import engine.gameManager.DbManager;
 import engine.gameManager.DispatchManager;
 import engine.gameManager.SessionManager;
@@ -95,8 +94,6 @@ public class AcceptSubInviteHandler extends AbstractClientMsgHandler {
         msg.setResponse("Your guild is now a " + swornGuild.getGuildState().name() + '.');
         dispatch = Dispatch.borrow(sourcePlayer, msg);
         DispatchManager.dispatchMsgDispatch(dispatch, mbEnums.DispatchChannel.SECONDARY);
-
-        ChatManager.chatGuildInfo(sourcePlayer, "Your guild is now a " + swornGuild.getGuildState().name() + '.');
         return true;
     }
 }
