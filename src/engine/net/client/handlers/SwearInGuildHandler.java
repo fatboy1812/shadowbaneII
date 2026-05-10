@@ -100,8 +100,6 @@ public class SwearInGuildHandler extends AbstractClientMsgHandler {
             protectorate.setNation(nation);
             GuildManager.updateAllGuildTags(protectorate);
 
-            protectorate.upgradeGuildState(false);
-
             if (nation.getGuildState() == GuildState.Sovereign)
                 nation.setGuildState(GuildState.Nation);
 
