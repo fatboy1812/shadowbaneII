@@ -63,13 +63,11 @@ public class TransferCityThread implements Runnable {
 
             subGuildList = new ArrayList<>();
 
-            for (Guild subGuild : formerGuild.getSubGuildList()) {
+            for (Guild subGuild : formerGuild.getSubGuildList())
                 subGuildList.add(subGuild);
-            }
 
-            for (Guild subGuild : subGuildList) {
+            for (Guild subGuild : subGuildList)
                 formerGuild.removeSubGuild(subGuild);
-            }
         }
 
         //Reset TOL to rank 1
