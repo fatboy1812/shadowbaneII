@@ -51,7 +51,7 @@ public class TransferCityThread implements Runnable {
         if (formerGuild != null)
             if (DbManager.GuildQueries.SET_GUILD_OWNED_CITY(formerGuild.getObjectUUID(), 0)) {
                 formerGuild.guildState = mbEnums.GuildState.Errant;
-                formerGuild.setNation(null);
+                formerGuild.setNation(Guild.getErrantNation());
                 formerGuild.setCityUUID(0);
                 GuildManager.updateAllGuildTags(formerGuild);
                 GuildManager.updateAllGuildBinds(formerGuild, null);

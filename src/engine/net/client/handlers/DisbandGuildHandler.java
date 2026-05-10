@@ -99,7 +99,7 @@ public class DisbandGuildHandler extends AbstractClientMsgHandler {
         player.setGuildLeader(false);
         player.setInnerCouncil(false);
         guild.setGuildLeaderUUID(0);
-        guild.setNation(null);
+        guild.setNation(Guild.getErrantNation());
 
         DbManager.GuildQueries.DELETE_GUILD(guild);
 
