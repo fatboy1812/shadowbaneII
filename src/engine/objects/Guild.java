@@ -908,14 +908,12 @@ public class Guild extends AbstractWorldObject {
         // Guild without any subs is no longer a nation
 
         if (subGuild.getOwnedCity() == null) {
-            subGuild.nation = null;
+            subGuild.guildState = GuildState.Errant;
+            subGuild.nation = Guild.getErrantNation();
         } else {
             subGuild.nation = subGuild;
+            subGuild.guildState = GuildState.Errant;
         }
-
-        // Downgrade guild
-
-        subGuild.downgradeGuildState();
 
         // Remove from collection
 
