@@ -66,8 +66,14 @@ public class SwearInGuildHandler extends AbstractClientMsgHandler {
                 ErrorPopupMsg.sendErrorMsg(player, "Your guild is not a nation!");
                 return true;
             }
+
             if (!nation.getSubGuildList().contains(protectorate)) {
                 ErrorPopupMsg.sendErrorMsg(player, "Your do not have such authority!");
+                return true;
+            }
+
+            if (protectorate.guildState.equals(GuildState.Petitioner) == false) {
+                ErrorPopupMsg.sendErrorMsg(player, "This guild has already sword fealty!");
                 return true;
             }
 
