@@ -101,7 +101,8 @@ public class SwearInGuildHandler extends AbstractClientMsgHandler {
             GuildManager.updateAllGuildTags(protectorate);
 
             if (nation.guildState == GuildState.Sovereign)
-                if (protectorate.guildState.equals(GuildState.Protectorate))
+                if (protectorate.guildState.equals(GuildState.Protectorate) ||
+                        protectorate.guildState.equals(GuildState.Province))
                     nation.guildState = GuildState.Nation;
 
             SendGuildEntryMsg msg = new SendGuildEntryMsg(player);
