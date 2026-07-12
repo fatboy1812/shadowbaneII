@@ -99,7 +99,7 @@ public class Warehouse extends AbstractWorldObject {
 
     public static ConcurrentHashMap<Integer, Integer> getMaxResources() {
         if (maxResources.size() != 23) {
-            maxResources.put(7, 100000000);
+            maxResources.put(7, 1000000000);
             maxResources.put(1580000, 10000);
             maxResources.put(1580001, 2000);
             maxResources.put(1580002, 2000);
