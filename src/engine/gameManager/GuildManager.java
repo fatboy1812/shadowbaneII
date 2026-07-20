@@ -183,7 +183,7 @@ public enum GuildManager {
 
     public static mbEnums.GuildState calcuateGuildState(Guild guild) {
 
-        if (guild.getNation() == null)
+        if (guild.getNation().isEmptyGuild())
             return mbEnums.GuildState.Errant;
 
         if (guild.getNation() == guild) {
