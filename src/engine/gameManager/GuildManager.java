@@ -183,6 +183,11 @@ public enum GuildManager {
 
     public static mbEnums.GuildState calcuateGuildState(Guild guild) {
 
+        // Bypass for Login Server to avoid loading any cities.
+
+        if (ConfigManager.serverType.equals(mbEnums.ServerType.LOGINSERVER))
+            return mbEnums.GuildState.Sovereign;
+
         if (guild.getNation().isEmptyGuild())
             return mbEnums.GuildState.Errant;
 
