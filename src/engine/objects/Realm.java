@@ -333,11 +333,12 @@ public class Realm {
         }
 
         if (!guild.getNation().equals(guild)) {
-            guild.getNation().setRealmsOwned(guild.getNation().getRealmsOwned() + 1);
+            Guild guild1 = guild.getNation();
+            guild1.realmsOwned = guild.getNation().realmsOwned + 1;
             GuildManager.updateAllGuildTags(guild.getNation());
         }
 
-        guild.setRealmsOwned(guild.getRealmsOwned() + 1);
+        guild.realmsOwned = guild.realmsOwned + 1;
         GuildManager.updateAllGuildTags(guild);
 
         AbstractCharacter.removeAllBlessings(player);
@@ -509,9 +510,11 @@ public class Realm {
         DataWarehouse.pushToWarehouse(realmRecord);
 
         // No longer own a realm
-        this.getRulingCity().getGuild().setRealmsOwned(this.getRulingCity().getGuild().getRealmsOwned() - 1);
-        if (!this.getRulingCity().getGuild().getNation().equals(this.getRulingCity().getGuild()))
-            this.getRulingCity().getGuild().getNation().setRealmsOwned(this.getRulingCity().getGuild().getNation().getRealmsOwned() - 1);
+        Guild guild1 = this.getRulingCity().getGuild();
+        guild1.realmsOwned = this.getRulingCity().getGuild().realmsOwned - 1;
+
+        if (!guild1.getNation().equals(guild1))
+            guild1.getNation().realmsOwned -= 1;
 
         // Configure realm
         this.charterType = 0;

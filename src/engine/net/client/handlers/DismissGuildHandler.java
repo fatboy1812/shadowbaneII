@@ -106,6 +106,9 @@ public class DismissGuildHandler extends AbstractClientMsgHandler {
                     ErrorPopupMsg.sendErrorMsg(player, "A Serious error has occured. Please post details for to ensure transaction integrity");
                     return true;
                 }
+                if (toDismiss.guildState.equals(mbEnums.GuildState.Province))
+                    nation.realmsOwned = nation.realmsOwned - 1;
+
                 nation.getSubGuildList().remove(toDismiss);
                 toDismiss.guildState = mbEnums.GuildState.Sovereign;
                 toDismiss.setNation(toDismiss);
@@ -130,7 +133,6 @@ public class DismissGuildHandler extends AbstractClientMsgHandler {
         final Session s = SessionManager.getSession(player);
 
         City.lastCityUpdate = System.currentTimeMillis();
-
 
         ArrayList<PlayerCharacter> guildMembers = SessionManager.getActivePCsInGuildID(nation.getObjectUUID());
 
