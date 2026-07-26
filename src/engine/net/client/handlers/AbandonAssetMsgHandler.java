@@ -173,12 +173,7 @@ public class AbandonAssetMsgHandler extends AbstractClientMsgHandler {
         }
 
         sourceGuild.getNation().getSubGuildList().remove(sourceGuild);
-
-        if (!sourceGuild.getNation().equals(sourceGuild))
-            sourceGuild.guildState = mbEnums.GuildState.Errant;
-        else
-            sourceGuild.guildState = mbEnums.GuildState.Sworn;
-
+        sourceGuild.guildState = mbEnums.GuildState.Errant;
         sourceGuild.setNation(Guild.getErrantNation());
         sourceGuild.setCityUUID(0);
         GuildManager.updateAllGuildTags(sourceGuild);
